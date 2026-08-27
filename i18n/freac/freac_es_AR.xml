@@ -7,7 +7,7 @@
     <property name="righttoleft">false</property>
     <property name="encoding">UTF-8</property>
     <property name="template">freac.xml</property>
-    <property name="author">José María Vera Somoza &lt;jmvs@gmx.net&gt;,&#10;Agustín Bou &lt;agusbou2015@outlook.com&gt;</property>
+    <property name="author">José María Vera Somoza &lt;jmvs@gmx.net&gt;,&#10;Agustín Bou &lt;agusbou2018@gmail.com&gt;</property>
     <property name="url">https://www.freac.org/</property>
     <property name="incomplete">true</property>
   </info>
@@ -35,6 +35,11 @@
     <entry id="309" string="File name">Nombre de archivo</entry>
     <entry id="310" string="File type">Tipo de archivo</entry>
     <entry id="311" string="Album artist">Intérprete del álbum</entry>
+    <entry id="312" string="Conductor">Director</entry>
+    <entry id="313" string="Composer">Compositor</entry>
+    <entry id="314" string="Tempo">Tempo</entry>
+    <entry id="315" string="ISRC">ISRC</entry>
+    <entry id="316" string="Musical key">Clave musical</entry>
 
     <entry id="350" string="unknown artist">Artista desconocido</entry>
     <entry id="351" string="unknown title">Título desconocido</entry>
@@ -44,6 +49,8 @@
     <entry id="355" string="unknown conductor">director desconocido</entry>
     <entry id="356" string="unknown composer">compositor desconocido</entry>
     <entry id="357" string="unknown album artist">intérprete de álbum desconocido</entry>
+    <entry id="358" string="unknown tempo">tempo desconocido</entry>
+    <entry id="359" string="unknown key">clave desconocida</entry>
 
     <entry id="380" string="hidden track">pista oculta</entry>
 
@@ -167,6 +174,7 @@
       <entry id="2010" string="Start the encoding process (deleting original files)">Iniciar el proceso de codificación (eliminando archivos originales)</entry>
       <entry id="2011" string="Pause/resume encoding">Pausar/Resumir codificación</entry>
       <entry id="2012" string="Stop encoding">Detener codificación</entry>
+      <entry id="2013" string="Open the output splitting tool">Abrir la herramienta de división de archivos de salida</entry>
     </section>
 
     <section name="Joblist">
@@ -414,6 +422,7 @@
       <entry id="5024" string="Taggers">Generadores de etiquetas</entry>
       <entry id="5025" string="Processing">Procesamiento</entry>
       <entry id="5026" string="Additional arguments">Argumentos adicionales</entry>
+      <entry id="5027" string="Output files">Archivos de salida</entry>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">Configurar codificador</entry>
@@ -438,6 +447,7 @@
 	<entry id="5158" string="Replace spaces with underscores">Reemplazar espacios por guiones bajos</entry>
 	<entry id="5159" string="Append sequential numbers to otherwise identical filenames">Anexar números secuenciales a nombres de archivo idénticos</entry>
 	<entry id="5160" string="Keep time stamps of source files">Guardar marcas de tiempo de archivos de origen</entry>
+	<entry id="5161" string="Use &lt;filename&gt; when title information is not available">Usar &lt;filename&gt; si no existe la información del título</entry>
 
 	<section name="Errors">
 	  <entry id="5180" string="The output folder does not exist! Do you want to create it?">La carpeta de destino no existe. ¿Desea crearla?</entry>
@@ -459,8 +469,11 @@
       <section name="Cue Sheets">
 	<entry id="5250" string="Cue sheets">Archivos cue</entry>
 	<entry id="5251" string="Create cue sheets">Crear listas de distrubución de disco</entry>
+	<entry id="5252" string="Embedded cue sheets">Archivos cue incrustados</entry>
 	<entry id="5253" string="Read cue sheets embedded in metadata">Leer archivos cue insertados en metadatos</entry>
 	<entry id="5254" string="Prefer cue sheets over chapter information">Preferir archivos cue a información del capítulo</entry>
+	<entry id="5255" string="Output folder and filenames">Nombre de archivo y carpeta de salida</entry>
+	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Las opciones de nombres de archivo y carpetas de salida se configuran en la sección Listas de reproducción.</entry>
       </section>
 
       <section name="CDDB">
@@ -511,6 +524,7 @@
 
       <section name="Tags">
 	<entry id="5500" string="Tag formats">Codificación de etiquetas</entry>
+	<entry id="5501" string="Tag fields">Campos de etiqueta</entry>
 	<entry id="5502" string="Default comment string">Comentario predeterminado</entry>
 	<entry id="5503" string="Replace existing comments with default comment">Reemplazar comentarios existentes con el predeterminado</entry>
 	<entry id="5504" string="Filename pattern">Patrón de nombre de archivo</entry>
@@ -532,6 +546,11 @@
 	<entry id="5525" string="Prepend zero to track numbers below 10">Agregar un cero a números de pista inferiores a 10</entry>
 	<entry id="5526" string="File size limit">Límite de tamaño de archivo</entry>
 	<entry id="5527" string="unlimited">ilimitado</entry>
+	<entry id="5528" string="Miscellaneous">Miscelánea</entry>
+	<entry id="5529" string="Fill missing fields with information obtained from file names">Completar los campos faltantes con la información obtenida de los nombres de archivo</entry>
+	<entry id="5530" string="Restrict file names">Restringir nombres de archivo</entry>
+	<entry id="5531" string="Album art tags">Etiquetas de portada</entry>
+	<entry id="5532" string="Album art files">Archivos de portada</entry>
       </section>
 
       <section name="Joblist">
@@ -585,11 +604,14 @@
       <entry id="7005" string="File already exists">El archivo ya existe</entry>
       <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">El archivo de destino %1&#10;ya existe. ¿Desea sobreescribirlo?</entry>
       <entry id="7007" string="Overwrite all further files">Sobreescribir todos los archivos siguientes</entry>
+      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">Parece que está convirtiendo de un formato con pérdida a un sin pérdida.&#10;&#10;Tenga en cuenta que la pérdida de calidad no se puede deshacer, así que este proceso&#10;no mejorará la calidad de ninguna manera, y lo más probable es que aumente el tamaño del archivo.&#10;&#10;¿Desea continuar de todos modos?</entry>
     </section>
 
     <section name="Errors">
+      <entry id="7100" string="Could not create decoder component: %1&#10;&#10;File: %1&#10;Path: %2">No se pudo crear el componente del decodificador: %1&#10;&#10;Archivo: %1&#10;Ruta de acceso: %2</entry>
       <entry id="7105" string="Unable to access input file: %1&#10;&#10;File: %1&#10;Path: %2">No se puede acceder a archivo de origien: %1&#10;&#10;Archivo: %1&#10;Carpeta: %2</entry>
       <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">No se puede crear archivo de destino: %1&#10;&#10;Archivo: %1&#10;Carpeta: %2</entry>
+      <entry id="7108" string="Failed to verify input track: %1">Error al verificar la pista de entrada: %1</entry>
       <entry id="7110" string="File not found">Archivo no encontrado</entry>
       <entry id="7111" string="Unknown file type">Tipo de archivo desconocido</entry>
       <entry id="7113" string="Unsupported audio format">Formato de audio no soportado</entry>
@@ -609,6 +631,10 @@
 
       <section name="Format">
 	<entry id="8102" string="Select">Examinar</entry>
+      </section>
+
+      <section name="Splitter">
+	<entry id="8309" string="second(s)">segundo(s)</entry>
       </section>
     </section>
 

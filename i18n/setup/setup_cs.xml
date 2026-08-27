@@ -35,28 +35,28 @@
     <entry id="307" string="Create Desktop icon">Vytvořit odkaz na Plochu</entry>
     <entry id="308" string="Create Quick Launch icon">Vytvořit odkaz do panelu Snadné spuštění</entry>
 
-    <entry id="1" string="%LONGNAME% Setup">%LONGNAME% Setup</entry>
+    <entry id="1" string="%LONGNAME% Setup">Instalace %LONGNAME%</entry>
     <entry id="2" string="Welcome to the %NAME% Setup Wizard&#10;&#10;&#10;This will install %NAME% %VERSION% on your computer.&#10;&#10;It is recommended that you close all other applications you have running&#10;before continuing. This will help avoiding possible conflicts during the&#10;installation process.&#10;&#10;Click Next to continue, or Cancel to exit Setup.">Vitejte v průvodci instalace %NAME%&#10;&#10;&#10;Spuštěním nainstalujete %NAME% %VERSION% na Váš počítač.&#10;&#10;Před pokračovaním je doporučeno ukončit všechny spuštěné aplikace.&#10;Předejdete tak možným konfliktům během instalace.&#10;&#10;Klikněte na Další, chcete-li pokračovat, nebo na Storno,&#10;chcete-li instalaci ukončit.</entry>
-    <entry id="3" string="Setup - License Agreement">Setup - Licenční dohoda</entry>
+    <entry id="3" string="Setup - License Agreement">Instalace - Licenční dohoda</entry>
     <entry id="4" string="Please read the following license agreement. Click Yes to accept&#10;the agreement, or No to cancel the Setup.">Prosím, přečtěte si následující licenční dohodu. Klikněte na&#10;Ano pro potvrzení, nebo na Ne pro ukončení instalace.</entry>
-    <entry id="5" string="Setup - Destination Directory">Setup - Cílová složka</entry>
+    <entry id="5" string="Setup - Destination Directory">Instalace - Cílová složka</entry>
     <entry id="6" string="Setup will install %NAME% in the following folder.&#10;&#10;To install into a different folder, click Browse, and select another folder.">Instalátor nainstaluje %NAME% do následující složky.&#10;&#10;Pokud si přejete instalovat jinam, klikněte na Procházet a zvolte jinou složku.</entry>
-    <entry id="7" string="Setup - Components to install">Setup - Komponenty</entry>
+    <entry id="7" string="Setup - Components to install">Instalace - Výběr komponent</entry>
     <entry id="8" string="Select the components you want to install.">Zvolte komponenty, které chcete nainstalovat.</entry>
-    <entry id="9" string="Setup - Start Menu and Desktop Shortcuts">Setup - Menu Start a odkazy na ploše</entry>
+    <entry id="9" string="Setup - Start Menu and Desktop Shortcuts">Instalace - Menu Start a odkazy na ploše</entry>
     <entry id="10" string="Setup can create shortcuts to the installed program.&#10;Please select which shortcuts shall be created.">Instalátor může vytvořit odkazy k instalovanému programu.&#10;Zvolte, prosím, které odkazy mají být vytvořené.</entry>
-    <entry id="11" string="Setup - Ready to install">Setup - Připraven k instalaci</entry>
-    <entry id="12" string="Setup is now ready to install %NAME% on your computer.&#10;&#10;Click Next to install the program files on your computer, or Cancel&#10;to exit Setup.">Instalátor je připraven instalovat %NAME% na Váš počíteč.&#10;&#10;Klikněte na Další pro instalaci, nebo na Storno pro ukončení instalace.</entry>
-    <entry id="13" string="Setup - Copying files">Setup - Kopírování souborů</entry>
-    <entry id="14" string="Setup is copying the program files to your computer.&#10;&#10;Please wait until the installation process has finished. You can then&#10;start working with the installed program.">Instalátor kopíruje soubory programu do Vašeho počítače.&#10;&#10;Počkejte prosím, dokud proces instalace neskončí. Potom můžete začíť&#10;používat nainstalovaný program.</entry>
-    <entry id="15" string="Setup - Installation finished">Setup - Instalace ukončena</entry>
+    <entry id="11" string="Setup - Ready to install">Instalace - Připraveno k instalaci</entry>
+    <entry id="12" string="Setup is now ready to install %NAME% on your computer.&#10;&#10;Click Next to install the program files on your computer, or Cancel&#10;to exit Setup.">Instalátor je připraven instalovat %NAME% na Váš počítač.&#10;&#10;Klikněte na Další pro instalaci, nebo na Storno pro ukončení instalace.</entry>
+    <entry id="13" string="Setup - Copying files">Instalace - Kopírování souborů</entry>
+    <entry id="14" string="Setup is copying the program files to your computer.&#10;&#10;Please wait until the installation process has finished. You can then&#10;start working with the installed program.">Instalátor kopíruje soubory programu do Vašeho počítače.&#10;&#10;Počkejte prosím, dokud proces instalace neskončí. Potom můžete začít&#10;používat nainstalovaný program.</entry>
+    <entry id="15" string="Setup - Installation finished">Instalace - Hotovo</entry>
     <entry id="16" string="Congratulations! %NAME% %VERSION% has been successfully installed&#10;on your computer.&#10;&#10;You can now start %NAME% from the Windows Start menu.&#10;&#10;Click Finish to close the setup wizard.">Blahopřejeme! %NAME% %VERSION% byl úspěšně nainstalován na Váš počítač.&#10;&#10;Nyní můžete spustit %NAME% z Windows Start menu.&#10;&#10;Kliknete na Dokončit pro ukončení průvodce instalací.</entry>
     <entry id="17" string="%NAME% %VERSION% program files (required)">%NAME% %VERSION% soubory programu (nutné)</entry>
     <entry id="18" string="easyUpdate online updater">easyUpdate online aktualizátor</entry>
     <entry id="19" string="Install an online update&#10;component that will notify&#10;you about new software&#10;versions">Instaluje online aktualizační&#10;komponentu, která Vás&#10;upozorní na nové verze</entry>
     <entry id="20" string="%NAME% command line interface">%NAME% příkazový řádek</entry>
     <entry id="21" string="Install a command line&#10;interface useful for use&#10;in batch scripts">Instaluje rozhraní příkazového&#10;řádku užitečného pro&#10;batch skripty</entry>
-    <entry id="22" string="smooth Translator utility">Přívětivý nástroj Překladač</entry>
+    <entry id="22" string="smooth Translator utility">Překladatelský nástroj smooth</entry>
     <entry id="23" string="Install an easy to use&#10;application for editing&#10;%NAME% XML language&#10;files">Instaluje jednoduchou&#10;aplikaci pro editaci&#10;%NAME% XML jazykových&#10;souborů</entry>
     <entry id="24" string="%NAME% source code">%NAME% zdrojový kód</entry>
     <entry id="25" string="Install the complete C++&#10;source code to %NAME%">Instaluje kompletní C++&#10;zdrojový kód %NAME%</entry>

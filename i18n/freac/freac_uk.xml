@@ -525,6 +525,10 @@
       <section name="Format">
 	<entry id="8102" string="Select">Відкрити</entry>
       </section>
+
+      <section name="Splitter">
+	<entry id="8322" string="Save">Зберегти</entry>
+      </section>
     </section>
 
     <section name="Ripper">
@@ -881,7 +885,12 @@
 	<entry id="103000" string="Tags">Заголовки</entry>
 	<entry id="103001" string="Length">Довжина</entry>
 	<entry id="103002" string="Size">Розмір</entry>
+	<entry id="103003" string="Albums">Альбоми</entry>
+	<entry id="103004" string="Files">Файли</entry>
 	<entry id="103005" string="File">Файл</entry>
+	<entry id="103006" string="Tracks">Треки</entry>
+	<entry id="103007" string="Save">Зберегти</entry>
+	<entry id="103008" string="Save all">Зберегти всі</entry>
 
 	<section name="Basic">
 	  <entry id="103100" string="Basic">Основне</entry>

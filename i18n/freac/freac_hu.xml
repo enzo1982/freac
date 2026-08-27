@@ -693,6 +693,10 @@
 	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">A fájl megnyithatatlan: %1&#10;&#10;%2</entry>
 	</section>
       </section>
+
+      <section name="Logging">
+	<entry id="104001" string="Log">Napló</entry>
+      </section>
     </section>
   </data>
 </LangFile>

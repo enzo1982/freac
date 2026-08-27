@@ -115,7 +115,7 @@
 	<entry id="1204" string="Show queued CDDB queries">Показать запросы в CDDB в очереди</entry>
 	<entry id="1205" string="Enable CDDB cache">Кэширование CDDB</entry>
 	<entry id="1206" string="Manage CDDB cache entries">Управление записями кэша CDDB</entry>
-	<entry id="1207" string="Automatic CDDB queries">Автозапрос к CDDB</entry>
+	<entry id="1207" string="Automatic CDDB queries">Автозапросы в CDDB</entry>
       </section>
 
       <section name="Options">
@@ -135,7 +135,7 @@
 
       <section name="Encode">
 	<entry id="1500" string="Start encoding">Начать кодирование</entry>
-	<entry id="1501" string="Start encoding (deleting original files)">Начать кодирование (удалить исходные файлы)</entry>
+	<entry id="1501" string="Start encoding (deleting original files)">Начать кодирование (с удалением исходных файлов)</entry>
 	<entry id="1502" string="Start encoding with">Начать кодирование с помощью</entry>
 	<entry id="1503" string="Pause/resume encoding">Приостановить/продолжить кодирование</entry>
 	<entry id="1504" string="Stop encoding">Остановить кодирование</entry>

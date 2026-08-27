@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LangFile>
+  <info>
+    <property name="program">easyUpdate</property>
+    <property name="version">0.3</property>
+    <property name="language">Estonian / Eesti</property>
+    <property name="righttoleft">false</property>
+    <property name="encoding">UTF-8</property>
+    <property name="template">eupdate.xml</property>
+    <property name="author">Priit Jõerüüt</property>
+    <property name="url">http://www.chapter0.net/easyUpdate/</property>
+  </info>
+  <data>
+    <entry id="1" string="Cancel">Katkesta</entry>
+    <entry id="2" string="Install">Paigalda</entry>
+    <entry id="3" string="Show unstable releases">Näita ebastabiilseid arendusversioone</entry>
+    <entry id="4" string="Select the updated program version to be installed:">Vali paigaldamiseks loendist rakenduse uuendatud versioon:</entry>
+    <entry id="5" string="You can select optional components to be installed:">Sa võid valida paigaldamiseks täiendavaid komponente:</entry>
+    <entry id="6" string="Version ID">Versiooni tunnus</entry>
+    <entry id="7" string="Package">Pakett</entry>
+    <entry id="8" string="Description">Kirjeldus</entry>
+    <entry id="9" string="Latest">Viimane</entry>
+    <entry id="10" string="Size">Suurus</entry>
+    <entry id="11" string="Yes">Jah</entry>
+    <entry id="12" string="No">Ei</entry>
+    <entry id="13" string="unknown">teadmata</entry>
+    <entry id="14" string="Installing files...">Paigaldame faile...</entry>
+    <entry id="15" string="Installing file:">Paigaldame faili:</entry>
+    <entry id="16" string="Downloading file:">Laadime alla faili:</entry>
+    <entry id="17" string="Extracting file:">Pakime lahti faili:</entry>
+    <entry id="18" string="Update complete">Uuendamine on lõppenud</entry>
+    <entry id="19" string="Your application has been successfully updated!">Sinu rakenduse uuendamine õnnestus!</entry>
+    <entry id="20" string="Error">Viga</entry>
+    <entry id="21" string="Error downloading package!">Viga paigalduspaketi allalaadimisel!</entry>
+    <entry id="22" string="Error installing &quot;%1&quot;!&#10;&#10;Access to the application directory was denied.">Viga „%1“ paigaldamisel!&#10;&#10;Ligipääs rakenduse kaustale puudub.</entry>
+  </data>
+</LangFile>

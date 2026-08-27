@@ -134,7 +134,7 @@
 	<entry id="1500" string="Start encoding">Začať kódovať</entry>
 	<entry id="1501" string="Start encoding (deleting original files)">Začať kódovať (odstrániť pôvodné súbory)</entry>
 	<entry id="1502" string="Start encoding with">Začať kódovať s</entry>
-	<entry id="1503" string="Pause/resume encoding">Puaza/Pokračovať kódovanie</entry>
+	<entry id="1503" string="Pause/resume encoding">Pozastaviť/Pokračovať kódovanie</entry>
 	<entry id="1504" string="Stop encoding">Zastaviť kódovanie</entry>
 	<entry id="1505" string="Encoder options">Možnosti kodeku</entry>
 	<entry id="1506" string="Encode to a single file">Kódovať do jedného súboru</entry>

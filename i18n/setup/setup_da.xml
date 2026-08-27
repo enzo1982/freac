@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LangFile>
+  <info>
+    <property name="program">fre:ac Setup</property>
+    <property name="version">1.1</property>
+    <property name="language">Danish / Dansk</property>
+    <property name="righttoleft">false</property>
+    <property name="encoding">UTF-8</property>
+    <property name="template">setup.xml</property>
+    <property name="author">renesdk</property>
+    <property name="url">https://www.freac.org/</property>
+  </info>
+  <data>
+    <entry id="100" string="&lt;- Back">&lt;- Tilbage</entry>
+    <entry id="101" string="Next -&gt;">Næste -&gt;</entry>
+    <entry id="102" string="Cancel">Annullér</entry>
+    <entry id="103" string="Finish">Afslut</entry>
+    <entry id="104" string="Yes">Ja</entry>
+    <entry id="105" string="No">Nej</entry>
+
+    <entry id="200" string="Current file progress:">Nuværende filfremgang:</entry>
+    <entry id="201" string="Total installation progress:">Samlet installationsfremskridt:</entry>
+    <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Vil du virkelig afslutte opsætningen nu?&#10;&#10;Hvis du afslutter nu, vil programmet ikke blive installeret på din computer.&#10;Du kan køre installationen igen senere for at fuldføre installationen.</entry>
+    <entry id="203" string="Exit Setup">Afbryd installationen</entry>
+    <entry id="204" string="The Setup will be cancelled now!">Installationen vil blive annulleret nu!</entry>
+    <entry id="205" string="Info">Information</entry>
+
+    <entry id="300" string="Destination directory">Destinationsmappe</entry>
+    <entry id="301" string="Select">Gennemse</entry>
+    <entry id="302" string="Select the folder in which the program will be installed:">Vælg den mappe i hvilken programmet vil blive installeret:</entry>
+    <entry id="303" string="Available components">Tilgængelige komponenter</entry>
+    <entry id="304" string="Description">Beskrivelse</entry>
+    <entry id="305" string="Move the mouse over a&#10;component entry to&#10;show a description">Flyt musen over en&#10;komponentindtastning for at&#10;vise en beskrivelse</entry>
+    <entry id="306" string="Create Start Menu group">Opret startmenugruppe</entry>
+    <entry id="307" string="Create Desktop icon">Opret skrivebordsikon</entry>
+    <entry id="308" string="Create Quick Launch icon">Opret Hurtigstart-ikon</entry>
+
+    <entry id="1" string="%LONGNAME% Setup">%LONGNAME% Installation</entry>
+    <entry id="2" string="Welcome to the %NAME% Setup Wizard&#10;&#10;&#10;This will install %NAME% %VERSION% on your computer.&#10;&#10;It is recommended that you close all other applications you have running&#10;before continuing. This will help avoiding possible conflicts during the&#10;installation process.&#10;&#10;Click Next to continue, or Cancel to exit Setup.">Velkommen til %NAME% Installationsguide&#10;&#10;&#10;Dette vil installere %NAME% %VERSION% på din computer.&#10;&#10;Det anbefales, at du lukker alle andre programmer, du har kørende,&#10;før du fortsætter. Dette vil hjælpe med at undgå mulige konflikter under&#10;installationen.&#10;&#10;Klik på Næste for at fortsætte, eller Annullér for at afslutte installationen.</entry>
+    <entry id="3" string="Setup - License Agreement">Installation - Licensaftale</entry>
+    <entry id="4" string="Please read the following license agreement. Click Yes to accept&#10;the agreement, or No to cancel the Setup.">Læs venligst følgende licensaftale. Klik på Ja for at acceptere&#10;aftalen, eller Nej for at annullere installationen.</entry>
+    <entry id="5" string="Setup - Destination Directory">Installation - Destinationsmappe</entry>
+    <entry id="6" string="Setup will install %NAME% in the following folder.&#10;&#10;To install into a different folder, click Browse, and select another folder.">Installationen vil installere %NAME% i følgende mappe.&#10;&#10;For at installere i en anden mappe, klik på Gennemse, og vælg en anden mappe.</entry>
+    <entry id="7" string="Setup - Components to install">Installation - Komponenter til installation</entry>
+    <entry id="8" string="Select the components you want to install.">Vælg de komponenter du vil installere.</entry>
+    <entry id="9" string="Setup - Start Menu and Desktop Shortcuts">Installation - Startmenu- og skrivebordsgenveje</entry>
+    <entry id="10" string="Setup can create shortcuts to the installed program.&#10;Please select which shortcuts shall be created.">Installationen kan oprette genveje til det installerede program.&#10;Vælg venligst hvilke genveje der skal oprettes.</entry>
+    <entry id="11" string="Setup - Ready to install">Installation - Klar til installation</entry>
+    <entry id="12" string="Setup is now ready to install %NAME% on your computer.&#10;&#10;Click Next to install the program files on your computer, or Cancel&#10;to exit Setup.">Installationen er nu klar til at installere %NAME% på din computer.&#10;&#10;Klik på Næste for at installere programfilerne på din computer, eller Annuller&#10;for at afslutte installationen.</entry>
+    <entry id="13" string="Setup - Copying files">Installation - Kopiering af filer</entry>
+    <entry id="14" string="Setup is copying the program files to your computer.&#10;&#10;Please wait until the installation process has finished. You can then&#10;start working with the installed program.">Installationen kopierer programfilerne til din computer.&#10;&#10;Vent venligst indtil installationsprocessen er færdig. Du kan derefter&#10;begynde at arbejde med det installerede program.</entry>
+    <entry id="15" string="Setup - Installation finished">Installation - Installation færdig</entry>
+    <entry id="16" string="Congratulations! %NAME% %VERSION% has been successfully installed&#10;on your computer.&#10;&#10;You can now start %NAME% from the Windows Start menu.&#10;&#10;Click Finish to close the setup wizard.">Tillykke! %NAME% %VERSION% er blevet installeret&#10;på din computer.&#10;&#10;Du kan nu starte %NAME% fra Windows Start menuen.&#10;&#10;Klik på Afslut for at lukke installationsguiden.</entry>
+    <entry id="17" string="%NAME% %VERSION% program files (required)">%NAME% %VERSION% programfiler (påkrævet)</entry>
+    <entry id="18" string="easyUpdate online updater">easyUpdate online-updater</entry>
+    <entry id="19" string="Install an online update&#10;component that will notify&#10;you about new software&#10;versions">Installér en online opdaterings-&#10;komponent, der vil underrette&#10;dig om nye software-&#10;versioner</entry>
+    <entry id="20" string="%NAME% command line interface">%NAME% kommandolinjegrænseflade</entry>
+    <entry id="21" string="Install a command line&#10;interface useful for use&#10;in batch scripts">Installer en kommandolinje-&#10;interface som er nyttigt til brug&#10;i batch scripts</entry>
+    <entry id="22" string="smooth Translator utility">smooth Oversættelsesværktøj</entry>
+    <entry id="23" string="Install an easy to use&#10;application for editing&#10;%NAME% XML language&#10;files">Installér et program der er&#10;nemt at bruge til redigering af&#10;%NAME% XML-sprog-&#10;filer</entry>
+    <entry id="24" string="%NAME% source code">%NAME% kildekode</entry>
+    <entry id="25" string="Install the complete C++&#10;source code to %NAME%">Installér den komplette C++&#10;kildekode til %NAME%</entry>
+    <entry id="26" string="%NAME% User Guide">%NAME% Brugervejledning</entry>
+    <entry id="27" string="Uninstall %NAME%">Afinstallér %NAME%</entry>
+  </data>
+</LangFile>

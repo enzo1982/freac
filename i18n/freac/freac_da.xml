@@ -15,8 +15,8 @@
     <entry id="101" string="Cancel">Annullér</entry>
     <entry id="102" string="Close">Luk</entry>
 
-    <entry id="200" string="Error">FEJL!</entry>
-    <entry id="201" string="Warning"/>
+    <entry id="200" string="Error">Fejl</entry>
+    <entry id="201" string="Warning">Advarsel</entry>
     <entry id="202" string="Info">Information</entry>
 
     <entry id="210" string="Do not display this warning again">Vis ikke denne advarsel igen</entry>
@@ -38,6 +38,7 @@
     <entry id="313" string="Composer">Komponist</entry>
     <entry id="314" string="Tempo">Tempo</entry>
     <entry id="315" string="ISRC">ISRC</entry>
+    <entry id="316" string="Musical key">Toneart</entry>
 
     <entry id="350" string="unknown artist">ukendt kunstner</entry>
     <entry id="351" string="unknown title">ukendt titel</entry>
@@ -46,7 +47,9 @@
     <entry id="354" string="unknown year">ukendt år</entry>
     <entry id="355" string="unknown conductor">ukendt dirigent</entry>
     <entry id="356" string="unknown composer">ukendt komponist</entry>
-    <entry id="357" string="unknown album artist">ukendt album kunstner</entry>
+    <entry id="357" string="unknown album artist">ukendt albumkunstner</entry>
+    <entry id="358" string="unknown tempo">ukendt tempo</entry>
+    <entry id="359" string="unknown key">ukendt toneart</entry>
 
     <entry id="380" string="hidden track">skjult spor</entry>
 
@@ -68,6 +71,21 @@
       <entry id="518" string="%1%">%1%</entry>
     </section>
 
+    <section name="Media types">
+      <entry id="600" string="CD">CD</entry>
+      <entry id="601" string="DAT">DAT</entry>
+      <entry id="602" string="MiniDisc">MiniDisc</entry>
+      <entry id="603" string="Compact Cassette">Kassettebånd</entry>
+      <entry id="604" string="Reel tape">Spolebånd</entry>
+      <entry id="605" string="Vinyl">Vinyl</entry>
+      <entry id="606" string="DVD">DVD</entry>
+      <entry id="607" string="LaserDisc">LaserDisc</entry>
+      <entry id="608" string="TV">TV</entry>
+      <entry id="609" string="Video">Video</entry>
+      <entry id="610" string="Radio">Radio</entry>
+      <entry id="611" string="Telephone">Telefon</entry>
+    </section>
+
     <section name="Menu">
       <entry id="1000" string="File">Filer</entry>
       <entry id="1001" string="Options">Indstillinger</entry>
@@ -84,8 +102,8 @@
 	<entry id="1104" string="Clear joblist">Ryd Opgaveliste</entry>
 	<entry id="1105" string="Exit">Afslut</entry>
 	<entry id="1106" string="Audio file(s)">Lyd fil(er)</entry>
-	<entry id="1107" string="Audio CD contents">Lyd CD indhold</entry>
-	<entry id="1108" string="By pattern">Efter Mønster</entry>
+	<entry id="1107" string="Audio CD contents">Lyd CD-indhold</entry>
+	<entry id="1108" string="By pattern">Efter mønster</entry>
 	<entry id="1109" string="From folder">Fra mappe</entry>
       </section>
 
@@ -155,6 +173,7 @@
       <entry id="2010" string="Start the encoding process (deleting original files)">Start kodning (SLETTER OPRINDELIGE FILER)</entry>
       <entry id="2011" string="Pause/resume encoding">Pause/forsæt kodning</entry>
       <entry id="2012" string="Stop encoding">Stop kodning</entry>
+      <entry id="2013" string="Open the output splitting tool">Åbn output opsplitningsværktøj</entry>
     </section>
 
     <section name="Joblist">
@@ -205,6 +224,7 @@
       <entry id="3044" string="verifying">Bekræfter</entry>
       <entry id="3045" string="Open">Åben</entry>
       <entry id="3046" string="CD drive">CD drev</entry>
+      <entry id="3047" string="Disc ID">Disk ID</entry>
 
       <section name="File">
 	<entry id="3050" string="Current file">Koder filen</entry>
@@ -381,6 +401,7 @@
       <entry id="5003" string="Language">Sprog</entry>
       <entry id="5004" string="CDDB">CDDB</entry>
       <entry id="5005" string="Interface">Grænseflade</entry>
+      <entry id="5006" string="Metadata">Metadata</entry>
       <entry id="5007" string="Components">Komponenter</entry>
       <entry id="5008" string="Decoders">Dekodere</entry>
       <entry id="5009" string="Output">Output</entry>
@@ -400,22 +421,24 @@
       <entry id="5023" string="Verifiers">Bekræftere</entry>
       <entry id="5024" string="Taggers">Taggere</entry>
       <entry id="5025" string="Processing">Behandler</entry>
+      <entry id="5026" string="Additional arguments">Supplerende argumenter</entry>
+      <entry id="5027" string="Output files">Output filer</entry>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">Indstil koder</entry>
 	<entry id="5101" string="Encoder">Koder</entry>
 	<entry id="5102" string="Options">Indstillinger</entry>
-	<entry id="5103" string="Encode 'On-The-Fly'">Kod 'On-The-Fly'</entry>
-	<entry id="5104" string="Keep ripped Wave files">Behold rippede Wave filer</entry>
-	<entry id="5105" string="Encode to a single file">Kod til enkelte filer</entry>
+	<entry id="5103" string="Encode 'On-The-Fly'">Encode 'On-The-Fly'</entry>
+	<entry id="5104" string="Keep ripped Wave files">Behold rippede Wave-filer</entry>
+	<entry id="5105" string="Encode to a single file">Kod til enkelt fil</entry>
 	<entry id="5106" string="Remove processed tracks from joblist">Fjen behandlede spor fra opgavelisten</entry>
-	<entry id="5107" string="Add output files to joblist">Tilføj kodede filer til opgavelisten</entry>
+	<entry id="5107" string="Add output files to joblist">Tilføj output filer til opgavelisten</entry>
       </section>
 
       <section name="Files">
-	<entry id="5150" string="Output folder">Ud mappe</entry>
-	<entry id="5151" string="Use input file folder if possible">Brug inddata fil mappe om muligt</entry>
-	<entry id="5152" string="Allow overwriting input file">Tillad overskrivning af inddata filen</entry>
+	<entry id="5150" string="Output folder">Output mappe</entry>
+	<entry id="5151" string="Use input file folder if possible">Brug input filmappe om muligt</entry>
+	<entry id="5152" string="Allow overwriting input file">Tillad overskrivning af input-filen</entry>
 	<entry id="5153" string="Select">Gennemse</entry>
 	<entry id="5154" string="Select the folder in which the encoded files will be placed">Vælg den mappe som de kodede filer vil blive lagt i</entry>
 	<entry id="5155" string="Output filenames">Output filnavne</entry>
@@ -424,6 +447,7 @@
 	<entry id="5158" string="Replace spaces with underscores">Erstat mellemrum med underlinjer</entry>
 	<entry id="5159" string="Append sequential numbers to otherwise identical filenames">Tilføj løbende numre ved identiske filnavne</entry>
 	<entry id="5160" string="Keep time stamps of source files">Behold tidstempling af kilde filerne</entry>
+	<entry id="5161" string="Use &lt;filename&gt; when title information is not available">Brug &lt;filename&gt; når titelinformation ikke er tilgængelig</entry>
 
 	<section name="Errors">
 	  <entry id="5180" string="The output folder does not exist! Do you want to create it?">Uddata mappen eksisterer ikke! Vil du oprette den?</entry>
@@ -434,7 +458,7 @@
 	<entry id="5200" string="Create playlists">Lav afspilningslister</entry>
 	<entry id="5202" string="Output folder">Output mappe</entry>
 	<entry id="5203" string="Select">Gennemse</entry>
-	<entry id="5204" string="Use encoder output folder">Brug koders output mappe</entry>
+	<entry id="5204" string="Use encoder output folder">Brug encoders output mappe</entry>
 	<entry id="5205" string="Filename pattern">Filnavn mønster</entry>
 	<entry id="5206" string="Select the folder in which the playlist files will be placed">Vælg den mappe hvori afspilningslisterne vil blive placeret</entry>
 	<entry id="5207" string="Output filenames">Output filnavn</entry>
@@ -445,8 +469,12 @@
       <section name="Cue Sheets">
 	<entry id="5250" string="Cue sheets">Cue sheets</entry>
 	<entry id="5251" string="Create cue sheets">Lav cue sheets</entry>
+	<entry id="5252" string="Embedded cue sheets">Indlejrede cue sheets</entry>
 	<entry id="5253" string="Read cue sheets embedded in metadata">Læs cue sheets gemt i metadata</entry>
 	<entry id="5254" string="Prefer cue sheets over chapter information">Fortræk cue sheets frem for kapitel information</entry>
+	<entry id="5255" string="Output folder and filenames">Output mappe og filnavne</entry>
+	<entry id="5256" string="Note">Notat</entry>
+	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Cue sheet output mappe og filnavn indstillinger er konfigureret i afsnittet Afspilningslister.</entry>
       </section>
 
       <section name="CDDB">
@@ -458,8 +486,8 @@
 	<entry id="5305" string="CDDB access mode">CDDB adgangs metode</entry>
 	<entry id="5306" string="CDDB server">CDDB Server</entry>
 	<entry id="5307" string="Port">Port</entry>
-	<entry id="5308" string="eMail address">eMail adresse</entry>
-	<entry id="5309" string="HTTP settings">HTTP indstillinger</entry>
+	<entry id="5308" string="eMail address">E-mailadresse</entry>
+	<entry id="5309" string="HTTP settings">HTTP-indstillinger</entry>
 	<entry id="5310" string="Proxy settings">Proxy indstillinger</entry>
 	<entry id="5311" string="Options">Indstillinger</entry>
 	<entry id="5312" string="Automatic CDDB queries">Automatiske CDDB forespørgelser</entry>
@@ -481,14 +509,14 @@
 	</section>
 
 	<section name="Errors">
-	  <entry id="5350" string="Please enter a valid eMail address.">Indtast venligst en gyldig email adresse.</entry>
-	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb CDDBP protokol kan ikke bruges over HTTP Forward Proxies!&#10;&#10;Vil du skfite protokollen til HTTP?</entry>
+	  <entry id="5350" string="Please enter a valid eMail address.">Angiv venligst en gyldig e-mailadresse.</entry>
+	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">Freedb CDDBP protokol kan ikke bruges over HTTP&#10;Forward Proxies!&#10;&#10;Vil du skifte protokollen til HTTP?</entry>
 	</section>
       </section>
 
       <section name="Language">
 	<entry id="5400" string="Select language">Vælg sprog</entry>
-	<entry id="5401" string="Edit language file">Rediger sprog filen</entry>
+	<entry id="5401" string="Edit language file">Rediger sprogfilen</entry>
 	<entry id="5402" string="Information">Information</entry>
 	<entry id="5403" string="Encoding">Koder</entry>
 	<entry id="5404" string="Author(s)">Oversætter</entry>
@@ -497,7 +525,8 @@
 
       <section name="Tags">
 	<entry id="5500" string="Tag formats">Tag formater</entry>
-	<entry id="5502" string="Default comment string">Standard kommentar streng</entry>
+	<entry id="5501" string="Tag fields">Mærke felter</entry>
+	<entry id="5502" string="Default comment string">Standard kommentarstreng</entry>
 	<entry id="5503" string="Replace existing comments with default comment">Erstat eksisterende kommentar med standard kommentar</entry>
 	<entry id="5504" string="Filename pattern">Filnavn mønster</entry>
 	<entry id="5505" string="Encoding">Koder</entry>
@@ -507,17 +536,20 @@
 	<entry id="5510" string="Read album art from files">Læs album kunst fra filer</entry>
 	<entry id="5512" string="Write album art to tags">Skriv album kunst til tags</entry>
 	<entry id="5513" string="Write album art to files">Skriv album kunst til filer</entry>
-	<entry id="5514" string="Add reference to audio file tag">Tilføj reference til lydfil tag</entry>
+	<entry id="5514" string="Add reference to audio file tag">Tilføj reference til lydfil-tag</entry>
 	<entry id="5515" string="Other">Andet</entry>
 	<entry id="5516" string="Chapters">Kapitler</entry>
-	<entry id="5517" string="Read chapters from files">Læs kapitler fra fil(erne)</entry>
-	<entry id="5518" string="Write chapters to files">Skriv kapitler til fil(erne)</entry>
-	<entry id="5519" string="Special fields">Specielle baner</entry>
-	<entry id="5520" string="Write CD table of contents">Skriv CD indholdsfortegnelse</entry>
-	<entry id="5521" string="Preserve Replay Gain information">bevar information om gentagelsesvindue</entry>
+	<entry id="5517" string="Read chapters from files">Læs kapitler fra filerne</entry>
+	<entry id="5518" string="Write chapters to files">Skriv kapitler til filerne</entry>
+	<entry id="5519" string="Special fields">Specielle felter</entry>
+	<entry id="5520" string="Write CD table of contents">Skriv CD-indholdsfortegnelse</entry>
+	<entry id="5521" string="Preserve Replay Gain information">Bevar Replay Gain information</entry>
 	<entry id="5525" string="Prepend zero to track numbers below 10">Tilføj tallet "0" til spornumre under 10</entry>
-	<entry id="5526" string="File size limit">Fil størrelse begrænsning</entry>
+	<entry id="5526" string="File size limit">Filstørrelsesbegrænsning</entry>
 	<entry id="5527" string="unlimited">ubegrænset</entry>
+	<entry id="5528" string="Miscellaneous">Diverse</entry>
+	<entry id="5529" string="Fill missing fields with information obtained from file names">Udfyld manglende felter med oplysninger indhentet fra filnavne</entry>
+	<entry id="5530" string="Restrict file names">Begræns filnavne</entry>
       </section>
 
       <section name="Joblist">
@@ -531,30 +563,31 @@
 	<entry id="5607" string="Show Jobs tab">Vis opgavelisten</entry>
 
 	<section name="Columns">
-	  <entry id="5650" string="Track artist">Spor kunstner</entry>
-	  <entry id="5651" string="Track title">Spor titel</entry>
-	  <entry id="5652" string="Track genre">Spor genre</entry>
-	  <entry id="5653" string="Album title">Album titel</entry>
-	  <entry id="5654" string="Disc number">Disk nummer</entry>
-	  <entry id="5655" string="Track number">Spor nummer</entry>
-	  <entry id="5656" string="Track rating">Spor bedømmelse</entry>
-	  <entry id="5657" string="Track length">Spor længde</entry>
-	  <entry id="5658" string="Track size">Spor størrelse</entry>
-	  <entry id="5659" string="File name">Fil navn</entry>
-	  <entry id="5660" string="File type">Fil type</entry>
-	  <entry id="5661" string="Output file name">Output fil navn</entry>
+	  <entry id="5650" string="Track artist">Sporkunstner</entry>
+	  <entry id="5651" string="Track title">Sportitel</entry>
+	  <entry id="5652" string="Track genre">Sporgenre</entry>
+	  <entry id="5653" string="Album title">Albumtitel</entry>
+	  <entry id="5654" string="Disc number">Disknummer</entry>
+	  <entry id="5655" string="Track number">Spornummer</entry>
+	  <entry id="5656" string="Track rating">Sporbedømmelse</entry>
+	  <entry id="5657" string="Track length">Sporlængde</entry>
+	  <entry id="5658" string="Track size">Sporstørrelse</entry>
+	  <entry id="5659" string="File name">Filnavn</entry>
+	  <entry id="5660" string="File type">Filtype</entry>
+	  <entry id="5661" string="Output file name">Output filnavn</entry>
 	  <entry id="5662" string="Bitrate">Bitrate</entry>
-	  <entry id="5663" string="Sampling rate">Sampling rate</entry>
+	  <entry id="5663" string="Sampling rate">Sampling-rate</entry>
 	  <entry id="5664" string="Channels">Kanaler</entry>
-	  <entry id="5665" string="Sample resolution">Sample opløsning</entry>
-	  <entry id="5666" string="CD drive">CD drev</entry>
+	  <entry id="5665" string="Sample resolution">Sample-opløsning</entry>
+	  <entry id="5666" string="CD drive">CD-drev</entry>
+	  <entry id="5667" string="Disc ID">Disk ID</entry>
 	</section>
       </section>
 
       <section name="Resources">
-	<entry id="5700" string="Parallel processing">Parallel behandling</entry>
-	<entry id="5701" string="Enable parallel processing">Aktiver parallel behandling</entry>
-	<entry id="5702" string="Enable SuperFast mode">Aktiver SuperFast mode</entry>
+	<entry id="5700" string="Parallel processing">Parallelbehandling</entry>
+	<entry id="5701" string="Enable parallel processing">Aktiver parallelbehandling</entry>
+	<entry id="5702" string="Enable SuperFast mode">Aktiver SuperFast-mode</entry>
 	<entry id="5703" string="Number of conversion threads">Antal konventeringstråde</entry>
 	<entry id="5704" string="auto">automatisk</entry>
 	<entry id="5705" string="Process priority">Behandlingspriotet</entry>
@@ -567,21 +600,21 @@
 
       <section name="Verification">
 	<entry id="5800" string="Verification">Bekræftigelse</entry>
-	<entry id="5801" string="Enable input verification">Aktiver input bekræftigelse</entry>
-	<entry id="5802" string="Verify that lossless inputs decode to exactly the data&#10;they were originally created from.">Bekræft at lossless input bliver kodet identisk til den data&#10;de oprindeligt var skabt af.</entry>
-	<entry id="5803" string="Enable output verification">Aktiver output bekræftigelse</entry>
-	<entry id="5804" string="Verify that lossless outputs decode to exactly the data&#10;used when encoding them.">Bekræft at lossless output bliver kodet identisk til den data&#10;brugt mens de bliverk kodet.</entry>
+	<entry id="5801" string="Enable input verification">Aktiver input-bekræftigelse</entry>
+	<entry id="5802" string="Verify that lossless inputs decode to exactly the data&#10;they were originally created from.">Bekræft at lossless input bliver afkodet identisk til den data&#10;de oprindeligt var skabt af.</entry>
+	<entry id="5803" string="Enable output verification">Aktiver output-bekræftigelse</entry>
+	<entry id="5804" string="Verify that lossless outputs decode to exactly the data&#10;used when encoding them.">Bekræft at lossless output bliver afkodet identisk til den data&#10;der bruges mens de bliver kodet.</entry>
       </section>
 
       <section name="Processing">
-	<entry id="5900" string="Signal processing">Signal Behandling</entry>
-	<entry id="5901" string="Enable signal processing">Aktiver Signal behandling</entry>
+	<entry id="5900" string="Signal processing">Signalbehandling</entry>
+	<entry id="5901" string="Enable signal processing">Aktiver signalbehandling</entry>
 	<entry id="5902" string="Enable processing during playback">Aktiver behandling under afspilning</entry>
 	<entry id="5903" string="Components">Komponenter</entry>
 	<entry id="5904" string="Available">Tilgængelige</entry>
 	<entry id="5905" string="Selected">Valgte</entry>
 	<entry id="5906" string="Configure component">Konfigurer komponent</entry>
-	<entry id="5907" string="Conversion to a single output file">Konventer til en enkelt output fil</entry>
+	<entry id="5907" string="Conversion to a single output file">Konverter til en enkelt output-fil</entry>
 	<entry id="5908" string="Process each track individually">Behandl hvert spor enkeltvis</entry>
 	<entry id="5909" string="Treat the combined tracks like a single track">Behandl de kombinerede spor som et enkelt spor</entry>
       </section>
@@ -621,6 +654,7 @@
       <entry id="7105" string="Unable to access input file: %1&#10;&#10;File: %1&#10;Path: %2">Kan ikke få adgang til den indlæste fil: %1&#10;&#10;Filer: %1&#10;Mappe: %2</entry>
       <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">Kan ikke oprette udgående fil: %1&#10;&#10;Filer: %1&#10;Mappe: %2</entry>
       <entry id="7107" string="Failed to verify input file: %1">Bekræftigelse af input fil: %1 fejlede</entry>
+      <entry id="7108" string="Failed to verify input track: %1">Kunne ikke verificere inputspor: %1</entry>
       <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">Checksum matcher ikke output filen: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3</entry>
       <entry id="7110" string="File not found">Fil ikke fundet</entry>
       <entry id="7111" string="Unknown file type">Ukendt fil type</entry>
@@ -636,6 +670,7 @@
       <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">Adgang til CD-ROM drev blev afslået af Windows.&#10;&#10;Kontakt din system administrator for at få adgang til CD-ROM drevene.</entry>
       <entry id="7122" string="No configuration dialog available for:&#10;&#10;%1">Ingen opsætnings dialog tilgængelig for:&#10;&#10;%1</entry>
       <entry id="7123" string="The selected folder does not exist anymore!">Den valgte folder eksisterer ikke mere!</entry>
+      <entry id="7124" string="Access denied">Adgang nægtet</entry>
     </section>
 
     <section name="Dialogs">
@@ -660,6 +695,27 @@
 	<entry id="8200" string="Errors">FEJL</entry>
 	<entry id="8201" string="%1 errors while processing job">%1 fejl under behandling af opgaven</entry>
 	<entry id="8202" string="select an entry for details">Vælg en indgang for detajler</entry>
+      </section>
+
+      <section name="Splitter">
+	<entry id="8300" string="Output splitting tool">Output opsplitningsværktøj</entry>
+	<entry id="8301" string="%1 track(s) in joblist">%1 spor i opgavelisten</entry>
+	<entry id="8302" string="Split mode">Opdelingstilstand</entry>
+	<entry id="8303" string="Split by duration">Opdel efter varighed</entry>
+	<entry id="8304" string="Duration per part">Varighed pr. del</entry>
+	<entry id="8305" string="at least">mindst</entry>
+	<entry id="8306" string="approximately">ca.</entry>
+	<entry id="8307" string="at most">højst</entry>
+	<entry id="8308" string="exactly">præcis</entry>
+	<entry id="8311" string="hour(s)">time(r)</entry>
+	<entry id="8312" string="Fixed number of parts">Fast antal dele</entry>
+	<entry id="8313" string="Number of parts">Antal dele</entry>
+	<entry id="8314" string="Split upon metadata change">Opdel ved ændring af metadata</entry>
+	<entry id="8315" string="Metadata pattern to compare">Metadata mønster til sammenligning</entry>
+	<entry id="8316" string="Split at track boundaries">Opdel ved sporgrænser</entry>
+	<entry id="8317" string="Repeat end of previous part at beginning of each part">Gentag slutningen af forrige del i begyndelsen af hver del</entry>
+	<entry id="8318" string="Repeat duration">Gentagelsesvarighed</entry>
+	<entry id="8321" string="Convert">Konvertér</entry>
       </section>
     </section>
 
@@ -706,11 +762,20 @@
 	<entry id="12002" string="Sample Rate Converter">sample rate konverter</entry>
 	<entry id="12003" string="RNNoise Noise Reduction">RNNoise støj reduction</entry>
 	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">Rubber Band Tempo / Tonehøjde veksler</entry>
+	<entry id="12005" string="HDCD Decoder">HDCD-dekoder</entry>
+	<entry id="12006" string="Matrix Surround Decoder">Matrix Surround-dekoder</entry>
+	<entry id="12007" string="Volume Adjustment">Justering af lydstyrke</entry>
+      </section>
+
+      <section name="Verifiers">
+	<entry id="14000" string="AccurateRip Verifier">AccurateRip-verificering</entry>
       </section>
 
       <section name="Extensions">
 	<entry id="15000" string="Notifications">Notifikationer</entry>
 	<entry id="15001" string="Logging">Logning</entry>
+	<entry id="15002" string="Video Downloader">Video Downloader</entry>
+	<entry id="15003" string="Tag Editor">Tag-redigering</entry>
       </section>
     </section>
 
@@ -1006,6 +1071,7 @@
 	<entry id="40020" string="Options">Indstillinger</entry>
 	<entry id="40021" string="Enable discontinuous transmission">Aktiver afbrudt udsendelse</entry>
 	<entry id="40022" string="Expected packet loss">Forvented pakke tab</entry>
+	<entry id="40023" string="Disable intensity stereo phase inversion">Deaktiver intensitet stereo-fase inversion</entry>
       </section>
 
       <section name="SndFile">
@@ -1041,6 +1107,9 @@
 	<entry id="50004" string="unsigned">unsigned</entry>
 	<entry id="50005" string="Integer">Integer</entry>
 	<entry id="50006" string="Float">Float</entry>
+	<entry id="50007" string="Dithering">Dithering</entry>
+	<entry id="50008" string="Apply dither when reducing sample resolution">Påfør dither ved reduktion af sample-opløsningen</entry>
+	<entry id="50009" string="Dither type">Dither-type</entry>
       </section>
 
       <section name="Channels">
@@ -1104,6 +1173,13 @@
       <section name="Surround">
 	<entry id="50500" string="Output channels">Output kanaler</entry>
 	<entry id="50501" string="Channel configuration">Kanal indstillinger</entry>
+	<entry id="50502" string="Redirect bass content to LFE channel">Omdiriger basindhold til LFE-kanal</entry>
+      </section>
+
+      <section name="Volume">
+	<entry id="50600" string="Volume adjustment">Justering af lydstyrke</entry>
+	<entry id="50601" string="Adjustment">Justering</entry>
+	<entry id="50602" string="%1 dB">%1 dB</entry>
       </section>
     </section>
 
@@ -1130,6 +1206,33 @@
 	<entry id="70009" string="%1 month(s)">%1 måned(er)</entry>
 	<entry id="70010" string="%1 year(s)">%1 år</entry>
 	<entry id="70011" string="never">aldrig</entry>
+	<entry id="70012" string="Drives">Drev</entry>
+	<entry id="70013" string="Drive">Drev</entry>
+	<entry id="70014" string="Offset configuration">Offset-konfiguration</entry>
+	<entry id="70015" string="Offset in drive database">Offset i drevdatabase</entry>
+	<entry id="70016" string="Detected offset">Registreret offset</entry>
+	<entry id="70017" string="Configured offset">Konfigureret offset</entry>
+	<entry id="70018" string="Detect offset now">Find offset nu</entry>
+	<entry id="70019" string="not configured">ikke konfigureret</entry>
+	<entry id="70020" string="automatically configured">automatisk konfigureret</entry>
+	<entry id="70021" string="configured by offset detection">konfigureret af offset detektion</entry>
+	<entry id="70022" string="manually configured">manuelt konfigureret</entry>
+	<entry id="70023" string="not present">ikke til stede</entry>
+	<entry id="70024" string="not detected">ikke detekteret</entry>
+	<entry id="70027" string="Notify when a disc is not found in the database">Giv besked, når en disk ikke findes i databasen</entry>
+	<entry id="70028" string="Notify when all tracks have been successfully verified">Underret når alle spor er blevet succesfuldt bekræftet</entry>
+
+	<section name="Messages">
+	  <entry id="70050" string="AccurateRip configuration">AccurateRip konfiguration</entry>
+	  <entry id="70051" string="Your CD drive could not be found in the AccurateRip database.&#10;&#10;Drive name: %1&#10;&#10;Would you like to run an automatic drive offset detection now?">Dit CD-drev kunne ikke findes i AccurateRip databasen.&#10;&#10;Drevnavn: %1&#10;&#10;Vil du køre en automatisk drev offset detektion nu?</entry>
+	  <entry id="70052" string="Do not ask again">Spørg ikke igen</entry>
+	  <entry id="70053" string="AccurateRip offset detection">AccurateRip offset detektering</entry>
+	  <entry id="70054" string="The inserted disc could not be found in the AccurateRip database.">Den indsatte disk kunne ikke findes i AccurateRip databasen.</entry>
+	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">Indsæt en anden disk i CD-drevet, og klik på OK.&#10;&#10;Disken skal være til stede i AccurateRip databasen. Chancen for dette er&#10;højest for populære CD'er, der sandsynligvis er blevet rippet af andre brugere før.</entry>
+	  <entry id="70056" string="Offset detection needs to check another disc.">Offset detektion bliver nødt til at kontrollere en anden disk.</entry>
+	  <entry id="70057" string="The drive offset has been successfully detected and configured to %1 samples.">Drevets offset er blevet fundet og konfigureret til %1 samples.</entry>
+	  <entry id="70058" string="All tracks successfully verified with AccurateRip.">Alle spor blev verificeret med AccurateRip.</entry>
+	</section>
       </section>
     </section>
 
@@ -1193,6 +1296,7 @@
 	<entry id="80406" string="faster">hurtigere</entry>
 	<entry id="80407" string="better">bedre</entry>
 	<entry id="80408" string="%1 kbps">%1 kbps</entry>
+	<entry id="80409" string="Create correction file">Opret korrektionsfil</entry>
       </section>
 
       <section name="Nero AAC Encoder">
@@ -1337,13 +1441,18 @@
 	  <entry id="103209" string="Original album">Oprindelig album</entry>
 	  <entry id="103210" string="Original lyrics writer">Oprindelig text forfatter</entry>
 	  <entry id="103211" string="Original release year">Oprindeligt udgivelses år</entry>
+	  <entry id="103212" string="Musical key/tempo">Toneart/tempo</entry>
 	  <entry id="103213" string="BPM">BPM</entry>
+	  <entry id="103214" string="Initial key">Starttoneart</entry>
 	</section>
 
 	<section name="Publisher">
 	  <entry id="103300" string="Publisher">Udgiver</entry>
 	  <entry id="103301" string="Publisher information">Udgiver information</entry>
 	  <entry id="103302" string="Publisher / label">Udgiver / label</entry>
+	  <entry id="103303" string="Media type">Medietype</entry>
+	  <entry id="103304" string="Catalog number">Katalognummer</entry>
+	  <entry id="103305" string="Barcode">Stregkode</entry>
 	  <entry id="103307" string="Webpage URLs">Hjemmeside URLs</entry>
 	  <entry id="103308" string="Artist webpage">Kunstners hjemmeside</entry>
 	  <entry id="103309" string="Publisher webpage">Udgivers Hjemmeside</entry>
@@ -1353,8 +1462,17 @@
 	  <entry id="103313" string="Commercial information">Kommerciel information</entry>
 	</section>
 
+	<section name="Lyrics">
+	  <entry id="103350" string="Lyrics">Sangtekster</entry>
+	</section>
+
 	<section name="Rating">
 	  <entry id="103360" string="Rating">Bedømmelse</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="103400" string="Behavior">Opførsel</entry>
+	  <entry id="103401" string="Clear album artist field if it matches track artist">Ryd albumkunstnerfelt hvis det matcher sporkunstner</entry>
 	</section>
 
 	<section name="Errors">
@@ -1385,6 +1503,7 @@
 	  <entry id="104110" string="Save conversion logs with audio files">Gem konventerings log filer med lydfiler</entry>
 	  <entry id="104111" string="Audio CD ripping logs only">Kun Lyd CD ripning log filer</entry>
 	  <entry id="104112" string="Filename pattern">Filnavn mønster</entry>
+	  <entry id="104113" string="Log complete file paths">Log komplette filstier</entry>
 	</section>
       </section>
 
