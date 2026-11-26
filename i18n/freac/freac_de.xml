@@ -204,7 +204,7 @@
       <entry id="3024" string="first letter upper case">erster Buchstabe groß geschrieben</entry>
       <entry id="3025" string="all lower case">alles klein geschrieben</entry>
       <entry id="3026" string="all upper case">alles groß geschrieben</entry>
-      <entry id="3027" string="Select the folder in which the encoded files will be placed">Wählen Sie einen Ordner für die Ausgabedateien</entry>
+      <entry id="3027" string="Select the folder in which the encoded files will be placed">Wähle einen Ordner für die Ausgabedateien</entry>
       <entry id="3028" string="Sampling rate">Samplerate</entry>
       <entry id="3029" string="Sample resolution">Sampleauflösung</entry>
       <entry id="3030" string="Number of samples">Anzahl Samples</entry>
@@ -253,7 +253,7 @@
 	<entry id="3100" string="Folder">Ordner</entry>
 	<entry id="3101" string="Add folder">Ordner hinzufügen</entry>
 	<entry id="3102" string="Choose folder">Ordner wählen</entry>
-	<entry id="3103" string="Select the folder to add to the joblist">Wählen Sie den Ordner, dessen Inhalt zur Jobliste hinzugefügt werden soll</entry>
+	<entry id="3103" string="Select the folder to add to the joblist">Wähle den Ordner, dessen Inhalt zur Jobliste hinzugefügt werden soll</entry>
       </section>
 
       <section name="Add by pattern">
@@ -262,7 +262,7 @@
 	<entry id="3202" string="Start folder">Ausgangsordner</entry>
 	<entry id="3203" string="Filename pattern">Vorlage für Dateinamen</entry>
 	<entry id="3204" string="Search subfolders">Unterordner durchsuchen</entry>
-	<entry id="3205" string="Select the folder to add to the joblist">Wählen Sie den Ordner, dessen Inhalt zur Jobliste hinzugefügt werden soll</entry>
+	<entry id="3205" string="Select the folder to add to the joblist">Wähle den Ordner, dessen Inhalt zur Jobliste hinzugefügt werden soll</entry>
       </section>
 
       <section name="Character set">
@@ -336,7 +336,7 @@
 
 	<section name="Errors">
 	  <entry id="4050" string="Some error occurred trying to connect to the freedb server.">Fehler beim Verbinden mit dem freedb-Server.</entry>
-	  <entry id="4051" string="Please fill all fields and track titles before submitting.">Bitte füllen Sie alle Felder und Titelnamen vor dem Senden aus.</entry>
+	  <entry id="4051" string="Please fill all fields and track titles before submitting.">Bitte fülle alle Felder und Titelnamen vor dem Senden aus.</entry>
 	</section>
       </section>
 
@@ -348,9 +348,9 @@
 	<entry id="4104" string="No exact matches found">Keine genauen Übereinstimmungen gefunden</entry>
 	<entry id="4105" string="Multiple matches found">Mehrere Übereinstimmungen gefunden</entry>
 	<entry id="4106" string="Matches">Übereinstimmungen</entry>
-	<entry id="4107" string="Select the entry that best fits your CD">Wählen Sie den Eintrag, der am besten zu Ihrer CD passt</entry>
-	<entry id="4108" string="Would you like to perform this query again later?">Möchten Sie diese Abfrage später erneut durchführen?</entry>
-	<entry id="4109" string="Would you like to perform the remaining queries again later?">Möchten Sie die verbleibenden Abfragen später erneut durchführen?</entry>
+	<entry id="4107" string="Select the entry that best fits your CD">Wähle den Eintrag, der am besten zu deiner CD passt</entry>
+	<entry id="4108" string="Would you like to perform this query again later?">Möchtest du diese Abfrage später erneut durchführen?</entry>
+	<entry id="4109" string="Would you like to perform the remaining queries again later?">Möchtest du die verbleibenden Abfragen später erneut durchführen?</entry>
 	<entry id="4110" string="none">keine</entry>
 	<entry id="4111" string="Preview">Vorschau</entry>
 	<entry id="4112" string="loading preview">lade Vorschau</entry>
@@ -440,7 +440,7 @@
 	<entry id="5151" string="Use input file folder if possible">Verwende möglichst Eingabedateiordner</entry>
 	<entry id="5152" string="Allow overwriting input file">Überschreiben der Eingabedatei erlauben</entry>
 	<entry id="5153" string="Select">Wählen</entry>
-	<entry id="5154" string="Select the folder in which the encoded files will be placed">Wählen Sie einen Ordner für die Ausgabedateien</entry>
+	<entry id="5154" string="Select the folder in which the encoded files will be placed">Wähle einen Ordner für die Ausgabedateien</entry>
 	<entry id="5155" string="Output filenames">Ausgabedateinamen</entry>
 	<entry id="5156" string="Filename pattern">Vorlage für Dateinamen</entry>
 	<entry id="5157" string="Allow Unicode characters">Unicode-Zeichen erlauben</entry>
@@ -460,7 +460,7 @@
 	<entry id="5203" string="Select">Wählen</entry>
 	<entry id="5204" string="Use encoder output folder">Kodierer-Ausgabeordner verwenden</entry>
 	<entry id="5205" string="Filename pattern">Vorlage für Dateinamen</entry>
-	<entry id="5206" string="Select the folder in which the playlist files will be placed">Wählen Sie einen Ordner für die Playlist-Dateien</entry>
+	<entry id="5206" string="Select the folder in which the playlist files will be placed">Wähle einen Ordner für die Playlist-Dateien</entry>
 	<entry id="5207" string="Output filenames">Ausgabedateinamen</entry>
 	<entry id="5208" string="Configure plugin">Plugin konfigurieren</entry>
 	<entry id="5209" string="Create only a single playlist and/or cue sheet file per conversion">Nur eine einzige Playlisten- und/oder Cuesheet-Datei pro Konvertierung erzeugen</entry>
@@ -482,7 +482,7 @@
 	<entry id="5301" string="Enable remote CDDB database">Entfernte CDDB-Datenbank verwenden</entry>
 	<entry id="5302" string="CDDB path">CDDB-Pfad</entry>
 	<entry id="5303" string="Select">Wählen</entry>
-	<entry id="5304" string="Select the folder of the CDDB database">Wählen Sie den Ordner mit der CDDB-Datenbank</entry>
+	<entry id="5304" string="Select the folder of the CDDB database">Wähle den Ordner mit der CDDB-Datenbank</entry>
 	<entry id="5305" string="CDDB access mode">CDDB-Zugriffsmodus</entry>
 	<entry id="5306" string="CDDB server">CDDB-Server</entry>
 	<entry id="5307" string="Port">Port</entry>
@@ -509,8 +509,8 @@
 	</section>
 
 	<section name="Errors">
-	  <entry id="5350" string="Please enter a valid eMail address.">Bitte geben Sie eine gültige eMail-Adresse an.</entry>
-	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">Das freedb CDDBP-Protokol kann nicht über HTTP&#10;Forward-Proxies verwendet werden!&#10;&#10;Möchten Sie das Protokol auf HTTP ändern?</entry>
+	  <entry id="5350" string="Please enter a valid eMail address.">Bitte gib eine gültige eMail-Adresse an.</entry>
+	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">Das freedb CDDBP-Protokol kann nicht über HTTP&#10;Forward-Proxies verwendet werden!&#10;&#10;Möchtest du das Protokol auf HTTP ändern?</entry>
 	</section>
       </section>
 
@@ -629,22 +629,22 @@
     </section>
 
     <section name="Updates">
-      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">Es sind neue Upates für %1 online verfügbar!&#10;Möchten Sie jetzt eine Liste der neuen Updates sehen?</entry>
+      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">Es sind neue Upates für %1 online verfügbar!&#10;Möchtest du jetzt eine Liste der neuen Updates sehen?</entry>
       <entry id="6101" string="There are no updates available at the moment!">Derzeit sind keine Aktualisierungen verfügbar!</entry>
       <entry id="6102" string="Check for updates at startup">Beim Start auf Aktualisierungen überprüfen</entry>
-      <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">%1 kann beim Start eine automatische Onlinesuche nach&#10;Programmaktualisierungen durchführen.&#10;&#10;Möchten Sie, dass %1 beim Start nach Aktualisierungen sucht?</entry>
+      <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">%1 kann beim Start eine automatische Onlinesuche nach&#10;Programmaktualisierungen durchführen.&#10;&#10;Möchtest du, dass %1 beim Start nach Aktualisierungen sucht?</entry>
     </section>
 
     <section name="Messages">
       <entry id="7000" string="Currently converting">Konvertierungsvorgang aktiv</entry>
-      <entry id="7001" string="A conversion process is still active! Do you really want to quit?">Ein Konvertierungsvorgang ist noch aktiv! Möchten Sie das Programm dennoch beenden?</entry>
+      <entry id="7001" string="A conversion process is still active! Do you really want to quit?">Ein Konvertierungsvorgang ist noch aktiv! Möchtest du das Programm dennoch beenden?</entry>
       <entry id="7002" string="Delete original files after encoding">Originaldateien nach dem Kodieren löschen</entry>
-      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">Diese Einstellung entfernt die Originaldateien nach der Kodierung&#10;von Ihrem Computer!&#10;&#10;Sind Sie sicher, dass Sie diese Funktion aktivieren möchten?</entry>
+      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">Diese Einstellung entfernt die Originaldateien nach der Kodierung&#10;von deinem Computer!&#10;&#10;Bist du sicher, dass du diese Funktion aktivieren möchtest?</entry>
       <entry id="7004" string="Keep this option enabled even after restarting %1">Diese Funktion auch nach dem Neustart von %1 aktiviert lassen</entry>
       <entry id="7005" string="File already exists">Datei existiert bereits</entry>
-      <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">Die Ausgabedatei %1&#10;existiert bereits! Möchten Sie die Datei überschreiben?</entry>
+      <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">Die Ausgabedatei %1&#10;existiert bereits! Möchtest du die Datei überschreiben?</entry>
       <entry id="7007" string="Overwrite all further files">Alle weiteren Dateien überschreiben</entry>
-      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">Sie scheinen dabei zu sein, von einem verlustbehafteten in ein verlustfreies Format zu konvertieren.&#10;&#10;Bitte beachten Sie, dass Qualitätsverlust nicht rückgängig gemacht werden kann und dieser Vorgang&#10;die Qualität in keiner Weise verbessern, aber sehr wahrscheinlich die Dateigröße erhöhen wird.&#10;&#10;Möchten Sie dennoch fortfahren?</entry>
+      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">Du scheinst dabei zu sein, von einem verlustbehafteten in ein verlustfreies Format zu konvertieren.&#10;&#10;Bitte beachte, dass Qualitätsverlust nicht rückgängig gemacht werden kann und dieser Vorgang&#10;die Qualität in keiner Weise verbessern, aber sehr wahrscheinlich die Dateigröße erhöhen wird.&#10;&#10;Möchtest du dennoch fortfahren?</entry>
     </section>
 
     <section name="Errors">
@@ -667,9 +667,9 @@
       <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">Kann Datei nicht öffnen: %1&#10;&#10;Fehler: %2</entry>
       <entry id="7117" string="Cannot play a CD track while ripping from the same drive!">Kann keinen CD-Track abspielen, während vom selben Laufwerk gerippt wird!</entry>
       <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">Kann nicht Rippen, während ein Track vom selben Laufwerk abgespielt wird!</entry>
-      <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">Die CDDB-Unterstützung ist deaktiviert! Bitte aktivieren Sie&#10;lokale oder entfernte CDDB-Abfragen im Konfigurationsdialog.</entry>
-      <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">Die Unterstützung für die entfernte CDDB-Datenbank ist deaktiviert!&#10;Bitte aktivieren Sie die entfernte CDDB-Datenbank im Konfigurationsdialog.</entry>
-      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">Der Zugriff auf CD-ROM-Laufwerke wurde von Windows verweigert.&#10;&#10;Bitte kontaktieren Sie Ihren Systemadministrator, um&#10;das Recht zum Zugriff auf das CD-ROM-Laufwerk zu erhalten.</entry>
+      <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">Die CDDB-Unterstützung ist deaktiviert! Bitte aktiviere&#10;lokale oder entfernte CDDB-Abfragen im Konfigurationsdialog.</entry>
+      <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">Die Unterstützung für die entfernte CDDB-Datenbank ist deaktiviert!&#10;Bitte aktiviere die entfernte CDDB-Datenbank im Konfigurationsdialog.</entry>
+      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">Der Zugriff auf CD-ROM-Laufwerke wurde von Windows verweigert.&#10;&#10;Bitte kontaktiere deinen Systemadministrator, um&#10;das Recht zum Zugriff auf das CD-ROM-Laufwerk zu erhalten.</entry>
       <entry id="7122" string="No configuration dialog available for:&#10;&#10;%1">Kein Konfigurationsdialog verfügbar für:&#10;&#10;%1</entry>
       <entry id="7123" string="The selected folder does not exist anymore!">Der ausgewählte Ordner existiert nicht mehr!</entry>
       <entry id="7124" string="Access denied">Zugriff verweigert</entry>
@@ -689,7 +689,7 @@
 
       <section name="Format">
 	<entry id="8100" string="Select sample format">Sampleformat auswählen</entry>
-	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">Die ausgewählten Tracks besitzen unterschiedliche Sampleformate. Bitte&#10;wählen Sie das gewünschte Sampleformat der Ausgabedatei:</entry>
+	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">Die ausgewählten Tracks besitzen unterschiedliche Sampleformate. Bitte&#10;wähle das gewünschte Sampleformat der Ausgabedatei:</entry>
 	<entry id="8102" string="Select">Auswählen</entry>
       </section>
 
@@ -947,7 +947,7 @@
 	  <entry id="33304" string="Tags">Tags</entry>
 	  <entry id="33305" string="Allow ID3v2 tags in AAC files">ID3v2-Tags in AAC-Dateien erlauben</entry>
 	  <entry id="33306" string="Note">Hinweis</entry>
-	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">Einige Player können Probleme mit dem Abspielen von AAC-&#10;Dateien mit ID3-Tags haben. Bitte verwenden Sie diese Option&#10;nur, wenn Sie sicher sind, dass Ihr Player diese Tags unterstützt.</entry>
+	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">Einige Player können Probleme mit dem Abspielen von AAC-&#10;Dateien mit ID3-Tags haben. Bitte verwende diese Option nur,&#10;wenn du sicher bist, dass dein Player diese Tags unterstützt.</entry>
 	</section>
       </section>
 
@@ -979,7 +979,7 @@
 	  <entry id="34300" string="Signal processing">Signalverarbeitung</entry>
 	  <entry id="34301" string="Window function(s)">Fensterfunktion(en)</entry>
 	  <entry id="34302" string="Note">Hinweis</entry>
-	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">Sie können mehrere Funktionen durch Semikola trennen.</entry>
+	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">Du kannst mehrere Funktionen durch Semikola trennen.</entry>
 	  <entry id="34304" string="Linear predictor">Linearer Predictor</entry>
 	  <entry id="34305" string="Maximum LPC order">Maximaler LPC-Grad</entry>
 	  <entry id="34306" string="disabled">deaktiviert</entry>
@@ -1244,11 +1244,11 @@
 
 	<section name="Messages">
 	  <entry id="70050" string="AccurateRip configuration">AccurateRip-Konfiguration</entry>
-	  <entry id="70051" string="Your CD drive could not be found in the AccurateRip database.&#10;&#10;Drive name: %1&#10;&#10;Would you like to run an automatic drive offset detection now?">Ihr CD-Laufwerk wurde in der AccurateRip-Datenbank nicht gefunden.&#10;&#10;Laufwerksname: %1&#10;&#10;Möchten Sie jetzt eine automatische Offseterkennung durchführen?</entry>
+	  <entry id="70051" string="Your CD drive could not be found in the AccurateRip database.&#10;&#10;Drive name: %1&#10;&#10;Would you like to run an automatic drive offset detection now?">Dein CD-Laufwerk wurde in der AccurateRip-Datenbank nicht gefunden.&#10;&#10;Laufwerksname: %1&#10;&#10;Möchtest du jetzt eine automatische Offseterkennung durchführen?</entry>
 	  <entry id="70052" string="Do not ask again">Nicht erneut fragen</entry>
 	  <entry id="70053" string="AccurateRip offset detection">AccurateRip-Offseterkennung</entry>
 	  <entry id="70054" string="The inserted disc could not be found in the AccurateRip database.">Die eingelegte CD wurde in der AccurateRip-Datenbank nicht gefunden.</entry>
-	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">Bitte legen Sie eine weitere CD ins CD-Laufwerk ein und klicken Sie auf OK.&#10;&#10;Die CD muss in der AccurateRip-Datenbank vorhanden sein. Die Chance dafür ist bei&#10;populären CDs, die bereits von anderen Nutzern eingelesen wurden, am höchsten.</entry>
+	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">Bitte lege eine weitere CD ins CD-Laufwerk ein und klicke auf OK.&#10;&#10;Die CD muss in der AccurateRip-Datenbank vorhanden sein. Die Chance dafür ist bei&#10;populären CDs, die bereits von anderen Nutzern eingelesen wurden, am höchsten.</entry>
 	  <entry id="70056" string="Offset detection needs to check another disc.">Zur Offseterkennung wird eine weitere CD benötigt.</entry>
 	  <entry id="70057" string="The drive offset has been successfully detected and configured to %1 samples.">Das Laufwerksoffset wurde erfolgreich erkannt und auf %1 Samples eingestellt.</entry>
 	  <entry id="70058" string="All tracks successfully verified with AccurateRip.">Alle Tracks erfolgreich mit AccurateRip überprüft.</entry>
@@ -1339,18 +1339,18 @@
     <section name="Extensions">
 
       <section name="Donate">
-	<entry id="100000" string="Support this project">Unterstützen Sie dieses Projekt</entry>
-	<entry id="100001" string="Please support this project!">Bitte unterstützen Sie dieses Projekt!</entry>
-	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">Bitte helfen Sie, diese Software weiterhin frei und kostenlos zu erhalten, indem&#10;Sie das %1-Projekt mit einer Spende unterstützen.</entry>
-	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Bitte schreiben Sie an %1, wenn Sie per Scheck spenden oder Geld&#10;per Post senden möchten.</entry>
+	<entry id="100000" string="Support this project">Unterstütze dieses Projekt</entry>
+	<entry id="100001" string="Please support this project!">Bitte unterstütze dieses Projekt!</entry>
+	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">Bitte hilf, diese Software weiterhin frei und kostenlos zu erhalten, indem du das&#10;%1-Projekt mit einer Spende unterstützt.</entry>
+	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Bitte schreibe an %1, wenn du per Scheck spenden oder Geld per&#10;Post senden möchtest.</entry>
 	<entry id="100004" string="Thank you very much!">Vielen Dank!</entry>
 	<entry id="100005" string="Remind me later">Später erneut erinnern</entry>
 	<entry id="100006" string="paypal,donorbox,bitcoin,ethereum">paypal,donorbox,sepa,bitcoin,ethereum</entry>
 	<entry id="100007" string="Donate to the %1 project">An das %1-Projekt spenden</entry>
 
 	<section name="PayPal">
-	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">Wählen Sie einen Betrag und klicken Sie den Knopf, um mit PayPal zu spenden:</entry>
-	  <entry id="100101" string="You can also send money directly to %1 with PayPal.">Sie können mit PayPal auch direkt Geld an %1 senden.</entry>
+	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">Wähle einen Betrag und klicke den Knopf, um mit PayPal zu spenden:</entry>
+	  <entry id="100101" string="You can also send money directly to %1 with PayPal.">Du kannst mit PayPal auch direkt Geld an %1 senden.</entry>
 	  <entry id="100102" string="usd">eur</entry>
 	  <entry id="100103" string="$%1">%1€</entry>
 	  <entry id="100104" string="10,15,20,other amount">10,15,20,anderer Betrag</entry>
@@ -1359,22 +1359,22 @@
 	</section>
 
 	<section name="Donorbox">
-	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox ermöglicht schnelle und einfache Spenden per Kreditkarte. Klicken&#10;Sie auf diese Schaltfläche, um mit Donorbox zu spenden:</entry>
+	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox ermöglicht schnelle und einfache Spenden per Kreditkarte. Klicke auf&#10;diese Schaltfläche, um mit Donorbox zu spenden:</entry>
 	  <entry id="100201" string="Donate">Spenden</entry>
 	  <entry id="100202" string="usd">eur</entry>
 	</section>
 
 	<section name="Bitcoin">
-	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">Bitte scannen oder klicken Sie auf den QR-Code oder kopieren&#10;Sie die folgende Adresse, um Bitcoin zu spenden:</entry>
+	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">Bitte scanne oder klicke auf den QR-Code oder kopiere die&#10;folgende Adresse, um Bitcoin zu spenden:</entry>
 	</section>
 
 	<section name="Ethereum">
-	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">Bitte scannen oder klicken Sie auf den QR-Code oder kopieren&#10;Sie die folgende Adresse, um Ethereum zu spenden:</entry>
+	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">Bitte scanne oder klicke auf den QR-Code oder kopiere die&#10;folgende Adresse, um Ethereum zu spenden:</entry>
 	  <entry id="100401" string="This address also accepts Ether Classic and ERC20 tokens.">Diese Adresse akzeptiert auch Ether Classic und ERC20-Token.</entry>
 	</section>
 
 	<section name="SEPA">
-	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">Sie können per Überweisung auf folgendes Konto spenden:</entry>
+	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">Du kannst per Überweisung auf folgendes Konto spenden:</entry>
 	  <entry id="100501" string="Account holder:">Kontoinhaber:</entry>
 	  <entry id="100502" string="IBAN:">IBAN:</entry>
 	  <entry id="100503" string="BIC:">BIC:</entry>
@@ -1411,7 +1411,7 @@
 	  <entry id="102101" string="Automatization">Automatisierung</entry>
 	  <entry id="102102" string="Video files">Videodateien</entry>
 	  <entry id="102103" string="Select">Wählen</entry>
-	  <entry id="102104" string="Select the folder to save downloaded video files to">Wählen Sie einen Ordner für heruntergeladene Videodateien</entry>
+	  <entry id="102104" string="Select the folder to save downloaded video files to">Wähle einen Ordner für heruntergeladene Videodateien</entry>
 	  <entry id="102105" string="Downloads">Downloads</entry>
 	  <entry id="102106" string="Maximum number of simultaneous downloads">Maximale Anzahl gleichzeitiger Downloads</entry>
 	  <entry id="102107" string="Output format">Ausgabeformat</entry>
@@ -1422,7 +1422,7 @@
 	  <entry id="102201" string="This URL is not supported or not a video page URL!">Diese URL wird nicht unterstützt oder ist keine URL einer Videoseite!</entry>
 	  <entry id="102202" string="Error downloading video!">Fehler beim Herunterladen des Videos!</entry>
 	  <entry id="102203" string="You are already downloading this video!">Dieses Video wird bereits heruntergeladen!</entry>
-	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">Einige benötigte Videodekodierer konnten nicht gefunden werden. Videodateien&#10;können daher nicht zur Konvertierung in Audiodateien zur Jobliste hinzugefügt werden.&#10;&#10;Bitte installieren Sie FFmpeg oder avconv, um dieses Problem zu beheben!</entry>
+	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">Einige benötigte Videodekodierer konnten nicht gefunden werden. Videodateien&#10;können daher nicht zur Konvertierung in Audiodateien zur Jobliste hinzugefügt werden.&#10;&#10;Bitte installiere FFmpeg oder avconv, um dieses Problem zu beheben!</entry>
 	</section>
       </section>
 
@@ -1517,7 +1517,7 @@
 	  <entry id="104103" string="Archive log files">Protokolldateien archivieren</entry>
 	  <entry id="104104" string="Log file folder">Ordner für Protokolldateien</entry>
 	  <entry id="104105" string="Select">Wählen</entry>
-	  <entry id="104106" string="Select the folder for saving log files">Wählen Sie den Ordner für Protokolldateien</entry>
+	  <entry id="104106" string="Select the folder for saving log files">Wähle den Ordner für Protokolldateien</entry>
 	  <entry id="104107" string="Delete old log files after">Alte Protokolldateien löschen nach</entry>
 	  <entry id="104108" string="days">Tagen</entry>
 	  <entry id="104109" string="Conversion logs">Konvertierungsprotokolle</entry>
