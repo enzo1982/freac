@@ -75,6 +75,7 @@ cp $PREFIX/lib/libcdio_paranoia.so.2 freac/libcdio_paranoia.so.2
 
 mkdir -p freac/codecs
 
+cp $PREFIX/lib/libfaac.so freac/codecs/faac.so
 cp $PREFIX/lib/libfaad.so freac/codecs/faad.so
 cp $PREFIX/lib/libfdk-aac.so freac/codecs/fdk-aac.so
 cp $PREFIX/lib/libFLAC.so freac/codecs/FLAC.so

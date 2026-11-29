@@ -910,11 +910,11 @@
 
       <section name="AAC">
 	<entry id="33000" string="Codec">Kodeks</entry>
-	<entry id="33001" string="Quality">Kvalitāte</entry>
-	<entry id="33002" string="Format">Formāts</entry>
+	<entry id="33001" string="Format">Formāts</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">Audio kodeks</entry>
+	  <entry id="33101" string="auto select">automātiska izvēle</entry>
 	</section>
 
 	<section name="Quality">

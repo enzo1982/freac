@@ -169,7 +169,7 @@ fi
 
 # Package versions
 exhale_version=1.2.2
-faac_version=1.50
+faac_version=3.0.1
 faad2_version=2.11.4
 fdk_aac_version=3.0.0
 ffmpeg_version=9.1
@@ -194,7 +194,7 @@ wavpack_version=5.8.1
 
 # Package locations
 exhale_location=https://gitlab.com/ecodis/exhale/-/archive/v$exhale_version/exhale-v$exhale_version.tar.bz2
-faac_location=https://github.com/knik0/faac/archive/faac-${faac_version}.tar.gz
+faac_location=https://github.com/FreewareAdvancedAudio/faac/archive/faac-${faac_version}.tar.gz
 faad2_location=https://github.com/FreewareAdvancedAudio/faad2/archive/${faad2_version}.tar.gz
 fdk_aac_location=https://sourceforge.net/projects/opencore-amr/files/fdk-aac/fdk-aac-$fdk_aac_version.tar.gz
 ffmpeg_location=https://ffmpeg.org/releases/ffmpeg-$ffmpeg_version.tar.xz
@@ -448,15 +448,12 @@ for package in ${packages[@]}; do
   elif [ $package == faac ]; then
     # Build FAAC
     folder=faac-faac-${faac_version}
-    if [[ $uname == *MINGW* ]] && [[ $x86 == true ]]; then
-      export LDFLAGS="$ldflags -Wl,--kill-at"
-    fi
     if [[ $x86_64 == true ]]; then
       if [[ $CC != clang ]]; then
         export CFLAGS="$cflags $cflags_unroll -mfpmath=387"
       fi
     fi
-    meson_flags="-Dfrontend=false -Db_lto=false"
+    meson_flags="-Dfrontend=false -Ddecoder=false -Dencoder-ps=true -Db_lto=false"
     build $faac_location libfaac/libfaac$sharedinfix.$sharedext FAAC.$sharedext
 
   elif [ $package == faad2 ]; then

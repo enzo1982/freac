@@ -651,8 +651,7 @@
       </section>
 
       <section name="AAC">
-	<entry id="33001" string="Quality">Якість</entry>
-	<entry id="33002" string="Format">Формат</entry>
+	<entry id="33001" string="Format">Формат</entry>
 
 	<section name="Quality">
 	  <entry id="33200" string="Bitrate">Бітрейт</entry>

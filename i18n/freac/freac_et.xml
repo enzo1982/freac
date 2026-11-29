@@ -636,8 +636,7 @@
       </section>
 
       <section name="AAC">
-	<entry id="33001" string="Quality">Kvaliteet</entry>
-	<entry id="33002" string="Format">Formaat</entry>
+	<entry id="33001" string="Format">Formaat</entry>
 
 	<section name="Quality">
 	  <entry id="33200" string="Bitrate">Bitikiirus</entry>

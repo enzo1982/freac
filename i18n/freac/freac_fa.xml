@@ -839,11 +839,11 @@
 
       <section name="AAC">
 	<entry id="33000" string="Codec">سيستم کدگذاري</entry>
-	<entry id="33001" string="Quality">کيفيت</entry>
-	<entry id="33002" string="Format">فرمت</entry>
+	<entry id="33001" string="Format">فرمت</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">سيستم کدگذاري صدا</entry>
+	  <entry id="33101" string="auto select">انتخاب خودکار</entry>
 	</section>
 
 	<section name="Quality">

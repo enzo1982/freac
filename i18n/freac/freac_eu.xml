@@ -527,8 +527,7 @@
       </section>
 
       <section name="AAC">
-	<entry id="33001" string="Quality">Ontasuna</entry>
-	<entry id="33002" string="Format">Heuskarria</entry>
+	<entry id="33001" string="Format">Heuskarria</entry>
 
 	<section name="Quality">
 	  <entry id="33200" string="Bitrate">Bitneurria</entry>

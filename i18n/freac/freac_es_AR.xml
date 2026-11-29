@@ -749,8 +749,7 @@
       </section>
 
       <section name="AAC">
-	<entry id="33001" string="Quality">Calidad</entry>
-	<entry id="33002" string="Format">Formato</entry>
+	<entry id="33001" string="Format">Formato</entry>
 
 	<section name="Quality">
 	  <entry id="33200" string="Bitrate">Tasa de bits</entry>

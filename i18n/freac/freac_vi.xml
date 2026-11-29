@@ -522,8 +522,7 @@
       </section>
 
       <section name="AAC">
-	<entry id="33001" string="Quality">Chất lượng</entry>
-	<entry id="33002" string="Format">Định dạng</entry>
+	<entry id="33001" string="Format">Định dạng</entry>
 
 	<section name="Quality">
 	  <entry id="33200" string="Bitrate">Bitrate</entry>

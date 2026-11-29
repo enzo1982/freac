@@ -752,8 +752,7 @@
       </section>
 
       <section name="AAC">
-	<entry id="33001" string="Quality">Kvalitet</entry>
-	<entry id="33002" string="Format">Format</entry>
+	<entry id="33001" string="Format">Format</entry>
 
 	<section name="Quality">
 	  <entry id="33200" string="Bitrate">Bitrate</entry>

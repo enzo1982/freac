@@ -864,11 +864,11 @@
 
       <section name="AAC">
 	<entry id="33000" string="Codec">編解碼器</entry>
-	<entry id="33001" string="Quality">品質</entry>
-	<entry id="33002" string="Format">格式</entry>
+	<entry id="33001" string="Format">格式</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">音訊編解碼器</entry>
+	  <entry id="33101" string="auto select">自動選擇</entry>
 	</section>
 
 	<section name="Quality">

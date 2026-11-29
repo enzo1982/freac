@@ -937,11 +937,11 @@ Information about Corsican localization:
 
       <section name="AAC">
 	<entry id="33000" string="Codec">Cudecu</entry>
-	<entry id="33001" string="Quality">Qualità</entry>
-	<entry id="33002" string="Format">Furmatu</entry>
+	<entry id="33001" string="Format">Furmatu</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">Cudecu audio</entry>
+	  <entry id="33101" string="auto select">Selezzione autumatica</entry>
 	</section>
 
 	<section name="Quality">

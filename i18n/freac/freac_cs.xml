@@ -904,11 +904,11 @@
 
       <section name="AAC">
 	<entry id="33000" string="Codec">Kodek</entry>
-	<entry id="33001" string="Quality">Kvalita</entry>
-	<entry id="33002" string="Format">Formát</entry>
+	<entry id="33001" string="Format">Formát</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">Audio kodek</entry>
+	  <entry id="33101" string="auto select">vybrat automaticky</entry>
 	</section>
 
 	<section name="Quality">

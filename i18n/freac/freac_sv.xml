@@ -910,11 +910,11 @@
 
       <section name="AAC">
 	<entry id="33000" string="Codec">Kodek</entry>
-	<entry id="33001" string="Quality">Kvalitet</entry>
-	<entry id="33002" string="Format">Format</entry>
+	<entry id="33001" string="Format">Format</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">Ljudkodek</entry>
+	  <entry id="33101" string="auto select">Välj automatiskt</entry>
 	</section>
 
 	<section name="Quality">

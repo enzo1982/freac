@@ -910,11 +910,11 @@
 
       <section name="AAC">
 	<entry id="33000" string="Codec">Κωδικοποίηση</entry>
-	<entry id="33001" string="Quality">Ποιότητα</entry>
-	<entry id="33002" string="Format">Μορφή</entry>
+	<entry id="33001" string="Format">Μορφή</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">Κωδικοποίηση ήχου</entry>
+	  <entry id="33101" string="auto select">αυτόματη επιλογή</entry>
 	</section>
 
 	<section name="Quality">

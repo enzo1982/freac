@@ -402,8 +402,6 @@
       </section>
 
       <section name="AAC">
-	<entry id="33001" string="Quality">איכות</entry>
-
 	<section name="Quality">
 	  <entry id="33200" string="Bitrate">קצב העברת נתונים</entry>
 	  <entry id="33201" string="Bitrate / Quality">קצב העברת נתונים / איכות</entry>

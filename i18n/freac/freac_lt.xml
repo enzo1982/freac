@@ -867,11 +867,11 @@
 
       <section name="AAC">
 	<entry id="33000" string="Codec">Kodekas</entry>
-	<entry id="33001" string="Quality">Kokybė</entry>
-	<entry id="33002" string="Format">Formatas</entry>
+	<entry id="33001" string="Format">Formatas</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">Audio kodekas</entry>
+	  <entry id="33101" string="auto select">parinkti automatiškai</entry>
 	</section>
 
 	<section name="Quality">
