@@ -39,7 +39,7 @@ fi
 ./tools/build-codecs libcdio libcdio-paranoia
 
 # Build libcurl
-export CURL_VERSION=8.11.0
+export CURL_VERSION=8.23.0
 wget -c https://curl.se/download/curl-$CURL_VERSION.tar.bz2
 tar xfj curl-$CURL_VERSION.tar.bz2
 cd curl-$CURL_VERSION
