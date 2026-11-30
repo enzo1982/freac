@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2021 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -296,7 +296,7 @@ BoCA::ConfigurationLevel BoCA::Drive::ConfigureOffset(Bool automatic, Bool askTo
 		configurationLevel = ConfigurationLevelVerified;
 		detectedOffset	   = candidates.GetFirst();
 
-		QuickMessage(i18n->TranslateString("The drive offset has been successfully detected and configured to %1 samples.").Replace("%1", String::FromInt(detectedOffset)), i18n->TranslateString("AccurateRip offset detection"), Message::Buttons::Ok, Message::Icon::Information);
+		QuickMessage(i18n->TranslateString("The drive offset has been successfully detected and configured to %1 samples.").Replace("%1", I18n::LocalizeNumber(detectedOffset)), i18n->TranslateString("AccurateRip offset detection"), Message::Buttons::Ok, Message::Icon::Information);
 	}
 
 	/* Save configuration level.

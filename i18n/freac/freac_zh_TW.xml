@@ -66,6 +66,7 @@
       <entry id="516" string="%1 bytes">%1 bytes</entry>
       <entry id="517" string="%1 kB">%1 kB</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">%1倍</entry>
     </section>
 
     <section name="Media types">
@@ -744,7 +745,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">解碼</entry>
-	<entry id="20001" string="Enable 24 bit decoding">啟用 24 位元解碼</entry>
+	<entry id="20001" string="Enable %1 bit decoding">啟用 %1 位元解碼</entry>
       </section>
 
       <section name="mpg123">
@@ -988,9 +989,9 @@
 	<entry id="39000" string="Profile">設定檔</entry>
 	<entry id="39001" string="Select encoding profile">選擇編碼設定檔</entry>
 	<entry id="39002" string="auto">自動</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">窄頻 (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">寬頻 (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">超寬頻 (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">窄頻 (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">寬頻 (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">超寬頻 (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">VBR 模式</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (固定位元率)</entry>
 	<entry id="39008" string="VBR">VBR (可變位元率)</entry>
@@ -1196,15 +1197,12 @@
 	<entry id="80105" string="reduced">降低</entry>
 	<entry id="80106" string="on">開</entry>
 	<entry id="80107" string="decoupled">解耦</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">增強 1.5/3 分貝</entry>
-	<entry id="80109" string="enhanced 2/6 dB">增強 2/6 分貝</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">增強 2.5/9 分貝</entry>
-	<entry id="80111" string="enhanced 3/12 dB">增強 3/12 分貝</entry>
-	<entry id="80112" string="enhanced 3/inf dB">增強 3/inf 分貝</entry>
-	<entry id="80113" string="Adaptive noise shaping order">自適應噪音修整階層</entry>
-	<entry id="80114" string="high">高</entry>
-	<entry id="80115" string="Clear Voice Detection">聲音清晰度偵測</entry>
-	<entry id="80116" string="dual">雙重</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">增強 %2/%3 分貝</entry>
+	<entry id="80109" string="enhanced %2/inf dB">增強 %2/inf 分貝</entry>
+	<entry id="80110" string="Adaptive noise shaping order">自適應噪音修整階層</entry>
+	<entry id="80111" string="high">高</entry>
+	<entry id="80112" string="Clear Voice Detection">聲音清晰度偵測</entry>
+	<entry id="80113" string="dual">雙重</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

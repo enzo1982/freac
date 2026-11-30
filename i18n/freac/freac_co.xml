@@ -812,7 +812,7 @@ Information about Corsican localization:
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Discudificazione</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Permette a discudificazione à 24 bit</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Permette a discudificazione à %1 bit</entry>
       </section>
 
       <section name="mpg123">
@@ -837,8 +837,8 @@ Information about Corsican localization:
 	<entry id="23002" string="Enable Speech Bandwidth Extension">Attivà l’estensione di larghezza di striscia di discussione</entry>
 	<entry id="23003" string="Format">Furmatu</entry>
 	<entry id="23004" string="Sample format">Furmatu di campiunariu</entry>
-	<entry id="23005" string="16 bit integer">Numeru interu 16 bit</entry>
-	<entry id="23006" string="32 bit float">Virgula mobile 32 bit</entry>
+	<entry id="23005" string="%1 bit integer">Numeru interu %1 bit</entry>
+	<entry id="23006" string="%1 bit float">Virgula mobile %1 bit</entry>
       </section>
     </section>
 
@@ -1062,9 +1062,9 @@ Information about Corsican localization:
 	<entry id="39000" string="Profile">Prufilu</entry>
 	<entry id="39001" string="Select encoding profile">Selezziunà u prufilu di cudificazione</entry>
 	<entry id="39002" string="auto">autumaticu</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Fascia stretta (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Fascia larga (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Fascia ultra larga (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Fascia stretta (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Fascia larga (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Fascia ultra larga (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">Modu VBR</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (micca VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1290,15 +1290,12 @@ Information about Corsican localization:
 	<entry id="80105" string="reduced">riduttu</entry>
 	<entry id="80106" string="on">accesu</entry>
 	<entry id="80107" string="decoupled">scuppiatu</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">aumentatu 1.5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">aumentatu 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">aumentatu 2.5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">aumentatu 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">aumentatu 3/inf dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Ordine di fattura di trostu adattata</entry>
-	<entry id="80114" string="high">altu</entry>
-	<entry id="80115" string="Clear Voice Detection">Avventata di voce chjara</entry>
-	<entry id="80116" string="dual">doppiu</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">aumentatu %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">aumentatu %2/inf dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Ordine di fattura di trostu adattata</entry>
+	<entry id="80111" string="high">altu</entry>
+	<entry id="80112" string="Clear Voice Detection">Avventata di voce chjara</entry>
+	<entry id="80113" string="dual">doppiu</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

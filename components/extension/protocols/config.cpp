@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2021 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -58,9 +58,9 @@ BoCA::ConfigureProtocols::ConfigureProtocols()
 	check_logs_delete->SetWidth(check_logs_delete->GetUnscaledTextWidth() + 21);
 	check_logs_delete->onAction.Connect(&ConfigureProtocols::ToggleDeleteLogs, this);
 
-	edit_logs_days		 = new EditBox(String::FromInt(config->GetIntValue(ConfigID, "DeleteLogsDays", 30)), Point(check_logs_delete->GetWidth() + 34, 66), Size(18, 0), 3);
+	edit_logs_days		 = new EditBox(I18n::LocalizeNumber(config->GetIntValue(ConfigID, "DeleteLogsDays", 30)), Point(check_logs_delete->GetWidth() + 34, 66), Size(18, 0), 3);
 	edit_logs_days->SetFlags(EDB_NUMERIC);
-	edit_logs_days->SetWidth(edit_logs_days->GetFont().GetUnscaledTextSizeX("000") + 6);
+	edit_logs_days->SetWidth(edit_logs_days->GetFont().GetUnscaledTextSizeX(I18n::LocalizeNumber(0, 3)) + 6);
 
 	text_logs_days		 = new Text(i18n->TranslateString("days"), Point(check_logs_delete->GetWidth() + edit_logs_days->GetWidth() + 41, 69));
 
@@ -215,7 +215,7 @@ Int BoCA::ConfigureProtocols::SaveSettings()
 	config->SetStringValue(ConfigID, "LogsFolder", edit_logs_folder->GetText());
 
 	config->SetIntValue(ConfigID, "DeleteLogs", deleteLogs);
-	config->SetIntValue(ConfigID, "DeleteLogsDays", edit_logs_days->GetText().ToInt());
+	config->SetIntValue(ConfigID, "DeleteLogsDays", I18n::ParseLocalizedInt(edit_logs_days->GetText()));
 
 	config->SetIntValue(ConfigID, "LogCompletePaths", logCompletePaths);
 	config->SetIntValue(ConfigID, "SaveConversionLogsWithFiles", saveConversionLogsWithFiles);

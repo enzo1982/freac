@@ -790,7 +790,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Декодирование</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Разрешить 24-бит декодирование</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Разрешить %1-бит декодирование</entry>
       </section>
 
       <section name="mpg123">
@@ -1034,9 +1034,9 @@
 	<entry id="39000" string="Profile">Профиль</entry>
 	<entry id="39001" string="Select encoding profile">Выберите профиль кодирования</entry>
 	<entry id="39002" string="auto">авто</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Узкополосный (8 кГц)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Широкополосный (16 кГц)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Сверхширокополосный (32 кГц)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Узкополосный (%1 кГц)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Широкополосный (%1 кГц)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Сверхширокополосный (%1 кГц)</entry>
 	<entry id="39006" string="VBR mode">Режим VBR</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (без VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1262,15 +1262,12 @@
 	<entry id="80105" string="reduced">уменьшенный</entry>
 	<entry id="80106" string="on">вкл</entry>
 	<entry id="80107" string="decoupled">раздельно</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">улучшенный 1.5/3 дБ</entry>
-	<entry id="80109" string="enhanced 2/6 dB">улучшенный 2/6 дБ</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">улучшенный 2.5/9 дБ</entry>
-	<entry id="80111" string="enhanced 3/12 dB">улучшенный 3/12 дБ</entry>
-	<entry id="80112" string="enhanced 3/inf dB">улучшенный 1.5/∞ дБ</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Адаптивный порядок формирования шума</entry>
-	<entry id="80114" string="high">высокий</entry>
-	<entry id="80115" string="Clear Voice Detection">Определение чистого голоса</entry>
-	<entry id="80116" string="dual">двойной</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">улучшенный %2/%3 дБ</entry>
+	<entry id="80109" string="enhanced %2/inf dB">улучшенный %2/∞ дБ</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Адаптивный порядок формирования шума</entry>
+	<entry id="80111" string="high">высокий</entry>
+	<entry id="80112" string="Clear Voice Detection">Определение чистого голоса</entry>
+	<entry id="80113" string="dual">двойной</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

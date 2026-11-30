@@ -426,8 +426,8 @@ Void freac::MetadataSubmitDlg::UpdateTrackList()
 
 	for (Int i = 0; i < list_tracks->Length(); i++)
 	{
-		if (IsVariousArtists() && data.GetNth(i) == False) list_tracks->GetNthEntry(i)->SetText(String(i < 9 ? "0" : NIL).Append(String::FromInt(i + 1)).Append(ListEntry::tabDelimiter).Append(artists.GetNth(i).Length() > 0 ? artists.GetNth(i) : i18n->TranslateString("unknown artist")).Append(" - ").Append(titles.GetNth(i).Length() > 0 ? titles.GetNth(i) : i18n->TranslateString("unknown title")));
-		else						   list_tracks->GetNthEntry(i)->SetText(String(i < 9 ? "0" : NIL).Append(String::FromInt(i + 1)).Append(ListEntry::tabDelimiter).Append(titles.GetNth(i).Length() > 0 ? titles.GetNth(i) : i18n->TranslateString("unknown title")));
+		if (IsVariousArtists() && data.GetNth(i) == False) list_tracks->GetNthEntry(i)->SetText(BoCA::I18n::LocalizeNumber(i + 1, 2).Append(ListEntry::tabDelimiter).Append(artists.GetNth(i).Length() > 0 ? artists.GetNth(i) : i18n->TranslateString("unknown artist")).Append(" - ").Append(titles.GetNth(i).Length() > 0 ? titles.GetNth(i) : i18n->TranslateString("unknown title")));
+		else						   list_tracks->GetNthEntry(i)->SetText(BoCA::I18n::LocalizeNumber(i + 1, 2).Append(ListEntry::tabDelimiter).Append(titles.GetNth(i).Length() > 0 ? titles.GetNth(i) : i18n->TranslateString("unknown title")));
 	}
 }
 
@@ -696,7 +696,7 @@ Void freac::MetadataSubmitDlg::ReadDisc()
 	edit_artist->SetText(artists.GetNth(0));
 	edit_album->SetText(albums.GetNth(0));
 	edit_genre->SetText(genres.GetNth(0));
-	edit_year->SetText(years.GetNth(0));
+	edit_year->SetText(BoCA::I18n::LocalizeNumberString(years.GetNth(0)));
 
 	edit_disccomment->SetText(prefill.disc.comment != NIL ? prefill.disc.comment : GetExtension(prefill, DiscCommentKey));
 
@@ -791,7 +791,7 @@ RecordData freac::MetadataSubmitDlg::BuildRecord() const
 		record.disc.genre   = edit_genre->GetText();
 		record.disc.comment = edit_disccomment->GetText();
 
-		Int	 year = edit_year->GetText().ToInt();
+		Int	 year = BoCA::I18n::ParseLocalizedInt(edit_year->GetText());
 
 		if (year > 0) record.disc.year = year;
 
@@ -910,7 +910,7 @@ Void freac::MetadataSubmitDlg::SelectTrack()
 	String	 title	   = titles.Get(list_tracks->GetSelectedEntry()->GetHandle());
 	String	 comment   = comments.Get(list_tracks->GetSelectedEntry()->GetHandle());
 	Bool	 dataTrack = data.Get(list_tracks->GetSelectedEntry()->GetHandle());
-	Int	 track	   = list_tracks->GetSelectedEntry()->GetText().ToInt();
+	Int	 track	   = BoCA::I18n::ParseLocalizedInt(list_tracks->GetSelectedEntry()->GetText());
 
 	dontUpdateInfo = True;
 	finishedArtist = False;
@@ -922,8 +922,7 @@ Void freac::MetadataSubmitDlg::SelectTrack()
 	edit_title->Activate();
 	edit_comment->Activate();
 
-	if	(track > 0 && track < 10) edit_track->SetText(String("0").Append(String::FromInt(track)));
-	else if (track >= 10)		  edit_track->SetText(String::FromInt(track));
+	if (track > 0) edit_track->SetText(BoCA::I18n::LocalizeNumber(track, 2));
 
 	if (IsVariousArtists() && !dataTrack)
 	{
@@ -952,11 +951,11 @@ Void freac::MetadataSubmitDlg::UpdateTrack()
 
 	i18n->SetContext("Metadata::Submit");
 
-	Int	 track	   = edit_track->GetText().ToInt();
+	Int	 track	   = BoCA::I18n::ParseLocalizedInt(edit_track->GetText());
 	Bool	 dataTrack = data.Get(list_tracks->GetSelectedEntry()->GetHandle());
 
-	if (IsVariousArtists() && !dataTrack) list_tracks->GetSelectedEntry()->SetText(String(track < 10 ? "0" : NIL).Append(String::FromInt(track)).Append(ListEntry::tabDelimiter).Append(edit_trackartist->GetText() == NIL ? i18n->TranslateString("unknown artist") : edit_trackartist->GetText()).Append(" - ").Append(edit_title->GetText() == NIL ? i18n->TranslateString("unknown title") : edit_title->GetText()));
-	else				      list_tracks->GetSelectedEntry()->SetText(String(track < 10 ? "0" : NIL).Append(String::FromInt(track)).Append(ListEntry::tabDelimiter).Append(edit_title->GetText() == NIL ? i18n->TranslateString("unknown title") : edit_title->GetText()));
+	if (IsVariousArtists() && !dataTrack) list_tracks->GetSelectedEntry()->SetText(BoCA::I18n::LocalizeNumber(track, 2).Append(ListEntry::tabDelimiter).Append(edit_trackartist->GetText() == NIL ? i18n->TranslateString("unknown artist") : edit_trackartist->GetText()).Append(" - ").Append(edit_title->GetText() == NIL ? i18n->TranslateString("unknown title") : edit_title->GetText()));
+	else				      list_tracks->GetSelectedEntry()->SetText(BoCA::I18n::LocalizeNumber(track, 2).Append(ListEntry::tabDelimiter).Append(edit_title->GetText() == NIL ? i18n->TranslateString("unknown title") : edit_title->GetText()));
 
 	artists.Set(list_tracks->GetSelectedEntry()->GetHandle(), edit_trackartist->GetText());
 	titles.Set(list_tracks->GetSelectedEntry()->GetHandle(), edit_title->GetText());

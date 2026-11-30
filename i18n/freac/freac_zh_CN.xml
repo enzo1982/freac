@@ -791,7 +791,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">正在解码</entry>
-	<entry id="20001" string="Enable 24 bit decoding">启用 24 位解码</entry>
+	<entry id="20001" string="Enable %1 bit decoding">启用 %1 位解码</entry>
       </section>
 
       <section name="mpg123">
@@ -1035,9 +1035,9 @@
 	<entry id="39000" string="Profile">概述</entry>
 	<entry id="39001" string="Select encoding profile">选择编码概述</entry>
 	<entry id="39002" string="auto">自动</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">窄带（8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">宽带（16 kHz）</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">超宽带（32 kHz）</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">窄带（%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">宽带（%1 kHz）</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">超宽带（%1 kHz）</entry>
 	<entry id="39006" string="VBR mode">VBR 模式</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (无 VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1258,15 +1258,12 @@
 	<entry id="80105" string="reduced">减少</entry>
 	<entry id="80106" string="on">打开</entry>
 	<entry id="80107" string="decoupled">去耦合</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">增强 1.5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">增强 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">增强 2.5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">增强 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">增强 3/无限 dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">自适应噪音整形级别</entry>
-	<entry id="80114" string="high">高</entry>
-	<entry id="80115" string="Clear Voice Detection">清除声音检测</entry>
-	<entry id="80116" string="dual">双</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">增强 %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">增强 %2/无限 dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">自适应噪音整形级别</entry>
+	<entry id="80111" string="high">高</entry>
+	<entry id="80112" string="Clear Voice Detection">清除声音检测</entry>
+	<entry id="80113" string="dual">双</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

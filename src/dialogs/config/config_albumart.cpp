@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2023 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -82,7 +82,7 @@ freac::ConfigureAlbumArt::ConfigureAlbumArt()
 
 	edit_albumart_read_patterns->SetDropDownList(list_albumart_read_patterns);
 
-	Int	 maxTextSize = Math::Max(Font().GetUnscaledTextSizeX(i18n->TranslateString("%1 kB", "Technical").Replace("%1", "250")), Font().GetUnscaledTextSizeX(i18n->TranslateString("unlimited")));
+	Int	 maxTextSize = Math::Max(Font().GetUnscaledTextSizeX(i18n->TranslateString("%1 kB", "Technical").Replace("%1", BoCA::I18n::LocalizeNumber(250))), Font().GetUnscaledTextSizeX(i18n->TranslateString("unlimited")));
 
 	text_albumart_read_max		= new Text(i18n->AddColon(i18n->TranslateString("File size limit")), Point(27, 91));
 	text_albumart_read_max_value	= new Text(NIL, Point(272 - maxTextSize, 91));
@@ -211,7 +211,7 @@ Void freac::ConfigureAlbumArt::ChangeMaxAlbumArtSize(Int value)
 
 	i18n->SetContext("Configuration::Tags");
 
-	if (value <= 20) text_albumart_read_max_value->SetText(i18n->TranslateString("%1 kB", "Technical").Replace("%1", String::FromInt(value * 25)));
+	if (value <= 20) text_albumart_read_max_value->SetText(i18n->TranslateString("%1 kB", "Technical").Replace("%1", BoCA::I18n::LocalizeNumber(value * 25)));
 	else		 text_albumart_read_max_value->SetText(i18n->TranslateString("unlimited"));
 }
 

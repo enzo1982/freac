@@ -747,7 +747,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Decodare</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Decodare in 24 biti</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Decodare in %1 biti</entry>
       </section>
 
       <section name="mpg123">
@@ -991,9 +991,9 @@
 	<entry id="39000" string="Profile">Profil</entry>
 	<entry id="39001" string="Select encoding profile">Selecteaza profilul codarii</entry>
 	<entry id="39002" string="auto">auto</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Banda ingusta (8kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Banda larga (16kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Banda Ultra-Larga (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Banda ingusta (%1kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Banda larga (%1kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Banda Ultra-Larga (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">Mod VBR</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (fara VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1199,15 +1199,12 @@
 	<entry id="80105" string="reduced">redus</entry>
 	<entry id="80106" string="on">pornit</entry>
 	<entry id="80107" string="decoupled">decuplat</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">imbunatatire 1.5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">imbunatatire 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">imbunatatire 2.5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">imbunatatire 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">imbunatatire 3/infinit dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Aranjare adaptiva zgomot</entry>
-	<entry id="80114" string="high">ridicat</entry>
-	<entry id="80115" string="Clear Voice Detection">Detectie Claritate Voce</entry>
-	<entry id="80116" string="dual">duala</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">imbunatatire %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">imbunatatire %2/infinit dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Aranjare adaptiva zgomot</entry>
+	<entry id="80111" string="high">ridicat</entry>
+	<entry id="80112" string="Clear Voice Detection">Detectie Claritate Voce</entry>
+	<entry id="80113" string="dual">duala</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

@@ -790,7 +790,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Dekodēšana</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Iespējot 24 bitu dekodēšanu</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Iespējot %1 bitu dekodēšanu</entry>
       </section>
 
       <section name="mpg123">
@@ -1034,9 +1034,9 @@
 	<entry id="39000" string="Profile">Profils</entry>
 	<entry id="39001" string="Select encoding profile">Izvēlieties kodēšanas profilu</entry>
 	<entry id="39002" string="auto">automātiski</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Šaurjosla (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Platjosla (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Ultraplatjosla (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Šaurjosla (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Platjosla (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Ultraplatjosla (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">VBR režīms</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (bez VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1257,15 +1257,12 @@
 	<entry id="80105" string="reduced">samazināts</entry>
 	<entry id="80106" string="on">ieslēgts</entry>
 	<entry id="80107" string="decoupled">atsaistīts</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">uzlabots 1,5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">uzlabots 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">uzlabots 2,5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">uzlabots 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">uzlabots 3/inf dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Adaptīvās trokšņu veidošanas kārta</entry>
-	<entry id="80114" string="high">augsta</entry>
-	<entry id="80115" string="Clear Voice Detection">Clear Voice noteikšana</entry>
-	<entry id="80116" string="dual">dubulta</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">uzlabots %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">uzlabots %2/inf dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Adaptīvās trokšņu veidošanas kārta</entry>
+	<entry id="80111" string="high">augsta</entry>
+	<entry id="80112" string="Clear Voice Detection">Clear Voice noteikšana</entry>
+	<entry id="80113" string="dual">dubulta</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

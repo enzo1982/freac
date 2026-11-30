@@ -716,7 +716,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Dekodiranje</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Omogući 24 bitno dekodiranje</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Omogući %1 bitno dekodiranje</entry>
       </section>
 
       <section name="mpg123">
@@ -960,9 +960,9 @@
 	<entry id="39000" string="Profile">Profil</entry>
 	<entry id="39001" string="Select encoding profile">Izaberi profil enkodiranja</entry>
 	<entry id="39002" string="auto">auto</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Uskotračno (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Širokotračno (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Ultra-Širokotračno (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Uskotračno (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Širokotračno (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Ultra-Širokotračno (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">VBR mod</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (ne VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>

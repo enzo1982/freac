@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2025 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -67,7 +67,7 @@ BoCA::LayerPayPal::LayerPayPal()
 
 	combo_amount		= new ComboBox(Point(100, text_donate->GetUnscaledTextHeight() + 20), Size(100, 0));
 
-	for (Int i = 0; i < 3; i++) combo_amount->AddEntry(i18n->TranslateString("$%1").Replace("%1", levels.GetNth(i)));
+	for (Int i = 0; i < 3; i++) combo_amount->AddEntry(i18n->TranslateString("$%1").Replace("%1", I18n::LocalizeNumber(levels.GetNth(i).ToInt())));
 
 	combo_amount->AddEntry(levels.GetNth(3));
 	combo_amount->SelectNthEntry(0);

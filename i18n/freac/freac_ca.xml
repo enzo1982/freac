@@ -790,7 +790,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Descodifica</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Habilita el descodificador de 24 bits</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Habilita el descodificador de %1 bits</entry>
       </section>
 
       <section name="mpg123">
@@ -1034,9 +1034,9 @@
 	<entry id="39000" string="Profile">Perfil</entry>
 	<entry id="39001" string="Select encoding profile">Seleccioneu el perfil de codificació</entry>
 	<entry id="39002" string="auto">automàtic</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Banda estreta (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Banda ampla (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Banda ultraampla (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Banda estreta (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Banda ampla (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Banda ultraampla (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">Mode VBR</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (no VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1257,15 +1257,12 @@
 	<entry id="80105" string="reduced">reduït</entry>
 	<entry id="80106" string="on">activat</entry>
 	<entry id="80107" string="decoupled">desacoblat</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">millorat 1.5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">millorat 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">millorat 2.5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">millorat 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">millorat 3/inf dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Ordre de modelatge de soroll adaptatiu</entry>
-	<entry id="80114" string="high">alt</entry>
-	<entry id="80115" string="Clear Voice Detection">Detecció de veu clara</entry>
-	<entry id="80116" string="dual">dual</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">millorat %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">millorat %2/inf dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Ordre de modelatge de soroll adaptatiu</entry>
+	<entry id="80111" string="high">alt</entry>
+	<entry id="80112" string="Clear Voice Detection">Detecció de veu clara</entry>
+	<entry id="80113" string="dual">dual</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

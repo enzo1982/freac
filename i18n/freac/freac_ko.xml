@@ -63,6 +63,7 @@
       <entry id="516" string="%1 bytes">%1 bytes</entry>
       <entry id="517" string="%1 kB">%1 kB</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">%1X</entry>
     </section>
 
     <section name="Menu">

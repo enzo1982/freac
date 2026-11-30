@@ -747,7 +747,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Decoderen</entry>
-	<entry id="20001" string="Enable 24 bit decoding">24-bit decodering inschakelen</entry>
+	<entry id="20001" string="Enable %1 bit decoding">%1-bit decodering inschakelen</entry>
       </section>
 
       <section name="mpg123">
@@ -991,9 +991,9 @@
 	<entry id="39000" string="Profile">Profiel</entry>
 	<entry id="39001" string="Select encoding profile">Selecteer codeerprofiel</entry>
 	<entry id="39002" string="auto">automatisch</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Smalband (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Breedband (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Ultra-breedband (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Smalband (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Breedband (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Ultra-breedband (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">VBR Mode</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (geen VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1199,15 +1199,12 @@
 	<entry id="80105" string="reduced">verminderd</entry>
 	<entry id="80106" string="on">aan</entry>
 	<entry id="80107" string="decoupled">ontkoppeld</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">versterkt 1,5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">versterkt 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">versterkt 2,5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">versterkt 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">versterkt 3/oneindig dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Adaptieve ruisvormings-volgorde</entry>
-	<entry id="80114" string="high">hoog</entry>
-	<entry id="80115" string="Clear Voice Detection">Duidelijke stemdetectie</entry>
-	<entry id="80116" string="dual">dubbel</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">versterkt %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">versterkt %2/oneindig dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Adaptieve ruisvormings-volgorde</entry>
+	<entry id="80111" string="high">hoog</entry>
+	<entry id="80112" string="Clear Voice Detection">Duidelijke stemdetectie</entry>
+	<entry id="80113" string="dual">dubbel</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

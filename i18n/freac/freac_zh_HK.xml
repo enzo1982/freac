@@ -61,6 +61,7 @@
       <entry id="515" string="%1 bit">%1位元</entry>
       <entry id="516" string="%1 bytes">%1位元組</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">%1倍</entry>
     </section>
 
     <section name="Menu">
@@ -586,7 +587,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">解碼</entry>
-	<entry id="20001" string="Enable 24 bit decoding">啟用24位元解碼</entry>
+	<entry id="20001" string="Enable %1 bit decoding">啟用%1位元解碼</entry>
       </section>
 
       <section name="mpg123">
@@ -830,9 +831,9 @@
 	<entry id="39000" string="Profile">頻寬</entry>
 	<entry id="39001" string="Select encoding profile">選取編碼頻寬</entry>
 	<entry id="39002" string="auto">自動</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">窄（8 kHz）</entry>
-	<entry id="39004" string="Wideband (16 kHz)">闊（16 kHz）</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">甚闊（32 kHz）</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">窄（%1 kHz）</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">闊（%1 kHz）</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">甚闊（%1 kHz）</entry>
 	<entry id="39006" string="VBR mode">位元率模式</entry>
 	<entry id="39007" string="CBR (no VBR)">固定</entry>
 	<entry id="39008" string="VBR">浮動</entry>

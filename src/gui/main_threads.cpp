@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2019 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -159,7 +159,7 @@ Void freac::LayerThreads::OnSelectJob(ListEntry *entry)
 	const Array<String>	warnings = job->GetWarnings();
 
 	text_errors->Activate();
-	edit_errors->SetText(String::FromInt(errors.Length()).Append("/").Append(String::FromInt(warnings.Length())));
+	edit_errors->SetText(BoCA::I18n::LocalizeNumber(errors.Length()).Append("/").Append(BoCA::I18n::LocalizeNumber(warnings.Length())));
 
 	combo_errors->RemoveAllEntries();
 

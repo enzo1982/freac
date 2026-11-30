@@ -776,7 +776,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Dekoodaus</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Ota 24-bittinen dekoodaus käyttöön</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Ota %1-bittinen dekoodaus käyttöön</entry>
       </section>
 
       <section name="mpg123">
@@ -1020,9 +1020,9 @@
 	<entry id="39000" string="Profile">Profiili</entry>
 	<entry id="39001" string="Select encoding profile">Valitse koodausprofiili</entry>
 	<entry id="39002" string="auto">automaattinen</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Kapeakaista (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Laajakaista (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Ultralaajakaista (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Kapeakaista (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Laajakaista (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Ultralaajakaista (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">VBR-tila</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (ei VBR)</entry>
 	<entry id="39010" string="Options">Asetukset</entry>
@@ -1236,14 +1236,11 @@
 	<entry id="80105" string="reduced">vähennetty</entry>
 	<entry id="80106" string="on">päällä</entry>
 	<entry id="80107" string="decoupled">irrotettu tuotannosta</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">tehostettu 1,5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">tehostettu 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">tehostettu 2,5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">tehostettu 3/12 dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Mukautuva kohinan muotoilujärjestys</entry>
-	<entry id="80114" string="high">korkea</entry>
-	<entry id="80115" string="Clear Voice Detection">Selkeä äänentunnistus</entry>
-	<entry id="80116" string="dual">kaksinkertainen</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">tehostettu %2/%3 dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Mukautuva kohinan muotoilujärjestys</entry>
+	<entry id="80111" string="high">korkea</entry>
+	<entry id="80112" string="Clear Voice Detection">Selkeä äänentunnistus</entry>
+	<entry id="80113" string="dual">kaksinkertainen</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

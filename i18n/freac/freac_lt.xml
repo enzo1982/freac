@@ -747,7 +747,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Iškoduojama</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Įjungti 24 bitų iškodavimą</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Įjungti %1 bitų iškodavimą</entry>
       </section>
 
       <section name="mpg123">
@@ -991,9 +991,9 @@
 	<entry id="39000" string="Profile">Profilis</entry>
 	<entry id="39001" string="Select encoding profile">Pasirinkite užkodavimo profilį</entry>
 	<entry id="39002" string="auto">auto</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Siaurajuostis (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Plačiajuostis (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Ultra-plačiajuostis (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Siaurajuostis (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Plačiajuostis (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Ultra-plačiajuostis (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">VBR režimas</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (be VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1199,15 +1199,12 @@
 	<entry id="80105" string="reduced">prislopinta</entry>
 	<entry id="80106" string="on">įjungta</entry>
 	<entry id="80107" string="decoupled">atsieta</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">padidinta 1.5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">padidinta 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">padidinta 2.5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">padidinta 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">padidinta 3/begalybe dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Prisitaikančio triukšmo apipavidalinimo eilės tvarka</entry>
-	<entry id="80114" string="high">aukšta</entry>
-	<entry id="80115" string="Clear Voice Detection">Aiškaus balso aptikimas</entry>
-	<entry id="80116" string="dual">dvejopas</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">padidinta %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">padidinta %2/begalybe dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Prisitaikančio triukšmo apipavidalinimo eilės tvarka</entry>
+	<entry id="80111" string="high">aukšta</entry>
+	<entry id="80112" string="Clear Voice Detection">Aiškaus balso aptikimas</entry>
+	<entry id="80113" string="dual">dvejopas</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

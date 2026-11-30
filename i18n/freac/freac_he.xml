@@ -46,6 +46,7 @@
       <entry id="515" string="%1 bit">%1 ביטים</entry>
       <entry id="516" string="%1 bytes">%1 בתים</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">פי %1</entry>
     </section>
 
     <section name="Menu">

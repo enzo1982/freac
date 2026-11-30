@@ -307,8 +307,8 @@ Void freac::MetadataManageQueriesDlg::QueryAllEntries()
 		BoCA::I18n	*i18n = BoCA::I18n::Get();
 		Array<String>	 lines;
 
-		if (notFound	 > 0) lines.Add(i18n->TranslateString("No record for %1 queued discs was found in the online databases.", "Metadata::Queue").Replace("%1", String::FromInt(notFound)));
-		if (notInJoblist > 0) lines.Add(i18n->TranslateString("No track of %1 queued discs is in the joblist. Add the discs or their files and query again.", "Metadata::Queue").Replace("%1", String::FromInt(notInJoblist)));
+		if (notFound	 > 0) lines.Add(i18n->TranslateString("No record for %1 queued discs was found in the online databases.", "Metadata::Queue").Replace("%1", BoCA::I18n::LocalizeNumber(notFound)));
+		if (notInJoblist > 0) lines.Add(i18n->TranslateString("No track of %1 queued discs is in the joblist. Add the discs or their files and query again.", "Metadata::Queue").Replace("%1", BoCA::I18n::LocalizeNumber(notInJoblist)));
 
 		BoCA::Utilities::InfoMessage(String::Implode(lines, "\n"));
 	}

@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2021 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -49,7 +49,7 @@ freac::DialogConfirmOverwrite::DialogConfirmOverwrite(const Array<BoCA::Track> &
 	button_cancel->SetOrientation(OR_LOWERRIGHT);
 	button_cancel->SetX(103 + button_skip->GetWidth() + button_overwrite->GetWidth());
 
-	text_files		= new Text(i18n->AddColon(i18n->TranslateString("The following %1 files already exist or have duplicate file names").Replace("%1", String::FromInt(tracks.Length()))), Point(7, 5));
+	text_files		= new Text(i18n->AddColon(i18n->TranslateString("The following %1 files already exist or have duplicate file names").Replace("%1", BoCA::I18n::LocalizeNumber(tracks.Length()))), Point(7, 5));
 
 	Config	*freacConfig	= Config::Get();
 

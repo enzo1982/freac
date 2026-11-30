@@ -331,8 +331,8 @@ Int BoCA::ConfigureCDDB::SaveSettings()
 
 	config->SetIntValue(CDDBConfig::ConfigID, CDDBConfig::ModeID, combo_mode->GetSelectedEntryNumber());
 
-	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ModeID, CDDBConfig::ModeDefault) == FREEDB_MODE_CDDBP) config->SetIntValue(CDDBConfig::ConfigID, CDDBConfig::CDDBPPortID, edit_port->GetText().ToInt());
-	else														     config->SetIntValue(CDDBConfig::ConfigID, CDDBConfig::HTTPPortID, edit_port->GetText().ToInt());
+	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ModeID, CDDBConfig::ModeDefault) == FREEDB_MODE_CDDBP) config->SetIntValue(CDDBConfig::ConfigID, CDDBConfig::CDDBPPortID, BoCA::I18n::ParseLocalizedInt(edit_port->GetText()));
+	else														     config->SetIntValue(CDDBConfig::ConfigID, CDDBConfig::HTTPPortID, BoCA::I18n::ParseLocalizedInt(edit_port->GetText()));
 
 	return Success();
 }

@@ -1443,8 +1443,8 @@ Error freac::JobConvert::Perform()
 	i18n->SetContext("Jobs::Convert");
 
 	if	(abort		      )	SetText(i18n->TranslateString("Conversion canceled"));
-	else if (errors.Length()   > 0)	SetText(i18n->TranslateString("Conversion finished with %1 errors").Replace("%1", String::FromInt(errors.Length())));
-	else if (warnings.Length() > 0)	SetText(i18n->TranslateString("Conversion finished with %1 warnings").Replace("%1", String::FromInt(warnings.Length())));
+	else if (errors.Length()   > 0)	SetText(i18n->TranslateString("Conversion finished with %1 errors").Replace("%1", BoCA::I18n::LocalizeNumber(errors.Length())));
+	else if (warnings.Length() > 0)	SetText(i18n->TranslateString("Conversion finished with %1 warnings").Replace("%1", BoCA::I18n::LocalizeNumber(warnings.Length())));
 	else				SetText(i18n->TranslateString("Conversion finished"));
 
 	return Success();

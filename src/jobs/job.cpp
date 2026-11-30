@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2019 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -41,7 +41,7 @@ freac::Job::Job() : ListEntry("Job")
 
 	progress	= new Progressbar(Point(progressLabel->GetX() + progressLabel->GetUnscaledTextWidth() + 7, progressLabel->GetY() - 3), Size(200, 0), OR_HORZ, PB_NOTEXT, 0, 1000, 0);
 
-	timeValue	= new EditBox("00:00", Point(42, progress->GetY()), Size(34, 0), 0);
+	timeValue	= new EditBox(BoCA::I18n::LocalizeNumberString("00:00"), Point(42, progress->GetY()), Size(34, 0), 0);
 	timeValue->SetWidth(Math::Max(34, timeValue->GetUnscaledTextWidth() + 6));
 	timeValue->SetOrientation(OR_UPPERRIGHT);
 	timeValue->Deactivate();
@@ -50,7 +50,7 @@ freac::Job::Job() : ListEntry("Job")
 	timeLabel->SetX(timeLabel->GetUnscaledTextWidth() + timeValue->GetWidth() + 15);
 	timeLabel->SetOrientation(OR_UPPERRIGHT);
 
-	progressValue	= new EditBox(i18n->TranslateString("%1%", "Technical").Replace("%1", "0"), Point(timeLabel->GetX() + 41, progress->GetY()), Size(34, 0), 0);
+	progressValue	= new EditBox(BoCA::I18n::LocalizeNumberString(i18n->TranslateString("%1%", "Technical").Replace("%1", "0")), Point(timeLabel->GetX() + 41, progress->GetY()), Size(34, 0), 0);
 	progressValue->SetOrientation(OR_UPPERRIGHT);
 	progressValue->Deactivate();
 
@@ -344,7 +344,7 @@ Int freac::Job::SetProgress(Int nValue)
 	if (surface) surface->StartPaint(GetVisibleArea());
 
 	progress->SetValue(nValue);
-	progressValue->SetText(BoCA::I18n::Get()->TranslateString("%1%", "Technical").Replace("%1", String::FromInt(Math::Round(Float(nValue) / 10.0))));
+	progressValue->SetText(BoCA::I18n::LocalizeNumberString(BoCA::I18n::Get()->TranslateString("%1%", "Technical").Replace("%1", String::FromInt(Math::Round(Float(nValue) / 10.0)))));
 
 	Int64	 totalTicks  = S::System::System::Clock() - startTicks;
 	Int	 secondsLeft = (Int) (totalTicks * ((1000.0 - nValue) / nValue)) / 1000 + (nValue < 1000 ? 1 : 0);
@@ -379,40 +379,26 @@ String freac::Job::SecondsToString(UnsignedInt seconds)
 {
 	if (seconds >= 360000) return "??:??:??";
 
-	static String	 zeroString  = "0";
 	static String	 colonString = ":";
 
-	String	 buffer;
 	String	 text;
 
 	/* Append hours.
 	 */
 	if (seconds >= 3600)
 	{
-		buffer = String::FromInt(seconds / 3600);
-
-		if (buffer.Length() == 1) text.Append(zeroString);
-
-		text.Append(buffer);
+		text.Append(BoCA::I18n::LocalizeNumber(seconds / 3600, 2));
 		text.Append(colonString);
 	}
 
 	/* Append minutes.
 	 */
-	buffer = String::FromInt(seconds % 3600 / 60);
-
-	if (buffer.Length() == 1) text.Append(zeroString);
-
-	text.Append(buffer);
+	text.Append(BoCA::I18n::LocalizeNumber(seconds % 3600 / 60, 2));
 	text.Append(colonString);
 
 	/* Append seconds.
 	 */
-	buffer = String::FromInt(seconds % 3600 % 60);
-
-	if (buffer.Length() == 1) text.Append(zeroString);
-
-	text.Append(buffer);
+	text.Append(BoCA::I18n::LocalizeNumber(seconds % 3600 % 60, 2));
 
 	return text;
 }

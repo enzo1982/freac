@@ -790,7 +790,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Decodifica</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Abilita decodifica a 24 bit</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Abilita decodifica a %1 bit</entry>
       </section>
 
       <section name="mpg123">
@@ -1034,9 +1034,9 @@
 	<entry id="39000" string="Profile">Profilo</entry>
 	<entry id="39001" string="Select encoding profile">Seleziona profilo di codifica</entry>
 	<entry id="39002" string="auto">automatica</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Banda stretta (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Banda larga (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Banda ultra larga (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Banda stretta (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Banda larga (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Banda ultra larga (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">Modalità VBR</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (no VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1257,15 +1257,12 @@
 	<entry id="80105" string="reduced">ridotto</entry>
 	<entry id="80106" string="on">acceso</entry>
 	<entry id="80107" string="decoupled">disaccoppiato</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">aumentato 1.5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">aumentato 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">aumentato 2.5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">aumentato 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">aumentato 3/inf dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Ordine noise shaping adattivo</entry>
-	<entry id="80114" string="high">alto</entry>
-	<entry id="80115" string="Clear Voice Detection">Rilevamento voce chiara</entry>
-	<entry id="80116" string="dual">duale</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">aumentato %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">aumentato %2/inf dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Ordine noise shaping adattivo</entry>
+	<entry id="80111" string="high">alto</entry>
+	<entry id="80112" string="Clear Voice Detection">Rilevamento voce chiara</entry>
+	<entry id="80113" string="dual">duale</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

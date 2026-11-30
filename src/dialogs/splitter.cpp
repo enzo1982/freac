@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2023 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -66,7 +66,7 @@ freac::RepeatPreviousPartComponent::RepeatPreviousPartComponent(const Point &pos
 
 	text_repeat	= new Text(i18n->AddColon(i18n->TranslateString("Repeat duration")), Point(check_repeat->GetWidth() + 8, 3));
 
-	edit_repeat	= new EditBox(String::FromInt(repeatSeconds), Point(text_repeat->GetX() + text_repeat->GetUnscaledTextWidth() + 9, 0), Size(24, 0), 3);
+	edit_repeat	= new EditBox(BoCA::I18n::LocalizeNumber(repeatSeconds), Point(text_repeat->GetX() + text_repeat->GetUnscaledTextWidth() + 9, 0), Size(24, 0), 3);
 	edit_repeat->SetFlags(EDB_NUMERIC);
  	edit_repeat->onInput.Connect(&RepeatPreviousPartComponent::OnEditDuration, this);
 
@@ -119,7 +119,7 @@ Void freac::RepeatPreviousPartComponent::SetDuration(Int seconds)
 {
 	repeatSeconds = Math::Max(1, Math::Min(seconds, 120));
 
-	edit_repeat->SetText(String::FromInt(repeatSeconds));
+	edit_repeat->SetText(BoCA::I18n::LocalizeNumber(repeatSeconds));
 	arrows_repeat->SetValue(repeatSeconds);
 }
 
@@ -132,7 +132,7 @@ Void freac::RepeatPreviousPartComponent::OnToggleRepeat()
 
 Void freac::RepeatPreviousPartComponent::OnEditDuration()
 {
-	SetDuration(edit_repeat->GetText().ToInt());
+	SetDuration(BoCA::I18n::ParseLocalizedInt(edit_repeat->GetText()));
 
 	onChangeDuration.Emit(repeatSeconds);
 }
@@ -232,7 +232,7 @@ freac::DialogSplitter::DialogSplitter(const Array<Track> &tracks)
 	 */
 	Config	*freacConfig	= Config::Get();
 
-	text_tracks		= new Text(i18n->AddColon(i18n->TranslateString("%1 track(s) in joblist").Replace("%1", String::FromInt(tracks.Length()))), Point(7, 5));
+	text_tracks		= new Text(i18n->AddColon(i18n->TranslateString("%1 track(s) in joblist").Replace("%1", BoCA::I18n::LocalizeNumber(tracks.Length()))), Point(7, 5));
 
 	i18n->SetContext("Joblist");
 
@@ -318,7 +318,7 @@ freac::DialogSplitter::DialogSplitter(const Array<Track> &tracks)
 	combo_time_exact->AddEntry(i18n->TranslateString("exactly"));
 	combo_time_exact->Deactivate();
 
-	edit_time_value		= new EditBox(String::FromInt(partDuration), Point(combo_time_mode->GetX() + combo_time_mode->GetWidth() + 8, 13), Size(24, 0), 3);
+	edit_time_value		= new EditBox(BoCA::I18n::LocalizeNumber(partDuration), Point(combo_time_mode->GetX() + combo_time_mode->GetWidth() + 8, 13), Size(24, 0), 3);
 	edit_time_value->SetFlags(EDB_NUMERIC);
 	edit_time_value->onInput.Connect(&DialogSplitter::OnEditDuration, this);
 
@@ -572,7 +572,7 @@ String freac::DialogSplitter::GetJoblistEntryString(const BoCA::Track &track) co
 
 	return String(info.artist).Append(ListEntry::tabDelimiter)
 	      .Append(info.title).Append(ListEntry::tabDelimiter)
-	      .Append(info.track > 0 ? (info.track < 10 ? String("0").Append(String::FromInt(info.track)) : String::FromInt(info.track)) : String()).Append(ListEntry::tabDelimiter)
+	      .Append(info.track > 0 ? BoCA::I18n::LocalizeNumber(info.track, 2) : String()).Append(ListEntry::tabDelimiter)
 	      .Append(track.GetLengthString());
 }
 
@@ -942,32 +942,32 @@ Void freac::DialogSplitter::OnToggleRepeatEnd(Bool repeat)
 
 Void freac::DialogSplitter::OnEditDuration()
 {
-	partDuration = Math::Max(1, Math::Min(edit_time_value->GetText().ToInt(), 999));
+	partDuration = Math::Max(1, Math::Min(BoCA::I18n::ParseLocalizedInt(edit_time_value->GetText()), 999));
 
-	edit_time_value->SetText(String::FromInt(partDuration));
+	edit_time_value->SetText(BoCA::I18n::LocalizeNumber(partDuration));
 
 	OnChangeConfiguration();
 }
 
 Void freac::DialogSplitter::OnChangeDuration()
 {
-	edit_time_value->SetText(String::FromInt(partDuration));
+	edit_time_value->SetText(BoCA::I18n::LocalizeNumber(partDuration));
 
 	OnChangeConfiguration();
 }
 
 Void freac::DialogSplitter::OnEditParts()
 {
-	numberOfParts = Math::Max(2, Math::Min(edit_parts->GetText().ToInt(), 100));
+	numberOfParts = Math::Max(2, Math::Min(BoCA::I18n::ParseLocalizedInt(edit_parts->GetText()), 100));
 
-	edit_parts->SetText(String::FromInt(numberOfParts));
+	edit_parts->SetText(BoCA::I18n::LocalizeNumber(numberOfParts));
 
 	OnChangeConfiguration();
 }
 
 Void freac::DialogSplitter::OnChangeParts()
 {
-	edit_parts->SetText(String::FromInt(numberOfParts));
+	edit_parts->SetText(BoCA::I18n::LocalizeNumber(numberOfParts));
 
 	OnChangeConfiguration();
 }
@@ -1024,9 +1024,9 @@ Void freac::DialogSplitter::OnChangeConfiguration()
 		 */
 		Int	 durationUnit = combo_time_unit->GetSelectedEntryNumber();
 
-		if	(durationUnit == 0) targetDuration = durationRate * edit_time_value->GetText().ToInt()	     ;
-		else if (durationUnit == 1) targetDuration = durationRate * edit_time_value->GetText().ToInt() *   60;
-		else			    targetDuration = durationRate * edit_time_value->GetText().ToInt() * 3600;
+		if	(durationUnit == 0) targetDuration = durationRate * BoCA::I18n::ParseLocalizedInt(edit_time_value->GetText())	    ;
+		else if (durationUnit == 1) targetDuration = durationRate * BoCA::I18n::ParseLocalizedInt(edit_time_value->GetText()) *   60;
+		else			    targetDuration = durationRate * BoCA::I18n::ParseLocalizedInt(edit_time_value->GetText()) * 3600;
 
 		durationMode = combo_time_mode->GetSelectedEntryNumber();
 	}

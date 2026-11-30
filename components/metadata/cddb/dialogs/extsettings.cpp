@@ -212,7 +212,7 @@ Void BoCA::cddbExtendedSettingsDlg::OK()
 
 	config->SetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyModeID, proxy_combo_mode->GetSelectedEntryNumber());
 	config->SetStringValue(CDDBConfig::ConfigID, CDDBConfig::ProxyID, proxy_edit_server->GetText());
-	config->SetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyPortID, proxy_edit_port->GetText().ToInt());
+	config->SetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyPortID, BoCA::I18n::ParseLocalizedInt(proxy_edit_port->GetText()));
 	config->SetStringValue(CDDBConfig::ConfigID, CDDBConfig::ProxyUserID, proxy_edit_user->GetText());
 	config->SetStringValue(CDDBConfig::ConfigID, CDDBConfig::ProxyPasswordID, proxy_edit_password->GetText());
 
@@ -227,7 +227,7 @@ Void BoCA::cddbExtendedSettingsDlg::Cancel()
 Void BoCA::cddbExtendedSettingsDlg::SetProxyMode()
 {
 	Int	 mode = proxy_combo_mode->GetSelectedEntryNumber();
-	Int	 port = proxy_edit_port->GetText().ToInt();
+	Int	 port = BoCA::I18n::ParseLocalizedInt(proxy_edit_port->GetText());
 
 	if (mode == PROXY_MODE_NONE)
 	{

@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2018 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -45,6 +45,8 @@ namespace BoCA
 			 * removed while it had more artists, by track ID.
 			 */
 			Array<Bool>	 firstArtistRemoved;
+
+			String		 GetEntryText(const Track &);
 
 			Void		 AddToAlbumList(const Track &);
 			Void		 RemoveFromAlbumList(const Track &);

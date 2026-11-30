@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2023 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -175,8 +175,8 @@ BoCA::ConfigureAccurateRip::ConfigureAccurateRip()
 	edit_path->SetWidth(group_settings->GetWidth() - text_path->GetUnscaledTextWidth() - 44);
 	combo_drive->SetWidth(group_drives->GetWidth() - text_drive->GetUnscaledTextWidth() - 26);
 
-	maxTextSize = Math::Max(Math::Max(font.GetUnscaledTextSizeX(i18n->TranslateString("%1 day(s)").Replace("%1", "0")),   font.GetUnscaledTextSizeX(i18n->TranslateString("%1 week(s)").Replace("%1", "0"))),
-		      Math::Max(Math::Max(font.GetUnscaledTextSizeX(i18n->TranslateString("%1 month(s)").Replace("%1", "0")), font.GetUnscaledTextSizeX(i18n->TranslateString("%1 year(s)").Replace("%1", "0"))),
+	maxTextSize = Math::Max(Math::Max(font.GetUnscaledTextSizeX(i18n->TranslateString("%1 day(s)").Replace("%1", I18n::LocalizeNumber(0))),   font.GetUnscaledTextSizeX(i18n->TranslateString("%1 week(s)").Replace("%1", I18n::LocalizeNumber(0)))),
+		      Math::Max(Math::Max(font.GetUnscaledTextSizeX(i18n->TranslateString("%1 month(s)").Replace("%1", I18n::LocalizeNumber(0))), font.GetUnscaledTextSizeX(i18n->TranslateString("%1 year(s)").Replace("%1", I18n::LocalizeNumber(0)))),
 					  font.GetUnscaledTextSizeX(i18n->TranslateString("never"))));
 
 	text_expire_value->SetX(group_cache->GetWidth() - maxTextSize - 10);
@@ -294,13 +294,13 @@ Void BoCA::ConfigureAccurateRip::SetExpireTime()
 
 	switch (expireCache)
 	{
-		case 0: text_expire_value->SetText(i18n->TranslateString("%1 day(s)").Replace("%1", "1"));   break;
-		case 1: text_expire_value->SetText(i18n->TranslateString("%1 week(s)").Replace("%1", "1"));  break;
-		case 2: text_expire_value->SetText(i18n->TranslateString("%1 week(s)").Replace("%1", "2"));  break;
-		case 3: text_expire_value->SetText(i18n->TranslateString("%1 month(s)").Replace("%1", "1")); break;
-		case 4: text_expire_value->SetText(i18n->TranslateString("%1 month(s)").Replace("%1", "3")); break;
-		case 5: text_expire_value->SetText(i18n->TranslateString("%1 month(s)").Replace("%1", "6")); break;
-		case 6: text_expire_value->SetText(i18n->TranslateString("%1 year(s)").Replace("%1", "1"));  break;
+		case 0: text_expire_value->SetText(i18n->TranslateString("%1 day(s)").Replace("%1", I18n::LocalizeNumber(1)));   break;
+		case 1: text_expire_value->SetText(i18n->TranslateString("%1 week(s)").Replace("%1", I18n::LocalizeNumber(1)));  break;
+		case 2: text_expire_value->SetText(i18n->TranslateString("%1 week(s)").Replace("%1", I18n::LocalizeNumber(2)));  break;
+		case 3: text_expire_value->SetText(i18n->TranslateString("%1 month(s)").Replace("%1", I18n::LocalizeNumber(1))); break;
+		case 4: text_expire_value->SetText(i18n->TranslateString("%1 month(s)").Replace("%1", I18n::LocalizeNumber(3))); break;
+		case 5: text_expire_value->SetText(i18n->TranslateString("%1 month(s)").Replace("%1", I18n::LocalizeNumber(6))); break;
+		case 6: text_expire_value->SetText(i18n->TranslateString("%1 year(s)").Replace("%1", I18n::LocalizeNumber(1)));  break;
 		case 7: text_expire_value->SetText(i18n->TranslateString("never"));			     break;
 	}
 }
@@ -379,14 +379,14 @@ Void BoCA::ConfigureAccurateRip::SelectDrive()
 	Int		 drivedbOffset = offsets->FindDriveOffset(device).offset;
 
 	if (drivedbOffset == DriveOffset::Invalid) text_drivedb_offset->SetText(i18n->TranslateString("not present"));
-	else					   text_drivedb_offset->SetText(String::FromInt(drivedbOffset));
+	else					   text_drivedb_offset->SetText(I18n::LocalizeNumber(drivedbOffset));
 
 	/* Find detected offset.
 	 */
 	Int		 detectedOffset = drive.GetDetectedOffset();
 
 	if (detectedOffset == DriveOffset::Invalid) text_detected_offset->SetText(i18n->TranslateString("not detected"));
-	else					    text_detected_offset->SetText(String::FromInt(detectedOffset));
+	else					    text_detected_offset->SetText(I18n::LocalizeNumber(detectedOffset));
 
 	/* Find configured offset.
 	 */
@@ -395,7 +395,7 @@ Void BoCA::ConfigureAccurateRip::SelectDrive()
 	Bool	 useOffset = config->GetIntValue(ConfigCategoryRipperID, String("UseOffsetDrive-").Append(driveID), False);
 	Int	 offset	   = config->GetIntValue(ConfigCategoryRipperID, String("ReadOffsetDrive-").Append(driveID), 0);
 
-	if (useOffset) text_configured_offset->SetText(String::FromInt(offset));
+	if (useOffset) text_configured_offset->SetText(I18n::LocalizeNumber(offset));
 	else	       text_configured_offset->SetText(i18n->TranslateString("disabled"));
 
 	/* Save device path.

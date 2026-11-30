@@ -194,6 +194,7 @@ History
 
 		- Improvements
 
+			- improved support for languages written from right to left
 			- moved encoding to separate thread for improved performance
 			- made the configuration dialog save the previously opened page during a session
 			- added support for setting a frequency ratio for pitch adjustment in Rubberband

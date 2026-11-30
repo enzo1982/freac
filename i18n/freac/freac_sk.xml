@@ -743,7 +743,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Dekódovanie</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Povoliť 24-bitové dekódovanie</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Povoliť %1-bitové dekódovanie</entry>
       </section>
 
       <section name="mpg123">
@@ -987,9 +987,9 @@
 	<entry id="39000" string="Profile">Profil</entry>
 	<entry id="39001" string="Select encoding profile">Vybrať kódovací profil</entry>
 	<entry id="39002" string="auto">automatický</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Úzke pásmo (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Široké pásmo (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Ultra široké pásmo (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Úzke pásmo (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Široké pásmo (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Ultra široké pásmo (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">VBR mód</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (Constant nie VBR)</entry>
 	<entry id="39008" string="VBR">VBR (Variable BR)</entry>
@@ -1159,15 +1159,12 @@
 	<entry id="80105" string="reduced">redukované</entry>
 	<entry id="80106" string="on">zapnuté</entry>
 	<entry id="80107" string="decoupled">rozpojené</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">enhanced 1.5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">enhanced 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">enhanced 2.5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">enhanced 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">enhanced 3/inf dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Nastavenie Adaptive noise shaping</entry>
-	<entry id="80114" string="high">vysoké</entry>
-	<entry id="80115" string="Clear Voice Detection">Detekcia Clear Voice</entry>
-	<entry id="80116" string="dual">duálne</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">enhanced %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">enhanced %2/inf dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Nastavenie Adaptive noise shaping</entry>
+	<entry id="80111" string="high">vysoké</entry>
+	<entry id="80112" string="Clear Voice Detection">Detekcia Clear Voice</entry>
+	<entry id="80113" string="dual">duálne</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

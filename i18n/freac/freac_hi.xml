@@ -720,7 +720,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">डिकोडिंग</entry>
-	<entry id="20001" string="Enable 24 bit decoding">24 बिट डिकोडिंग सक्षम करें</entry>
+	<entry id="20001" string="Enable %1 bit decoding">%1 बिट डिकोडिंग सक्षम करें</entry>
       </section>
 
       <section name="mpg123">
@@ -964,9 +964,9 @@
 	<entry id="39000" string="Profile">प्रोफ़ाइल</entry>
 	<entry id="39001" string="Select encoding profile">एन्कोडिंग फ़ाइल का चयन करें</entry>
 	<entry id="39002" string="auto">ऑटो</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">नैरोबैंड (8 किलोहर्ट्‍ज)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">वाइडबैंड (16 किलोहर्ट्‍ज)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">अल्ट्रा वाइड बैंड (32 किलोहर्ट्‍ज)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">नैरोबैंड (%1 किलोहर्ट्‍ज)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">वाइडबैंड (%1 किलोहर्ट्‍ज)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">अल्ट्रा वाइड बैंड (%1 किलोहर्ट्‍ज)</entry>
 	<entry id="39006" string="VBR mode">वीबीआर मोड</entry>
 	<entry id="39007" string="CBR (no VBR)">सीबीआर</entry>
 	<entry id="39008" string="VBR">वीबीआर</entry>
@@ -1129,15 +1129,12 @@
 	<entry id="80105" string="reduced">कम किया हुआ</entry>
 	<entry id="80106" string="on">चालू</entry>
 	<entry id="80107" string="decoupled">डीकपल्ड</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">वर्धित 1.5/3 डी.बी.</entry>
-	<entry id="80109" string="enhanced 2/6 dB">वर्धित 2/6 डी.बी.</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">वर्धित 2.5/9 डी.बी.</entry>
-	<entry id="80111" string="enhanced 3/12 dB">वर्धित 3/12 डी.बी.</entry>
-	<entry id="80112" string="enhanced 3/inf dB">वर्धित 3 डी.बी.</entry>
-	<entry id="80113" string="Adaptive noise shaping order">अनुकूली शोर आकार देने का क्रम</entry>
-	<entry id="80114" string="high">उच्च</entry>
-	<entry id="80115" string="Clear Voice Detection">स्पष्ट आवाज का पता लगाना</entry>
-	<entry id="80116" string="dual">दोहरी</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">वर्धित %2/%3 डी.बी.</entry>
+	<entry id="80109" string="enhanced %2/inf dB">वर्धित %2 डी.बी.</entry>
+	<entry id="80110" string="Adaptive noise shaping order">अनुकूली शोर आकार देने का क्रम</entry>
+	<entry id="80111" string="high">उच्च</entry>
+	<entry id="80112" string="Clear Voice Detection">स्पष्ट आवाज का पता लगाना</entry>
+	<entry id="80113" string="dual">दोहरी</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

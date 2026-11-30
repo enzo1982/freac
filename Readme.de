@@ -193,6 +193,7 @@ Geschichte
 
 		- Verbesserungen
 
+			- Unterstützung für von rechts nach links geschriebene Sprachen verbessert
 			- Verarbeitungsgeschwindigkeit durch Umstellung auf separaten Kodierungsthread verbessert
 			- Der Konfigurationsdialog speichert nun die zuvor geöffnete Seite während einer Sitzung
 			- Unterstützung für die Einstellung des Frequenzverhältnisses zur Anpassung der Tonhöhe in Rubberband hinzugefügt

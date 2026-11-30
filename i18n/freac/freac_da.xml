@@ -783,7 +783,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Dekodning</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Aktiver 24 bit dekodning</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Aktiver %1 bit dekodning</entry>
       </section>
 
       <section name="mpg123">
@@ -1027,9 +1027,9 @@
 	<entry id="39000" string="Profile">Profil</entry>
 	<entry id="39001" string="Select encoding profile">Vælg Koder profil</entry>
 	<entry id="39002" string="auto">automatisk</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Smalt bånd(8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Bredt bånd(16 kHz</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Ultra Bredt bånd (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Smalt bånd(%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Bredt bånd(%1 kHz</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Ultra Bredt bånd (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">VBR metode(Variable Bitrate)</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR Metode(Constant bitrate)(no VBR)</entry>
 	<entry id="39008" string="VBR">VBR(Variable Bitrate)</entry>
@@ -1248,15 +1248,12 @@
 	<entry id="80105" string="reduced">reduceret</entry>
 	<entry id="80106" string="on">til</entry>
 	<entry id="80107" string="decoupled">Frakoblet</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">Forstærket 1.5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">Forstærket 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">Forstærket 2.5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">Forstærket 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">Forstærket 3/inf dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Adaptiv støj skæring orden</entry>
-	<entry id="80114" string="high">høj</entry>
-	<entry id="80115" string="Clear Voice Detection">Klar Stemme Opdagelse</entry>
-	<entry id="80116" string="dual">dobbelt</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">Forstærket %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">Forstærket %2/inf dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Adaptiv støj skæring orden</entry>
+	<entry id="80111" string="high">høj</entry>
+	<entry id="80112" string="Clear Voice Detection">Klar Stemme Opdagelse</entry>
+	<entry id="80113" string="dual">dobbelt</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

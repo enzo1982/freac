@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2022 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -1138,7 +1138,7 @@ Void freac::JobList::UpdateTextLine()
 
 	i18n->SetContext("Joblist");
 
-	text->SetText(i18n->AddColon(i18n->TranslateString("%1 file(s) in joblist").Replace("%1", String::FromInt(GetNOfTracks()))));
+	text->SetText(i18n->AddColon(i18n->TranslateString("%1 file(s) in joblist").Replace("%1", BoCA::I18n::LocalizeNumber(GetNOfTracks()))));
 }
 
 String freac::JobList::GetEntryText(const Track &track)
@@ -1163,8 +1163,8 @@ String freac::JobList::GetEntryText(const Track &track)
 		else if (field == "<album>")	   jlEntry.Append(info.album.Length()  > 0 ? info.album  : i18n->TranslateString("unknown album"));
 		else if (field == "<title>")	   jlEntry.Append(info.title.Length()  > 0 ? info.title  : i18n->TranslateString("unknown title"));
 		else if (field == "<genre>")	   jlEntry.Append(info.genre.Length()  > 0 ? info.genre  : i18n->TranslateString("unknown genre"));
-		else if (field == "<disc>")	   jlEntry.Append(info.disc > 0 ? (info.disc < 10 ? String("0").Append(String::FromInt(info.disc)) : String::FromInt(info.disc)) : String());
-		else if (field == "<track>")	   jlEntry.Append(info.track > 0 ? (info.track < 10 ? String("0").Append(String::FromInt(info.track)) : String::FromInt(info.track)) : String());
+		else if (field == "<disc>")	   jlEntry.Append(info.disc > 0 ? BoCA::I18n::LocalizeNumber(info.disc, 2) : String());
+		else if (field == "<track>")	   jlEntry.Append(info.track > 0 ? BoCA::I18n::LocalizeNumber(info.track, 2) : String());
 		else if (field == "<rating>")	   jlEntry.Append(info.rating >= 0 ? String().FillN(0x2605, Math::Round(info.rating / 20.0)).Append(String().FillN(0x2606, 5 - Math::Round(info.rating / 20.0))) : String());
 		else if (field == "<time>")	   jlEntry.Append(track.GetLengthString());
 		else if (field == "<bytes>")	   jlEntry.Append(track.GetFileSizeString());
@@ -1174,7 +1174,7 @@ String freac::JobList::GetEntryText(const Track &track)
 		else if	(field == "<composer>")	   jlEntry.Append(info.GetOtherInfo(INFO_COMPOSER).Length() > 0 ? info.GetOtherInfo(INFO_COMPOSER) : i18n->TranslateString("unknown composer"));
 		else if	(field == "<conductor>")   jlEntry.Append(info.GetOtherInfo(INFO_CONDUCTOR).Length() > 0 ? info.GetOtherInfo(INFO_CONDUCTOR) : i18n->TranslateString("unknown conductor"));
 
-		else if (field == "<year>")	   jlEntry.Append(info.year > 0 ? String::FromInt(info.year) : String());
+		else if (field == "<year>")	   jlEntry.Append(info.year > 0 ? BoCA::I18n::LocalizeNumberString(String::FromInt(info.year)) : String());
 
 		else if (field == "<tempo>")	   jlEntry.Append(info.GetOtherInfo(INFO_BPM));
 		else if (field == "<initialkey>")  jlEntry.Append(info.GetOtherInfo(INFO_INITIALKEY));
@@ -1183,13 +1183,13 @@ String freac::JobList::GetEntryText(const Track &track)
 		{
 			static wchar_t	 sign[2] = { 0x2248, 0 };
 
-			if	(track.length	    > 0) jlEntry.Append(i18n->TranslateString("%1 kbps", "Technical").Replace("%1", String::FromInt((Int) Math::Round(Float(track.fileSize) / (Float(track.length) / format.rate) * 8.0 / 1000.0))));
-			else if (track.approxLength > 0) jlEntry.Append(sign).Append(" ").Append(i18n->TranslateString("%1 kbps", "Technical").Replace("%1", String::FromInt((Int) Math::Round(Float(track.fileSize) / (Float(track.approxLength) / format.rate) * 8.0 / 1000.0))));
+			if	(track.length	    > 0) jlEntry.Append(i18n->TranslateString("%1 kbps", "Technical").Replace("%1", BoCA::I18n::LocalizeNumber((Int) Math::Round(Float(track.fileSize) / (Float(track.length) / format.rate) * 8.0 / 1000.0))));
+			else if (track.approxLength > 0) jlEntry.Append(sign).Append(" ").Append(i18n->TranslateString("%1 kbps", "Technical").Replace("%1", BoCA::I18n::LocalizeNumber((Int) Math::Round(Float(track.fileSize) / (Float(track.approxLength) / format.rate) * 8.0 / 1000.0))));
 		}
 
-		else if (field == "<samplerate>")  jlEntry.Append(i18n->TranslateString("%1 Hz", "Technical").Replace("%1", S::I18n::Number::GetLocalizedNumberString(format.rate)));
+		else if (field == "<samplerate>")  jlEntry.Append(i18n->TranslateString("%1 Hz", "Technical").Replace("%1", BoCA::I18n::LocalizeNumber(format.rate)));
 		else if (field == "<channels>")	   jlEntry.Append(format.channels > 2 ? (format.channels != 4 && format.channels != 5 && format.channels <= 8 ? String::FromInt(format.channels - 1).Append(".1") : String::FromInt(format.channels)) : (format.channels == 1 ? i18n->TranslateString("Mono") : i18n->TranslateString("Stereo")));
-		else if (field == "<resolution>")  jlEntry.Append(i18n->TranslateString("%1 bit", "Technical").Replace("%1", String::FromInt(format.bits)));
+		else if (field == "<resolution>")  jlEntry.Append(i18n->TranslateString("%1 bit", "Technical").Replace("%1", BoCA::I18n::LocalizeNumber(format.bits)));
 
 		else if (field == "<drive>" && track.isCDTrack)
 		{

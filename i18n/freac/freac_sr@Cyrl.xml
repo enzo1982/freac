@@ -790,7 +790,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Декодовање</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Омогући 24-битно декодовање</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Омогући %1-битно декодовање</entry>
       </section>
 
       <section name="mpg123">
@@ -1034,9 +1034,9 @@
 	<entry id="39000" string="Profile">Профил</entry>
 	<entry id="39001" string="Select encoding profile">Изаберите профил енкодовања</entry>
 	<entry id="39002" string="auto">аутоматско</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Ускоканално (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Ширококанално (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Крајње-ширококанално (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Ускоканално (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Ширококанално (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Крајње-ширококанално (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">VBR режим</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (не VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1257,15 +1257,12 @@
 	<entry id="80105" string="reduced">умањено</entry>
 	<entry id="80106" string="on">укључено</entry>
 	<entry id="80107" string="decoupled">одвојено</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">побољшање 1.5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">побољшање 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">побољшање 2.5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">побољшање 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">побољшање 3/inf dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Прилагодљив ред обликовања шума</entry>
-	<entry id="80114" string="high">висок</entry>
-	<entry id="80115" string="Clear Voice Detection">Препознавање чистог гласа</entry>
-	<entry id="80116" string="dual">двојно</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">побољшање %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">побољшање %2/inf dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Прилагодљив ред обликовања шума</entry>
+	<entry id="80111" string="high">висок</entry>
+	<entry id="80112" string="Clear Voice Detection">Препознавање чистог гласа</entry>
+	<entry id="80113" string="dual">двојно</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

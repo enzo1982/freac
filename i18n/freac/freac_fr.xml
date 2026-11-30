@@ -789,7 +789,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Décodage</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Activer le décodage 24 bits</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Activer le décodage %1 bits</entry>
       </section>
 
       <section name="mpg123">
@@ -1033,9 +1033,9 @@
 	<entry id="39000" string="Profile">Profile</entry>
 	<entry id="39001" string="Select encoding profile">Sélectionner le profile d'encodage</entry>
 	<entry id="39002" string="auto">automatique</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Bande passante réduite [8 kHz]</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Pleine bande [16 kHz]</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Bande passante étendue [32 kHz]</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Bande passante réduite [%1 kHz]</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Pleine bande [%1 kHz]</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Bande passante étendue [%1 kHz]</entry>
 	<entry id="39006" string="VBR mode">Mode VBR</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR [pas de VBR]</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1256,15 +1256,12 @@
 	<entry id="80105" string="reduced">réduit</entry>
 	<entry id="80106" string="on">activé</entry>
 	<entry id="80107" string="decoupled">découplé</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">augmenté 1,5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">augmenté 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">augmenté 2,5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">augmenté 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">augmenté 3/inf dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Ordre de la modélisation adaptive du bruit</entry>
-	<entry id="80114" string="high">élevé</entry>
-	<entry id="80115" string="Clear Voice Detection">Retirer la détection de voix</entry>
-	<entry id="80116" string="dual">dual</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">augmenté %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">augmenté %2/inf dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Ordre de la modélisation adaptive du bruit</entry>
+	<entry id="80111" string="high">élevé</entry>
+	<entry id="80112" string="Clear Voice Detection">Retirer la détection de voix</entry>
+	<entry id="80113" string="dual">dual</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

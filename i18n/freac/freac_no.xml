@@ -634,7 +634,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">De-koder</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Aktiver 24 bit de-koding</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Aktiver %1 bit de-koding</entry>
       </section>
 
       <section name="mpg123">

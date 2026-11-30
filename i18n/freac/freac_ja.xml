@@ -69,6 +69,7 @@
       <entry id="516" string="%1 bytes">%1 bytes</entry>
       <entry id="517" string="%1 kB">%1 kB</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">%1 倍</entry>
     </section>
 
     <section name="Media types">
@@ -747,7 +748,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">デコード</entry>
-	<entry id="20001" string="Enable 24 bit decoding">24 ビットデコードを有効にする</entry>
+	<entry id="20001" string="Enable %1 bit decoding">%1 ビットデコードを有効にする</entry>
       </section>
 
       <section name="mpg123">
@@ -991,9 +992,9 @@
 	<entry id="39000" string="Profile">プロファイル</entry>
 	<entry id="39001" string="Select encoding profile">エンコードプロファイルの選択</entry>
 	<entry id="39002" string="auto">自動</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">狭帯域（8 kHz）</entry>
-	<entry id="39004" string="Wideband (16 kHz)">広帯域（16 kHz）</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">超広帯域（32 kHz）</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">狭帯域（%1 kHz）</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">広帯域（%1 kHz）</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">超広帯域（%1 kHz）</entry>
 	<entry id="39006" string="VBR mode">VBR モード</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR（VBR なし）</entry>
 	<entry id="39008" string="VBR">VBR（可変）</entry>
@@ -1199,15 +1200,12 @@
 	<entry id="80105" string="reduced">削減</entry>
 	<entry id="80106" string="on">オン</entry>
 	<entry id="80107" string="decoupled">分離</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">1.5/3 dB に強化</entry>
-	<entry id="80109" string="enhanced 2/6 dB">2/6 dB に強化</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">2.5/9 dB に強化</entry>
-	<entry id="80111" string="enhanced 3/12 dB">3/12 dB に強化</entry>
-	<entry id="80112" string="enhanced 3/inf dB">3/inf dB に強化</entry>
-	<entry id="80113" string="Adaptive noise shaping order">ノイズシェーピング</entry>
-	<entry id="80114" string="high">高</entry>
-	<entry id="80115" string="Clear Voice Detection">クリアな音声検出</entry>
-	<entry id="80116" string="dual">デュアル</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">%2/%3 dB に強化</entry>
+	<entry id="80109" string="enhanced %2/inf dB">%2/inf dB に強化</entry>
+	<entry id="80110" string="Adaptive noise shaping order">ノイズシェーピング</entry>
+	<entry id="80111" string="high">高</entry>
+	<entry id="80112" string="Clear Voice Detection">クリアな音声検出</entry>
+	<entry id="80113" string="dual">デュアル</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

@@ -790,7 +790,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Avkodning</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Aktivera 24-bitarsavkodning</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Aktivera %1-bitarsavkodning</entry>
       </section>
 
       <section name="mpg123">
@@ -1034,9 +1034,9 @@
 	<entry id="39000" string="Profile">Profil</entry>
 	<entry id="39001" string="Select encoding profile">Välj kodningsprofil</entry>
 	<entry id="39002" string="auto">automatisk</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Smalband (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Bredband (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Ultrabredband (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Smalband (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Bredband (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Ultrabredband (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">Bithastighetsläge</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (ingen VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1257,15 +1257,12 @@
 	<entry id="80105" string="reduced">reducerad</entry>
 	<entry id="80106" string="on">på</entry>
 	<entry id="80107" string="decoupled">fristående</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">utökad 1,5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">utökad 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">utökad 2,5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">utökad 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">utökad 3/&#x221e; dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Adaptiv brusformningsordning</entry>
-	<entry id="80114" string="high">hög</entry>
-	<entry id="80115" string="Clear Voice Detection">Clear Voice-identifiering</entry>
-	<entry id="80116" string="dual">dubbel</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">utökad %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">utökad %2/&#x221e; dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Adaptiv brusformningsordning</entry>
+	<entry id="80111" string="high">hög</entry>
+	<entry id="80112" string="Clear Voice Detection">Clear Voice-identifiering</entry>
+	<entry id="80113" string="dual">dubbel</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

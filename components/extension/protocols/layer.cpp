@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2020 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -113,12 +113,17 @@ Void BoCA::LayerProtocols::OnChangeLanguageSettings()
 
 	list_protocol->RemoveAllTabs();
 
-	list_protocol->AddTab(i18n->TranslateString("Time"), list_protocol->GetFont().GetUnscaledTextSizeX("00:00:00.000") + 4, i18n->IsActiveLanguageRightToLeft() ? OR_LEFT : OR_RIGHT);
-	list_protocol->AddTab(i18n->TranslateString("Message"));
+	list_protocol->AddTab(i18n->TranslateString("Time"), list_protocol->GetFont().GetUnscaledTextSizeX(I18n::LocalizeNumberString("00:00:00.000")) + 4, OR_RIGHT);
+	list_protocol->AddTab(i18n->TranslateString("Message"), 0, i18n->IsActiveLanguageRightToLeft() ? OR_RIGHT : OR_LEFT);
 
 	/* OnChangeSize will correct sizes of any other widgets.
 	 */
 	OnChangeSize(GetSize());
+
+	/* Update protocol list and text.
+	 */
+	UpdateProtocolList();
+	SelectProtocol();
 
 	/* Show all widgets again.
 	 */
@@ -129,11 +134,17 @@ Void BoCA::LayerProtocols::UpdateProtocolList()
 {
 	Threads::Lock	 lock(mutex);
 
-	/* Save selected protocol name.
+	/* Save selected protocol name. Compare by protocol name, as the
+	 * time in the display name may be localized differently by now.
 	 */
 	String	 selectedName;
 
-	if (combo_protocol->GetSelectedEntry() != NIL) selectedName = combo_protocol->GetSelectedEntry()->GetText();
+	if (combo_protocol->GetSelectedEntry() != NIL)
+	{
+		const String	&displayName = combo_protocol->GetSelectedEntry()->GetText();
+
+		selectedName = displayName.Tail(displayName.Length() - 11);
+	}
 
 	/* Update protocol combo list.
 	 */
@@ -167,11 +178,14 @@ Void BoCA::LayerProtocols::UpdateProtocolList()
 			displayNames.Add(displayName, index);
 		}
 
-		/* Add protocol to list.
+		/* Add protocol to list. Localize only the time part, as
+		 * the protocol name is derived from the entry text later.
 		 */
+		displayName = I18n::LocalizeNumberString(displayName.Head(8)).Append(displayName.Tail(displayName.Length() - 8));
+
 		ListEntry	*entry = combo_protocol->AddEntry(displayName);
 
-		if (displayName == selectedName)
+		if (protocol->GetName() == selectedName)
 		{
 			combo_protocol->SelectEntry(entry);
 			combo_protocol->Paint(SP_PAINT);
@@ -207,7 +221,7 @@ Void BoCA::LayerProtocols::UpdateProtocol(const String &name)
 		{
 			const String	&message = messages.GetNth(i);
 
-			list_protocol->AddEntry(message.SubString(0, 12).Append(ListEntry::tabDelimiter).Append(message.Tail(message.Length() - 15)));
+			list_protocol->AddEntry(I18n::LocalizeNumberString(message.SubString(0, 12)).Append(ListEntry::tabDelimiter).Append(message.Tail(message.Length() - 15)));
 		}
 
 		if (visible) surface->EndPaint();
@@ -235,7 +249,7 @@ Void BoCA::LayerProtocols::SelectProtocol()
 
 	foreach (const String &message, messages)
 	{
-		list_protocol->AddEntry(message.SubString(0, 12).Append(ListEntry::tabDelimiter).Append(message.Tail(message.Length() - 15)));
+		list_protocol->AddEntry(I18n::LocalizeNumberString(message.SubString(0, 12)).Append(ListEntry::tabDelimiter).Append(message.Tail(message.Length() - 15)));
 	}
 
 	list_protocol->Show();

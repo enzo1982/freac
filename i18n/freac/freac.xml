@@ -69,6 +69,7 @@
       <entry id="516" string="%1 bytes"/>
       <entry id="517" string="%1 kB"/>
       <entry id="518" string="%1%"/>
+      <entry id="519" string="%1x"/>
     </section>
 
     <section name="Media types">
@@ -867,7 +868,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding"/>
-	<entry id="20001" string="Enable 24 bit decoding"/>
+	<entry id="20001" string="Enable %1 bit decoding"/>
       </section>
 
       <section name="mpg123">
@@ -892,8 +893,8 @@
 	<entry id="23002" string="Enable Speech Bandwidth Extension"/>
 	<entry id="23003" string="Format"/>
 	<entry id="23004" string="Sample format"/>
-	<entry id="23005" string="16 bit integer"/>
-	<entry id="23006" string="32 bit float"/>
+	<entry id="23005" string="%1 bit integer"/>
+	<entry id="23006" string="%1 bit float"/>
       </section>
     </section>
 
@@ -1117,9 +1118,9 @@
 	<entry id="39000" string="Profile"/>
 	<entry id="39001" string="Select encoding profile"/>
 	<entry id="39002" string="auto"/>
-	<entry id="39003" string="Narrowband (8 kHz)"/>
-	<entry id="39004" string="Wideband (16 kHz)"/>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)"/>
+	<entry id="39003" string="Narrowband (%1 kHz)"/>
+	<entry id="39004" string="Wideband (%1 kHz)"/>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)"/>
 	<entry id="39006" string="VBR mode"/>
 	<entry id="39007" string="CBR (no VBR)"/>
 	<entry id="39008" string="VBR"/>
@@ -1345,15 +1346,12 @@
 	<entry id="80105" string="reduced"/>
 	<entry id="80106" string="on"/>
 	<entry id="80107" string="decoupled"/>
-	<entry id="80108" string="enhanced 1.5/3 dB"/>
-	<entry id="80109" string="enhanced 2/6 dB"/>
-	<entry id="80110" string="enhanced 2.5/9 dB"/>
-	<entry id="80111" string="enhanced 3/12 dB"/>
-	<entry id="80112" string="enhanced 3/inf dB"/>
-	<entry id="80113" string="Adaptive noise shaping order"/>
-	<entry id="80114" string="high"/>
-	<entry id="80115" string="Clear Voice Detection"/>
-	<entry id="80116" string="dual"/>
+	<entry id="80108" string="enhanced %2/%3 dB"/>
+	<entry id="80109" string="enhanced %2/inf dB"/>
+	<entry id="80110" string="Adaptive noise shaping order"/>
+	<entry id="80111" string="high"/>
+	<entry id="80112" string="Clear Voice Detection"/>
+	<entry id="80113" string="dual"/>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

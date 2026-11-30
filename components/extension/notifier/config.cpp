@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2020 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -115,20 +115,20 @@ BoCA::ConfigureNotifier::ConfigureNotifier()
 	else		       combo_units->SelectNthEntry(1);
 
 	list_amount	= new List();
-	list_amount->AddEntry("1");
-	list_amount->AddEntry("2");
-	list_amount->AddEntry("3");
-	list_amount->AddEntry("4");
-	list_amount->AddEntry("5");
-	list_amount->AddEntry("10");
-	list_amount->AddEntry("15");
-	list_amount->AddEntry("30");
-	list_amount->AddEntry("45");
-	list_amount->AddEntry("60");
+	list_amount->AddEntry(I18n::LocalizeNumber(1));
+	list_amount->AddEntry(I18n::LocalizeNumber(2));
+	list_amount->AddEntry(I18n::LocalizeNumber(3));
+	list_amount->AddEntry(I18n::LocalizeNumber(4));
+	list_amount->AddEntry(I18n::LocalizeNumber(5));
+	list_amount->AddEntry(I18n::LocalizeNumber(10));
+	list_amount->AddEntry(I18n::LocalizeNumber(15));
+	list_amount->AddEntry(I18n::LocalizeNumber(30));
+	list_amount->AddEntry(I18n::LocalizeNumber(45));
+	list_amount->AddEntry(I18n::LocalizeNumber(60));
 
-	Int	 numberWidth = Font().GetUnscaledTextSizeX("00");
+	Int	 numberWidth = Font().GetUnscaledTextSizeX(I18n::LocalizeNumber(0, 2));
 
-	edit_amount	= new EditBox(String::FromInt(seconds / (combo_units->GetSelectedEntryNumber() == 0 ? 1 : 60)), Point(combo_units->GetX() + numberWidth + 33, 112), Size(numberWidth + 25, 0));
+	edit_amount	= new EditBox(I18n::LocalizeNumberString(String::FromInt(seconds / (combo_units->GetSelectedEntryNumber() == 0 ? 1 : 60))), Point(combo_units->GetX() + numberWidth + 33, 112), Size(numberWidth + 25, 0));
 	edit_amount->SetOrientation(OR_UPPERRIGHT);
 	edit_amount->SetFlags(EDB_NUMERIC);
  	edit_amount->SetDropDownList(list_amount);
@@ -359,7 +359,7 @@ Int BoCA::ConfigureNotifier::SaveSettings()
 	if (edit_message->GetText() == i18n->TranslateString(DefaultMessage)) config->SetStringValue(ConfigID, "Message", DefaultMessage);
 	else								      config->SetStringValue(ConfigID, "Message", edit_message->GetText());
 
-	config->SetIntValue(ConfigID, "Seconds", edit_amount->GetText().ToInt() * (combo_units->GetSelectedEntryNumber() == 0 ? 1 : 60));
+	config->SetIntValue(ConfigID, "Seconds", I18n::ParseLocalizedInt(edit_amount->GetText()) * (combo_units->GetSelectedEntryNumber() == 0 ? 1 : 60));
 
 	return Success();
 }

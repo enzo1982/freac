@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2023 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -203,7 +203,7 @@ Error freac::JobAddFiles::Perform()
 
 	if (!abort)
 	{
-		SetText(i18n->TranslateString("Added %1 files, %2 errors occurred", "Jobs::Joblist").Replace("%1", String::FromInt(files.Length() - errors.Length())).Replace("%2", String::FromInt(errors.Length())));
+		SetText(i18n->TranslateString("Added %1 files, %2 errors occurred", "Jobs::Joblist").Replace("%1", BoCA::I18n::LocalizeNumber(files.Length() - errors.Length())).Replace("%2", BoCA::I18n::LocalizeNumber(errors.Length())));
 		SetProgress(1000);
 	}
 

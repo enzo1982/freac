@@ -318,7 +318,7 @@ String freac::MetadataQueue::GetDescription(const RecordData &known)
 		discID	  = FreedbDiscID::FromOffsets(disc.offsets);
 	}
 
-	String	 text = i18n->TranslateString("%1 tracks, disc ID %2", "Metadata::Queue").Replace("%1", String::FromInt(numTracks)).Replace("%2", FreedbDiscID::ToString(discID));
+	String	 text = i18n->TranslateString("%1 tracks, disc ID %2", "Metadata::Queue").Replace("%1", BoCA::I18n::LocalizeNumber(numTracks)).Replace("%2", FreedbDiscID::ToString(discID));
 
 	if (disc.album != NIL) text = String(disc.artist).Append(" - ").Append(disc.album).Append(" (").Append(text).Append(")");
 
