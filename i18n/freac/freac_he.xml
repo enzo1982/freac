@@ -9,7 +9,6 @@
     <property name="template">freac.xml</property>
     <property name="author">אילן צמרת</property>
     <property name="url">https://www.v-g.co.il</property>
-    <property name="incomplete">true</property>
   </info>
   <data>
     <entry id="100" string="OK">OK</entry>
@@ -17,19 +16,42 @@
     <entry id="102" string="Close">סגור</entry>
 
     <entry id="200" string="Error">שגיאה</entry>
+    <entry id="201" string="Warning">אזהרה</entry>
     <entry id="202" string="Info">מידע</entry>
+
+    <entry id="210" string="Do not display this warning again">אל תציג אזהרה זו שוב</entry>
+    <entry id="211" string="Do not display this note again">אל תציג הודעה זו שוב</entry>
 
     <entry id="300" string="Artist">אמן</entry>
     <entry id="301" string="Title">שם</entry>
     <entry id="302" string="Album">אלבום</entry>
-    <entry id="303" string="Track">פס קול</entry>
+    <entry id="303" string="Track">רצועה</entry>
     <entry id="304" string="Genre">סוג</entry>
     <entry id="305" string="Comment">הערות</entry>
     <entry id="306" string="Year">שנה</entry>
+    <entry id="307" string="Disc">דיסק</entry>
+    <entry id="308" string="Rating">דירוג</entry>
+    <entry id="309" string="File name">שם קובץ</entry>
+    <entry id="310" string="File type">סוג קובץ</entry>
+    <entry id="311" string="Album artist">אמן האלבום</entry>
+    <entry id="312" string="Conductor">מנצח</entry>
+    <entry id="313" string="Composer">מלחין</entry>
+    <entry id="314" string="Tempo">טמפו</entry>
+    <entry id="315" string="ISRC">ISRC</entry>
+    <entry id="316" string="Musical key">סולם</entry>
 
     <entry id="350" string="unknown artist">אמן לא ידוע</entry>
-    <entry id="351" string="unknown title">דיסק לא ידוע</entry>
+    <entry id="351" string="unknown title">כותרת לא ידועה</entry>
     <entry id="352" string="unknown album">אלבום לא מוכר</entry>
+    <entry id="353" string="unknown genre">סוגה לא ידועה</entry>
+    <entry id="354" string="unknown year">שנה לא ידועה</entry>
+    <entry id="355" string="unknown conductor">מנצח לא ידוע</entry>
+    <entry id="356" string="unknown composer">מלחין לא ידוע</entry>
+    <entry id="357" string="unknown album artist">אמן אלבום לא ידוע</entry>
+    <entry id="358" string="unknown tempo">טמפו לא ידוע</entry>
+    <entry id="359" string="unknown key">סולם לא ידוע</entry>
+
+    <entry id="380" string="hidden track">רצועה מוסתרת</entry>
 
     <section name="Characters">
       <entry id="500" string="%1:">%1:</entry>
@@ -45,14 +67,31 @@
       <entry id="514" string="%1 min">%1 דקות</entry>
       <entry id="515" string="%1 bit">%1 ביטים</entry>
       <entry id="516" string="%1 bytes">%1 בתים</entry>
+      <entry id="517" string="%1 kB">%1 ק"ב</entry>
       <entry id="518" string="%1%">%1%</entry>
       <entry id="519" string="%1x">פי %1</entry>
+    </section>
+
+    <section name="Media types">
+      <entry id="600" string="CD">תקליטור</entry>
+      <entry id="601" string="DAT">DAT</entry>
+      <entry id="602" string="MiniDisc">MiniDisc</entry>
+      <entry id="603" string="Compact Cassette">קלטת</entry>
+      <entry id="604" string="Reel tape">סליל</entry>
+      <entry id="605" string="Vinyl">ויניל</entry>
+      <entry id="606" string="DVD">DVD</entry>
+      <entry id="607" string="LaserDisc">LaserDisc</entry>
+      <entry id="608" string="TV">טלוויזיה</entry>
+      <entry id="609" string="Video">וידאו</entry>
+      <entry id="610" string="Radio">רדיו</entry>
+      <entry id="611" string="Telephone">טלפון</entry>
     </section>
 
     <section name="Menu">
       <entry id="1000" string="File">קובץ</entry>
       <entry id="1001" string="Options">אפשרויות</entry>
       <entry id="1002" string="Database">בסיס נתונים</entry>
+      <entry id="1003" string="Processing">עיבוד</entry>
       <entry id="1004" string="Encode">המרה</entry>
       <entry id="1005" string="Help">עזרה</entry>
 
@@ -65,25 +104,45 @@
 	<entry id="1105" string="Exit">צא מהתכנה</entry>
 	<entry id="1106" string="Audio file(s)">קבצי אודיו</entry>
 	<entry id="1107" string="Audio CD contents">תכולת CD</entry>
-	<entry id="1109" string="From folder">מתקיה</entry>
+	<entry id="1108" string="By pattern">לפי תבנית</entry>
+	<entry id="1109" string="From folder">מתיקייה</entry>
+      </section>
+
+      <section name="Database">
+	<entry id="1200" string="Query online databases">שאילתה במסדי נתונים מקוונים</entry>
+	<entry id="1201" string="Submit disc data">שליחת נתוני דיסק</entry>
+	<entry id="1202" string="Query online databases later">שאילתה במסדי נתונים מקוונים מאוחר יותר</entry>
+	<entry id="1204" string="Show queued database queries">הצג שאילתות מסד נתונים בתור</entry>
+	<entry id="1207" string="Automatic online database queries">שאילתות אוטומטיות במסדי נתונים מקוונים</entry>
       </section>
 
       <section name="Options">
-	<entry id="1300" string="General settings">הגדרות</entry>
+	<entry id="1300" string="General settings">הגדרות כלליות</entry>
+	<entry id="1301" string="Configure signal processing">הגדרות עיבוד אותות</entry>
 	<entry id="1302" string="Configure selected encoder">הגדרות מקודד</entry>
-	<entry id="1303" string="Active CD-ROM drive">בחר כונן CD-ROM</entry>
+	<entry id="1303" string="Active CD-ROM drive">כונן CD-ROM פעיל</entry>
+	<entry id="1304" string="Active configuration">תצורה פעילה</entry>
+	<entry id="1305" string="Default configuration">תצורת ברירת מחדל</entry>
+      </section>
+
+      <section name="Processing">
+	<entry id="1400" string="Enable signal processing">הפעל עיבוד אותות</entry>
+	<entry id="1401" string="Enable processing during playback">הפעל עיבוד בזמן השמעה</entry>
+	<entry id="1402" string="Selected signal processors">מעבדי אותות נבחרים</entry>
       </section>
 
       <section name="Encode">
-	<entry id="1500" string="Start encoding">התחל המרה</entry>
-	<entry id="1502" string="Start encoding with">התחל המרה</entry>
-	<entry id="1503" string="Pause/resume encoding">השהה / חדש המרה</entry>
-	<entry id="1504" string="Stop encoding">עצור המרה</entry>
-	<entry id="1505" string="Encoder options">אפשרויות המרה</entry>
-	<entry id="1506" string="Encode to a single file">המר לקובץ אחד</entry>
-	<entry id="1508" string="Allow overwriting input file">אפשר דריסת קובץ מקור</entry>
-	<entry id="1509" string="Delete original files after encoding">מחק קבצי מקור לאחר המרה</entry>
-	<entry id="1510" string="Shutdown after encoding">כבה מחשב לאחר המרה</entry>
+	<entry id="1500" string="Start encoding">התחל קידוד</entry>
+	<entry id="1501" string="Start encoding (deleting original files)">התחל קידוד (מחיקת קבצי המקור)</entry>
+	<entry id="1502" string="Start encoding with">התחל קידוד באמצעות</entry>
+	<entry id="1503" string="Pause/resume encoding">השהה / המשך קידוד</entry>
+	<entry id="1504" string="Stop encoding">עצור קידוד</entry>
+	<entry id="1505" string="Encoder options">אפשרויות קידוד</entry>
+	<entry id="1506" string="Encode to a single file">קודד לקובץ יחיד</entry>
+	<entry id="1507" string="Encode to input file folder if possible">קודד לתיקיית קובץ המקור אם אפשר</entry>
+	<entry id="1508" string="Allow overwriting input file">אפשר דריסת קובץ הקלט</entry>
+	<entry id="1509" string="Delete original files after encoding">מחק את קובצי המקור לאחר הקידוד</entry>
+	<entry id="1510" string="Shutdown after encoding">כבה את המחשב לאחר הקידוד</entry>
       </section>
 
       <section name="Help">
@@ -91,58 +150,96 @@
 	<entry id="1601" string="Show Tip of the Day">הצג טיפ יומי</entry>
 	<entry id="1602" string="Check for updates now">בדיקת עדכונים</entry>
 	<entry id="1603" string="Check for updates at startup">בדוק עדכונים בהפעלה</entry>
-	<entry id="1604" string="About %1">על התכנה</entry>
+	<entry id="1604" string="About %1">אודות %1</entry>
 	<entry id="1605" string="index_en.html">index.html</entry>
+	<entry id="1606" string="Report an issue">דיווח על בעיה</entry>
+	<entry id="1607" string="Suggest a feature">הצעת תכונה</entry>
       </section>
     </section>
 
     <section name="Toolbar">
-      <entry id="2000" string="Add audio file(s) to the joblist">הוסף קבצים לרשימת ביצוע</entry>
-      <entry id="2001" string="Add audio CD contents to the joblist">הוסף תוכן CD לרשימת ביצוע</entry>
-      <entry id="2002" string="Remove the selected entry from the joblist">הסר מרשימת ביצוע</entry>
-      <entry id="2003" string="Clear the entire joblist">נקה רשימת ביצוע</entry>
-      <entry id="2006" string="Configure general settings">הגדר מאפיינים</entry>
+      <entry id="2000" string="Add audio file(s) to the joblist">הוסף קובצי שמע לרשימת המטלות</entry>
+      <entry id="2001" string="Add audio CD contents to the joblist">הוסף את תוכן תקליטור השמע לרשימת המטלות</entry>
+      <entry id="2002" string="Remove the selected entry from the joblist">הסר את הרשומה שנבחרה מרשימת המטלות</entry>
+      <entry id="2003" string="Clear the entire joblist">נקה את כל רשימת המטלות</entry>
+      <entry id="2004" string="Query online databases">שאילתה במסדי נתונים מקוונים</entry>
+      <entry id="2005" string="Submit disc data">שליחת נתוני דיסק</entry>
+      <entry id="2006" string="Configure general settings">הגדרות כלליות</entry>
+      <entry id="2007" string="Configure signal processing">הגדרות עיבוד אותות</entry>
       <entry id="2008" string="Configure the selected audio encoder">הגדר מקודד</entry>
-      <entry id="2009" string="Start the encoding process">החל תהליך קידוד</entry>
-      <entry id="2011" string="Pause/resume encoding">השהה / חדש המרה</entry>
-      <entry id="2012" string="Stop encoding">עצור המרה</entry>
+      <entry id="2009" string="Start the encoding process">התחל את תהליך הקידוד</entry>
+      <entry id="2010" string="Start the encoding process (deleting original files)">התחל את תהליך הקידוד (מחיקת קבצי המקור)</entry>
+      <entry id="2011" string="Pause/resume encoding">השהה / המשך קידוד</entry>
+      <entry id="2012" string="Stop encoding">עצור קידוד</entry>
+      <entry id="2013" string="Open the output splitting tool">פתח את כלי פיצול הפלט</entry>
     </section>
 
     <section name="Joblist">
       <entry id="3000" string="Time left">זמן שנותר</entry>
       <entry id="3001" string="File progress">התקדמות קובץ</entry>
-      <entry id="3002" string="Output folder">שמור לתקייה</entry>
-      <entry id="3003" string="%1 file(s) in joblist">%1 קבצים מתוך</entry>
+      <entry id="3002" string="Output folder">תיקיית פלט</entry>
+      <entry id="3003" string="%1 file(s) in joblist">%1 קבצים ברשימת המטלות</entry>
       <entry id="3004" string="Show title info">הצג מידע</entry>
       <entry id="3005" string="Play">נגן</entry>
       <entry id="3006" string="Stop">עצור</entry>
       <entry id="3007" string="Select all">בחר הכל</entry>
       <entry id="3008" string="Select none">בטל כל הבחירות</entry>
       <entry id="3009" string="Toggle selection">הפוך בחירה</entry>
-      <entry id="3010" string="ripping/decoding">המרה</entry>
-      <entry id="3011" string="encoding">המרה</entry>
+      <entry id="3010" string="ripping/decoding">קריאה/פענוח</entry>
+      <entry id="3011" string="encoding">קידוד</entry>
       <entry id="3012" string="Create playlist">צור רשימת השמעה</entry>
+      <entry id="3013" string="Create cue sheet">צור קובץ Cue</entry>
       <entry id="3014" string="Select">דפדף</entry>
-      <entry id="3015" string="Encode to a single file">המר לקובץ אחד</entry>
+      <entry id="3015" string="Encode to a single file">קודד לקובץ יחיד</entry>
       <entry id="3016" string="Remove">הסר</entry>
       <entry id="3017" string="Clear joblist">נקה רשימת מטלות</entry>
       <entry id="3018" string="Use for all selected tracks">השתמש בכל הנבחרים</entry>
-      <entry id="3020" string="selected tracks">בחר פסי קול</entry>
-      <entry id="3027" string="Select the folder in which the encoded files will be placed">בחר בתקייה בה ישמרו הקבצים לאחר הקידוד</entry>
-      <entry id="3031" string="Channels">צרוצים</entry>
-      <entry id="3033" string="Stereo">Stereo</entry>
+      <entry id="3019" string="Interpret string as">פרש מחרוזת כ־</entry>
+      <entry id="3020" string="selected tracks">רצועות נבחרות</entry>
+      <entry id="3021" string="Adjust upper/lower case">התאמת אותיות רישיות/קטנות</entry>
+      <entry id="3022" string="all words upper case">אות ראשונה רישית בכל המילים</entry>
+      <entry id="3023" string="long words upper case">אות ראשונה רישית במילים ארוכות</entry>
+      <entry id="3024" string="first letter upper case">אות ראשונה רישית</entry>
+      <entry id="3025" string="all lower case">הכל באותיות קטנות</entry>
+      <entry id="3026" string="all upper case">הכל באותיות רישיות</entry>
+      <entry id="3027" string="Select the folder in which the encoded files will be placed">בחר את התיקייה שבה יישמרו הקבצים המקודדים</entry>
+      <entry id="3028" string="Sampling rate">קצב דגימה</entry>
+      <entry id="3029" string="Sample resolution">רזולוציית דגימה</entry>
+      <entry id="3030" string="Number of samples">מספר דגימות</entry>
+      <entry id="3031" string="Channels">ערוצים</entry>
+      <entry id="3032" string="Mono">מונו</entry>
+      <entry id="3033" string="Stereo">סטריאו</entry>
       <entry id="3034" string="Length">אורך</entry>
       <entry id="3035" string="File">קובץ</entry>
       <entry id="3036" string="Size">גודל</entry>
-      <entry id="3037" string="Bitrate">קצב העברת נתונים</entry>
+      <entry id="3037" string="Bitrate">קצב סיביות</entry>
       <entry id="3038" string="Audio Files">קבצי שמע</entry>
       <entry id="3039" string="All Files">כל הקבצים</entry>
       <entry id="3040" string="Playlist Files">רשימת השמעה</entry>
+      <entry id="3041" string="Joblist">רשימת מטלות</entry>
+      <entry id="3042" string="Other">אחר</entry>
+      <entry id="3043" string="Output file name">שם קובץ הפלט</entry>
+      <entry id="3044" string="verifying">מאמת</entry>
+      <entry id="3045" string="Open">פתח</entry>
+      <entry id="3046" string="CD drive">כונן CD</entry>
+      <entry id="3047" string="Disc ID">מזהה דיסק</entry>
 
       <section name="File">
-	<entry id="3050" string="Current file">ממיר קובץ</entry>
-	<entry id="3051" string="none">לא פעיל</entry>
+	<entry id="3050" string="Current file">קובץ נוכחי</entry>
+	<entry id="3051" string="none">אין</entry>
 	<entry id="3052" string="Skip current file">דלג</entry>
+      </section>
+
+      <section name="Decoder">
+	<entry id="3060" string="Active decoder">מפענח פעיל</entry>
+	<entry id="3061" string="none">אין</entry>
+      </section>
+
+      <section name="Filters">
+	<entry id="3070" string="Selected filters">מסננים נבחרים</entry>
+	<entry id="3071" string="none">אין</entry>
+	<entry id="3072" string="disabled">מושבת</entry>
+	<entry id="3073" string="Configure signal processing">הגדרות עיבוד אותות</entry>
       </section>
 
       <section name="Encoder">
@@ -152,75 +249,244 @@
 
       <section name="Add folder">
 	<entry id="3100" string="Folder">תיקייה</entry>
-	<entry id="3103" string="Select the folder to add to the joblist">בחר תיקיה להוספה לרשימת מטלות</entry>
+	<entry id="3101" string="Add folder">הוסף תיקייה</entry>
+	<entry id="3102" string="Choose folder">בחר תיקייה</entry>
+	<entry id="3103" string="Select the folder to add to the joblist">בחר תיקייה להוספה לרשימת המטלות</entry>
       </section>
 
       <section name="Add by pattern">
+	<entry id="3200" string="Add files by pattern">הוסף קבצים לפי תבנית</entry>
+	<entry id="3201" string="Pattern">תבנית</entry>
+	<entry id="3202" string="Start folder">תיקיית התחלה</entry>
 	<entry id="3203" string="Filename pattern">צורת שם קובץ</entry>
-	<entry id="3205" string="Select the folder to add to the joblist">בחר תיקיה להוספה לרשימת מטלות</entry>
+	<entry id="3204" string="Search subfolders">חפש בתיקיות משנה</entry>
+	<entry id="3205" string="Select the folder to add to the joblist">בחר תיקייה להוספה לרשימת המטלות</entry>
+      </section>
+
+      <section name="Character set">
+	<entry id="3300" string="Character set">ערכת תווים</entry>
+	<entry id="3301" string="Choose character set">בחר ערכת תווים</entry>
       </section>
 
       <section name="Errors">
-	<entry id="3400" string="You did not select a track!">! לא נבחר קובץ</entry>
+	<entry id="3400" string="You did not select a track!">לא נבחרה רצועה!</entry>
+	<entry id="3401" string="No files found matching pattern: %1">לא נמצאו קבצים התואמים לתבנית: %1</entry>
+      </section>
+    </section>
+
+    <section name="Jobs">
+      <entry id="3500" string="Jobs">משימות</entry>
+      <entry id="3501" string="Progress">התקדמות</entry>
+      <entry id="3502" string="Errors / Warnings">שגיאות / אזהרות</entry>
+      <entry id="3503" string="Details">פרטים</entry>
+      <entry id="3504" string="Error details">פרטי השגיאה</entry>
+      <entry id="3505" string="Time left">זמן שנותר</entry>
+      <entry id="3506" string="Waiting for other jobs to finish">ממתין לסיום משימות אחרות</entry>
+
+      <section name="Joblist">
+	<entry id="3600" string="Reading folders">קורא תיקיות</entry>
+	<entry id="3601" string="Filtering duplicates">מסנן כפילויות</entry>
+	<entry id="3602" string="Adding files">מוסיף קבצים</entry>
+	<entry id="3603" string="Adding tracks">מוסיף רצועות</entry>
+	<entry id="3604" string="Added %1 files, %2 errors occurred">נוספו %1 קבצים, אירעו %2 שגיאות</entry>
+	<entry id="3605" string="Added %1 tracks, %2 errors occurred">נוספו %1 רצועות, אירעו %2 שגיאות</entry>
+	<entry id="3606" string="Removing all tracks">מסיר את כל הרצועות</entry>
+	<entry id="3607" string="Removing tracks of disc in drive %1">מסיר את רצועות הדיסק שבכונן %1</entry>
+	<entry id="3608" string="Removed all tracks from joblist">כל הרצועות הוסרו מרשימת המטלות</entry>
+	<entry id="3609" string="Removed tracks of disc in drive %1 from joblist">רצועות הדיסק שבכונן %1 הוסרו מרשימת המטלות</entry>
+      </section>
+
+      <section name="Convert">
+	<entry id="3700" string="Checking sample formats">בודק תבניות דגימה</entry>
+	<entry id="3701" string="Checking for lossy to lossless conversion">בודק המרה מאובדנית ללא אובדנית</entry>
+	<entry id="3702" string="Checking output file names">בודק את שמות קובצי הפלט</entry>
+	<entry id="3703" string="Converting %1">ממיר את %1</entry>
+	<entry id="3704" string="Verifying %1">מאמת את %1</entry>
+	<entry id="3705" string="Conversion canceled">ההמרה בוטלה</entry>
+	<entry id="3706" string="Conversion finished">ההמרה הסתיימה</entry>
+	<entry id="3707" string="Conversion finished with %1 warnings">ההמרה הסתיימה עם %1 אזהרות</entry>
+	<entry id="3708" string="Conversion finished with %1 errors">ההמרה הסתיימה עם %1 שגיאות</entry>
+      </section>
+
+      <section name="Update">
+	<entry id="3800" string="Preparing update check">מתכונן לבדיקת עדכונים</entry>
+	<entry id="3801" string="Contacting update server">מתחבר לשרת העדכונים</entry>
+	<entry id="3802" string="Updates found">נמצאו עדכונים</entry>
+	<entry id="3803" string="No updates found">לא נמצאו עדכונים</entry>
       </section>
     </section>
 
     <section name="Metadata">
 
       <section name="Query">
+	<entry id="4000" string="Online database query">שאילתת מסד נתונים מקוון</entry>
+	<entry id="4001" string="Querying %1">מבצע שאילתה ב־%1</entry>
+	<entry id="4002" string="No record for this disc was found in the online databases.">לא נמצאה רשומה עבור דיסק זה במסדי הנתונים המקוונים.</entry>
+	<entry id="4003" string="Would you like to perform this query again later?">האם לבצע שאילתה זו שוב מאוחר יותר?</entry>
+	<entry id="4004" string="Would you like to perform the remaining queries again later?">האם לבצע את שאר השאילתות שוב מאוחר יותר?</entry>
+	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">אין ספק מטא־נתונים מופעל. נא להפעיל ספק בעמוד חיפוש מטא־נתונים בחלון ההגדרות.</entry>
 	<entry id="4007" string="Multiple matches found">נמצאו מספר התאמות</entry>
 	<entry id="4008" string="No exact matches found">לא נמצאו התאמות</entry>
 	<entry id="4009" string="Matches">התאמות</entry>
-	<entry id="4010" string="Select the entry that best fits your CD">בחר בשם שתואם לCD שלך</entry>
-	<entry id="4013" string="none">לא פעיל</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">בחר את הרשומה המתאימה ביותר לתקליטור שלך</entry>
+	<entry id="4011" string="Provider">ספק</entry>
+	<entry id="4012" string="Match">התאמה</entry>
+	<entry id="4013" string="none">אין</entry>
+	<entry id="4017" string="No matches found">לא נמצאו התאמות</entry>
+	<entry id="4018" string="No record was found for %1.">לא נמצאה רשומה עבור %1.</entry>
+	<entry id="4019" string="Preview">תצוגה מקדימה</entry>
+	<entry id="4020" string="loading preview">טוען תצוגה מקדימה</entry>
+	<entry id="4021" string="Unable to load preview.">לא ניתן לטעון תצוגה מקדימה.</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">או חפש רשומה לפי מזהה ההוצאה או כתובת ה־URL שלה</entry>
+	<entry id="4023" string="ID or URL">מזהה או כתובת URL</entry>
+	<entry id="4024" string="Look up">חפש</entry>
+	<entry id="4025" string="Looking up">מחפש</entry>
+	<entry id="4026" string="No provider accepts this ID or URL.">אף ספק אינו מקבל מזהה או כתובת URL זו.</entry>
+	<entry id="4027" string="No release with a disc like this one was found for this ID.">לא נמצאה עבור מזהה זה הוצאה עם דיסק כמו דיסק זה.</entry>
+	<entry id="4028" string="Unable to look up this ID: %1">לא ניתן לחפש מזהה זה: %1</entry>
+	<entry id="4029" string="Look up a release">חיפוש הוצאה</entry>
+	<entry id="4030" string="The online databases could not be queried for %1.">לא ניתן היה לבצע שאילתה במסדי הנתונים המקוונים עבור %1.</entry>
+	<entry id="4031" string="No provider can look up %1 automatically.">אף ספק אינו יכול לחפש את %1 באופן אוטומטי.</entry>
+      </section>
+
+      <section name="Queue">
+	<entry id="4100" string="%1 tracks, disc ID %2">%1 רצועות, מזהה דיסק %2</entry>
+	<entry id="4101" string="Queued queries">שאילתות בתור</entry>
+	<entry id="4102" string="Discs to look up">דיסקים לחיפוש</entry>
+	<entry id="4104" string="Remove entry">הסר רשומה</entry>
+	<entry id="4105" string="Query">שאילתה</entry>
+	<entry id="4106" string="Query all">שאילתה לכולם</entry>
+	<entry id="4107" string="Querying CD information">מבצע שאילתה לפרטי הדיסק</entry>
+	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">אף רצועה מדיסק זה אינה ברשימת המטלות. הוסף את הדיסק או את קבציו ובצע שאילתה שוב.</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">אף רצועה מ־%1 הדיסקים שבתור אינה ברשימת המטלות. הוסף את הדיסקים או את קבציהם ובצע שאילתה שוב.</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">לא נמצאה רשומה עבור %1 דיסקים שבתור במסדי הנתונים המקוונים.</entry>
+	<entry id="4112" string="Unable to save the queue of metadata queries.">לא ניתן לשמור את תור שאילתות המטא־נתונים.</entry>
       </section>
 
       <section name="Submit">
+	<entry id="4200" string="Disc data">נתוני דיסק</entry>
+	<entry id="4201" string="Online database">מסד נתונים מקוון</entry>
+	<entry id="4202" string="No enabled online database takes submits.">אף מסד נתונים מקוון מופעל אינו מקבל שליחות.</entry>
+	<entry id="4203" string="You finish the submit on the web site.">השליחה תושלם באתר האינטרנט.</entry>
+	<entry id="4205" string="Submit">שלח</entry>
+	<entry id="4206" string="Submitting CD information">שולח את פרטי הדיסק</entry>
+	<entry id="4207" string="Update joblist with this information">עדכן את רשימת המטלות במידע זה</entry>
 	<entry id="4208" string="Status">מצב</entry>
 	<entry id="4209" string="No audio CD in drive!">לא נמצא CD בכונן</entry>
 	<entry id="4210" string="Successfully read CD!">קריאת CD עברה בהצלחה</entry>
-	<entry id="4212" string="Data track">דיסק מידע</entry>
-	<entry id="4213" string="Active CD-ROM drive">בחר כונן CD-ROM</entry>
+	<entry id="4212" string="Data track">רצועת נתונים</entry>
+	<entry id="4213" string="Active CD-ROM drive">כונן CD-ROM פעיל</entry>
+
+	<section name="Errors">
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">נא למלא את כל השדות ואת שמות הרצועות לפני השליחה.</entry>
+	  <entry id="4221" string="The web browser could not be opened.">לא ניתן היה לפתוח את דפדפן האינטרנט.</entry>
+	  <entry id="4222" string="Unable to submit CD information.">לא ניתן לשלוח את פרטי הדיסק.</entry>
+	</section>
       </section>
 
       <section name="CDDB">
+	<entry id="4500" string="Enable CDDB cache">הפעל מטמון CDDB</entry>
+	<entry id="4501" string="Manage CDDB cache entries">ניהול רשומות מטמון CDDB</entry>
+	<entry id="4502" string="Show queued CDDB entries">הצג רשומות CDDB בתור</entry>
 
 	<section name="Submit">
+	  <entry id="4520" string="Various artists">אמנים שונים</entry>
 
 	  <section name="Errors">
-	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">תקלה בגישה לשרת מידע חינמי</entry>
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">אירעה שגיאה בעת ההתחברות לשרת freedb.</entry>
+	    <entry id="4531" string="The disc has no table of contents.">לדיסק אין תוכן עניינים.</entry>
+	    <entry id="4532" string="Unable to write to the local CDDB database.">לא ניתן לכתוב למסד הנתונים המקומי של CDDB.</entry>
+	    <entry id="4533" string="Unable to add the record to the submit queue.">לא ניתן להוסיף את הרשומה לתור השליחה.</entry>
 	  </section>
 	</section>
 
 	<section name="Query">
-
 	  <section name="Errors">
-	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">תקלה בגישה לשרת מידע חינמי</entry>
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">אירעה שגיאה בעת ההתחברות לשרת freedb.</entry>
+	    <entry id="4541" string="Unable to read the local CDDB database.">לא ניתן לקרוא את מסד הנתונים המקומי של CDDB.</entry>
+	    <entry id="4542" string="The record ID %1 is not valid.">מזהה הרשומה %1 אינו תקין.</entry>
+	    <entry id="4543" string="The record %1 is not in the result of the last query.">הרשומה %1 אינה בתוצאות השאילתה האחרונה.</entry>
 	  </section>
 	</section>
 
 	<section name="Configuration">
+	  <entry id="4550" string="Enable local CDDB database">הפעל מסד נתונים CDDB מקומי</entry>
+	  <entry id="4551" string="Enable remote CDDB database">הפעל מסד נתונים CDDB מרוחק</entry>
+	  <entry id="4552" string="CDDB path">נתיב CDDB</entry>
 	  <entry id="4553" string="Select">דפדף</entry>
-	  <entry id="4554" string="Select the folder of the CDDB database">בחר תיקייה למידע הדיסק</entry>
-	  <entry id="4555" string="CDDB access mode">גישה למידע CD</entry>
+	  <entry id="4554" string="Select the folder of the CDDB database">בחר את התיקייה של מסד הנתונים של CDDB</entry>
+	  <entry id="4555" string="CDDB access mode">מצב גישה ל־CDDB</entry>
+	  <entry id="4556" string="CDDB server">שרת CDDB</entry>
+	  <entry id="4557" string="Port">פתחה</entry>
+	  <entry id="4558" string="eMail address">כתובת דוא"ל</entry>
+	  <entry id="4559" string="HTTP settings">הגדרות HTTP</entry>
+	  <entry id="4560" string="Proxy settings">הגדרות שרת Proxy</entry>
+	  <entry id="4561" string="Cache">מטמון</entry>
+	  <entry id="4562" string="Enable CDDB cache">הפעל מטמון CDDB</entry>
+	  <entry id="4564" string="Submits">שליחות</entry>
+	  <entry id="4565" string="Queue submits and send them later">הוסף שליחות לתור ושלח אותן מאוחר יותר</entry>
 
 	  <section name="Extended">
-	    <entry id="4570" string="Extended CDDB settings">מידע CD מורחב</entry>
+	    <entry id="4570" string="Extended CDDB settings">הגדרות CDDB מורחבות</entry>
+	    <entry id="4571" string="CGI scripts">סקריפטי CGI</entry>
+	    <entry id="4572" string="CDDB query script">סקריפט שאילתת CDDB</entry>
+	    <entry id="4573" string="CDDB submit script">סקריפט שליחת CDDB</entry>
+	    <entry id="4574" string="no proxy">ללא Proxy</entry>
+	    <entry id="4575" string="Proxy type">סוג Proxy</entry>
+	    <entry id="4576" string="Proxy server">שרת Proxy</entry>
+	    <entry id="4577" string="User name">שם משתמש</entry>
 	    <entry id="4578" string="Password">סיסמה</entry>
 	  </section>
 
 	  <section name="Errors">
-	    <entry id="4580" string="Please enter a valid eMail address.">אנא הכנס כתובת דוא&quot;ל</entry>
+	    <entry id="4580" string="Please enter a valid eMail address.">נא להזין כתובת דוא"ל תקינה.</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">לא ניתן להשתמש בפרוטוקול CDDBP של freedb דרך&#10;שרתי Proxy מסוג HTTP Forward!&#10;&#10;האם לשנות את הפרוטוקול ל־HTTP?</entry>
 	  </section>
 	</section>
 
 	<section name="Manage submits">
+	  <entry id="4600" string="Remove entry">הסר רשומה</entry>
+	  <entry id="4601" string="CDDB entries to submit">רשומות CDDB לשליחה</entry>
+	  <entry id="4602" string="Submit all">שלח הכל</entry>
+	  <entry id="4603" string="CDDB data">נתוני CDDB</entry>
+	  <entry id="4604" string="Submit">שלח</entry>
 	  <entry id="4605" string="Disc name">שם דיסק</entry>
+	  <entry id="4606" string="Preview">תצוגה מקדימה</entry>
 	  <entry id="4607" string="Category">קטגוריה</entry>
+	  <entry id="4608" string="Submitting CD information">שולח את פרטי הדיסק</entry>
 	</section>
 
 	<section name="Manage cache">
+	  <entry id="4650" string="CDDB data">נתוני CDDB</entry>
+	  <entry id="4651" string="Update joblist with this information">עדכן את רשימת המטלות במידע זה</entry>
+	  <entry id="4652" string="Charset">ערכת תווים</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">רשומות CDDB שהורדו</entry>
 	  <entry id="4654" string="Disc name">שם דיסק</entry>
+	  <entry id="4655" string="Preview">תצוגה מקדימה</entry>
+	  <entry id="4656" string="Remove entry">הסר רשומה</entry>
+	  <entry id="4657" string="Save entry">שמור רשומה</entry>
+	</section>
+      </section>
+
+      <section name="MusicBrainz">
+
+	<section name="Errors">
+	  <entry id="4700" string="Unable to connect to %1.">לא ניתן להתחבר אל %1.</entry>
+	  <entry id="4701" string="The server %1 returned the HTTP status %2.">השרת %1 החזיר מצב HTTP %2.</entry>
+	  <entry id="4702" string="The answer of %1 could not be read.">לא ניתן היה לקרוא את התשובה של %1.</entry>
+	  <entry id="4703" string="The record %1 is not in the answer of the server.">הרשומה %1 אינה בתשובת השרת.</entry>
+	  <entry id="4704" string="The disc has no table of contents.">לדיסק אין תוכן עניינים.</entry>
+	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 אינו מזהה הוצאה תקין של MusicBrainz.</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4750" string="Server">שרת</entry>
+	  <entry id="4751" string="Server URL">כתובת URL של השרת</entry>
+	  <entry id="4752" string="Enter the address of a mirror to use it instead of musicbrainz.org.">הזן כתובת של שרת מראה כדי להשתמש בו במקום musicbrainz.org.</entry>
+
+	  <section name="Errors">
+	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">נא להזין כתובת URL של שרת שמתחילה ב־http:// או ב־https://.</entry>
+	  </section>
 	</section>
       </section>
     </section>
@@ -228,280 +494,1010 @@
     <section name="Configuration">
       <entry id="5000" string="General settings setup">הגדרות כלליות</entry>
       <entry id="5001" string="Encoders">מקודדים</entry>
-      <entry id="5002" string="Playlists">רשימת השמעה</entry>
+      <entry id="5002" string="Playlists">רשימות השמעה</entry>
       <entry id="5003" string="Language">שפה</entry>
+      <entry id="5005" string="Interface">ממשק</entry>
+      <entry id="5006" string="Metadata">מטא־נתונים</entry>
+      <entry id="5007" string="Components">רכיבים</entry>
+      <entry id="5013" string="Active configuration">תצורה פעילה</entry>
+      <entry id="5014" string="New">חדש</entry>
+      <entry id="5015" string="Delete">מחק</entry>
+      <entry id="5016" string="Command line arguments">ארגומנטים של שורת הפקודה</entry>
+      <entry id="5017" string="Resulting arguments string">מחרוזת הארגומנטים המתקבלת</entry>
+      <entry id="5018" string="Default configuration">תצורת ברירת מחדל</entry>
+      <entry id="5019" string="New configuration">תצורה חדשה</entry>
+      <entry id="5020" string="Ripper">קריאת תקליטורים</entry>
+      <entry id="5021" string="Settings">הגדרות</entry>
+      <entry id="5022" string="Resources">משאבים</entry>
+      <entry id="5025" string="Processing">עיבוד</entry>
+      <entry id="5026" string="Additional arguments">ארגומנטים נוספים</entry>
+      <entry id="5027" string="Output files">קובצי פלט</entry>
+      <entry id="5028" string="Metadata lookup">חיפוש מטא־נתונים</entry>
 
       <section name="Components">
+	<entry id="5050" string="Extensions">הרחבות</entry>
 	<entry id="5051" string="Encoders">מקודדים</entry>
-	<entry id="5056" string="Playlists">רשימת השמעה</entry>
+	<entry id="5052" string="Decoders">מפענחים</entry>
+	<entry id="5053" string="Verifiers">מאמתים</entry>
+	<entry id="5054" string="Metadata">מטא־נתונים</entry>
+	<entry id="5055" string="Taggers">כותבי תגיות</entry>
+	<entry id="5056" string="Playlists">רשימות השמעה</entry>
+	<entry id="5057" string="DSP">DSP</entry>
+	<entry id="5058" string="Output">פלט</entry>
+	<entry id="5059" string="Other">אחר</entry>
       </section>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">הגדרות מקודד</entry>
 	<entry id="5101" string="Encoder">מקודד</entry>
 	<entry id="5102" string="Options">אפשרויות</entry>
-	<entry id="5105" string="Encode to a single file">המר לקובץ אחד</entry>
+	<entry id="5103" string="Encode 'On-The-Fly'">קידוד תוך כדי קריאה ('On-The-Fly')</entry>
+	<entry id="5104" string="Keep ripped Wave files">שמור קובצי Wave שנקראו מהתקליטור</entry>
+	<entry id="5105" string="Encode to a single file">קודד לקובץ יחיד</entry>
+	<entry id="5106" string="Remove processed tracks from joblist">הסר רצועות שעובדו מרשימת המטלות</entry>
+	<entry id="5107" string="Add output files to joblist">הוסף את קובצי הפלט לרשימת המטלות</entry>
       </section>
 
       <section name="Files">
-	<entry id="5150" string="Output folder">תקיית יעד</entry>
-	<entry id="5152" string="Allow overwriting input file">אפשר דריסת קובץ מקור</entry>
+	<entry id="5150" string="Output folder">תיקיית פלט</entry>
+	<entry id="5151" string="Use input file folder if possible">השתמש בתיקיית קובץ המקור אם אפשר</entry>
+	<entry id="5152" string="Allow overwriting input file">אפשר דריסת קובץ הקלט</entry>
 	<entry id="5153" string="Select">דפדף</entry>
-	<entry id="5154" string="Select the folder in which the encoded files will be placed">בחר בתקייה בה ישמרו הקבצים לאחר הקידוד</entry>
+	<entry id="5154" string="Select the folder in which the encoded files will be placed">בחר את התיקייה שבה יישמרו הקבצים המקודדים</entry>
+	<entry id="5155" string="Output filenames">שמות קובצי הפלט</entry>
 	<entry id="5156" string="Filename pattern">צורת שם קובץ</entry>
+	<entry id="5157" string="Allow Unicode characters">אפשר תווי Unicode</entry>
+	<entry id="5158" string="Replace spaces with underscores">החלף רווחים בקווים תחתונים</entry>
+	<entry id="5159" string="Append sequential numbers to otherwise identical filenames">הוסף מספרים עוקבים לשמות קבצים זהים</entry>
+	<entry id="5160" string="Keep time stamps of source files">שמור את חותמות הזמן של קובצי המקור</entry>
+	<entry id="5161" string="Use &lt;filename&gt; when title information is not available">השתמש ב־&lt;filename&gt; כאשר מידע הכותרת אינו זמין</entry>
 
 	<section name="Errors">
-	  <entry id="5180" string="The output folder does not exist! Do you want to create it?">תקית היעד אינה קיימת, האם ליצור אותה?</entry>
+	  <entry id="5180" string="The output folder does not exist! Do you want to create it?">תיקיית הפלט אינה קיימת! האם ליצור אותה?</entry>
 	</section>
       </section>
 
       <section name="Playlists">
-	<entry id="5200" string="Create playlists">צור רשימת השמעה</entry>
-	<entry id="5202" string="Output folder">תקיית יעד</entry>
+	<entry id="5200" string="Create playlists">צור רשימות השמעה</entry>
+	<entry id="5202" string="Output folder">תיקיית פלט</entry>
 	<entry id="5203" string="Select">דפדף</entry>
+	<entry id="5204" string="Use encoder output folder">השתמש בתיקיית הפלט של המקודד</entry>
 	<entry id="5205" string="Filename pattern">צורת שם קובץ</entry>
-	<entry id="5206" string="Select the folder in which the playlist files will be placed">בחר תיקייה לרשימת השמעה</entry>
+	<entry id="5206" string="Select the folder in which the playlist files will be placed">בחר את התיקייה שבה יישמרו קובצי רשימות ההשמעה</entry>
+	<entry id="5207" string="Output filenames">שמות קובצי הפלט</entry>
+	<entry id="5208" string="Configure plugin">הגדרות תוסף</entry>
+	<entry id="5209" string="Create only a single playlist and/or cue sheet file per conversion">צור רק רשימת השמעה ו/או קובץ Cue אחד לכל המרה</entry>
+      </section>
+
+      <section name="Cue Sheets">
+	<entry id="5250" string="Cue sheets">קובצי Cue</entry>
+	<entry id="5251" string="Create cue sheets">צור קובצי Cue</entry>
+	<entry id="5252" string="Embedded cue sheets">קובצי Cue מוטמעים</entry>
+	<entry id="5253" string="Read cue sheets embedded in metadata">קרא קובצי Cue המוטמעים במטא־נתונים</entry>
+	<entry id="5254" string="Prefer cue sheets over chapter information">העדף קובצי Cue על פני מידע פרקים</entry>
+	<entry id="5255" string="Output folder and filenames">תיקיית פלט ושמות קבצים</entry>
+	<entry id="5256" string="Note">הערה</entry>
+	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">הגדרות תיקיית הפלט ושם הקובץ של קובצי Cue נקבעות בקטע רשימות ההשמעה.</entry>
       </section>
 
       <section name="Metadata">
+	<entry id="5300" string="Metadata providers">ספקי מטא־נתונים</entry>
+	<entry id="5301" string="Up">למעלה</entry>
+	<entry id="5302" string="Down">למטה</entry>
 	<entry id="5303" string="Options">אפשרויות</entry>
+	<entry id="5304" string="Query online databases automatically">בצע שאילתות במסדי נתונים מקוונים באופן אוטומטי</entry>
+	<entry id="5305" string="Always select first entry">בחר תמיד את הרשומה הראשונה</entry>
+	<entry id="5306" string="Prefer online data over CD-Text">העדף נתונים מקוונים על פני CD-Text</entry>
+	<entry id="5307" string="Show a note when no record is found">הצג הודעה כאשר לא נמצאה רשומה</entry>
+	<entry id="5309" string="Configure provider">הגדרות ספק</entry>
       </section>
 
       <section name="Language">
 	<entry id="5400" string="Select language">בחר שפת ממשק</entry>
 	<entry id="5401" string="Edit language file">ערוך קובץ שפה</entry>
 	<entry id="5402" string="Information">מידע</entry>
-	<entry id="5403" string="Encoding">מבצע קידוד</entry>
-	<entry id="5404" string="Author(s)">מחבר</entry>
-	<entry id="5405" string="URL">‫URL</entry>
+	<entry id="5403" string="Encoding">קידוד תווים</entry>
+	<entry id="5404" string="Author(s)">מחבר(ים)</entry>
+	<entry id="5405" string="URL">כתובת אינטרנט</entry>
       </section>
 
       <section name="Tags">
+	<entry id="5500" string="Tag formats">תבניות תגיות</entry>
+	<entry id="5501" string="Tag fields">שדות תגיות</entry>
+	<entry id="5502" string="Default comment string">מחרוזת הערה ברירת מחדל</entry>
+	<entry id="5503" string="Replace existing comments with default comment">החלף הערות קיימות בהערת ברירת המחדל</entry>
 	<entry id="5504" string="Filename pattern">צורת שם קובץ</entry>
-	<entry id="5505" string="Encoding">מבצע קידוד</entry>
+	<entry id="5505" string="Encoding">קידוד תווים</entry>
+	<entry id="5506" string="Comments">הערות</entry>
+	<entry id="5507" string="Album art">עטיפת אלבום</entry>
+	<entry id="5509" string="Read album art from tags">קרא עטיפת אלבום מתגיות</entry>
+	<entry id="5510" string="Read album art from files">קרא עטיפת אלבום מקבצים</entry>
+	<entry id="5512" string="Write album art to tags">כתוב עטיפת אלבום לתגיות</entry>
+	<entry id="5513" string="Write album art to files">כתוב עטיפת אלבום לקבצים</entry>
+	<entry id="5514" string="Add reference to audio file tag">הוסף הפניה לתגית קובץ השמע</entry>
+	<entry id="5515" string="Other">אחר</entry>
+	<entry id="5516" string="Chapters">פרקים</entry>
+	<entry id="5517" string="Read chapters from files">קרא פרקים מקבצים</entry>
+	<entry id="5518" string="Write chapters to files">כתוב פרקים לקבצים</entry>
+	<entry id="5519" string="Special fields">שדות מיוחדים</entry>
+	<entry id="5520" string="Write CD table of contents">כתוב את תוכן העניינים של התקליטור</entry>
+	<entry id="5521" string="Preserve Replay Gain information">שמור מידע Replay Gain</entry>
+	<entry id="5525" string="Prepend zero to track numbers below 10">הוסף אפס לפני מספרי רצועות קטנים מ־10</entry>
+	<entry id="5526" string="File size limit">מגבלת גודל קובץ</entry>
+	<entry id="5527" string="unlimited">ללא הגבלה</entry>
+	<entry id="5528" string="Miscellaneous">שונות</entry>
+	<entry id="5529" string="Fill missing fields with information obtained from file names">מלא שדות חסרים במידע המתקבל משמות הקבצים</entry>
+	<entry id="5530" string="Restrict file names">הגבל שמות קבצים</entry>
+	<entry id="5531" string="Album art tags">תגיות עטיפת אלבום</entry>
+	<entry id="5532" string="Album art files">קובצי עטיפת אלבום</entry>
+      </section>
+
+      <section name="Joblist">
+	<entry id="5600" string="Joblist">רשימת מטלות</entry>
+	<entry id="5601" string="Columns">עמודות</entry>
+	<entry id="5602" string="Name">שם</entry>
+	<entry id="5603" string="Description">תיאור</entry>
+	<entry id="5604" string="Up">למעלה</entry>
+	<entry id="5605" string="Down">למטה</entry>
+	<entry id="5606" string="Jobs">משימות</entry>
+	<entry id="5607" string="Show Jobs tab">הצג את לשונית המשימות</entry>
+
+	<section name="Columns">
+	  <entry id="5650" string="Track artist">אמן הרצועה</entry>
+	  <entry id="5651" string="Track title">שם הרצועה</entry>
+	  <entry id="5652" string="Track genre">סוגת הרצועה</entry>
+	  <entry id="5653" string="Album title">שם האלבום</entry>
+	  <entry id="5654" string="Disc number">מספר דיסק</entry>
+	  <entry id="5655" string="Track number">מספר רצועה</entry>
+	  <entry id="5656" string="Track rating">דירוג הרצועה</entry>
+	  <entry id="5657" string="Track length">אורך הרצועה</entry>
+	  <entry id="5658" string="Track size">גודל הרצועה</entry>
+	  <entry id="5659" string="File name">שם קובץ</entry>
+	  <entry id="5660" string="File type">סוג קובץ</entry>
+	  <entry id="5661" string="Output file name">שם קובץ הפלט</entry>
+	  <entry id="5662" string="Bitrate">קצב סיביות</entry>
+	  <entry id="5663" string="Sampling rate">קצב דגימה</entry>
+	  <entry id="5664" string="Channels">ערוצים</entry>
+	  <entry id="5665" string="Sample resolution">רזולוציית דגימה</entry>
+	  <entry id="5666" string="CD drive">כונן CD</entry>
+	  <entry id="5667" string="Disc ID">מזהה דיסק</entry>
+	</section>
+      </section>
+
+      <section name="Resources">
+	<entry id="5700" string="Parallel processing">עיבוד מקבילי</entry>
+	<entry id="5701" string="Enable parallel processing">הפעל עיבוד מקבילי</entry>
+	<entry id="5702" string="Enable SuperFast mode">הפעל מצב SuperFast</entry>
+	<entry id="5703" string="Number of conversion threads">מספר תהליכוני המרה</entry>
+	<entry id="5704" string="auto">אוטומטי</entry>
+	<entry id="5705" string="Process priority">עדיפות התהליך</entry>
+	<entry id="5706" string="lowest">הנמוכה ביותר</entry>
+	<entry id="5707" string="lower">נמוכה</entry>
+	<entry id="5708" string="normal">רגילה</entry>
+	<entry id="5709" string="higher">גבוהה</entry>
+	<entry id="5710" string="highest">הגבוהה ביותר</entry>
+      </section>
+
+      <section name="Verification">
+	<entry id="5800" string="Verification">אימות</entry>
+	<entry id="5801" string="Enable input verification">הפעל אימות קלט</entry>
+	<entry id="5802" string="Verify that lossless inputs decode to exactly the data&#10;they were originally created from.">ודא שקלטים ללא אובדן מפוענחים בדיוק לנתונים&#10;שמהם נוצרו במקור.</entry>
+	<entry id="5803" string="Enable output verification">הפעל אימות פלט</entry>
+	<entry id="5804" string="Verify that lossless outputs decode to exactly the data&#10;used when encoding them.">ודא שפלטים ללא אובדן מפוענחים בדיוק לנתונים&#10;ששימשו לקידודם.</entry>
+      </section>
+
+      <section name="Processing">
+	<entry id="5900" string="Signal processing">עיבוד אותות</entry>
+	<entry id="5901" string="Enable signal processing">הפעל עיבוד אותות</entry>
+	<entry id="5902" string="Enable processing during playback">הפעל עיבוד בזמן השמעה</entry>
+	<entry id="5903" string="Components">רכיבים</entry>
+	<entry id="5904" string="Available">זמינים</entry>
+	<entry id="5905" string="Selected">נבחרים</entry>
+	<entry id="5906" string="Configure component">הגדרות רכיב</entry>
+	<entry id="5907" string="Conversion to a single output file">המרה לקובץ פלט יחיד</entry>
+	<entry id="5908" string="Process each track individually">עבד כל רצועה בנפרד</entry>
+	<entry id="5909" string="Treat the combined tracks like a single track">התייחס לרצועות המשולבות כרצועה אחת</entry>
       </section>
     </section>
 
     <section name="About">
-      <entry id="6000" string="About %1">על התכנה</entry>
-      <entry id="6001" string="Translated by %1.">תורגם ע %1.</entry>
+      <entry id="6000" string="About %1">אודות %1</entry>
+      <entry id="6001" string="Translated by %1.">תורגם על ידי %1.</entry>
+      <entry id="6002" string="This program is being distributed under the terms&#10;of the GNU General Public License (GPL).">תכנה זו מופצת בהתאם לתנאי&#10;הרישיון הציבורי הכללי של GNU (GPL).</entry>
     </section>
 
     <section name="Updates">
+      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">קיימים עדכונים חדשים עבור %1!&#10;האם להציג כעת את רשימת העדכונים הזמינים?</entry>
       <entry id="6101" string="There are no updates available at the moment!">אין עדכונים זמינים</entry>
       <entry id="6102" string="Check for updates at startup">בדוק עדכונים בהפעלה</entry>
+      <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">%1 יכולה לבדוק באופן אוטומטי אם קיימים&#10;עדכונים לתכנה בעת ההפעלה.&#10;&#10;האם לאפשר ל־%1 לחפש עדכונים בעת ההפעלה?</entry>
     </section>
 
     <section name="Messages">
-      <entry id="7000" string="Currently converting">ממיר כרגע</entry>
-      <entry id="7001" string="A conversion process is still active! Do you really want to quit?">?ההמרה בעבוד, האם לסיים</entry>
-      <entry id="7002" string="Delete original files after encoding">מחק קבצי מקור לאחר המרה</entry>
-      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">פונקציה זו תמחק את קבצי המקור לאחר ההמרה&#10;האם אתה בטוח שברצונך לאפשר זאת?</entry>
-      <entry id="7005" string="File already exists">קובץ כבר קיים</entry>
-      <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">הקובץ %1 כבר קיים&#10;האם לדרוס אותו ?</entry>
+      <entry id="7000" string="Currently converting">ממיר כעת</entry>
+      <entry id="7001" string="A conversion process is still active! Do you really want to quit?">תהליך המרה עדיין פעיל! האם אתה בטוח שברצונך לצאת?</entry>
+      <entry id="7002" string="Delete original files after encoding">מחק את קובצי המקור לאחר הקידוד</entry>
+      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">אפשרות זו תמחק את קובצי המקור מהמחשב שלך&#10;לאחר תהליך הקידוד!&#10;&#10;האם אתה בטוח שברצונך להפעיל אפשרות זו?</entry>
+      <entry id="7004" string="Keep this option enabled even after restarting %1">השאר אפשרות זו פעילה גם לאחר הפעלה מחדש של %1</entry>
+      <entry id="7005" string="File already exists">הקובץ כבר קיים</entry>
+      <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">קובץ הפלט %1&#10;כבר קיים! האם לדרוס אותו?</entry>
       <entry id="7007" string="Overwrite all further files">דרוס את כל הקבצים להבא</entry>
+      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">נראה שאתה ממיר מתבנית אובדנית לתבנית ללא אובדן.&#10;&#10;שים לב שלא ניתן לבטל אובדן איכות, ולכן תהליך זה&#10;לא ישפר את האיכות בשום צורה, וככל הנראה יגדיל את גודל הקובץ.&#10;&#10;האם להמשיך בכל זאת?</entry>
     </section>
 
     <section name="Errors">
-      <entry id="7110" string="File not found">קובץ לא קיים</entry>
-      <entry id="7111" string="Unknown file type">סוג קובץ לא נתמך</entry>
-      <entry id="7113" string="Unsupported audio format">פורמט שמע לא נתמך</entry>
+      <entry id="7100" string="Could not create decoder component: %1&#10;&#10;File: %1&#10;Path: %2">לא ניתן ליצור רכיב מפענח: %1&#10;&#10;קובץ: %1&#10;נתיב: %2</entry>
+      <entry id="7101" string="Could not create encoder component: %1">לא ניתן ליצור רכיב מקודד: %1</entry>
+      <entry id="7102" string="Could not set up decoder for input file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">לא ניתן להגדיר מפענח עבור קובץ הקלט: %1&#10;&#10;קובץ: %1&#10;נתיב: %2&#10;&#10;שגיאה: %3</entry>
+      <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">לא ניתן להגדיר מקודד עבור קובץ הפלט: %1&#10;&#10;קובץ: %1&#10;נתיב: %2&#10;&#10;שגיאה: %3</entry>
+      <entry id="7104" string="Could not set up DSP processor: %1&#10;&#10;Error: %2">לא ניתן להגדיר מעבד DSP: %1&#10;&#10;שגיאה: %2</entry>
+      <entry id="7105" string="Unable to access input file: %1&#10;&#10;File: %1&#10;Path: %2">לא ניתן לגשת לקובץ הקלט: %1&#10;&#10;קובץ: %1&#10;נתיב: %2</entry>
+      <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">לא ניתן ליצור את קובץ הפלט: %1&#10;&#10;קובץ: %1&#10;נתיב: %2</entry>
+      <entry id="7107" string="Failed to verify input file: %1">אימות קובץ הקלט נכשל: %1</entry>
+      <entry id="7108" string="Failed to verify input track: %1">אימות רצועת הקלט נכשל: %1</entry>
+      <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">אי־התאמה בסכום הביקורת באימות קובץ הפלט: %1&#10;&#10;סכום ביקורת בקידוד: %2&#10;סכום ביקורת באימות: %3</entry>
+      <entry id="7110" string="File not found">הקובץ לא נמצא</entry>
+      <entry id="7111" string="Unknown file type">סוג קובץ לא ידוע</entry>
+      <entry id="7112" string="Invalid file format">תבנית קובץ לא חוקית</entry>
+      <entry id="7113" string="Unsupported audio format">תבנית שמע לא נתמכת</entry>
       <entry id="7114" string="Unknown error">שגיאה לא ידועה</entry>
-      <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">לא יכול לתקשר עם כונן, מבטל יכולת קריאה מדיסק</entry>
-      <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">לא יכול לפתוח קובץ: %1&#10;&#10;%2</entry>
-      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">אין הרשאה לגישה לכונן CD</entry>
+      <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">לא ניתן לטעון את מנהלי ההתקן NT SCSI! קריאת תקליטורים הושבתה!</entry>
+      <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">לא ניתן לפתוח את הקובץ: %1&#10;&#10;שגיאה: %2</entry>
+      <entry id="7117" string="Cannot play a CD track while ripping from the same drive!">לא ניתן לנגן רצועת תקליטור בזמן קריאה מאותו כונן!</entry>
+      <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">לא ניתן להתחיל קריאה בזמן ניגון רצועה מאותו כונן!</entry>
+      <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">התמיכה ב־CDDB מושבתת! נא להפעיל תמיכה מקומית או&#10;מרוחקת ב־CDDB בחלון ההגדרות.</entry>
+      <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">התמיכה המרוחקת ב־CDDB מושבתת! נא להפעיל&#10;תמיכה מרוחקת ב־CDDB בחלון ההגדרות.</entry>
+      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">הגישה לכונני CD-ROM נדחתה על ידי Windows.&#10;&#10;נא לפנות למנהל המערכת כדי&#10;לקבל הרשאת גישה לכונן CD-ROM.</entry>
+      <entry id="7122" string="No configuration dialog available for:&#10;&#10;%1">אין חלון הגדרות זמין עבור:&#10;&#10;%1</entry>
+      <entry id="7123" string="The selected folder does not exist anymore!">התיקייה שנבחרה כבר אינה קיימת!</entry>
+      <entry id="7124" string="Access denied">הגישה נדחתה</entry>
     </section>
 
     <section name="Dialogs">
 
       <section name="Overwrite">
+	<entry id="8000" string="Confirm overwrite">אישור דריסה</entry>
+	<entry id="8001" string="Confirm">אשר</entry>
+	<entry id="8002" string="Skip all">דלג על הכל</entry>
+	<entry id="8003" string="The following %1 files already exist or have duplicate file names">%1 הקבצים הבאים כבר קיימים או שיש להם שמות קבצים כפולים</entry>
+	<entry id="8004" string="Action">פעולה</entry>
+	<entry id="8005" string="Overwrite">דרוס</entry>
 	<entry id="8006" string="Skip">דלג</entry>
+      </section>
+
+      <section name="Format">
+	<entry id="8100" string="Select sample format">בחר תבנית דגימה</entry>
+	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">לרצועות שנבחרו יש תבניות דגימה שונות. נא לבחור&#10;את תבנית הדגימה הרצויה עבור קובץ הפלט:</entry>
+	<entry id="8102" string="Select">בחר</entry>
+      </section>
+
+      <section name="Errors">
+	<entry id="8200" string="Errors">שגיאות</entry>
+	<entry id="8201" string="%1 errors while processing job">%1 שגיאות במהלך עיבוד המשימה</entry>
+	<entry id="8202" string="select an entry for details">בחר רשומה להצגת פרטים</entry>
+      </section>
+
+      <section name="Splitter">
+	<entry id="8300" string="Output splitting tool">כלי פיצול הפלט</entry>
+	<entry id="8301" string="%1 track(s) in joblist">%1 רצועות ברשימת המטלות</entry>
+	<entry id="8302" string="Split mode">מצב פיצול</entry>
+	<entry id="8303" string="Split by duration">פיצול לפי משך</entry>
+	<entry id="8304" string="Duration per part">משך לכל חלק</entry>
+	<entry id="8305" string="at least">לפחות</entry>
+	<entry id="8306" string="approximately">בערך</entry>
+	<entry id="8307" string="at most">לכל היותר</entry>
+	<entry id="8308" string="exactly">בדיוק</entry>
+	<entry id="8309" string="second(s)">שניות</entry>
+	<entry id="8310" string="minute(s)">דקות</entry>
+	<entry id="8311" string="hour(s)">שעות</entry>
+	<entry id="8312" string="Fixed number of parts">מספר קבוע של חלקים</entry>
+	<entry id="8313" string="Number of parts">מספר חלקים</entry>
+	<entry id="8314" string="Split upon metadata change">פיצול בעת שינוי מטא־נתונים</entry>
+	<entry id="8315" string="Metadata pattern to compare">תבנית מטא־נתונים להשוואה</entry>
+	<entry id="8316" string="Split at track boundaries">פצל בגבולות הרצועות</entry>
+	<entry id="8317" string="Repeat end of previous part at beginning of each part">חזור על סוף החלק הקודם בתחילת כל חלק</entry>
+	<entry id="8318" string="Repeat duration">משך החזרה</entry>
+	<entry id="8319" string="Output filenames">שמות קובצי הפלט</entry>
+	<entry id="8320" string="Filename pattern">תבנית שם קובץ</entry>
+	<entry id="8321" string="Convert">המר</entry>
+	<entry id="8322" string="Save">שמור</entry>
       </section>
     </section>
 
     <section name="Ripper">
-      <entry id="9000" string="Active CD-ROM drive">בחר כונן CD-ROM</entry>
-      <entry id="9005" string="Ripper settings">הגדרות ממיר מCD</entry>
+      <entry id="9000" string="Active CD-ROM drive">כונן CD-ROM פעיל</entry>
+      <entry id="9001" string="Set drive speed limit">הגבל את מהירות הכונן</entry>
+      <entry id="9002" string="CD information">מידע על התקליטור</entry>
+      <entry id="9003" string="Read CD-Text">קרא CD-Text</entry>
+      <entry id="9004" string="Read cdplayer.ini">קרא את cdplayer.ini</entry>
+      <entry id="9005" string="Ripper settings">הגדרות קריאת תקליטורים</entry>
+      <entry id="9006" string="Activate cdparanoia mode">הפעל מצב cdparanoia</entry>
       <entry id="9007" string="Overlap only">חפיפה בלבד</entry>
       <entry id="9008" string="No verify">ללא אימות</entry>
       <entry id="9009" string="No scratch repair">ללא תיקון שריטות</entry>
+      <entry id="9010" string="Full cdparanoia mode">מצב cdparanoia מלא</entry>
       <entry id="9011" string="Activate jitter correction">הפעל תיקון טעויות קריאה</entry>
       <entry id="9012" string="Switch stereo channels">החלף בין ערוצי שמאל וימין</entry>
-      <entry id="9013" string="Automatization">אוטומטיזציה</entry>
-      <entry id="9015" string="Start ripping automatically">התחל המרה באופן אוטומטי</entry>
-      <entry id="9016" string="Eject disc after ripping">הוצא דיסק לאחר המרה</entry>
-      <entry id="9017" string="CD options">אופציות CD</entry>
+      <entry id="9013" string="Automatization">אוטומציה</entry>
+      <entry id="9014" string="Read CD contents on insert">קרא את תוכן התקליטור בעת הכנסתו</entry>
+      <entry id="9015" string="Start ripping automatically">התחל קריאה באופן אוטומטי</entry>
+      <entry id="9016" string="Eject disc after ripping">הוצא את הדיסק לאחר הקריאה</entry>
+      <entry id="9017" string="CD options">אפשרויות CD</entry>
+      <entry id="9018" string="Use read offset">השתמש בהיסט קריאה</entry>
+      <entry id="9019" string="samples">דגימות</entry>
+      <entry id="9020" string="Read ISRC when adding tracks to joblist">קרא ISRC בעת הוספת רצועות לרשימת המטלות</entry>
+      <entry id="9021" string="Spin up before ripping">הפעל את סיבוב הדיסק לפני הקריאה</entry>
+      <entry id="9022" string="%1 seconds">%1 שניות</entry>
+    </section>
+
+    <section name="Components">
+
+      <section name="Decoders">
+	<entry id="10000" string="Cue Sheet Reader">קורא קובצי Cue</entry>
+      </section>
+
+      <section name="Encoders">
+	<entry id="11000" string="meh! - multi encoder hub">meh! - multi encoder hub</entry>
+	<entry id="11001" string="SndFile Output Component">רכיב פלט SndFile</entry>
+      </section>
+
+      <section name="DSP">
+	<entry id="12000" string="Channel Converter">ממיר ערוצים</entry>
+	<entry id="12001" string="Sample Format Converter">ממיר תבנית דגימה</entry>
+	<entry id="12002" string="Sample Rate Converter">ממיר קצב דגימה</entry>
+	<entry id="12003" string="RNNoise Noise Reduction">הפחתת רעשים RNNoise</entry>
+	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">משנה טמפו/גובה צליל Rubber Band</entry>
+	<entry id="12005" string="HDCD Decoder">מפענח HDCD</entry>
+	<entry id="12006" string="Matrix Surround Decoder">מפענח Matrix Surround</entry>
+	<entry id="12007" string="Volume Adjustment">כוונון עוצמה</entry>
+      </section>
+
+      <section name="Verifiers">
+	<entry id="14000" string="AccurateRip Verifier">מאמת AccurateRip</entry>
+      </section>
+
+      <section name="Extensions">
+	<entry id="15000" string="Notifications">התראות</entry>
+	<entry id="15001" string="Logging">רישום יומן</entry>
+	<entry id="15002" string="Video Downloader">מוריד הווידאו</entry>
+	<entry id="15003" string="Tag Editor">עורך תגיות</entry>
+      </section>
+    </section>
+
+    <section name="Decoders">
+
+      <section name="MAD">
+	<entry id="20000" string="Decoding">פענוח</entry>
+	<entry id="20001" string="Enable %1 bit decoding">הפעל פענוח של %1 סיביות</entry>
+      </section>
+
+      <section name="mpg123">
+	<entry id="21000" string="Decoder">מפענח</entry>
+	<entry id="21001" string="Active decoder">מפענח פעיל</entry>
+	<entry id="21002" string="auto select">בחירה אוטומטית</entry>
+      </section>
+
+      <section name="CueSheet">
+	<entry id="22000" string="Title information">מידע כותרת</entry>
+	<entry id="22001" string="Read tags from referenced files">קרא תגיות מהקבצים המופנים</entry>
+	<entry id="22002" string="Prefer cue sheet metadata over referenced files' tags">העדף מטא־נתונים של קובץ ה־Cue על פני תגיות הקבצים המופנים</entry>
+	<entry id="22003" string="Alternative files">קבצים חלופיים</entry>
+	<entry id="22004" string="Look for compressed alternatives if referenced Wave files cannot be located">חפש חלופות דחוסות אם קובצי ה־Wave המופנים לא נמצאו</entry>
+	<entry id="22005" string="Error handling">טיפול בשגיאות</entry>
+	<entry id="22006" string="Ignore errors during cue sheet processing">התעלם משגיאות במהלך עיבוד קובצי Cue</entry>
+      </section>
+
+      <section name="Opus">
+	<entry id="23000" string="Quality">איכות</entry>
+	<entry id="23001" string="Complexity">מורכבות</entry>
+	<entry id="23002" string="Enable Speech Bandwidth Extension">הפעל הרחבת רוחב פס לדיבור</entry>
+	<entry id="23003" string="Format">תבנית</entry>
+	<entry id="23004" string="Sample format">תבנית דגימה</entry>
+	<entry id="23005" string="%1 bit integer">מספר שלם %1 סיביות</entry>
+	<entry id="23006" string="%1 bit float">נקודה צפה %1 סיביות</entry>
+      </section>
     </section>
 
     <section name="Encoders">
 
       <section name="BladeEnc">
-	<entry id="30000" string="Bitrate">קצב העברת נתונים</entry>
-	<entry id="30001" string="Copyright bit">זכויות יוצרים</entry>
+	<entry id="30000" string="Bitrate">קצב סיביות</entry>
+	<entry id="30001" string="Copyright bit">סיבית זכויות יוצרים</entry>
 	<entry id="30002" string="CRC">CRC</entry>
-	<entry id="30004" string="Channels">צרוצים</entry>
-	<entry id="30006" string="Set Copyright bit">הפעל זכויות יוצרים</entry>
+	<entry id="30003" string="Original bit">סיבית מקור</entry>
+	<entry id="30004" string="Channels">ערוצים</entry>
+	<entry id="30005" string="Private bit">סיבית פרטית</entry>
+	<entry id="30006" string="Set Copyright bit">הגדר סיבית זכויות יוצרים</entry>
 	<entry id="30007" string="Enable CRC">אפשר CRC</entry>
-	<entry id="30008" string="Set Original bit">קבע BIT מקורי</entry>
+	<entry id="30008" string="Set Original bit">הגדר סיבית מקור</entry>
 	<entry id="30009" string="Dual channel encoding">קידוד דו ערוצי</entry>
+	<entry id="30010" string="Set Private bit">הגדר סיבית פרטית</entry>
       </section>
 
       <section name="Bonk">
 	<entry id="31000" string="Encoder mode">מצב מקודד</entry>
-	<entry id="31001" string="Stereo mode">מצב Stereo</entry>
-	<entry id="31003" string="Downsampling ratio">יחס דחיסה</entry>
-	<entry id="31004" string="Predictor size">גודל קובץ משוער</entry>
-	<entry id="31005" string="Enable lossless encoding">הפעל קידוד lossless</entry>
+	<entry id="31001" string="Stereo mode">מצב סטריאו</entry>
+	<entry id="31002" string="Quantization">קוונטיזציה</entry>
+	<entry id="31003" string="Downsampling ratio">יחס הפחתת דגימה</entry>
+	<entry id="31004" string="Predictor size">גודל המנבא</entry>
+	<entry id="31005" string="Enable lossless encoding">הפעל קידוד ללא אובדן</entry>
 	<entry id="31006" string="Enable Joint Stereo">אפשר מיזוג ערוצים</entry>
       </section>
 
       <section name="LAME">
+	<entry id="32000" string="Basic">בסיסי</entry>
 	<entry id="32001" string="Misc">שונות</entry>
 	<entry id="32002" string="Expert">למומחים</entry>
 	<entry id="32003" string="Audio processing">עיבוד שמע</entry>
 
 	<section name="Basic">
+	  <entry id="32100" string="Presets">הגדרות קבועות מראש</entry>
+	  <entry id="32101" string="Use preset">השתמש בהגדרה קבועה מראש</entry>
 	  <entry id="32102" string="Custom settings">קביעת הגדרות ידנית</entry>
 	  <entry id="32103" string="Medium">בינוני</entry>
 	  <entry id="32104" string="Standard">רגיל</entry>
 	  <entry id="32105" string="Extreme">קיצוני</entry>
-	  <entry id="32106" string="Bitrate">קצב העברת נתונים</entry>
+	  <entry id="32106" string="Bitrate">קצב סיביות</entry>
 	  <entry id="32107" string="Quality">איכות</entry>
-	  <entry id="32108" string="Set bitrate">קבע קצב ביטים</entry>
-	  <entry id="32109" string="Set ratio">יחס</entry>
+	  <entry id="32108" string="Set bitrate">קבע קצב סיביות</entry>
+	  <entry id="32109" string="Set ratio">קבע יחס</entry>
 	  <entry id="32110" string="Set quality">הגדר איכות</entry>
+	  <entry id="32111" string="worse">גרוע יותר</entry>
+	  <entry id="32112" string="better">טוב יותר</entry>
 	  <entry id="32113" string="VBR mode">מצב VBR</entry>
 	  <entry id="32114" string="no VBR">ללא VBR</entry>
 	  <entry id="32115" string="VBR quality">איכות VBR</entry>
+	  <entry id="32116" string="ABR target bitrate">קצב סיביות יעד ל־ABR</entry>
 	</section>
 
 	<section name="Misc">
-	  <entry id="32201" string="Set Copyright bit">הפעל זכויות יוצרים</entry>
-	  <entry id="32202" string="Set Original bit">קבע BIT מקורי</entry>
+	  <entry id="32200" string="Control bits">סיביות בקרה</entry>
+	  <entry id="32201" string="Set Copyright bit">הגדר סיבית זכויות יוצרים</entry>
+	  <entry id="32202" string="Set Original bit">הגדר סיבית מקור</entry>
+	  <entry id="32203" string="Set Private bit">הגדר סיבית פרטית</entry>
 	  <entry id="32204" string="CRC">CRC</entry>
 	  <entry id="32205" string="Enable CRC">אפשר CRC</entry>
-	  <entry id="32206" string="Stereo mode">מצב Stereo</entry>
+	  <entry id="32206" string="Stereo mode">מצב סטריאו</entry>
 	  <entry id="32207" string="auto">אוטומטי</entry>
-	  <entry id="32208" string="Stereo">Stereo</entry>
-	  <entry id="32209" string="Joint Stereo">ערוצי Stereo ממוזגים</entry>
+	  <entry id="32208" string="Stereo">סטריאו</entry>
+	  <entry id="32209" string="Joint Stereo">ערוצי סטריאו ממוזגים</entry>
 	  <entry id="32210" string="Force Joint Stereo">אלץ מיזוג ערוצים</entry>
-	  <entry id="32212" string="Set minimum VBR bitrate">קבע VBR bitrate מינימלי</entry>
-	  <entry id="32213" string="Set maximum VBR bitrate">קבע VBR bitrate מקסימלי</entry>
+	  <entry id="32211" string="VBR/ABR bitrate range">טווח קצב סיביות VBR/ABR</entry>
+	  <entry id="32212" string="Set minimum VBR/ABR bitrate">קבע קצב סיביות VBR/ABR מזערי</entry>
+	  <entry id="32213" string="Set maximum VBR/ABR bitrate">קבע קצב סיביות VBR/ABR מרבי</entry>
 	</section>
 
 	<section name="Expert">
 	  <entry id="32300" string="ATH">ATH</entry>
-	  <entry id="32302" string="Use default setting">השתמש בהגדרות כלליות</entry>
+	  <entry id="32301" string="Enable ATH">הפעל ATH</entry>
+	  <entry id="32302" string="Use default setting">השתמש בהגדרת ברירת המחדל</entry>
+	  <entry id="32303" string="Psycho acoustic model">מודל פסיכו־אקוסטי</entry>
+	  <entry id="32304" string="Use Temporal Masking Effect">השתמש באפקט מיסוך זמני</entry>
+	  <entry id="32305" string="Stream format">תבנית זרם</entry>
+	  <entry id="32306" string="Enforce strict ISO compliance">אכוף תאימות מחמירה ל־ISO</entry>
 	  <entry id="32307" string="automatic">אוטומטי</entry>
 	  <entry id="32308" string="always">תמיד</entry>
 	</section>
 
 	<section name="Audio processing">
+	  <entry id="32400" string="Highpass filter">מסנן מעביר גבוהים</entry>
+	  <entry id="32401" string="Set Highpass frequency (Hz)">קבע את תדר המסנן המעביר גבוהים (הרץ)</entry>
+	  <entry id="32402" string="Set Highpass width (Hz)">קבע את רוחב המסנן המעביר גבוהים (הרץ)</entry>
+	  <entry id="32403" string="Lowpass filter">מסנן מעביר נמוכים</entry>
+	  <entry id="32404" string="Set Lowpass frequency (Hz)">קבע את תדר המסנן המעביר נמוכים (הרץ)</entry>
+	  <entry id="32405" string="Set Lowpass width (Hz)">קבע את רוחב המסנן המעביר נמוכים (הרץ)</entry>
 	  <entry id="32406" string="Misc settings">הגדרות שונות</entry>
 	  <entry id="32407" string="Disable all filtering">בטל את כל הפילטרים</entry>
 	</section>
       </section>
 
       <section name="AAC">
+	<entry id="33000" string="Codec">מקודד־מפענח (Codec)</entry>
+	<entry id="33001" string="Format">תבנית</entry>
+
+	<section name="Codec">
+	  <entry id="33100" string="Audio codec">Codec שמע</entry>
+	  <entry id="33101" string="auto select">בחירה אוטומטית</entry>
+	</section>
+
 	<section name="Quality">
-	  <entry id="33200" string="Bitrate">קצב העברת נתונים</entry>
-	  <entry id="33201" string="Bitrate / Quality">קצב העברת נתונים / איכות</entry>
-	  <entry id="33202" string="Bitrate per channel">Bitrate לערוץ</entry>
+	  <entry id="33200" string="Bitrate">קצב סיביות</entry>
+	  <entry id="33201" string="Bitrate / Quality">קצב סיביות / איכות</entry>
+	  <entry id="33202" string="Bitrate per channel">קצב סיביות לערוץ</entry>
 	  <entry id="33203" string="Set quality">הגדר איכות</entry>
-	  <entry id="33204" string="Stereo mode">מצב Stereo</entry>
+	  <entry id="33204" string="Stereo mode">מצב סטריאו</entry>
+	  <entry id="33205" string="Allow Joint Stereo">אפשר מיזוג ערוצי סטריאו</entry>
+	  <entry id="33206" string="Temporal Noise Shaping">עיצוב רעש זמני</entry>
+	  <entry id="33207" string="Use Temporal Noise Shaping">השתמש בעיצוב רעש זמני</entry>
 	  <entry id="33208" string="Maximum bandwidth">רוחב פס מירבי</entry>
+	  <entry id="33209" string="Maximum AAC frequency bandwidth to use (Hz)">רוחב הפס המרבי של תדרי AAC לשימוש (הרץ)</entry>
+	  <entry id="33210" string="worse">גרוע יותר</entry>
+	  <entry id="33211" string="better">טוב יותר</entry>
 	  <entry id="33212" string="auto">אוטומטי</entry>
+	  <entry id="33213" string="Enable Afterburner processing">הפעל עיבוד Afterburner</entry>
 	</section>
 
 	<section name="Format">
 	  <entry id="33300" string="MPEG version">גרסת MPEG</entry>
+	  <entry id="33301" string="AAC object type">סוג אובייקט AAC</entry>
 	  <entry id="33302" string="File format">פורמט קובץ</entry>
+	  <entry id="33303" string="File extension">סיומת קובץ</entry>
 	  <entry id="33304" string="Tags">תגיות מידע</entry>
+	  <entry id="33305" string="Allow ID3v2 tags in AAC files">אפשר תגיות ID3v2 בקובצי AAC</entry>
+	  <entry id="33306" string="Note">הערה</entry>
+	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">נגנים מסוימים עלולים להתקשות בניגון קובצי AAC&#10;עם תגיות ID3. השתמש באפשרות זו רק&#10;אם אתה בטוח שהנגן שלך תומך בתגיות אלה.</entry>
 	</section>
       </section>
 
       <section name="FLAC">
+	<entry id="34000" string="Basic">בסיסי</entry>
+	<entry id="34001" string="Format">תבנית</entry>
 	<entry id="34002" string="Expert">למומחים</entry>
 
 	<section name="Basic">
+	  <entry id="34100" string="Presets">הגדרות קבועות מראש</entry>
+	  <entry id="34101" string="Use preset">השתמש בהגדרה קבועה מראש</entry>
 	  <entry id="34102" string="Custom settings">קביעת הגדרות ידנית</entry>
-	  <entry id="34105" string="Stereo mode">מצב Stereo</entry>
-	  <entry id="34106" string="Joint Stereo">ערוצי Stereo ממוזגים</entry>
+	  <entry id="34103" string="Fastest encoding">הקידוד המהיר ביותר</entry>
+	  <entry id="34104" string="Best compression">הדחיסה הטובה ביותר</entry>
+	  <entry id="34105" string="Stereo mode">מצב סטריאו</entry>
+	  <entry id="34106" string="Joint Stereo">ערוצי סטריאו ממוזגים</entry>
+	  <entry id="34107" string="Adaptive Joint Stereo">מיזוג ערוצי סטריאו מסתגל</entry>
 	  <entry id="34108" string="File format">פורמט קובץ</entry>
+	  <entry id="34109" string="Default">ברירת מחדל</entry>
+	</section>
+
+	<section name="Format">
+	  <entry id="34200" string="Use streamable subset">השתמש בתת־קבוצה הניתנת להזרמה</entry>
+	  <entry id="34201" string="Blocksize">גודל בלוק</entry>
+	  <entry id="34202" string="%1 samples">%1 דגימות</entry>
 	</section>
 
 	<section name="Expert">
+	  <entry id="34300" string="Signal processing">עיבוד אותות</entry>
+	  <entry id="34301" string="Window function(s)">פונקציות חלון</entry>
+	  <entry id="34302" string="Note">הערה</entry>
+	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">ניתן לציין מספר פונקציות המופרדות בנקודה־פסיק.</entry>
+	  <entry id="34304" string="Linear predictor">מנבא ליניארי</entry>
+	  <entry id="34305" string="Maximum LPC order">סדר LPC מרבי</entry>
 	  <entry id="34306" string="disabled">מבוטל</entry>
+	  <entry id="34307" string="Exhaustive model search">חיפוש מודל ממצה</entry>
+	  <entry id="34308" string="Quantized LPC precision">דיוק LPC מקוונטט</entry>
 	  <entry id="34309" string="auto">אוטומטי</entry>
+	  <entry id="34310" string="Optimize LPC quantization">מטב קוונטיזציית LPC</entry>
+	  <entry id="34311" string="Residual coding">קידוד שארית</entry>
+	  <entry id="34312" string="Minimum partition order">סדר מחיצה מזערי</entry>
+	  <entry id="34313" string="Maximum partition order">סדר מחיצה מרבי</entry>
 	</section>
       </section>
 
       <section name="Vorbis">
-	<entry id="35000" string="Encoding Mode">מצב המרה</entry>
-	<entry id="35001" string="Variable Bitrate">Bitrate משתנה</entry>
-	<entry id="35002" string="Average Bitrate">Bitrate ממוצע</entry>
+	<entry id="35000" string="Encoding Mode">מצב קידוד</entry>
+	<entry id="35001" string="Variable Bitrate">קצב סיביות משתנה</entry>
+	<entry id="35002" string="Average Bitrate">קצב סיביות ממוצע</entry>
 	<entry id="35003" string="Quality">איכות</entry>
-	<entry id="35004" string="Bitrate">קצב העברת נתונים</entry>
+	<entry id="35004" string="Bitrate">קצב סיביות</entry>
+	<entry id="35005" string="Minimum bitrate">קצב סיביות מזערי</entry>
+	<entry id="35006" string="Average bitrate">קצב סיביות ממוצע</entry>
+	<entry id="35007" string="Maximum bitrate">קצב סיביות מרבי</entry>
+	<entry id="35008" string="File extension">סיומת קובץ</entry>
       </section>
 
       <section name="WMA">
+	<entry id="36000" string="Select codec">בחר Codec</entry>
+	<entry id="36001" string="Select codec format">בחר תבנית Codec</entry>
+	<entry id="36002" string="Codec settings">הגדרות Codec</entry>
+	<entry id="36003" string="Use codec">השתמש ב־Codec</entry>
+	<entry id="36004" string="Use format">השתמש בתבנית</entry>
+	<entry id="36005" string="Write uncompressed WMA files">כתוב קובצי WMA לא דחוסים</entry>
+	<entry id="36006" string="Automatically select format based on settings and input format">בחר תבנית באופן אוטומטי לפי ההגדרות ותבנית הקלט</entry>
+	<entry id="36007" string="Use VBR encoding">השתמש בקידוד VBR</entry>
 	<entry id="36008" string="Quality">איכות</entry>
+	<entry id="36009" string="Target bitrate">קצב סיביות יעד</entry>
+	<entry id="36010" string="Use 2-pass encoding">השתמש בקידוד בשני מעברים</entry>
       </section>
 
       <section name="TwinVQ">
-	<entry id="37000" string="Bitrate">קצב העברת נתונים</entry>
-	<entry id="37001" string="Bitrate per channel">Bitrate לערוץ</entry>
+	<entry id="37000" string="Bitrate">קצב סיביות</entry>
+	<entry id="37001" string="Bitrate per channel">קצב סיביות לערוץ</entry>
 	<entry id="37002" string="Preselection">בחירה מקדימה</entry>
-	<entry id="37003" string="Number of preselection candidates">מספר בחירות אפשרי</entry>
+	<entry id="37003" string="Number of preselection candidates">מספר המועמדים לבחירה מקדימה</entry>
+      </section>
+
+      <section name="Monkey's Audio">
+	<entry id="38000" string="Compression">דחיסה</entry>
+	<entry id="38001" string="Compression mode">מצב דחיסה</entry>
+	<entry id="38002" string="Fast">מהיר</entry>
+	<entry id="38003" string="Normal">רגיל</entry>
+	<entry id="38004" string="High">גבוה</entry>
+	<entry id="38005" string="Extra high">גבוה במיוחד</entry>
+	<entry id="38006" string="Insane">מטורף</entry>
       </section>
 
       <section name="Speex">
+	<entry id="39000" string="Profile">פרופיל</entry>
+	<entry id="39001" string="Select encoding profile">בחר פרופיל קידוד</entry>
 	<entry id="39002" string="auto">אוטומטי</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">פס צר (%1 קה"צ)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">פס רחב (%1 קה"צ)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">פס רחב במיוחד (%1 קה"צ)</entry>
 	<entry id="39006" string="VBR mode">מצב VBR</entry>
+	<entry id="39007" string="CBR (no VBR)">CBR (ללא VBR)</entry>
+	<entry id="39008" string="VBR">VBR</entry>
+	<entry id="39009" string="ABR">ABR</entry>
 	<entry id="39010" string="Options">אפשרויות</entry>
+	<entry id="39011" string="Voice Activity Detection">זיהוי פעילות קולית</entry>
+	<entry id="39012" string="Discontinuous Transmission">שידור לא רציף</entry>
+	<entry id="39013" string="Algorithm complexity">מורכבות האלגוריתם</entry>
+	<entry id="39014" string="Complexity">מורכבות</entry>
+	<entry id="39015" string="CBR quality">איכות CBR</entry>
 	<entry id="39016" string="VBR quality">איכות VBR</entry>
+	<entry id="39017" string="ABR target bitrate">קצב סיביות יעד ל־ABR</entry>
+	<entry id="39018" string="Bitrate">קצב סיביות</entry>
+	<entry id="39019" string="Quality">איכות</entry>
+	<entry id="39020" string="Max. bitrate">קצב סיביות מרבי</entry>
       </section>
 
       <section name="Opus">
+	<entry id="40000" string="Basic settings">הגדרות בסיסיות</entry>
+	<entry id="40001" string="Encoding mode">מצב קידוד</entry>
 	<entry id="40002" string="auto">אוטומטי</entry>
+	<entry id="40003" string="Voice">דיבור</entry>
+	<entry id="40004" string="Music">מוזיקה</entry>
+	<entry id="40005" string="Bandwidth">רוחב פס</entry>
+	<entry id="40006" string="Narrowband">פס צר</entry>
+	<entry id="40007" string="Mediumband">פס בינוני</entry>
+	<entry id="40008" string="Wideband">פס רחב</entry>
+	<entry id="40009" string="Superwideband">פס רחב במיוחד</entry>
+	<entry id="40010" string="Fullband">פס מלא</entry>
+	<entry id="40011" string="File extension">סיומת קובץ</entry>
+	<entry id="40012" string="Variable bitrate">קצב סיביות משתנה</entry>
+	<entry id="40013" string="Enable variable bitrate encoding">הפעל קידוד בקצב סיביות משתנה</entry>
+	<entry id="40014" string="Constrain bitrate to target value">הגבל את קצב הסיביות לערך היעד</entry>
 	<entry id="40015" string="Quality">איכות</entry>
+	<entry id="40016" string="Bitrate">קצב סיביות</entry>
+	<entry id="40017" string="Complexity">מורכבות</entry>
+	<entry id="40018" string="Stream">זרם</entry>
+	<entry id="40019" string="Frame length">אורך מסגרת</entry>
 	<entry id="40020" string="Options">אפשרויות</entry>
+	<entry id="40021" string="Enable discontinuous transmission">הפעל שידור לא רציף</entry>
+	<entry id="40022" string="Expected packet loss">אובדן מנות צפוי</entry>
+	<entry id="40023" string="Disable intensity stereo phase inversion">השבת היפוך פאזה של Intensity Stereo</entry>
       </section>
 
       <section name="SndFile">
+	<entry id="41000" string="Output format">תבנית פלט</entry>
 	<entry id="41001" string="File format">פורמט קובץ</entry>
 	<entry id="41002" string="Audio format">פורמט שמע</entry>
+	<entry id="41003" string="mono">מונו</entry>
+	<entry id="41004" string="auto select">בחירה אוטומטית</entry>
+
+	<section name="Errors">
+	  <entry id="41100" string="Could not find suitable audio format.">לא נמצאה תבנית שמע מתאימה.</entry>
+	  <entry id="41101" string="Unable to use selected audio format.">לא ניתן להשתמש בתבנית השמע שנבחרה.</entry>
+	</section>
+      </section>
+
+      <section name="meh!">
+	<entry id="42000" string="Encoders">מקודדים</entry>
+	<entry id="42001" string="Available">זמינים</entry>
+	<entry id="42002" string="Selected">נבחרים</entry>
+	<entry id="42003" string="Configure encoder">הגדרות מקודד</entry>
+	<entry id="42004" string="Options">אפשרויות</entry>
+	<entry id="42005" string="Create a separate folder for each output format">צור תיקייה נפרדת לכל תבנית פלט</entry>
+      </section>
+    </section>
+
+    <section name="DSP">
+
+      <section name="Format">
+	<entry id="50000" string="Sample format">תבנית דגימה</entry>
+	<entry id="50001" string="Number format">תבנית מספרים</entry>
+	<entry id="50002" string="Sample resolution">רזולוציית דגימה</entry>
+	<entry id="50003" string="bit">סיביות</entry>
+	<entry id="50004" string="unsigned">ללא סימן</entry>
+	<entry id="50005" string="Integer">מספר שלם</entry>
+	<entry id="50006" string="Float">נקודה צפה</entry>
+	<entry id="50007" string="Dithering">Dithering</entry>
+	<entry id="50008" string="Apply dither when reducing sample resolution">החל Dither בעת הקטנת רזולוציית הדגימה</entry>
+	<entry id="50009" string="Dither type">סוג Dither</entry>
+      </section>
+
+      <section name="Channels">
+	<entry id="50100" string="Output channels">ערוצי פלט</entry>
+	<entry id="50101" string="Channel configuration">תצורת ערוצים</entry>
+	<entry id="50102" string="Mono">מונו</entry>
+	<entry id="50103" string="Stereo">סטריאו</entry>
+	<entry id="50104" string="Switch stereo channels">החלף ערוצי סטריאו</entry>
+      </section>
+
+      <section name="Resample">
+	<entry id="50200" string="Converter">ממיר</entry>
+	<entry id="50201" string="Sampling rate">קצב דגימה</entry>
+	<entry id="50202" string="Output sampling rate">קצב דגימת הפלט</entry>
+      </section>
+
+      <section name="RubberBand">
+	<entry id="50300" string="Basic controls">בקרות בסיסיות</entry>
+	<entry id="50301" string="Tempo">טמפו</entry>
+	<entry id="50302" string="Pitch">גובה צליל</entry>
+	<entry id="50303" string="Semitones">חצאי טונים</entry>
+	<entry id="50304" string="Advanced options">אפשרויות מתקדמות</entry>
+	<entry id="50305" string="Transient detection">זיהוי צלילים חולפים</entry>
+	<entry id="50306" string="Compound">משולב</entry>
+	<entry id="50307" string="Percussive">הקשתי</entry>
+	<entry id="50308" string="Soft">רך</entry>
+	<entry id="50309" string="Transient handling">טיפול בצלילים חולפים</entry>
+	<entry id="50310" string="Crisp">חד</entry>
+	<entry id="50311" string="Mixed">מעורב</entry>
+	<entry id="50312" string="Smooth">חלק</entry>
+	<entry id="50313" string="Transformation window">חלון התמרה</entry>
+	<entry id="50314" string="Standard">רגיל</entry>
+	<entry id="50315" string="Short">קצר</entry>
+	<entry id="50316" string="Long">ארוך</entry>
+	<entry id="50317" string="Use time-domain smoothing">השתמש בהחלקה בתחום הזמן</entry>
+	<entry id="50318" string="Phase handling">טיפול בפאזה</entry>
+	<entry id="50319" string="Laminar">שכבתי</entry>
+	<entry id="50320" string="Independent">עצמאי</entry>
+	<entry id="50321" string="Formant handling">טיפול בפורמנטים</entry>
+	<entry id="50322" string="Shift">הזזה</entry>
+	<entry id="50323" string="Preserve">שמירה</entry>
+	<entry id="50324" string="Pitch processing">עיבוד גובה צליל</entry>
+	<entry id="50325" string="High quality">איכות גבוהה</entry>
+	<entry id="50326" string="High speed">מהירות גבוהה</entry>
+	<entry id="50327" string="High consistency">עקביות גבוהה</entry>
+	<entry id="50328" string="Stereo processing">עיבוד סטריאו</entry>
+	<entry id="50329" string="Separate">נפרד</entry>
+	<entry id="50330" string="Combined">משולב</entry>
+	<entry id="50331" string="Frequency ratio">יחס תדרים</entry>
+	<entry id="50332" string="Hz">הרץ</entry>
+	<entry id="50333" string=":">:</entry>
+	<entry id="50334" string="=">=</entry>
+	<entry id="50335" string="invalid">לא חוקי</entry>
+      </section>
+
+      <section name="RNNoise">
+	<entry id="50400" string="Signal/noise type">סוג אות/רעש</entry>
+	<entry id="50401" string="Signal type">סוג אות</entry>
+	<entry id="50402" string="Noise type">סוג רעש</entry>
+	<entry id="50403" string="General">כללי</entry>
+	<entry id="50404" string="Recording">הקלטה</entry>
+	<entry id="50405" string="Voice (incl. laughter etc.)">קול (כולל צחוק וכו')</entry>
+	<entry id="50406" string="Speech">דיבור</entry>
+      </section>
+
+      <section name="Surround">
+	<entry id="50500" string="Output channels">ערוצי פלט</entry>
+	<entry id="50501" string="Channel configuration">תצורת ערוצים</entry>
+	<entry id="50502" string="Redirect bass content to LFE channel">הפנה את תוכן הבס לערוץ LFE</entry>
+      </section>
+
+      <section name="Volume">
+	<entry id="50600" string="Volume adjustment">כוונון עוצמה</entry>
+	<entry id="50601" string="Adjustment">כוונון</entry>
+	<entry id="50602" string="%1 dB">%1 דציבל</entry>
+      </section>
+    </section>
+
+    <section name="Taggers">
+
+      <section name="MP4">
+	<entry id="60000" string="Chapter format">תבנית פרקים</entry>
+	<entry id="60001" string="both">שניהם</entry>
+      </section>
+    </section>
+
+    <section name="Verifiers">
+
+      <section name="AccurateRip">
+	<entry id="70000" string="Configure AccurateRip">הגדרות AccurateRip</entry>
+	<entry id="70001" string="General settings">הגדרות כלליות</entry>
+	<entry id="70002" string="Enable AccurateRip">הפעל AccurateRip</entry>
+	<entry id="70003" string="Database URL">כתובת מסד הנתונים</entry>
+	<entry id="70004" string="Cache">מטמון</entry>
+	<entry id="70005" string="Enable cache">הפעל מטמון</entry>
+	<entry id="70006" string="Expires after">פג תוקף לאחר</entry>
+	<entry id="70007" string="%1 day(s)">%1 ימים</entry>
+	<entry id="70008" string="%1 week(s)">%1 שבועות</entry>
+	<entry id="70009" string="%1 month(s)">%1 חודשים</entry>
+	<entry id="70010" string="%1 year(s)">%1 שנים</entry>
+	<entry id="70011" string="never">אף פעם</entry>
+	<entry id="70012" string="Drives">כוננים</entry>
+	<entry id="70013" string="Drive">כונן</entry>
+	<entry id="70014" string="Offset configuration">הגדרת היסט</entry>
+	<entry id="70015" string="Offset in drive database">היסט במסד נתוני הכוננים</entry>
+	<entry id="70016" string="Detected offset">היסט שזוהה</entry>
+	<entry id="70017" string="Configured offset">היסט מוגדר</entry>
+	<entry id="70018" string="Detect offset now">זהה היסט כעת</entry>
+	<entry id="70019" string="not configured">לא מוגדר</entry>
+	<entry id="70020" string="automatically configured">הוגדר אוטומטית</entry>
+	<entry id="70021" string="configured by offset detection">הוגדר על ידי זיהוי ההיסט</entry>
+	<entry id="70022" string="manually configured">הוגדר ידנית</entry>
+	<entry id="70023" string="not present">לא קיים</entry>
+	<entry id="70024" string="not detected">לא זוהה</entry>
+	<entry id="70025" string="disabled">מושבת</entry>
+	<entry id="70026" string="Options">אפשרויות</entry>
+	<entry id="70027" string="Notify when a disc is not found in the database">הודע כאשר דיסק אינו נמצא במסד הנתונים</entry>
+	<entry id="70028" string="Notify when all tracks have been successfully verified">הודע כאשר כל הרצועות אומתו בהצלחה</entry>
+
+	<section name="Messages">
+	  <entry id="70050" string="AccurateRip configuration">הגדרות AccurateRip</entry>
+	  <entry id="70051" string="Your CD drive could not be found in the AccurateRip database.&#10;&#10;Drive name: %1&#10;&#10;Would you like to run an automatic drive offset detection now?">כונן ה־CD שלך לא נמצא במסד הנתונים של AccurateRip.&#10;&#10;שם הכונן: %1&#10;&#10;האם להפעיל כעת זיהוי אוטומטי של היסט הכונן?</entry>
+	  <entry id="70052" string="Do not ask again">אל תשאל שוב</entry>
+	  <entry id="70053" string="AccurateRip offset detection">זיהוי היסט AccurateRip</entry>
+	  <entry id="70054" string="The inserted disc could not be found in the AccurateRip database.">הדיסק שהוכנס לא נמצא במסד הנתונים של AccurateRip.</entry>
+	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">נא להכניס דיסק אחר לכונן ה־CD וללחוץ על OK.&#10;&#10;הדיסק חייב להופיע במסד הנתונים של AccurateRip. הסיכוי לכך&#10;הגבוה ביותר בתקליטורים פופולריים שסביר שמשתמשים אחרים כבר העתיקו.</entry>
+	  <entry id="70056" string="Offset detection needs to check another disc.">זיהוי ההיסט צריך לבדוק דיסק נוסף.</entry>
+	  <entry id="70057" string="The drive offset has been successfully detected and configured to %1 samples.">היסט הכונן זוהה בהצלחה והוגדר ל־%1 דגימות.</entry>
+	  <entry id="70058" string="All tracks successfully verified with AccurateRip.">כל הרצועות אומתו בהצלחה באמצעות AccurateRip.</entry>
+	</section>
+      </section>
+    </section>
+
+    <section name="External">
+      <entry id="80000" string="Downmix multi-channel audio to stereo">מיקס של שמע רב־ערוצי לסטריאו</entry>
+
+      <section name="Musepack Audio Encoder">
+	<entry id="80100" string="Quality">איכות</entry>
+	<entry id="80101" string="poor">ירודה</entry>
+	<entry id="80102" string="excellent">מצוינת</entry>
+	<entry id="80103" string="Mid/Side stereo mode">מצב סטריאו אמצע/צד</entry>
+	<entry id="80104" string="off">כבוי</entry>
+	<entry id="80105" string="reduced">מופחת</entry>
+	<entry id="80106" string="on">פעיל</entry>
+	<entry id="80107" string="decoupled">מנותק</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">משופר %2/%3 דציבל</entry>
+	<entry id="80109" string="enhanced %2/inf dB">משופר %2/אינסוף דציבל</entry>
+	<entry id="80110" string="Adaptive noise shaping order">סדר עיצוב רעש מסתגל</entry>
+	<entry id="80111" string="high">גבוה</entry>
+	<entry id="80112" string="Clear Voice Detection">זיהוי קול צלול</entry>
+	<entry id="80113" string="dual">כפול</entry>
+      </section>
+
+      <section name="OptimFROG Lossless Encoder">
+	<entry id="80200" string="Encoding mode">מצב קידוד</entry>
+	<entry id="80201" string="fast">מהיר</entry>
+	<entry id="80202" string="normal">רגיל</entry>
+	<entry id="80203" string="high">גבוה</entry>
+	<entry id="80204" string="extra">גבוה במיוחד</entry>
+	<entry id="80205" string="best">הטוב ביותר</entry>
+	<entry id="80206" string="high, new">גבוה, חדש</entry>
+	<entry id="80207" string="extra, new">גבוה במיוחד, חדש</entry>
+	<entry id="80208" string="best, new">הטוב ביותר, חדש</entry>
+	<entry id="80209" string="Add MD5 checksum">הוסף סכום ביקורת MD5</entry>
+	<entry id="80210" string="Seeking">חיפוש בקובץ</entry>
+	<entry id="80211" string="slow">איטי</entry>
+	<entry id="80212" string="minimum">מזערי</entry>
+	<entry id="80213" string="Optimization">מיטוב</entry>
+	<entry id="80214" string="disabled">מושבת</entry>
+	<entry id="80215" string="low">נמוך</entry>
+      </section>
+
+      <section name="Tom's Audiokompressor">
+	<entry id="80300" string="Encoder preset">הגדרה קבועה מראש של המקודד</entry>
+	<entry id="80301" string="fastest">המהיר ביותר</entry>
+	<entry id="80302" string="strongest">החזק ביותר</entry>
+	<entry id="80303" string="Frame size limit">מגבלת גודל מסגרת</entry>
+	<entry id="80304" string="Add MD5 checksum">הוסף סכום ביקורת MD5</entry>
+      </section>
+
+      <section name="WavPack Audio Encoder">
+	<entry id="80400" string="Enable lossy compression">הפעל דחיסה אובדנית</entry>
+	<entry id="80401" string="Compression mode">מצב דחיסה</entry>
+	<entry id="80402" string="fast">מהיר</entry>
+	<entry id="80403" string="high quality">איכות גבוהה</entry>
+	<entry id="80404" string="very high quality">איכות גבוהה מאוד</entry>
+	<entry id="80405" string="Extra encode processing">עיבוד קידוד נוסף</entry>
+	<entry id="80406" string="faster">מהיר יותר</entry>
+	<entry id="80407" string="better">טוב יותר</entry>
+	<entry id="80408" string="%1 kbps">%1 קס"ש</entry>
+	<entry id="80409" string="Create correction file">צור קובץ תיקון</entry>
+      </section>
+
+      <section name="Nero AAC Encoder">
+	<entry id="80500" string="Encoding mode">מצב קידוד</entry>
+	<entry id="80501" string="auto">אוטומטי</entry>
+	<entry id="80502" string="Quality">איכות</entry>
+	<entry id="80503" string="worse">גרוע יותר</entry>
+	<entry id="80504" string="better">טוב יותר</entry>
+	<entry id="80505" string="Bitrate">קצב סיביות</entry>
+	<entry id="80506" string="Bitrate (Streaming)">קצב סיביות (הזרמה)</entry>
+	<entry id="80507" string="%1 kbps">%1 קס"ש</entry>
+      </section>
+
+      <section name="Windows Media Audio Encoder">
+	<entry id="80600" string="Bitrate">קצב סיביות</entry>
+	<entry id="80601" string="%1 kbps">%1 קס"ש</entry>
       </section>
     </section>
 
     <section name="Extensions">
 
       <section name="Donate">
+	<entry id="100000" string="Support this project">תמכו בפרויקט</entry>
+	<entry id="100001" string="Please support this project!">אנא תמכו בפרויקט!</entry>
+	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">עזרו לשמור על תכנה זו חינמית על ידי תמיכה בפרויקט %1&#10;באמצעות תרומה.</entry>
+	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">נא לכתוב אל %1 אם ברצונך לשלוח המחאה או&#10;כסף בדואר.</entry>
+	<entry id="100004" string="Thank you very much!">תודה רבה!</entry>
+	<entry id="100005" string="Remind me later">הזכר לי מאוחר יותר</entry>
 	<entry id="100006" string="paypal,donorbox,bitcoin,ethereum">paypal,donorbox,bitcoin,ethereum</entry>
+	<entry id="100007" string="Donate to the %1 project">תרומה לפרויקט %1</entry>
 
 	<section name="PayPal">
+	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">בחרו סכום ולחצו על הכפתור כדי לתרום באמצעות PayPal:</entry>
+	  <entry id="100101" string="You can also send money directly to %1 with PayPal.">ניתן גם לשלוח כסף ישירות אל %1 באמצעות PayPal.</entry>
 	  <entry id="100102" string="usd">ils</entry>
 	  <entry id="100103" string="$%1">₪%1</entry>
 	  <entry id="100104" string="10,15,20,other amount">40,60,80,סכום אחר</entry>
+	  <entry id="100105" string="monthly recurring">חיוב חודשי חוזר</entry>
+	  <entry id="100106" string="Donate">תרום</entry>
 	</section>
 
 	<section name="Donorbox">
+	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox מאפשר תרומות מהירות ופשוטות בכרטיס אשראי. לחצו על&#10;כפתור זה כדי לתרום באמצעות Donorbox:</entry>
+	  <entry id="100201" string="Donate">תרום</entry>
 	  <entry id="100202" string="usd">usd</entry>
+	</section>
+
+	<section name="Bitcoin">
+	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">נא לסרוק או ללחוץ על קוד ה־QR או להעתיק את&#10;הכתובת הבאה כדי לתרום ביטקוין:</entry>
+	</section>
+
+	<section name="Ethereum">
+	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">נא לסרוק או ללחוץ על קוד ה־QR או להעתיק את&#10;הכתובת הבאה כדי לתרום את'ריום:</entry>
+	  <entry id="100401" string="This address also accepts Ether Classic and ERC20 tokens.">כתובת זו מקבלת גם Ether Classic ואסימוני ERC20.</entry>
+	</section>
+
+	<section name="SEPA">
+	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">ניתן לתרום באמצעות העברה בנקאית&#10;לחשבון הבא:</entry>
+	  <entry id="100501" string="Account holder:">בעל החשבון:</entry>
+	  <entry id="100502" string="IBAN:">IBAN:</entry>
+	  <entry id="100503" string="BIC:">BIC:</entry>
 	</section>
       </section>
 
       <section name="Winamp Adapter">
 	<entry id="101000" string="Configure">הגדרות</entry>
-	<entry id="101001" string="About">על...</entry>
+	<entry id="101001" string="About">אודות</entry>
       </section>
 
       <section name="Video Downloader">
+	<entry id="102000" string="Video">וידאו</entry>
+	<entry id="102001" string="Enter video URL here">הזן כאן כתובת וידאו</entry>
+	<entry id="102002" string="Download">הורד</entry>
+	<entry id="102003" string="Automatically download URLs copied to clipboard">הורד אוטומטית כתובות שהועתקו ללוח</entry>
+	<entry id="102004" string="Save downloaded video files">שמור קובצי וידאו שהורדו</entry>
+	<entry id="102005" string="Video downloads">הורדות וידאו</entry>
+	<entry id="102006" string="Downloaded tracks">רצועות שהורדו</entry>
+	<entry id="102007" string="Uploader">מעלה</entry>
+	<entry id="102008" string="Video URL">כתובת הווידאו</entry>
+	<entry id="102009" string="Video title">כותרת הווידאו</entry>
+	<entry id="102010" string="Video description">תיאור הווידאו</entry>
+	<entry id="102011" string="Site name">שם האתר</entry>
+	<entry id="102012" string="Uploaded by">הועלה על ידי</entry>
+	<entry id="102013" string="Uploaded on">הועלה בתאריך</entry>
 	<entry id="102014" string="Length">אורך</entry>
 	<entry id="102015" string="Size">גודל</entry>
+	<entry id="102016" string="Cancel download">בטל הורדה</entry>
+	<entry id="102017" string="unknown">לא ידוע</entry>
+	<entry id="102018" string="Note">הערה</entry>
 
 	<section name="Configuration">
-	  <entry id="102101" string="Automatization">אוטומטיזציה</entry>
+	  <entry id="102101" string="Automatization">אוטומציה</entry>
+	  <entry id="102102" string="Video files">קובצי וידאו</entry>
 	  <entry id="102103" string="Select">דפדף</entry>
+	  <entry id="102104" string="Select the folder to save downloaded video files to">בחר את התיקייה לשמירת קובצי הווידאו שהורדו</entry>
+	  <entry id="102105" string="Downloads">הורדות</entry>
+	  <entry id="102106" string="Maximum number of simultaneous downloads">מספר מרבי של הורדות בו־זמניות</entry>
+	  <entry id="102107" string="Output format">תבנית פלט</entry>
+	  <entry id="102108" string="keep original format">שמור על התבנית המקורית</entry>
+	</section>
+
+	<section name="Errors">
+	  <entry id="102201" string="This URL is not supported or not a video page URL!">כתובת זו אינה נתמכת או שאינה כתובת של דף וידאו!</entry>
+	  <entry id="102202" string="Error downloading video!">שגיאה בהורדת הווידאו!</entry>
+	  <entry id="102203" string="You are already downloading this video!">הווידאו הזה כבר מורד!</entry>
+	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">לא נמצאו חלק ממפענחי הווידאו הנדרשים. לא ניתן&#10;להוסיף קובצי וידאו לרשימת המטלות לצורך המרה לקובצי שמע.&#10;&#10;נא להתקין FFmpeg או avconv כדי לפתור בעיה זו!</entry>
 	</section>
       </section>
 
@@ -509,15 +1505,126 @@
 	<entry id="103000" string="Tags">תגיות מידע</entry>
 	<entry id="103001" string="Length">אורך</entry>
 	<entry id="103002" string="Size">גודל</entry>
+	<entry id="103003" string="Albums">אלבומים</entry>
+	<entry id="103004" string="Files">קבצים</entry>
 	<entry id="103005" string="File">קובץ</entry>
+	<entry id="103006" string="Tracks">רצועות</entry>
+	<entry id="103007" string="Save">שמור</entry>
+	<entry id="103008" string="Save all">שמור הכל</entry>
+	<entry id="103009" string="no audio files found">לא נמצאו קובצי שמע</entry>
 
 	<section name="Basic">
+	  <entry id="103100" string="Basic">בסיסי</entry>
+	  <entry id="103101" string="Title information">מידע כותרת</entry>
+	  <entry id="103102" string="Disc">דיסק</entry>
+	  <entry id="103103" string="Album art">עטיפת אלבום</entry>
+	  <entry id="103104" string="Artwork">תמונות</entry>
+	  <entry id="103105" string="Type">סוג</entry>
+	  <entry id="103106" string="Description">תיאור</entry>
 	  <entry id="103107" string="Add">הוסף</entry>
 	  <entry id="103108" string="Remove">הסר</entry>
 	</section>
 
+	<section name="Details">
+	  <entry id="103200" string="Details">פרטים</entry>
+	  <entry id="103201" string="Detailed information">מידע מפורט</entry>
+	  <entry id="103202" string="Band / orchestra">להקה / תזמורת</entry>
+	  <entry id="103205" string="Lyrics writer">כותב המילים</entry>
+	  <entry id="103206" string="Modified / remixed by">שונה / עובד מחדש על ידי</entry>
+	  <entry id="103207" string="Original information">מידע מקורי</entry>
+	  <entry id="103208" string="Original artist">אמן מקורי</entry>
+	  <entry id="103209" string="Original album">אלבום מקורי</entry>
+	  <entry id="103210" string="Original lyrics writer">כותב המילים המקורי</entry>
+	  <entry id="103211" string="Original release year">שנת היציאה המקורית</entry>
+	  <entry id="103212" string="Musical key/tempo">סולם/טמפו</entry>
+	  <entry id="103213" string="BPM">BPM</entry>
+	  <entry id="103214" string="Initial key">סולם התחלתי</entry>
+	</section>
+
+	<section name="Publisher">
+	  <entry id="103300" string="Publisher">מוציא לאור</entry>
+	  <entry id="103301" string="Publisher information">מידע על המוציא לאור</entry>
+	  <entry id="103302" string="Publisher / label">מוציא לאור / חברת תקליטים</entry>
+	  <entry id="103303" string="Media type">סוג מדיה</entry>
+	  <entry id="103304" string="Catalog number">מספר קטלוגי</entry>
+	  <entry id="103305" string="Barcode">ברקוד</entry>
+	  <entry id="103307" string="Webpage URLs">כתובות דפי אינטרנט</entry>
+	  <entry id="103308" string="Artist webpage">דף האינטרנט של האמן</entry>
+	  <entry id="103309" string="Publisher webpage">דף האינטרנט של המוציא לאור</entry>
+	  <entry id="103310" string="Internet radio station">תחנת רדיו אינטרנטית</entry>
+	  <entry id="103311" string="Audio source webpage">דף האינטרנט של מקור השמע</entry>
+	  <entry id="103312" string="Copyright information">מידע על זכויות יוצרים</entry>
+	  <entry id="103313" string="Commercial information">מידע מסחרי</entry>
+	</section>
+
+	<section name="Lyrics">
+	  <entry id="103350" string="Lyrics">מילות השיר</entry>
+	</section>
+
+	<section name="Rating">
+	  <entry id="103360" string="Rating">דירוג</entry>
+	  <entry id="103361" string="none">אין</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="103400" string="Behavior">התנהגות</entry>
+	  <entry id="103401" string="Clear album artist field if it matches track artist">נקה את שדה אמן האלבום אם הוא זהה לאמן הרצועה</entry>
+	</section>
+
 	<section name="Errors">
-	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">לא יכול לפתוח קובץ: %1&#10;&#10;%2</entry>
+	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">לא ניתן לפתוח את הקובץ: %1&#10;&#10;שגיאה: %2</entry>
+	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">לא ניתן לעדכן את התגית: %1&#10;&#10;שגיאה: %2</entry>
+	</section>
+
+	<section name="Value list">
+	  <entry id="103600" string="Edit values">עריכת ערכים</entry>
+	  <entry id="103601" string="Double-click to edit values">לחץ פעמיים לעריכת הערכים</entry>
+	  <entry id="103602" string="Add">הוסף</entry>
+	  <entry id="103603" string="Remove">הסר</entry>
+	  <entry id="103604" string="Move up">הזז למעלה</entry>
+	  <entry id="103605" string="Move down">הזז למטה</entry>
+	  <entry id="103606" string="Close">סגור</entry>
+	</section>
+      </section>
+
+      <section name="Logging">
+	<entry id="104000" string="Logs">יומנים</entry>
+	<entry id="104001" string="Log">יומן</entry>
+	<entry id="104002" string="Save as">שמור בשם</entry>
+	<entry id="104003" string="Log Files">קובצי יומן</entry>
+	<entry id="104004" string="Time">זמן</entry>
+	<entry id="104005" string="Message">הודעה</entry>
+
+	<section name="Configuration">
+	  <entry id="104100" string="User interface">ממשק משתמש</entry>
+	  <entry id="104101" string="Show Logs tab in main window">הצג את לשונית היומנים בחלון הראשי</entry>
+	  <entry id="104102" string="Log files">קובצי יומן</entry>
+	  <entry id="104103" string="Archive log files">שמור קובצי יומן בארכיון</entry>
+	  <entry id="104104" string="Log file folder">תיקיית קובצי היומן</entry>
+	  <entry id="104105" string="Select">בחר</entry>
+	  <entry id="104106" string="Select the folder for saving log files">בחר את התיקייה לשמירת קובצי היומן</entry>
+	  <entry id="104107" string="Delete old log files after">מחק קובצי יומן ישנים לאחר</entry>
+	  <entry id="104108" string="days">ימים</entry>
+	  <entry id="104109" string="Conversion logs">יומני המרה</entry>
+	  <entry id="104110" string="Save conversion logs with audio files">שמור את יומני ההמרה עם קובצי השמע</entry>
+	  <entry id="104111" string="Audio CD ripping logs only">יומני קריאת תקליטורי שמע בלבד</entry>
+	  <entry id="104112" string="Filename pattern">תבנית שם קובץ</entry>
+	  <entry id="104113" string="Log complete file paths">רשום נתיבי קבצים מלאים ביומן</entry>
+	</section>
+      </section>
+
+      <section name="Notifier">
+	<entry id="105000" string="Conversion process finished!">תהליך ההמרה הסתיים!</entry>
+
+	<section name="Configuration">
+	  <entry id="105100" string="Notifications">התראות</entry>
+	  <entry id="105101" string="Notify on finished conversion">הודע עם סיום ההמרה</entry>
+	  <entry id="105102" string="Play sound">השמע צליל</entry>
+	  <entry id="105103" string="Display message">הצג הודעה</entry>
+	  <entry id="105104" string="Select">בחר</entry>
+	  <entry id="105105" string="Only for conversions running longer than">רק עבור המרות שנמשכות יותר מ־</entry>
+	  <entry id="105106" string="second(s)">שניות</entry>
+	  <entry id="105107" string="minute(s)">דקות</entry>
 	</section>
       </section>
     </section>
