@@ -45,7 +45,7 @@
     <entry id="352" string="unknown album">unbekanntes Album</entry>
     <entry id="353" string="unknown genre">unbekanntes Genre</entry>
     <entry id="354" string="unknown year">unbekanntes Jahr</entry>
-    <entry id="355" string="unknown conductor">unbekannter Leiter</entry>
+    <entry id="355" string="unknown conductor">unbekannter Dirigent</entry>
     <entry id="356" string="unknown composer">unbekannter Komponist</entry>
     <entry id="357" string="unknown album artist">unbekannter Albuminterpret</entry>
     <entry id="358" string="unknown tempo">unbekanntes Tempo</entry>
@@ -99,7 +99,7 @@
 	<entry id="1100" string="Add">Hinzufügen</entry>
 	<entry id="1101" string="Remove">Entfernen</entry>
 	<entry id="1102" string="Load joblist">Jobliste laden</entry>
-	<entry id="1103" string="Save joblist">Jobliste sichern</entry>
+	<entry id="1103" string="Save joblist">Jobliste speichern</entry>
 	<entry id="1104" string="Clear joblist">Alle entfernen</entry>
 	<entry id="1105" string="Exit">Beenden</entry>
 	<entry id="1106" string="Audio file(s)">Audiodatei(en)</entry>
@@ -139,7 +139,7 @@
 	<entry id="1504" string="Stop encoding">Kodierung abbrechen</entry>
 	<entry id="1505" string="Encoder options">Kodiereroptionen</entry>
 	<entry id="1506" string="Encode to a single file">In eine einzige Datei kodieren</entry>
-	<entry id="1507" string="Encode to input file folder if possible">Kodiere möglichst in Eingabedateiordner</entry>
+	<entry id="1507" string="Encode to input file folder if possible">Wenn möglich in Ordner der Eingabedatei kodieren</entry>
 	<entry id="1508" string="Allow overwriting input file">Überschreiben der Eingabedatei erlauben</entry>
 	<entry id="1509" string="Delete original files after encoding">Originaldateien nach dem Kodieren löschen</entry>
 	<entry id="1510" string="Shutdown after encoding">Nach der Kodierung herunterfahren</entry>
@@ -418,7 +418,7 @@
 	  <entry id="4555" string="CDDB access mode">CDDB-Zugriffsmodus</entry>
 	  <entry id="4556" string="CDDB server">CDDB-Server</entry>
 	  <entry id="4557" string="Port">Port</entry>
-	  <entry id="4558" string="eMail address">eMail-Adresse</entry>
+	  <entry id="4558" string="eMail address">E-Mail-Adresse</entry>
 	  <entry id="4559" string="HTTP settings">HTTP-Einstellungen</entry>
 	  <entry id="4560" string="Proxy settings">Proxy-Einstellungen</entry>
 	  <entry id="4561" string="Cache">Cache</entry>
@@ -428,9 +428,9 @@
 
 	  <section name="Extended">
 	    <entry id="4570" string="Extended CDDB settings">Erweiterte CDDB-Einstellungen</entry>
-	    <entry id="4571" string="CGI scripts">CGI-Scripte</entry>
-	    <entry id="4572" string="CDDB query script">CDDB-Anfragescript</entry>
-	    <entry id="4573" string="CDDB submit script">CDDB-Sendescript</entry>
+	    <entry id="4571" string="CGI scripts">CGI-Skripte</entry>
+	    <entry id="4572" string="CDDB query script">CDDB-Abfrageskript</entry>
+	    <entry id="4573" string="CDDB submit script">CDDB-Sendeskript</entry>
 	    <entry id="4574" string="no proxy">kein Proxy</entry>
 	    <entry id="4575" string="Proxy type">Proxytyp</entry>
 	    <entry id="4576" string="Proxy server">Proxyserver</entry>
@@ -439,8 +439,8 @@
 	  </section>
 
 	  <section name="Errors">
-	    <entry id="4580" string="Please enter a valid eMail address.">Bitte gib eine gültige eMail-Adresse an.</entry>
-	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">Das freedb CDDBP-Protokol kann nicht über HTTP&#10;Forward-Proxies verwendet werden!&#10;&#10;Möchtest du das Protokol auf HTTP ändern?</entry>
+	    <entry id="4580" string="Please enter a valid eMail address.">Bitte gib eine gültige E-Mail-Adresse an.</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">Das freedb CDDBP-Protokoll kann nicht über HTTP&#10;Forward-Proxies verwendet werden!&#10;&#10;Möchtest du das Protokoll auf HTTP ändern?</entry>
 	  </section>
 	</section>
 
@@ -540,7 +540,7 @@
 
       <section name="Files">
 	<entry id="5150" string="Output folder">Ausgabeordner</entry>
-	<entry id="5151" string="Use input file folder if possible">Verwende möglichst Eingabedateiordner</entry>
+	<entry id="5151" string="Use input file folder if possible">Wenn möglich Ordner der Eingabedatei verwenden</entry>
 	<entry id="5152" string="Allow overwriting input file">Überschreiben der Eingabedatei erlauben</entry>
 	<entry id="5153" string="Select">Wählen</entry>
 	<entry id="5154" string="Select the folder in which the encoded files will be placed">Wähle einen Ordner für die Ausgabedateien</entry>
@@ -621,7 +621,7 @@
 	<entry id="5518" string="Write chapters to files">Kapitel in Dateien schreiben</entry>
 	<entry id="5519" string="Special fields">Weitere Felder</entry>
 	<entry id="5520" string="Write CD table of contents">CD-Inhaltsverzeichnis schreiben</entry>
-	<entry id="5521" string="Preserve Replay Gain information">Replay Gain-Informationen beibehalten</entry>
+	<entry id="5521" string="Preserve Replay Gain information">Replay-Gain-Informationen beibehalten</entry>
 	<entry id="5525" string="Prepend zero to track numbers below 10">Tracknummern unter 10 eine Null voranstellen</entry>
 	<entry id="5526" string="File size limit">Dateigrößenlimit</entry>
 	<entry id="5527" string="unlimited">unbegrenzt</entry>
@@ -703,11 +703,11 @@
     <section name="About">
       <entry id="6000" string="About %1">Über %1</entry>
       <entry id="6001" string="Translated by %1.">Übersetzt von %1.</entry>
-      <entry id="6002" string="This program is being distributed under the terms&#10;of the GNU General Public License (GPL).">Dieses Programm wird unter den Bedingungen der&#10;GNU General Public License (GPL) vertrieben.</entry>
+      <entry id="6002" string="This program is being distributed under the terms&#10;of the GNU General Public License (GPL).">Dieses Programm wird unter den Bedingungen der&#10;GNU General Public License (GPL) verbreitet.</entry>
     </section>
 
     <section name="Updates">
-      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">Es sind neue Upates für %1 online verfügbar!&#10;Möchtest du jetzt eine Liste der neuen Updates sehen?</entry>
+      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">Es sind neue Aktualisierungen für %1 online verfügbar!&#10;Möchtest du jetzt eine Liste der verfügbaren Aktualisierungen sehen?</entry>
       <entry id="6101" string="There are no updates available at the moment!">Derzeit sind keine Aktualisierungen verfügbar!</entry>
       <entry id="6102" string="Check for updates at startup">Beim Start auf Aktualisierungen überprüfen</entry>
       <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">%1 kann beim Start eine automatische Onlinesuche nach&#10;Programmaktualisierungen durchführen.&#10;&#10;Möchtest du, dass %1 beim Start nach Aktualisierungen sucht?</entry>
@@ -729,10 +729,10 @@
       <entry id="7100" string="Could not create decoder component: %1&#10;&#10;File: %1&#10;Path: %2">Konnte Dekodierer nicht erzeugen: %1&#10;&#10;Datei: %1&#10;Pfad: %2</entry>
       <entry id="7101" string="Could not create encoder component: %1">Konnte Kodierer nicht erzeugen: %1</entry>
       <entry id="7102" string="Could not set up decoder for input file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">Konnte Dekodierer für Eingabedatei nicht starten: %1&#10;&#10;Datei: %1&#10;Pfad: %2&#10;&#10;Fehler: %3</entry>
-      <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">Konnte Dekodierer für Eingabedatei nicht starten: %1&#10;&#10;Datei: %1&#10;Pfad: %2&#10;&#10;Fehler: %3</entry>
+      <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">Konnte Kodierer für Ausgabedatei nicht starten: %1&#10;&#10;Datei: %1&#10;Pfad: %2&#10;&#10;Fehler: %3</entry>
       <entry id="7104" string="Could not set up DSP processor: %1&#10;&#10;Error: %2">Konnte DSP-Prozessor nicht starten: %1&#10;&#10;Fehler: %2</entry>
       <entry id="7105" string="Unable to access input file: %1&#10;&#10;File: %1&#10;Path: %2">Kann Eingabedatei nicht lesen: %1&#10;&#10;Datei: %1&#10;Pfad: %2</entry>
-      <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">Kann Ausgabedatei nicht öffnen: %1&#10;&#10;Datei: %1&#10;Pfad: %2</entry>
+      <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">Kann Ausgabedatei nicht erzeugen: %1&#10;&#10;Datei: %1&#10;Pfad: %2</entry>
       <entry id="7107" string="Failed to verify input file: %1">Überprüfung der Eingabedatei fehlgeschlagen: %1</entry>
       <entry id="7108" string="Failed to verify input track: %1">Überprüfung des Eingabetracks fehlgeschlagen: %1</entry>
       <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">Prüfsummenfehler beim Verifizieren der Ausgabedatei: %1&#10;&#10;Prüfsumme beim Kodieren: %2&#10;Prüfsumme bei Verifikation: %3</entry>
@@ -744,7 +744,7 @@
       <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">Kann NT SCSI-Treiber nicht laden! CD-Rippen deaktiviert!</entry>
       <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">Kann Datei nicht öffnen: %1&#10;&#10;Fehler: %2</entry>
       <entry id="7117" string="Cannot play a CD track while ripping from the same drive!">Kann keinen CD-Track abspielen, während vom selben Laufwerk gerippt wird!</entry>
-      <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">Kann nicht Rippen, während ein Track vom selben Laufwerk abgespielt wird!</entry>
+      <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">Kann nicht rippen, während ein Track vom selben Laufwerk abgespielt wird!</entry>
       <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">Die CDDB-Unterstützung ist deaktiviert! Bitte aktiviere&#10;lokale oder entfernte CDDB-Abfragen im Konfigurationsdialog.</entry>
       <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">Die Unterstützung für die entfernte CDDB-Datenbank ist deaktiviert!&#10;Bitte aktiviere die entfernte CDDB-Datenbank im Konfigurationsdialog.</entry>
       <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">Der Zugriff auf CD-ROM-Laufwerke wurde von Windows verweigert.&#10;&#10;Bitte kontaktiere deinen Systemadministrator, um&#10;das Recht zum Zugriff auf das CD-ROM-Laufwerk zu erhalten.</entry>
@@ -782,7 +782,7 @@
 	<entry id="8301" string="%1 track(s) in joblist">%1 Track(s) zu verarbeiten</entry>
 	<entry id="8302" string="Split mode">Aufteilungsmodus</entry>
 	<entry id="8303" string="Split by duration">Aufteilung nach Dauer</entry>
-	<entry id="8304" string="Duration per part">Dauer pro Datei</entry>
+	<entry id="8304" string="Duration per part">Dauer pro Teil</entry>
 	<entry id="8305" string="at least">mindestens</entry>
 	<entry id="8306" string="approximately">ungefähr</entry>
 	<entry id="8307" string="at most">höchstens</entry>
@@ -790,15 +790,15 @@
 	<entry id="8309" string="second(s)">Sekunde(n)</entry>
 	<entry id="8310" string="minute(s)">Minute(n)</entry>
 	<entry id="8311" string="hour(s)">Stunde(n)</entry>
-	<entry id="8312" string="Fixed number of parts">Feste Anzahl an Dateien</entry>
-	<entry id="8313" string="Number of parts">Anzahl an Dateien</entry>
+	<entry id="8312" string="Fixed number of parts">Feste Anzahl an Teilen</entry>
+	<entry id="8313" string="Number of parts">Anzahl an Teilen</entry>
 	<entry id="8314" string="Split upon metadata change">Aufteilung bei Metadatenänderung</entry>
 	<entry id="8315" string="Metadata pattern to compare">Zu vergleichende Metadaten</entry>
 	<entry id="8316" string="Split at track boundaries">Nur an Track-Grenzen teilen</entry>
 	<entry id="8317" string="Repeat end of previous part at beginning of each part">Ende des vorherigen Teils am Anfang jedes Teils wiederholen</entry>
 	<entry id="8318" string="Repeat duration">Wiederholungsdauer</entry>
 	<entry id="8319" string="Output filenames">Ausgabedateinamen</entry>
-	<entry id="8320" string="Filename pattern">Dateinamensvorlage</entry>
+	<entry id="8320" string="Filename pattern">Vorlage für Dateinamen</entry>
 	<entry id="8321" string="Convert">Konvertieren</entry>
 	<entry id="8322" string="Save">Speichern</entry>
       </section>
@@ -826,7 +826,7 @@
       <entry id="9018" string="Use read offset">Offset verwenden</entry>
       <entry id="9019" string="samples">Samples</entry>
       <entry id="9020" string="Read ISRC when adding tracks to joblist">ISRC beim Hinzufügen von Tracks zur Jobliste lesen</entry>
-      <entry id="9021" string="Spin up before ripping">Vor dem Rippen beschleunigen</entry>
+      <entry id="9021" string="Spin up before ripping">CD vor dem Rippen beschleunigen</entry>
       <entry id="9022" string="%1 seconds">%1 Sekunden</entry>
     </section>
 
@@ -838,14 +838,14 @@
 
       <section name="Encoders">
 	<entry id="11000" string="meh! - multi encoder hub">meh! - Mehrfachkodierer</entry>
-	<entry id="11001" string="SndFile Output Component">SndFile Ausgabekomponente</entry>
+	<entry id="11001" string="SndFile Output Component">SndFile-Ausgabekomponente</entry>
       </section>
 
       <section name="DSP">
 	<entry id="12000" string="Channel Converter">Kanalkonvertierer</entry>
 	<entry id="12001" string="Sample Format Converter">Sampleformatkonvertierer</entry>
 	<entry id="12002" string="Sample Rate Converter">Sampleratenkonvertierer</entry>
-	<entry id="12003" string="RNNoise Noise Reduction">RNNoise Geräuschreduzierung</entry>
+	<entry id="12003" string="RNNoise Noise Reduction">RNNoise-Geräuschreduzierung</entry>
 	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">Rubber Band Tempo-/Tonhöhenänderung</entry>
 	<entry id="12005" string="HDCD Decoder">HDCD-Dekodierer</entry>
 	<entry id="12006" string="Matrix Surround Decoder">Matrix-Surround-Dekodierer</entry>
@@ -882,7 +882,7 @@
 	<entry id="22001" string="Read tags from referenced files">Tags aus referenzierten Dateien lesen</entry>
 	<entry id="22002" string="Prefer cue sheet metadata over referenced files' tags">Cuesheet-Metadaten gegenüber Tags aus referenzierten Dateien bevorzugen</entry>
 	<entry id="22003" string="Alternative files">Alternative Dateien</entry>
-	<entry id="22004" string="Look for compressed alternatives if referenced Wave files cannot be located">Suche nach komprimierten Alternativen, wenn referenzierte Wave-Dateien nicht gefunden werden</entry>
+	<entry id="22004" string="Look for compressed alternatives if referenced Wave files cannot be located">Nach komprimierten Alternativen suchen, wenn referenzierte Wave-Dateien nicht gefunden werden</entry>
 	<entry id="22005" string="Error handling">Fehlerbehandlung</entry>
 	<entry id="22006" string="Ignore errors during cue sheet processing">Fehler bei Cuesheet-Verarbeitung ignorieren</entry>
       </section>
@@ -893,8 +893,8 @@
 	<entry id="23002" string="Enable Speech Bandwidth Extension">Speech Bandwidth Extension aktivieren</entry>
 	<entry id="23003" string="Format">Format</entry>
 	<entry id="23004" string="Sample format">Sampleformat</entry>
-	<entry id="23005" string="%1 bit integer">%1 Bit Integer</entry>
-	<entry id="23006" string="%1 bit float">%1 Bit Gleitkomma</entry>
+	<entry id="23005" string="%1 bit integer">%1-Bit-Ganzzahl</entry>
+	<entry id="23006" string="%1 bit float">%1-Bit-Gleitkomma</entry>
       </section>
     </section>
 
@@ -920,13 +920,13 @@
 	<entry id="31002" string="Quantization">Quantisierung</entry>
 	<entry id="31003" string="Downsampling ratio">Downsampling-Verhältnis</entry>
 	<entry id="31004" string="Predictor size">Predictor-Größe</entry>
-	<entry id="31005" string="Enable lossless encoding">Verlustlose Kodierung</entry>
+	<entry id="31005" string="Enable lossless encoding">Verlustfreie Kodierung aktivieren</entry>
 	<entry id="31006" string="Enable Joint Stereo">Joint-Stereo aktivieren</entry>
       </section>
 
       <section name="LAME">
 	<entry id="32000" string="Basic">Einfach</entry>
-	<entry id="32001" string="Misc">Verschiedene</entry>
+	<entry id="32001" string="Misc">Verschiedenes</entry>
 	<entry id="32002" string="Expert">Experteneinstellungen</entry>
 	<entry id="32003" string="Audio processing">Audioverarbeitung</entry>
 
@@ -961,7 +961,7 @@
 	  <entry id="32207" string="auto">automatisch</entry>
 	  <entry id="32208" string="Stereo">Stereo</entry>
 	  <entry id="32209" string="Joint Stereo">Joint-Stereo</entry>
-	  <entry id="32210" string="Force Joint Stereo">Nur Joint-Stereo</entry>
+	  <entry id="32210" string="Force Joint Stereo">Joint-Stereo erzwingen</entry>
 	  <entry id="32211" string="VBR/ABR bitrate range">VBR-/ABR-Bitratenbereich</entry>
 	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Minimale VBR-/ABR-Bitrate</entry>
 	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Maximale VBR-/ABR-Bitrate</entry>
@@ -1074,7 +1074,7 @@
       <section name="Vorbis">
 	<entry id="35000" string="Encoding Mode">Kodiermodus</entry>
 	<entry id="35001" string="Variable Bitrate">Variable Bitrate</entry>
-	<entry id="35002" string="Average Bitrate">Zielbitrate</entry>
+	<entry id="35002" string="Average Bitrate">Durchschnittliche Bitrate</entry>
 	<entry id="35003" string="Quality">Qualität</entry>
 	<entry id="35004" string="Bitrate">Bitrate</entry>
 	<entry id="35005" string="Minimum bitrate">Minimale Bitrate</entry>
@@ -1087,8 +1087,8 @@
 	<entry id="36000" string="Select codec">Codec auswählen</entry>
 	<entry id="36001" string="Select codec format">Codec-Format auswählen</entry>
 	<entry id="36002" string="Codec settings">Codec-Einstellungen</entry>
-	<entry id="36003" string="Use codec">Verwende Codec</entry>
-	<entry id="36004" string="Use format">Verwende Format</entry>
+	<entry id="36003" string="Use codec">Codec verwenden</entry>
+	<entry id="36004" string="Use format">Format verwenden</entry>
 	<entry id="36005" string="Write uncompressed WMA files">Unkomprimierte WMA-Dateien schreiben</entry>
 	<entry id="36006" string="Automatically select format based on settings and input format">Passendes Format automatisch auswählen</entry>
 	<entry id="36007" string="Use VBR encoding">VBR-Kodierung</entry>
@@ -1160,7 +1160,7 @@
 	<entry id="40018" string="Stream">Datenstrom</entry>
 	<entry id="40019" string="Frame length">Framelänge</entry>
 	<entry id="40020" string="Options">Optionen</entry>
-	<entry id="40021" string="Enable discontinuous transmission">Discontinous Transmission aktivieren</entry>
+	<entry id="40021" string="Enable discontinuous transmission">Discontinuous Transmission aktivieren</entry>
 	<entry id="40022" string="Expected packet loss">Erwarteter Paketverlust</entry>
 	<entry id="40023" string="Disable intensity stereo phase inversion">Phasenumkehr bei Intensity Stereo deaktivieren</entry>
       </section>
@@ -1197,7 +1197,7 @@
 	<entry id="50003" string="bit">Bit</entry>
 	<entry id="50004" string="unsigned">vorzeichenlos</entry>
 	<entry id="50005" string="Integer">Ganzzahl</entry>
-	<entry id="50006" string="Float">Fließkomma</entry>
+	<entry id="50006" string="Float">Gleitkomma</entry>
 	<entry id="50007" string="Dithering">Dithering</entry>
 	<entry id="50008" string="Apply dither when reducing sample resolution">Beim Reduzieren der Sampleauflösung Dithering anwenden</entry>
 	<entry id="50009" string="Dither type">Dithering-Typ</entry>
@@ -1348,14 +1348,14 @@
 	<entry id="80107" string="decoupled">entkoppelt</entry>
 	<entry id="80108" string="enhanced %2/%3 dB">verbessert %2/%3 dB</entry>
 	<entry id="80109" string="enhanced %2/inf dB">verbessert %2/inf dB</entry>
-	<entry id="80110" string="Adaptive noise shaping order">Adaptive Rauschformung</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Ordnung der adaptiven Rauschformung</entry>
 	<entry id="80111" string="high">stark</entry>
-	<entry id="80112" string="Clear Voice Detection">Clear Voice-Erkennung</entry>
+	<entry id="80112" string="Clear Voice Detection">Clear-Voice-Erkennung</entry>
 	<entry id="80113" string="dual">dual</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">
-	<entry id="80200" string="Encoding mode">Kodiereinstellung</entry>
+	<entry id="80200" string="Encoding mode">Kodiermodus</entry>
 	<entry id="80201" string="fast">schnell</entry>
 	<entry id="80202" string="normal">normal</entry>
 	<entry id="80203" string="high">hoch</entry>
@@ -1364,7 +1364,7 @@
 	<entry id="80206" string="high, new">hoch, neu</entry>
 	<entry id="80207" string="extra, new">extra, neu</entry>
 	<entry id="80208" string="best, new">beste, neu</entry>
-	<entry id="80209" string="Add MD5 checksum">MD5-Checksumme hinzufügen</entry>
+	<entry id="80209" string="Add MD5 checksum">MD5-Prüfsumme hinzufügen</entry>
 	<entry id="80210" string="Seeking">Seeking</entry>
 	<entry id="80211" string="slow">langsam</entry>
 	<entry id="80212" string="minimum">minimal</entry>
@@ -1378,15 +1378,15 @@
 	<entry id="80301" string="fastest">schnellste</entry>
 	<entry id="80302" string="strongest">stärkste</entry>
 	<entry id="80303" string="Frame size limit">Framegrößenlimit</entry>
-	<entry id="80304" string="Add MD5 checksum">MD5-Checksumme hinzufügen</entry>
+	<entry id="80304" string="Add MD5 checksum">MD5-Prüfsumme hinzufügen</entry>
       </section>
 
       <section name="WavPack Audio Encoder">
 	<entry id="80400" string="Enable lossy compression">Verlustbehaftete Kodierung</entry>
 	<entry id="80401" string="Compression mode">Komprimierungsmodus</entry>
-	<entry id="80402" string="fast">Schnell</entry>
-	<entry id="80403" string="high quality">Hohe Qualität</entry>
-	<entry id="80404" string="very high quality">Sehr hohe Qualität</entry>
+	<entry id="80402" string="fast">schnell</entry>
+	<entry id="80403" string="high quality">hohe Qualität</entry>
+	<entry id="80404" string="very high quality">sehr hohe Qualität</entry>
 	<entry id="80405" string="Extra encode processing">Zusätzliche Verarbeitung</entry>
 	<entry id="80406" string="faster">schneller</entry>
 	<entry id="80407" string="better">besser</entry>
@@ -1424,10 +1424,10 @@
 	<entry id="100007" string="Donate to the %1 project">An das %1-Projekt spenden</entry>
 
 	<section name="PayPal">
-	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">Wähle einen Betrag und klicke den Knopf, um mit PayPal zu spenden:</entry>
+	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">Wähle einen Betrag und klicke auf die Schaltfläche, um mit PayPal zu spenden:</entry>
 	  <entry id="100101" string="You can also send money directly to %1 with PayPal.">Du kannst mit PayPal auch direkt Geld an %1 senden.</entry>
 	  <entry id="100102" string="usd">eur</entry>
-	  <entry id="100103" string="$%1">%1€</entry>
+	  <entry id="100103" string="$%1">%1 €</entry>
 	  <entry id="100104" string="10,15,20,other amount">10,15,20,anderer Betrag</entry>
 	  <entry id="100105" string="monthly recurring">monatlich wiederkehrend</entry>
 	  <entry id="100106" string="Donate">Spenden</entry>
@@ -1509,8 +1509,8 @@
 	<entry id="103004" string="Files">Dateien</entry>
 	<entry id="103005" string="File">Datei</entry>
 	<entry id="103006" string="Tracks">Tracks</entry>
-	<entry id="103007" string="Save">Sichern</entry>
-	<entry id="103008" string="Save all">Alle sichern</entry>
+	<entry id="103007" string="Save">Speichern</entry>
+	<entry id="103008" string="Save all">Alle speichern</entry>
 	<entry id="103009" string="no audio files found">keine Audiodateien gefunden</entry>
 
 	<section name="Basic">
@@ -1549,10 +1549,10 @@
 	  <entry id="103304" string="Catalog number">Katalognummer</entry>
 	  <entry id="103305" string="Barcode">Barcode</entry>
 	  <entry id="103307" string="Webpage URLs">Webseiten-URLs</entry>
-	  <entry id="103308" string="Artist webpage">Künstler Webseite</entry>
-	  <entry id="103309" string="Publisher webpage">Verleger Webseite</entry>
+	  <entry id="103308" string="Artist webpage">Künstler-Webseite</entry>
+	  <entry id="103309" string="Publisher webpage">Herausgeber-Webseite</entry>
 	  <entry id="103310" string="Internet radio station">Internet-Radiostation</entry>
-	  <entry id="103311" string="Audio source webpage">Audioquelle</entry>
+	  <entry id="103311" string="Audio source webpage">Webseite der Audioquelle</entry>
 	  <entry id="103312" string="Copyright information">Copyright-Informationen</entry>
 	  <entry id="103313" string="Commercial information">Verkaufsinformationen</entry>
 	</section>
@@ -1590,7 +1590,7 @@
       <section name="Logging">
 	<entry id="104000" string="Logs">Protokolle</entry>
 	<entry id="104001" string="Log">Protokoll</entry>
-	<entry id="104002" string="Save as">Sichern als</entry>
+	<entry id="104002" string="Save as">Speichern unter</entry>
 	<entry id="104003" string="Log Files">Protokolldateien</entry>
 	<entry id="104004" string="Time">Zeit</entry>
 	<entry id="104005" string="Message">Nachricht</entry>
@@ -1607,7 +1607,7 @@
 	  <entry id="104108" string="days">Tagen</entry>
 	  <entry id="104109" string="Conversion logs">Konvertierungsprotokolle</entry>
 	  <entry id="104110" string="Save conversion logs with audio files">Konvertierungsprotokolle mit Audiodateien speichern</entry>
-	  <entry id="104111" string="Audio CD ripping logs only">Nur für Audio CD-Ripping-Protokolle</entry>
+	  <entry id="104111" string="Audio CD ripping logs only">Nur Audio-CD-Ripping-Protokolle</entry>
 	  <entry id="104112" string="Filename pattern">Vorlage für Dateinamen</entry>
 	  <entry id="104113" string="Log complete file paths">Vollständige Dateipfade protokollieren</entry>
 	</section>
