@@ -11,7 +11,7 @@
     <property name="url">https://www.freac.org/</property>
   </info>
   <data>
-    <entry id="100" string="OK">تاييد</entry>
+    <entry id="100" string="OK">تایید</entry>
     <entry id="101" string="Cancel">لغو</entry>
     <entry id="102" string="Close">بستن</entry>
 
@@ -19,34 +19,37 @@
     <entry id="201" string="Warning">اخطار</entry>
     <entry id="202" string="Info">اطلاعات</entry>
 
-    <entry id="210" string="Do not display this warning again">اين اخطار را دوباره نشان نده</entry>
-    <entry id="211" string="Do not display this note again">اين نوشته را دوباره نشان نده</entry>
+    <entry id="210" string="Do not display this warning again">این اخطار را دوباره نشان نده</entry>
+    <entry id="211" string="Do not display this note again">این نوشته را دوباره نشان نده</entry>
 
     <entry id="300" string="Artist">نام هنرمند</entry>
     <entry id="301" string="Title">نام اثر</entry>
     <entry id="302" string="Album">آلبوم</entry>
     <entry id="303" string="Track">قطعه</entry>
     <entry id="304" string="Genre">سبک</entry>
-    <entry id="305" string="Comment">توضيحات</entry>
+    <entry id="305" string="Comment">توضیحات</entry>
     <entry id="306" string="Year">سال انتشار</entry>
-    <entry id="307" string="Disc">شماره ديسک</entry>
-    <entry id="308" string="Rating">امتياز</entry>
-    <entry id="309" string="File name">نام فايل</entry>
-    <entry id="310" string="File type">فرمت فايل</entry>
+    <entry id="307" string="Disc">شماره دیسک</entry>
+    <entry id="308" string="Rating">امتیاز</entry>
+    <entry id="309" string="File name">نام فایل</entry>
+    <entry id="310" string="File type">فرمت فایل</entry>
     <entry id="311" string="Album artist">هنرمند آلبوم</entry>
-    <entry id="312" string="Conductor">رهبر اکستر</entry>
+    <entry id="312" string="Conductor">رهبر ارکستر</entry>
     <entry id="313" string="Composer">آهنگساز</entry>
     <entry id="314" string="Tempo">ضرب آهنگ</entry>
     <entry id="315" string="ISRC">ISRC</entry>
+    <entry id="316" string="Musical key">کلید موسیقی</entry>
 
     <entry id="350" string="unknown artist">هنرمند ناشناس</entry>
-    <entry id="351" string="unknown title">بدون هنوان</entry>
+    <entry id="351" string="unknown title">عنوان نامشخص</entry>
     <entry id="352" string="unknown album">آلبوم نامشخص</entry>
     <entry id="353" string="unknown genre">سبک نامشخص</entry>
     <entry id="354" string="unknown year">زمان انتشار نامشخص</entry>
     <entry id="355" string="unknown conductor">رهبرارکستر نامشخص</entry>
-    <entry id="356" string="unknown composer">موسيقيدان نامشخص</entry>
+    <entry id="356" string="unknown composer">موسیقیدان نامشخص</entry>
     <entry id="357" string="unknown album artist">هنرمند آلبوم نامشخص</entry>
+    <entry id="358" string="unknown tempo">ضرب‌آهنگ نامشخص</entry>
+    <entry id="359" string="unknown key">کلید نامشخص</entry>
 
     <entry id="380" string="hidden track">قطعه پنهان</entry>
 
@@ -57,966 +60,1121 @@
     </section>
 
     <section name="Technical">
-      <entry id="510" string="%1 kbps">%1 کيلوبيت بر ثانيه</entry>
+      <entry id="510" string="%1 kbps">%1 کیلوبیت بر ثانیه</entry>
       <entry id="511" string="%1 Hz">%1 هرتز</entry>
-      <entry id="512" string="%1 kHz">%1 کيلوهرتز</entry>
-      <entry id="513" string="%1 ms">%1 ميلي‌ثانيه</entry>
-      <entry id="514" string="%1 min">%1 دقيقه</entry>
-      <entry id="515" string="%1 bit">%1 بيت</entry>
-      <entry id="516" string="%1 bytes">%1 بايت</entry>
-      <entry id="517" string="%1 kB">%1 کيلوبايت</entry>
+      <entry id="512" string="%1 kHz">%1 کیلوهرتز</entry>
+      <entry id="513" string="%1 ms">%1 میلی‌ثانیه</entry>
+      <entry id="514" string="%1 min">%1 دقیقه</entry>
+      <entry id="515" string="%1 bit">%1 بیت</entry>
+      <entry id="516" string="%1 bytes">%1 بایت</entry>
+      <entry id="517" string="%1 kB">%1 کیلوبایت</entry>
       <entry id="518" string="%1%">%1%</entry>
       <entry id="519" string="%1x">%1 بار</entry>
     </section>
 
+    <section name="Media types">
+      <entry id="600" string="CD">سی‌دی</entry>
+      <entry id="601" string="DAT">DAT</entry>
+      <entry id="602" string="MiniDisc">MiniDisc</entry>
+      <entry id="603" string="Compact Cassette">نوار کاست</entry>
+      <entry id="604" string="Reel tape">نوار قرقره‌ای</entry>
+      <entry id="605" string="Vinyl">صفحه گرامافون</entry>
+      <entry id="606" string="DVD">DVD</entry>
+      <entry id="607" string="LaserDisc">LaserDisc</entry>
+      <entry id="608" string="TV">تلویزیون</entry>
+      <entry id="609" string="Video">ویدیو</entry>
+      <entry id="610" string="Radio">رادیو</entry>
+      <entry id="611" string="Telephone">تلفن</entry>
+    </section>
+
     <section name="Menu">
-      <entry id="1000" string="File">فايل</entry>
-      <entry id="1001" string="Options">تنظيمات</entry>
-      <entry id="1002" string="Database">پايگاه داده</entry>
-      <entry id="1003" string="Processing">در حالل پردازش</entry>
-      <entry id="1004" string="Encode">کدگذاري</entry>
+      <entry id="1000" string="File">فایل</entry>
+      <entry id="1001" string="Options">تنظیمات</entry>
+      <entry id="1002" string="Database">پایگاه داده</entry>
+      <entry id="1003" string="Processing">پردازش</entry>
+      <entry id="1004" string="Encode">کدگذاری</entry>
       <entry id="1005" string="Help">راهنما</entry>
 
       <section name="File">
 	<entry id="1100" string="Add">افزودن</entry>
 	<entry id="1101" string="Remove">حذف کردن</entry>
-	<entry id="1102" string="Load joblist">بارگزاري فهرست وظايف</entry>
-	<entry id="1103" string="Save joblist">ذخيره فهرست وظايف</entry>
-	<entry id="1104" string="Clear joblist">پاک کردن فهرست وظايف</entry>
+	<entry id="1102" string="Load joblist">بارگزاری فهرست وظایف</entry>
+	<entry id="1103" string="Save joblist">ذخیره فهرست وظایف</entry>
+	<entry id="1104" string="Clear joblist">پاک کردن فهرست وظایف</entry>
 	<entry id="1105" string="Exit">خروج</entry>
-	<entry id="1106" string="Audio file(s)">فايل(هاي) صوتي</entry>
-	<entry id="1107" string="Audio CD contents">محتواي ديسک</entry>
+	<entry id="1106" string="Audio file(s)">فایل(های) صوتی</entry>
+	<entry id="1107" string="Audio CD contents">محتوای دیسک</entry>
 	<entry id="1108" string="By pattern">براساس الگو</entry>
-	<entry id="1109" string="From folder">از پوشه‌ي</entry>
+	<entry id="1109" string="From folder">از پوشه‌ی</entry>
+      </section>
+
+      <section name="Database">
+	<entry id="1200" string="Query online databases">جستجو در پایگاه‌های داده آنلاین</entry>
+	<entry id="1201" string="Submit disc data">ثبت اطلاعات دیسک</entry>
+	<entry id="1202" string="Query online databases later">جستجو در پایگاه‌های داده آنلاین را بعدا انجام بده</entry>
+	<entry id="1204" string="Show queued database queries">نمایش جستجوهای پایگاه داده در صف</entry>
+	<entry id="1207" string="Automatic online database queries">جستجوی خودکار در پایگاه‌های داده آنلاین</entry>
       </section>
 
       <section name="Options">
-	<entry id="1300" string="General settings">تنظيمات عمومي</entry>
-	<entry id="1301" string="Configure signal processing">تنظيمات پردازش سيگنال</entry>
-	<entry id="1302" string="Configure selected encoder">تنظيمات سيستم تبديل کننده انتخاب شده</entry>
-	<entry id="1303" string="Active CD-ROM drive">سي دي درايو فعال</entry>
-	<entry id="1304" string="Active configuration">تنظيمات فعال</entry>
-	<entry id="1305" string="Default configuration">تنظيمات پيش‌فرض</entry>
+	<entry id="1300" string="General settings">تنظیمات عمومی</entry>
+	<entry id="1301" string="Configure signal processing">تنظیمات پردازش سیگنال</entry>
+	<entry id="1302" string="Configure selected encoder">تنظیمات سیستم تبدیل کننده انتخاب شده</entry>
+	<entry id="1303" string="Active CD-ROM drive">سی دی درایو فعال</entry>
+	<entry id="1304" string="Active configuration">تنظیمات فعال</entry>
+	<entry id="1305" string="Default configuration">تنظیمات پیش‌فرض</entry>
       </section>
 
       <section name="Processing">
-	<entry id="1400" string="Enable signal processing">پردازش سيگنال را فعال کن</entry>
-	<entry id="1401" string="Enable processing during playback">پردازش در حين پخش انجام شود</entry>
-	<entry id="1402" string="Selected signal processors">پردازشگرهاي سيگنال انتخاب شده</entry>
+	<entry id="1400" string="Enable signal processing">پردازش سیگنال را فعال کن</entry>
+	<entry id="1401" string="Enable processing during playback">پردازش در حین پخش انجام شود</entry>
+	<entry id="1402" string="Selected signal processors">پردازشگرهای سیگنال انتخاب شده</entry>
       </section>
 
       <section name="Encode">
-	<entry id="1500" string="Start encoding">تبديل فرمت آغاز شود</entry>
-	<entry id="1501" string="Start encoding (deleting original files)">آغاز تبديل فرمت (فايلهاي اصلي پاک شوند)</entry>
-	<entry id="1502" string="Start encoding with">شروع تبديل با اين روش</entry>
-	<entry id="1503" string="Pause/resume encoding">توقف /ادامه تبديل</entry>
-	<entry id="1504" string="Stop encoding">توقف عمليات تبديل</entry>
-	<entry id="1505" string="Encoder options">تنظيمات تبديل کننده ي فرمت</entry>
-	<entry id="1506" string="Encode to a single file">همه صوت ها درون يک فايل واحد تبديل شود</entry>
-	<entry id="1507" string="Encode to input file folder if possible">در صورت امکان فايل خروجي در پوشه فايل اصلي ذخيره شود</entry>
-	<entry id="1508" string="Allow overwriting input file">بازنويسي روي فايل اصلي مجاز است</entry>
-	<entry id="1509" string="Delete original files after encoding">فايل اصلي پس از تبديل حذف شود</entry>
-	<entry id="1510" string="Shutdown after encoding">سيستم بعد از تبديل خاموش شود</entry>
+	<entry id="1500" string="Start encoding">تبدیل فرمت آغاز شود</entry>
+	<entry id="1501" string="Start encoding (deleting original files)">آغاز تبدیل فرمت (فایلهای اصلی پاک شوند)</entry>
+	<entry id="1502" string="Start encoding with">شروع تبدیل با</entry>
+	<entry id="1503" string="Pause/resume encoding">توقف /ادامه تبدیل</entry>
+	<entry id="1504" string="Stop encoding">توقف عملیات تبدیل</entry>
+	<entry id="1505" string="Encoder options">تنظیمات تبدیل کننده ی فرمت</entry>
+	<entry id="1506" string="Encode to a single file">همه صوت ها درون یک فایل واحد تبدیل شود</entry>
+	<entry id="1507" string="Encode to input file folder if possible">در صورت امکان فایل خروجی در پوشه فایل اصلی ذخیره شود</entry>
+	<entry id="1508" string="Allow overwriting input file">بازنویسی روی فایل اصلی مجاز است</entry>
+	<entry id="1509" string="Delete original files after encoding">فایل اصلی پس از تبدیل حذف شود</entry>
+	<entry id="1510" string="Shutdown after encoding">سیستم بعد از تبدیل خاموش شود</entry>
       </section>
 
       <section name="Help">
-	<entry id="1600" string="Help topics">مبحث‌هاي راهنما</entry>
-	<entry id="1601" string="Show Tip of the Day">نکته‌ي روزانه نمايش داده شود.</entry>
-	<entry id="1602" string="Check for updates now">بررسي بروزرساني نرم‌افزار</entry>
-	<entry id="1603" string="Check for updates at startup">بررسي بروزرساني نرم‌افزار با شروع برنامه</entry>
-	<entry id="1604" string="About %1">درباره</entry>
+	<entry id="1600" string="Help topics">مبحث‌های راهنما</entry>
+	<entry id="1601" string="Show Tip of the Day">نکته‌ی روزانه نمایش داده شود.</entry>
+	<entry id="1602" string="Check for updates now">بررسی بروزرسانی نرم‌افزار</entry>
+	<entry id="1603" string="Check for updates at startup">بررسی بروزرسانی نرم‌افزار با شروع برنامه</entry>
+	<entry id="1604" string="About %1">درباره %1</entry>
 	<entry id="1605" string="index_en.html">index.html</entry>
 	<entry id="1606" string="Report an issue">گزارش مشکلات</entry>
-	<entry id="1607" string="Suggest a feature">ارائه پيشنهادات شما</entry>
+	<entry id="1607" string="Suggest a feature">ارائه پیشنهادات شما</entry>
       </section>
     </section>
 
     <section name="Toolbar">
-      <entry id="2000" string="Add audio file(s) to the joblist">افزودن فايل(هاي)صوتي به ليست کارها</entry>
-      <entry id="2001" string="Add audio CD contents to the joblist">افزودن محتواي يک ديسک صوتي به ليست کارها</entry>
-      <entry id="2002" string="Remove the selected entry from the joblist">حذف موارد انتخاب شده از ليست کارها</entry>
-      <entry id="2003" string="Clear the entire joblist">پاک‌کردن تمام ليست کارها</entry>
-      <entry id="2006" string="Configure general settings">تغيير تنظيمات عمومي</entry>
-      <entry id="2007" string="Configure signal processing">تنظيمات پردازش سيگنالها</entry>
-      <entry id="2008" string="Configure the selected audio encoder">تنظيم تبديل کننده صدا انتخاب شده</entry>
-      <entry id="2009" string="Start the encoding process">شروع فرايند تبديل فرمت</entry>
-      <entry id="2010" string="Start the encoding process (deleting original files)">شروع فرايند تبديل فرمت (فايل‌هاي اصلي پاک شوند)</entry>
-      <entry id="2011" string="Pause/resume encoding">مکث/ادامه تبديل</entry>
-      <entry id="2012" string="Stop encoding">توقف تبديل فرمت</entry>
+      <entry id="2000" string="Add audio file(s) to the joblist">افزودن فایل(های)صوتی به لیست کارها</entry>
+      <entry id="2001" string="Add audio CD contents to the joblist">افزودن محتوای یک دیسک صوتی به لیست کارها</entry>
+      <entry id="2002" string="Remove the selected entry from the joblist">حذف موارد انتخاب شده از لیست کارها</entry>
+      <entry id="2003" string="Clear the entire joblist">پاک‌کردن تمام لیست کارها</entry>
+      <entry id="2004" string="Query online databases">جستجو در پایگاه‌های داده آنلاین</entry>
+      <entry id="2005" string="Submit disc data">ثبت اطلاعات دیسک</entry>
+      <entry id="2006" string="Configure general settings">تغییر تنظیمات عمومی</entry>
+      <entry id="2007" string="Configure signal processing">تنظیمات پردازش سیگنالها</entry>
+      <entry id="2008" string="Configure the selected audio encoder">تنظیم تبدیل کننده صدا انتخاب شده</entry>
+      <entry id="2009" string="Start the encoding process">شروع فرایند تبدیل فرمت</entry>
+      <entry id="2010" string="Start the encoding process (deleting original files)">شروع فرایند تبدیل فرمت (فایل‌های اصلی پاک شوند)</entry>
+      <entry id="2011" string="Pause/resume encoding">مکث/ادامه تبدیل</entry>
+      <entry id="2012" string="Stop encoding">توقف تبدیل فرمت</entry>
+      <entry id="2013" string="Open the output splitting tool">باز کردن ابزار تقسیم خروجی</entry>
     </section>
 
     <section name="Joblist">
-      <entry id="3000" string="Time left">زمان باقيمانده</entry>
-      <entry id="3001" string="File progress">پيشرفت</entry>
-      <entry id="3002" string="Output folder">پوشه خروجي</entry>
-      <entry id="3003" string="%1 file(s) in joblist">%1 فايل در ليست کارها</entry>
-      <entry id="3004" string="Show title info">نمايش اطلاعات عنوان</entry>
+      <entry id="3000" string="Time left">زمان باقیمانده</entry>
+      <entry id="3001" string="File progress">پیشرفت</entry>
+      <entry id="3002" string="Output folder">پوشه خروجی</entry>
+      <entry id="3003" string="%1 file(s) in joblist">%1 فایل در لیست کارها</entry>
+      <entry id="3004" string="Show title info">نمایش اطلاعات عنوان</entry>
       <entry id="3005" string="Play">پخش صدا</entry>
       <entry id="3006" string="Stop">توقف</entry>
       <entry id="3007" string="Select all">انتخاب همه</entry>
-      <entry id="3008" string="Select none">انتخاب هيچکدام</entry>
+      <entry id="3008" string="Select none">انتخاب هیچکدام</entry>
       <entry id="3009" string="Toggle selection">معکوس کردن انتخاب شده‌ها</entry>
-      <entry id="3010" string="ripping/decoding">در حال تبديل از روي ديسک</entry>
-      <entry id="3011" string="encoding">در حال تبديل</entry>
-      <entry id="3012" string="Create playlist">ايجاد يک ليست پخش</entry>
-      <entry id="3013" string="Create cue sheet">ساخت فايل گزارش</entry>
+      <entry id="3010" string="ripping/decoding">در حال تبدیل از روی دیسک</entry>
+      <entry id="3011" string="encoding">در حال تبدیل</entry>
+      <entry id="3012" string="Create playlist">ایجاد یک لیست پخش</entry>
+      <entry id="3013" string="Create cue sheet">ایجاد فایل Cue</entry>
       <entry id="3014" string="Select">انتخاب</entry>
-      <entry id="3015" string="Encode to a single file">تبديل به يک فايل واحد</entry>
+      <entry id="3015" string="Encode to a single file">تبدیل به یک فایل واحد</entry>
       <entry id="3016" string="Remove">حذف</entry>
-      <entry id="3017" string="Clear joblist">پاکسازي ليست کارها</entry>
-      <entry id="3018" string="Use for all selected tracks">براي همه قطعات انتخاب شده استفاده شود</entry>
-      <entry id="3019" string="Interpret string as">تفسير رشته به عنوان</entry>
+      <entry id="3017" string="Clear joblist">پاکسازی لیست کارها</entry>
+      <entry id="3018" string="Use for all selected tracks">برای همه قطعات انتخاب شده استفاده شود</entry>
+      <entry id="3019" string="Interpret string as">تفسیر رشته به عنوان</entry>
       <entry id="3020" string="selected tracks">قطعات انتخاب شده</entry>
-      <entry id="3021" string="Adjust upper/lower case">اعمال تغيير حروف بزرگ و کوچک</entry>
-      <entry id="3022" string="all words upper case">همه حروف کپيتال(بزرگ) باشد</entry>
-      <entry id="3023" string="long words upper case">همه حروف کوچک باشد</entry>
-      <entry id="3024" string="first letter upper case">حرف اول کپيتال(بزرگ) باشد</entry>
+      <entry id="3021" string="Adjust upper/lower case">اعمال تغییر حروف بزرگ و کوچک</entry>
+      <entry id="3022" string="all words upper case">حرف اول همه کلمات بزرگ باشد</entry>
+      <entry id="3023" string="long words upper case">حرف اول کلمات طولانی بزرگ باشد</entry>
+      <entry id="3024" string="first letter upper case">حرف اول کپیتال(بزرگ) باشد</entry>
       <entry id="3025" string="all lower case">همه حروف کوچک باشد</entry>
       <entry id="3026" string="all upper case">همه حروف بزرگ باشد</entry>
-      <entry id="3027" string="Select the folder in which the encoded files will be placed">پوشه اي که فايل هاي خروجي در آن قرار ميگيرند انتخاب کن</entry>
-      <entry id="3028" string="Sampling rate">نرخ نمونه‌گذاري</entry>
+      <entry id="3027" string="Select the folder in which the encoded files will be placed">پوشه ای که فایل های خروجی در آن قرار میگیرند انتخاب کن</entry>
+      <entry id="3028" string="Sampling rate">نرخ نمونه‌گذاری</entry>
       <entry id="3029" string="Sample resolution">وضوح نمونه</entry>
       <entry id="3030" string="Number of samples">تعداد نمونه ها</entry>
       <entry id="3031" string="Channels">کانال‌ها</entry>
-      <entry id="3032" string="Mono">مونو (تک کانال)</entry>
-      <entry id="3033" string="Stereo">استريو</entry>
+      <entry id="3032" string="Mono">مونو</entry>
+      <entry id="3033" string="Stereo">استریو</entry>
       <entry id="3034" string="Length">طول</entry>
-      <entry id="3035" string="File">فايل</entry>
+      <entry id="3035" string="File">فایل</entry>
       <entry id="3036" string="Size">اندازه</entry>
-      <entry id="3037" string="Bitrate">بيت‌ريت</entry>
-      <entry id="3038" string="Audio Files">فايل‌هاي صدا</entry>
-      <entry id="3039" string="All Files">همه فايل‌ها</entry>
-      <entry id="3040" string="Playlist Files">فايل‌هاي ليست پخش</entry>
-      <entry id="3041" string="Joblist">ليست کار‌ها</entry>
-      <entry id="3042" string="Other">غيره</entry>
-      <entry id="3043" string="Output file name">نام فايل خروجي</entry>
-      <entry id="3044" string="verifying">بررسي صحت فايل</entry>
+      <entry id="3037" string="Bitrate">بیت‌ریت</entry>
+      <entry id="3038" string="Audio Files">فایل‌های صدا</entry>
+      <entry id="3039" string="All Files">همه فایل‌ها</entry>
+      <entry id="3040" string="Playlist Files">فایل‌های لیست پخش</entry>
+      <entry id="3041" string="Joblist">لیست کار‌ها</entry>
+      <entry id="3042" string="Other">غیره</entry>
+      <entry id="3043" string="Output file name">نام فایل خروجی</entry>
+      <entry id="3044" string="verifying">بررسی صحت فایل</entry>
       <entry id="3045" string="Open">باز کردن</entry>
-      <entry id="3046" string="CD drive">درايو ديسک فشرده</entry>
-      <entry id="3047" string="Disc ID">ديسک ID</entry>
+      <entry id="3046" string="CD drive">درایو دیسک فشرده</entry>
+      <entry id="3047" string="Disc ID">شناسه دیسک</entry>
 
       <section name="File">
-	<entry id="3050" string="Current file">فايل کنوني</entry>
-	<entry id="3051" string="none">هيچ</entry>
-	<entry id="3052" string="Skip current file">از فايل کنوني بگذر</entry>
+	<entry id="3050" string="Current file">فایل کنونی</entry>
+	<entry id="3051" string="none">هیچ</entry>
+	<entry id="3052" string="Skip current file">از فایل کنونی بگذر</entry>
       </section>
 
       <section name="Decoder">
-	<entry id="3060" string="Active decoder">کدگشاي فعال</entry>
-	<entry id="3061" string="none">هيچ</entry>
+	<entry id="3060" string="Active decoder">کدگشای فعال</entry>
+	<entry id="3061" string="none">هیچ</entry>
       </section>
 
       <section name="Filters">
-	<entry id="3070" string="Selected filters">فيلترهاي انتخاب شده</entry>
-	<entry id="3071" string="none">هيچ</entry>
-	<entry id="3072" string="disabled">غيرفعال</entry>
-	<entry id="3073" string="Configure signal processing">تنظيم پردازش سيگنال</entry>
+	<entry id="3070" string="Selected filters">فیلترهای انتخاب شده</entry>
+	<entry id="3071" string="none">هیچ</entry>
+	<entry id="3072" string="disabled">غیرفعال</entry>
+	<entry id="3073" string="Configure signal processing">تنظیم پردازش سیگنال</entry>
       </section>
 
       <section name="Encoder">
-	<entry id="3080" string="Selected encoder">تبديل‌کننده انتخاب شده</entry>
-	<entry id="3081" string="Configure selected encoder">تنظيم کردن مبدل انتخاب شده</entry>
+	<entry id="3080" string="Selected encoder">تبدیل‌کننده انتخاب شده</entry>
+	<entry id="3081" string="Configure selected encoder">تنظیم کردن مبدل انتخاب شده</entry>
       </section>
 
       <section name="Add folder">
 	<entry id="3100" string="Folder">پوشه</entry>
-	<entry id="3101" string="Add folder">افزودن يک پوشه</entry>
-	<entry id="3102" string="Choose folder">انتخاب يک پوشه</entry>
-	<entry id="3103" string="Select the folder to add to the joblist">افزودن يک پوه به ليست کارها</entry>
+	<entry id="3101" string="Add folder">افزودن یک پوشه</entry>
+	<entry id="3102" string="Choose folder">انتخاب یک پوشه</entry>
+	<entry id="3103" string="Select the folder to add to the joblist">پوشه‌ای را برای افزودن به لیست کارها انتخاب کنید</entry>
       </section>
 
       <section name="Add by pattern">
-	<entry id="3200" string="Add files by pattern">افزودن فايل‌ها براساس الگو</entry>
+	<entry id="3200" string="Add files by pattern">افزودن فایل‌ها براساس الگو</entry>
 	<entry id="3201" string="Pattern">الگو</entry>
-	<entry id="3202" string="Start folder">پوشه آغازين</entry>
-	<entry id="3203" string="Filename pattern">الگوي نام فايل‌ها</entry>
-	<entry id="3204" string="Search subfolders">جستجوي زير پوشه‌ها</entry>
-	<entry id="3205" string="Select the folder to add to the joblist">افزودن يک پوشه به ليست کار‌ها</entry>
+	<entry id="3202" string="Start folder">پوشه آغازین</entry>
+	<entry id="3203" string="Filename pattern">الگوی نام فایل‌ها</entry>
+	<entry id="3204" string="Search subfolders">جستجوی زیر پوشه‌ها</entry>
+	<entry id="3205" string="Select the folder to add to the joblist">پوشه‌ای را برای افزودن به لیست کارها انتخاب کنید</entry>
       </section>
 
       <section name="Character set">
 	<entry id="3300" string="Character set">مجموعه کارکترها</entry>
-	<entry id="3301" string="Choose character set">انتخاب يک مجموع کاراکتري</entry>
+	<entry id="3301" string="Choose character set">انتخاب یک مجموع کاراکتری</entry>
       </section>
 
       <section name="Errors">
-	<entry id="3400" string="You did not select a track!">هيچ قطعه‌اي انتخاب نکرده‌ايد</entry>
-	<entry id="3401" string="No files found matching pattern: %1">%1 :هيچ فايلي براساس اين الگو يافت نشد</entry>
+	<entry id="3400" string="You did not select a track!">هیچ قطعه‌ای انتخاب نکرده‌اید</entry>
+	<entry id="3401" string="No files found matching pattern: %1">هیچ فایلی مطابق با این الگو یافت نشد: %1</entry>
       </section>
     </section>
 
     <section name="Jobs">
-      <entry id="3500" string="Jobs">وظايف</entry>
-      <entry id="3501" string="Progress">پيشرفت</entry>
+      <entry id="3500" string="Jobs">وظایف</entry>
+      <entry id="3501" string="Progress">پیشرفت</entry>
       <entry id="3502" string="Errors / Warnings">خطا ها و اخطارها</entry>
-      <entry id="3503" string="Details">جزييات</entry>
-      <entry id="3504" string="Error details">جزييات خطا</entry>
-      <entry id="3505" string="Time left">زمان باقيمانده</entry>
-      <entry id="3506" string="Waiting for other jobs to finish">در انتظار پايان بقيه کارها</entry>
+      <entry id="3503" string="Details">جزییات</entry>
+      <entry id="3504" string="Error details">جزییات خطا</entry>
+      <entry id="3505" string="Time left">زمان باقیمانده</entry>
+      <entry id="3506" string="Waiting for other jobs to finish">در انتظار پایان بقیه کارها</entry>
 
       <section name="Joblist">
 	<entry id="3600" string="Reading folders">درحال خواندن پوشه‌ها</entry>
-	<entry id="3601" string="Filtering duplicates">درحال فيلتر تکراري‌ها</entry>
-	<entry id="3602" string="Adding files">درحال افزودن فايل‌ها</entry>
+	<entry id="3601" string="Filtering duplicates">درحال فیلتر تکراری‌ها</entry>
+	<entry id="3602" string="Adding files">درحال افزودن فایل‌ها</entry>
 	<entry id="3603" string="Adding tracks">درحال افزودن قطعات</entry>
-	<entry id="3604" string="Added %1 files, %2 errors occurred">تعداد %1 فايل اضافه شده و %2 خطا رخ داد</entry>
+	<entry id="3604" string="Added %1 files, %2 errors occurred">تعداد %1 فایل اضافه شده و %2 خطا رخ داد</entry>
 	<entry id="3605" string="Added %1 tracks, %2 errors occurred">تعداد %1 قطعه اضافه شده و %2 خطا رخ داد</entry>
 	<entry id="3606" string="Removing all tracks">در حال حذف همه قطعه‌ها</entry>
-	<entry id="3607" string="Removing tracks of disc in drive %1">درحال حذف قطعه‌هاي ديسک در درايو %1</entry>
-	<entry id="3608" string="Removed all tracks from joblist">همه قطعه‌ها از ليست کاري حذف شد</entry>
-	<entry id="3609" string="Removed tracks of disc in drive %1 from joblist">قطعه‌هاي ديسک حذف شده در درايو %1 از ليست کاري</entry>
+	<entry id="3607" string="Removing tracks of disc in drive %1">درحال حذف قطعه‌های دیسک در درایو %1</entry>
+	<entry id="3608" string="Removed all tracks from joblist">همه قطعه‌ها از لیست کاری حذف شد</entry>
+	<entry id="3609" string="Removed tracks of disc in drive %1 from joblist">قطعه‌های دیسک درایو %1 از لیست کارها حذف شدند</entry>
       </section>
 
       <section name="Convert">
-	<entry id="3700" string="Checking sample formats">درحال بررسي نمونه فرمت‌ها</entry>
-	<entry id="3701" string="Checking for lossy to lossless conversion">در حال بررسي امکان تبديل lossy به lossless</entry>
-	<entry id="3702" string="Checking output file names">در حال بررسي نام فايل‌هاي خروجي</entry>
-	<entry id="3703" string="Converting %1">درحال تبديل %1</entry>
-	<entry id="3704" string="Verifying %1">در حال بازبيني و بررسي %1</entry>
-	<entry id="3705" string="Conversion canceled">عمليات تبديل لغو شد</entry>
-	<entry id="3706" string="Conversion finished">تبديل به اتمام رسيد</entry>
-	<entry id="3707" string="Conversion finished with %1 warnings">عمليات تبديل با %1 اخطار به اتمام رسيد</entry>
-	<entry id="3708" string="Conversion finished with %1 errors">عمليات تبديل با %1 خطا به اتمام رسيد</entry>
+	<entry id="3700" string="Checking sample formats">درحال بررسی نمونه فرمت‌ها</entry>
+	<entry id="3701" string="Checking for lossy to lossless conversion">در حال بررسی امکان تبدیل lossy به lossless</entry>
+	<entry id="3702" string="Checking output file names">در حال بررسی نام فایل‌های خروجی</entry>
+	<entry id="3703" string="Converting %1">درحال تبدیل %1</entry>
+	<entry id="3704" string="Verifying %1">در حال بازبینی و بررسی %1</entry>
+	<entry id="3705" string="Conversion canceled">عملیات تبدیل لغو شد</entry>
+	<entry id="3706" string="Conversion finished">تبدیل به اتمام رسید</entry>
+	<entry id="3707" string="Conversion finished with %1 warnings">عملیات تبدیل با %1 اخطار به اتمام رسید</entry>
+	<entry id="3708" string="Conversion finished with %1 errors">عملیات تبدیل با %1 خطا به اتمام رسید</entry>
       </section>
 
       <section name="Update">
-	<entry id="3800" string="Preparing update check">درحال آماده‌سازي براي بررسي بروزرساني</entry>
-	<entry id="3801" string="Contacting update server">درحال ارتباط با مرکز بروز رساني</entry>
-	<entry id="3802" string="Updates found">بروزرساني يافت شد !</entry>
-	<entry id="3803" string="No updates found">هيچ بروزرساني يافت نگرديد</entry>
+	<entry id="3800" string="Preparing update check">درحال آماده‌سازی برای بررسی بروزرسانی</entry>
+	<entry id="3801" string="Contacting update server">درحال ارتباط با مرکز بروز رسانی</entry>
+	<entry id="3802" string="Updates found">بروزرسانی یافت شد !</entry>
+	<entry id="3803" string="No updates found">هیچ بروزرسانی یافت نگردید</entry>
       </section>
     </section>
 
     <section name="Metadata">
 
       <section name="Query">
-	<entry id="4003" string="Would you like to perform this query again later?">آيا تمايل داريد که اين جستجو را بعدا دوباره انجام دهيد؟</entry>
-	<entry id="4004" string="Would you like to perform the remaining queries again later?">آيا تمايل داريد که بقيه جستجوها را بعدا دوباره انجام دهيد؟</entry>
-	<entry id="4007" string="Multiple matches found">چندين نتيجه مطابق يافته شد</entry>
-	<entry id="4008" string="No exact matches found">هيچ يافته مطابقي پيدا نشد</entry>
-	<entry id="4009" string="Matches">يافته‌هاي مطابق</entry>
-	<entry id="4010" string="Select the entry that best fits your CD">بهترين يافته براي ديسک خود را انتخاب کنيد</entry>
-	<entry id="4013" string="none">هيچ</entry>
-	<entry id="4019" string="Preview">پيش‌نمايش</entry>
-	<entry id="4020" string="loading preview">درحال بارگذاري پيش‌نمايش</entry>
+	<entry id="4000" string="Online database query">جستجو در پایگاه داده آنلاین</entry>
+	<entry id="4001" string="Querying %1">در حال جستجو در %1</entry>
+	<entry id="4002" string="No record for this disc was found in the online databases.">هیچ رکوردی برای این دیسک در پایگاه‌های داده آنلاین یافت نشد.</entry>
+	<entry id="4003" string="Would you like to perform this query again later?">آیا تمایل دارید که این جستجو را بعدا دوباره انجام دهید؟</entry>
+	<entry id="4004" string="Would you like to perform the remaining queries again later?">آیا تمایل دارید که بقیه جستجوها را بعدا دوباره انجام دهید؟</entry>
+	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">هیچ ارائه‌دهنده فراداده‌ای فعال نیست. لطفاً یکی را در صفحه جستجوی فراداده در پنجره تنظیمات فعال کنید.</entry>
+	<entry id="4007" string="Multiple matches found">چندین نتیجه مطابق یافته شد</entry>
+	<entry id="4008" string="No exact matches found">هیچ یافته مطابقی پیدا نشد</entry>
+	<entry id="4009" string="Matches">یافته‌های مطابق</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">بهترین یافته برای دیسک خود را انتخاب کنید</entry>
+	<entry id="4011" string="Provider">ارائه‌دهنده</entry>
+	<entry id="4012" string="Match">تطابق</entry>
+	<entry id="4013" string="none">هیچ</entry>
+	<entry id="4017" string="No matches found">هیچ تطابقی یافت نشد</entry>
+	<entry id="4018" string="No record was found for %1.">هیچ رکوردی برای %1 یافت نشد.</entry>
+	<entry id="4019" string="Preview">پیش‌نمایش</entry>
+	<entry id="4020" string="loading preview">درحال بارگذاری پیش‌نمایش</entry>
+	<entry id="4021" string="Unable to load preview.">بارگذاری پیش‌نمایش امکان‌پذیر نیست.</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">یا یک مورد را با شناسه انتشار یا نشانی URL آن جستجو کنید</entry>
+	<entry id="4023" string="ID or URL">شناسه یا نشانی URL</entry>
+	<entry id="4024" string="Look up">جستجو</entry>
+	<entry id="4025" string="Looking up">در حال جستجو</entry>
+	<entry id="4026" string="No provider accepts this ID or URL.">هیچ ارائه‌دهنده‌ای این شناسه یا نشانی URL را نمی‌پذیرد.</entry>
+	<entry id="4027" string="No release with a disc like this one was found for this ID.">برای این شناسه هیچ انتشاری با دیسکی مانند این دیسک یافت نشد.</entry>
+	<entry id="4028" string="Unable to look up this ID: %1">جستجوی این شناسه امکان‌پذیر نیست: %1</entry>
+	<entry id="4029" string="Look up a release">جستجوی یک انتشار</entry>
+	<entry id="4030" string="The online databases could not be queried for %1.">جستجو در پایگاه‌های داده آنلاین برای %1 امکان‌پذیر نبود.</entry>
+	<entry id="4031" string="No provider can look up %1 automatically.">هیچ ارائه‌دهنده‌ای نمی‌تواند %1 را بصورت خودکار جستجو کند.</entry>
       </section>
 
       <section name="Queue">
+	<entry id="4100" string="%1 tracks, disc ID %2">%1 قطعه، شناسه دیسک %2</entry>
+	<entry id="4101" string="Queued queries">جستجوهای در صف</entry>
+	<entry id="4102" string="Discs to look up">دیسک‌های در انتظار جستجو</entry>
 	<entry id="4104" string="Remove entry">حذف مورد</entry>
 	<entry id="4105" string="Query">جستجو</entry>
-	<entry id="4106" string="Query all">جستجوي همه</entry>
-	<entry id="4107" string="Querying CD information">جستجوي اطلاعات ديسک</entry>
+	<entry id="4106" string="Query all">جستجوی همه</entry>
+	<entry id="4107" string="Querying CD information">جستجوی اطلاعات دیسک</entry>
+	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">هیچ قطعه‌ای از این دیسک در لیست کارها نیست. دیسک یا فایل‌های آن را اضافه کرده و دوباره جستجو کنید.</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">هیچ قطعه‌ای از %1 دیسک در صف در لیست کارها نیست. دیسک‌ها یا فایل‌های آن‌ها را اضافه کرده و دوباره جستجو کنید.</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">هیچ رکوردی برای %1 دیسک در صف در پایگاه‌های داده آنلاین یافت نشد.</entry>
+	<entry id="4112" string="Unable to save the queue of metadata queries.">ذخیره صف جستجوهای فراداده امکان‌پذیر نیست.</entry>
       </section>
 
       <section name="Submit">
+	<entry id="4200" string="Disc data">اطلاعات دیسک</entry>
+	<entry id="4201" string="Online database">پایگاه داده آنلاین</entry>
+	<entry id="4202" string="No enabled online database takes submits.">هیچ پایگاه داده آنلاین فعالی ثبت اطلاعات را نمی‌پذیرد.</entry>
+	<entry id="4203" string="You finish the submit on the web site.">ثبت را در وب‌سایت تکمیل می‌کنید.</entry>
 	<entry id="4205" string="Submit">ثبت</entry>
-	<entry id="4206" string="Submitting CD information">در حال ثبت اطلاعات ديسک</entry>
-	<entry id="4207" string="Update joblist with this information">بروز رساني ليست کارها با اين اطلاعات</entry>
-	<entry id="4208" string="Status">وضعيت</entry>
-	<entry id="4209" string="No audio CD in drive!">هيچ ديسک صوتي در درايو نيست!</entry>
-	<entry id="4210" string="Successfully read CD!">ديسک با موفقيت خوانده شد!</entry>
-	<entry id="4212" string="Data track">قطعه اطلاعاتي</entry>
-	<entry id="4213" string="Active CD-ROM drive">سي دي درايو فعال</entry>
+	<entry id="4206" string="Submitting CD information">در حال ثبت اطلاعات دیسک</entry>
+	<entry id="4207" string="Update joblist with this information">بروز رسانی لیست کارها با این اطلاعات</entry>
+	<entry id="4208" string="Status">وضعیت</entry>
+	<entry id="4209" string="No audio CD in drive!">هیچ دیسک صوتی در درایو نیست!</entry>
+	<entry id="4210" string="Successfully read CD!">دیسک با موفقیت خوانده شد!</entry>
+	<entry id="4212" string="Data track">قطعه اطلاعاتی</entry>
+	<entry id="4213" string="Active CD-ROM drive">سی دی درایو فعال</entry>
 
 	<section name="Errors">
-	  <entry id="4220" string="Please fill all fields and track titles before submitting.">لطفا همه بخش‌هاي اطلاعاتي و عنوان قطعات را قبل از ثبت تکميل نماييد.</entry>
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">لطفا همه بخش‌های اطلاعاتی و عنوان قطعات را قبل از ثبت تکمیل نمایید.</entry>
+	  <entry id="4221" string="The web browser could not be opened.">مرورگر وب باز نشد.</entry>
+	  <entry id="4222" string="Unable to submit CD information.">ثبت اطلاعات دیسک امکان‌پذیر نیست.</entry>
 	</section>
       </section>
 
       <section name="CDDB">
-	<entry id="4500" string="Enable CDDB cache">کش پايگاه داده ديسک ها فعال باشد</entry>
-	<entry id="4501" string="Manage CDDB cache entries">مديريت کش محتواي پايگاه داده ي ديسک هاي صوتي</entry>
-	<entry id="4502" string="Show queued CDDB entries">نمايش محتواي پايگاه داده ديسک ها بصورت ليست</entry>
+	<entry id="4500" string="Enable CDDB cache">کش پایگاه داده دیسک ها فعال باشد</entry>
+	<entry id="4501" string="Manage CDDB cache entries">مدیریت کش محتوای پایگاه داده ی دیسک های صوتی</entry>
+	<entry id="4502" string="Show queued CDDB entries">نمایش محتوای پایگاه داده دیسک ها بصورت لیست</entry>
 
 	<section name="Submit">
 	  <entry id="4520" string="Various artists">هنرمندان مختلف</entry>
 
 	  <section name="Errors">
-	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">خطاهايي به هنگام اتصال به پايگاه freedb رخ داد.</entry>
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">خطاهایی به هنگام اتصال به پایگاه freedb رخ داد.</entry>
+	    <entry id="4531" string="The disc has no table of contents.">دیسک فهرست مطالب ندارد.</entry>
+	    <entry id="4532" string="Unable to write to the local CDDB database.">نوشتن در پایگاه داده CDDB محلی امکان‌پذیر نیست.</entry>
+	    <entry id="4533" string="Unable to add the record to the submit queue.">افزودن رکورد به صف ثبت امکان‌پذیر نیست.</entry>
 	  </section>
 	</section>
 
 	<section name="Query">
-
 	  <section name="Errors">
-	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">خطاهايي در زمان اتصال به سرور freedb رخ داد.</entry>
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">خطاهایی در زمان اتصال به سرور freedb رخ داد.</entry>
+	    <entry id="4541" string="Unable to read the local CDDB database.">خواندن پایگاه داده CDDB محلی امکان‌پذیر نیست.</entry>
+	    <entry id="4542" string="The record ID %1 is not valid.">شناسه رکورد %1 معتبر نیست.</entry>
+	    <entry id="4543" string="The record %1 is not in the result of the last query.">رکورد %1 در نتیجه آخرین جستجو وجود ندارد.</entry>
 	  </section>
 	</section>
 
 	<section name="Configuration">
-	  <entry id="4550" string="Enable local CDDB database">پايگاه داده ديسک بصورت محلي باشد</entry>
-	  <entry id="4551" string="Enable remote CDDB database">پايگاه داده ديسک بصورت ريموت باشد</entry>
-	  <entry id="4552" string="CDDB path">مسير پايگاه داده ديسک</entry>
+	  <entry id="4550" string="Enable local CDDB database">پایگاه داده دیسک بصورت محلی باشد</entry>
+	  <entry id="4551" string="Enable remote CDDB database">پایگاه داده دیسک بصورت ریموت باشد</entry>
+	  <entry id="4552" string="CDDB path">مسیر پایگاه داده دیسک</entry>
 	  <entry id="4553" string="Select">انتخاب</entry>
-	  <entry id="4554" string="Select the folder of the CDDB database">پوشه اي براي پايگاه داده ديسک انتخاب کنيد</entry>
-	  <entry id="4555" string="CDDB access mode">حالت دسترسي به پايگاه داده</entry>
-	  <entry id="4556" string="CDDB server">سرور پايگاه داده</entry>
+	  <entry id="4554" string="Select the folder of the CDDB database">پوشه ای برای پایگاه داده دیسک انتخاب کنید</entry>
+	  <entry id="4555" string="CDDB access mode">حالت دسترسی به پایگاه داده</entry>
+	  <entry id="4556" string="CDDB server">سرور پایگاه داده</entry>
 	  <entry id="4557" string="Port">پورت</entry>
-	  <entry id="4558" string="eMail address">آدرس ايميل</entry>
-	  <entry id="4559" string="HTTP settings">تنظيمات HTTP</entry>
-	  <entry id="4560" string="Proxy settings">تنظيمات پروکسي</entry>
-	  <entry id="4562" string="Enable CDDB cache">کش پايگاه داده ديسک ها فعال باشد</entry>
+	  <entry id="4558" string="eMail address">آدرس ایمیل</entry>
+	  <entry id="4559" string="HTTP settings">تنظیمات HTTP</entry>
+	  <entry id="4560" string="Proxy settings">تنظیمات پروکسی</entry>
+	  <entry id="4561" string="Cache">حافظه نهان</entry>
+	  <entry id="4562" string="Enable CDDB cache">کش پایگاه داده دیسک ها فعال باشد</entry>
+	  <entry id="4564" string="Submits">ثبت‌ها</entry>
+	  <entry id="4565" string="Queue submits and send them later">ثبت‌ها در صف قرار گرفته و بعداً ارسال شوند</entry>
 
 	  <section name="Extended">
-	    <entry id="4570" string="Extended CDDB settings">تنظيمات اضافي پايگاه داده ديسک</entry>
-	    <entry id="4571" string="CGI scripts">اسکريپ هاي CGI</entry>
-	    <entry id="4572" string="CDDB query script">اسکريپت جستجو در پايگاه داده ديسک</entry>
-	    <entry id="4573" string="CDDB submit script">اسکريپت ثبت پايگاه داده ديسک</entry>
-	    <entry id="4574" string="no proxy">بدون پروکسي</entry>
-	    <entry id="4575" string="Proxy type">نوع پروکسي</entry>
-	    <entry id="4576" string="Proxy server">پروکسي سرور</entry>
-	    <entry id="4577" string="User name">نام کاربري</entry>
+	    <entry id="4570" string="Extended CDDB settings">تنظیمات اضافی پایگاه داده دیسک</entry>
+	    <entry id="4571" string="CGI scripts">اسکریپ های CGI</entry>
+	    <entry id="4572" string="CDDB query script">اسکریپت جستجو در پایگاه داده دیسک</entry>
+	    <entry id="4573" string="CDDB submit script">اسکریپت ثبت پایگاه داده دیسک</entry>
+	    <entry id="4574" string="no proxy">بدون پروکسی</entry>
+	    <entry id="4575" string="Proxy type">نوع پروکسی</entry>
+	    <entry id="4576" string="Proxy server">پروکسی سرور</entry>
+	    <entry id="4577" string="User name">نام کاربری</entry>
 	    <entry id="4578" string="Password">کلمه عبور</entry>
 	  </section>
 
 	  <section name="Errors">
-	    <entry id="4580" string="Please enter a valid eMail address.">لطفا يک ايميل معتبر وارد کنيد</entry>
-	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">پروتکل freedb CDDBP با پروکسي هاي اختصاص يافته از طريق HTTP قابل دسترسي نيست!&#10;تمايل داريد پروتکل به HTTP تغيير يابد ؟</entry>
+	    <entry id="4580" string="Please enter a valid eMail address.">لطفا یک ایمیل معتبر وارد کنید</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">پروتکل freedb CDDBP با پروکسی های اختصاص یافته از طریق HTTP قابل دسترسی نیست!&#10;تمایل دارید پروتکل به HTTP تغییر یابد ؟</entry>
 	  </section>
 	</section>
 
 	<section name="Manage submits">
 	  <entry id="4600" string="Remove entry">حذف مورد</entry>
-	  <entry id="4601" string="CDDB entries to submit">يافته‌هاي پايگاه جهت ثبت</entry>
+	  <entry id="4601" string="CDDB entries to submit">یافته‌های پایگاه جهت ثبت</entry>
 	  <entry id="4602" string="Submit all">ثبت همه</entry>
-	  <entry id="4603" string="CDDB data">اطلاعات پايگاه اطلاعات ديسک‌ها</entry>
+	  <entry id="4603" string="CDDB data">اطلاعات پایگاه اطلاعات دیسک‌ها</entry>
 	  <entry id="4604" string="Submit">ثبت</entry>
-	  <entry id="4605" string="Disc name">نام ديسک</entry>
-	  <entry id="4606" string="Preview">پيش‌نمايش</entry>
-	  <entry id="4607" string="Category">دسته‌بندي</entry>
-	  <entry id="4608" string="Submitting CD information">در حال ثبت داده‌هاي ديسک</entry>
+	  <entry id="4605" string="Disc name">نام دیسک</entry>
+	  <entry id="4606" string="Preview">پیش‌نمایش</entry>
+	  <entry id="4607" string="Category">دسته‌بندی</entry>
+	  <entry id="4608" string="Submitting CD information">در حال ثبت داده‌های دیسک</entry>
 	</section>
 
 	<section name="Manage cache">
-	  <entry id="4650" string="CDDB data">اطلاعات پايگاه داده ديسک‌ها</entry>
-	  <entry id="4651" string="Update joblist with this information">ليست‌ کاري را با اين اطلاعات بروز کن</entry>
-	  <entry id="4652" string="Charset">ليست کاراکتري</entry>
-	  <entry id="4653" string="Downloaded CDDB entries">داده‌هاي دانلود شده از پايگاه اطلاعاتي</entry>
-	  <entry id="4654" string="Disc name">نام ديسک</entry>
-	  <entry id="4655" string="Preview">پيش نمايش</entry>
+	  <entry id="4650" string="CDDB data">اطلاعات پایگاه داده دیسک‌ها</entry>
+	  <entry id="4651" string="Update joblist with this information">لیست‌ کاری را با این اطلاعات بروز کن</entry>
+	  <entry id="4652" string="Charset">مجموعه نویسه‌ها</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">داده‌های دانلود شده از پایگاه اطلاعاتی</entry>
+	  <entry id="4654" string="Disc name">نام دیسک</entry>
+	  <entry id="4655" string="Preview">پیش نمایش</entry>
 	  <entry id="4656" string="Remove entry">حذف</entry>
-	  <entry id="4657" string="Save entry">ذخيره</entry>
+	  <entry id="4657" string="Save entry">ذخیره</entry>
+	</section>
+      </section>
+
+      <section name="MusicBrainz">
+
+	<section name="Errors">
+	  <entry id="4700" string="Unable to connect to %1.">اتصال به %1 امکان‌پذیر نیست.</entry>
+	  <entry id="4701" string="The server %1 returned the HTTP status %2.">سرور %1 وضعیت HTTP %2 را برگرداند.</entry>
+	  <entry id="4702" string="The answer of %1 could not be read.">پاسخ %1 قابل خواندن نیست.</entry>
+	  <entry id="4703" string="The record %1 is not in the answer of the server.">رکورد %1 در پاسخ سرور وجود ندارد.</entry>
+	  <entry id="4704" string="The disc has no table of contents.">دیسک فهرست مطالب ندارد.</entry>
+	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 یک شناسه انتشار معتبر MusicBrainz نیست.</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4750" string="Server">سرور</entry>
+	  <entry id="4751" string="Server URL">نشانی URL سرور</entry>
+	  <entry id="4752" string="Enter the address of a mirror to use it instead of musicbrainz.org.">نشانی یک سرور آینه را وارد کنید تا به جای musicbrainz.org از آن استفاده شود.</entry>
+
+	  <section name="Errors">
+	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">لطفاً نشانی URL سروری را وارد کنید که با http:// یا https:// شروع شود.</entry>
+	  </section>
 	</section>
       </section>
     </section>
 
     <section name="Configuration">
-      <entry id="5000" string="General settings setup">انجام تنظيمات عمومي</entry>
+      <entry id="5000" string="General settings setup">انجام تنظیمات عمومی</entry>
       <entry id="5001" string="Encoders">مبدل‌‌ها</entry>
-      <entry id="5002" string="Playlists">ليست پخش</entry>
+      <entry id="5002" string="Playlists">لیست پخش</entry>
       <entry id="5003" string="Language">زبان</entry>
       <entry id="5005" string="Interface">رابط</entry>
+      <entry id="5006" string="Metadata">فراداده</entry>
       <entry id="5007" string="Components">اجزاء</entry>
-      <entry id="5013" string="Active configuration">تنظيمات فعال</entry>
-      <entry id="5014" string="New">جديد</entry>
+      <entry id="5013" string="Active configuration">تنظیمات فعال</entry>
+      <entry id="5014" string="New">جدید</entry>
       <entry id="5015" string="Delete">حذف</entry>
-      <entry id="5016" string="Command line arguments">آرگومان‌هاي خط فرمان</entry>
-      <entry id="5017" string="Resulting arguments string">نتايج آرگومان‌هاي رشته</entry>
-      <entry id="5018" string="Default configuration">تنظيمات پيش‌فرض</entry>
-      <entry id="5019" string="New configuration">تنظيمات جديد</entry>
-      <entry id="5020" string="Ripper">تبديل‌کننده ي ديسک</entry>
-      <entry id="5021" string="Settings">تنظيمات</entry>
+      <entry id="5016" string="Command line arguments">آرگومان‌های خط فرمان</entry>
+      <entry id="5017" string="Resulting arguments string">رشته آرگومان‌های حاصل</entry>
+      <entry id="5018" string="Default configuration">تنظیمات پیش‌فرض</entry>
+      <entry id="5019" string="New configuration">تنظیمات جدید</entry>
+      <entry id="5020" string="Ripper">تبدیل‌کننده ی دیسک</entry>
+      <entry id="5021" string="Settings">تنظیمات</entry>
       <entry id="5022" string="Resources">منابع</entry>
-      <entry id="5025" string="Processing">در حال پردازش</entry>
+      <entry id="5025" string="Processing">پردازش</entry>
+      <entry id="5026" string="Additional arguments">آرگومان‌های اضافی</entry>
+      <entry id="5027" string="Output files">فایل‌های خروجی</entry>
+      <entry id="5028" string="Metadata lookup">جستجوی فراداده</entry>
 
       <section name="Components">
-	<entry id="5050" string="Extensions">پسوند‌ها</entry>
+	<entry id="5050" string="Extensions">افزونه‌ها</entry>
 	<entry id="5051" string="Encoders">مبدل‌‌ها</entry>
 	<entry id="5052" string="Decoders">کد گشاها</entry>
-	<entry id="5053" string="Verifiers">تاييدگر ها</entry>
-	<entry id="5055" string="Taggers">تگ نويس ها</entry>
-	<entry id="5056" string="Playlists">ليست پخش</entry>
+	<entry id="5053" string="Verifiers">تاییدگر ها</entry>
+	<entry id="5054" string="Metadata">فراداده</entry>
+	<entry id="5055" string="Taggers">تگ نویس ها</entry>
+	<entry id="5056" string="Playlists">لیست پخش</entry>
 	<entry id="5057" string="DSP">DSP</entry>
-	<entry id="5058" string="Output">خروجي</entry>
-	<entry id="5059" string="Other">غيره</entry>
+	<entry id="5058" string="Output">خروجی</entry>
+	<entry id="5059" string="Other">غیره</entry>
       </section>
 
       <section name="Encoders">
-	<entry id="5100" string="Configure encoder">تنظيم مبدل صوت</entry>
+	<entry id="5100" string="Configure encoder">تنظیم مبدل صوت</entry>
 	<entry id="5101" string="Encoder">مبدل فرمت</entry>
-	<entry id="5102" string="Options">تنظيمات</entry>
-	<entry id="5103" string="Encode 'On-The-Fly'">تبديل به صورت لحظه اي</entry>
-	<entry id="5104" string="Keep ripped Wave files">فايل هاي Wave تبديل شده را نگهداري کن</entry>
-	<entry id="5105" string="Encode to a single file">همه صدا‌ها به يک فايل واحد تبديل شود</entry>
-	<entry id="5106" string="Remove processed tracks from joblist">قطعات پردازش شده را از ليست حذف کن</entry>
-	<entry id="5107" string="Add output files to joblist">فايل‌هاي تبديل شده را به ليست اضافه کن</entry>
+	<entry id="5102" string="Options">تنظیمات</entry>
+	<entry id="5103" string="Encode 'On-The-Fly'">تبدیل به صورت لحظه ای</entry>
+	<entry id="5104" string="Keep ripped Wave files">فایل های Wave تبدیل شده را نگهداری کن</entry>
+	<entry id="5105" string="Encode to a single file">همه صدا‌ها به یک فایل واحد تبدیل شود</entry>
+	<entry id="5106" string="Remove processed tracks from joblist">قطعات پردازش شده را از لیست حذف کن</entry>
+	<entry id="5107" string="Add output files to joblist">فایل‌های تبدیل شده را به لیست اضافه کن</entry>
       </section>
 
       <section name="Files">
-	<entry id="5150" string="Output folder">پوشه خروجي</entry>
-	<entry id="5151" string="Use input file folder if possible">از پوشه فايلهاي اصلي در صورت امکان استفاده کن</entry>
-	<entry id="5152" string="Allow overwriting input file">بازنويسي روي فايل اصلي مجاز است</entry>
+	<entry id="5150" string="Output folder">پوشه خروجی</entry>
+	<entry id="5151" string="Use input file folder if possible">از پوشه فایلهای اصلی در صورت امکان استفاده کن</entry>
+	<entry id="5152" string="Allow overwriting input file">بازنویسی روی فایل اصلی مجاز است</entry>
 	<entry id="5153" string="Select">انتخاب</entry>
-	<entry id="5154" string="Select the folder in which the encoded files will be placed">پوشه اي که فايل هاي خروجي در آن قرار ميگيرند انتخاب کن</entry>
-	<entry id="5155" string="Output filenames">نام فايل‌هاي خروجي</entry>
-	<entry id="5156" string="Filename pattern">الگوي نام فايل‌ها</entry>
+	<entry id="5154" string="Select the folder in which the encoded files will be placed">پوشه ای که فایل های خروجی در آن قرار میگیرند انتخاب کن</entry>
+	<entry id="5155" string="Output filenames">نام فایل‌های خروجی</entry>
+	<entry id="5156" string="Filename pattern">الگوی نام فایل‌ها</entry>
 	<entry id="5157" string="Allow Unicode characters">استفاده از Unicode</entry>
-	<entry id="5158" string="Replace spaces with underscores">فواصل را به آندرلاين تبديل کن</entry>
-	<entry id="5159" string="Append sequential numbers to otherwise identical filenames">جهت تمايز فايل هاي با نام مشابه، به آنها شماره هاي پيوسته اختصاص بده</entry>
-	<entry id="5160" string="Keep time stamps of source files">اطلاعات زماني و تاريخ را از فايل اصلي حفظ کن</entry>
+	<entry id="5158" string="Replace spaces with underscores">فواصل را به آندرلاین تبدیل کن</entry>
+	<entry id="5159" string="Append sequential numbers to otherwise identical filenames">جهت تمایز فایل های با نام مشابه، به آنها شماره های پیوسته اختصاص بده</entry>
+	<entry id="5160" string="Keep time stamps of source files">اطلاعات زمانی و تاریخ را از فایل اصلی حفظ کن</entry>
+	<entry id="5161" string="Use &lt;filename&gt; when title information is not available">در صورت در دسترس نبودن اطلاعات عنوان، از &lt;filename&gt; استفاده شود</entry>
 
 	<section name="Errors">
-	  <entry id="5180" string="The output folder does not exist! Do you want to create it?">پوشه خروجي تخصيص يافته موجود نيست! مايل به ايجاد آن هستيد؟</entry>
+	  <entry id="5180" string="The output folder does not exist! Do you want to create it?">پوشه خروجی تخصیص یافته موجود نیست! مایل به ایجاد آن هستید؟</entry>
 	</section>
       </section>
 
       <section name="Playlists">
-	<entry id="5200" string="Create playlists">ايجاد ليست هاي پخش</entry>
-	<entry id="5202" string="Output folder">پوشه خروجي</entry>
+	<entry id="5200" string="Create playlists">ایجاد لیست های پخش</entry>
+	<entry id="5202" string="Output folder">پوشه خروجی</entry>
 	<entry id="5203" string="Select">انتخاب</entry>
-	<entry id="5204" string="Use encoder output folder">از پوشه خروجي تبديلگر استفاده کن</entry>
-	<entry id="5205" string="Filename pattern">الگوي نام فايل‌ها</entry>
-	<entry id="5206" string="Select the folder in which the playlist files will be placed">پوشه اي براي قرار دادن ليست هاي پخش انتخاب کنيد</entry>
-	<entry id="5207" string="Output filenames">نام فايل‌هاي خروجي</entry>
-	<entry id="5208" string="Configure plugin">تنظيمات پلاگين</entry>
-	<entry id="5209" string="Create only a single playlist and/or cue sheet file per conversion">براي هر عمليات تبديل فقط يک فايل گزارش يا ليست پخش ايجاد شود</entry>
+	<entry id="5204" string="Use encoder output folder">از پوشه خروجی تبدیلگر استفاده کن</entry>
+	<entry id="5205" string="Filename pattern">الگوی نام فایل‌ها</entry>
+	<entry id="5206" string="Select the folder in which the playlist files will be placed">پوشه ای برای قرار دادن لیست های پخش انتخاب کنید</entry>
+	<entry id="5207" string="Output filenames">نام فایل‌های خروجی</entry>
+	<entry id="5208" string="Configure plugin">تنظیمات پلاگین</entry>
+	<entry id="5209" string="Create only a single playlist and/or cue sheet file per conversion">برای هر عملیات تبدیل فقط یک لیست پخش و/یا فایل Cue ایجاد شود</entry>
       </section>
 
       <section name="Cue Sheets">
-	<entry id="5250" string="Cue sheets">فايل‌هاي گزارش</entry>
-	<entry id="5251" string="Create cue sheets">ايجاد فايل گزارش</entry>
-	<entry id="5253" string="Read cue sheets embedded in metadata">گزارشات پيوست شده به متاديتا خوانده شود</entry>
-	<entry id="5254" string="Prefer cue sheets over chapter information">فايل هاي گزارشات به اطلاعات بخش ارجعيت دارد</entry>
+	<entry id="5250" string="Cue sheets">فایل‌های Cue</entry>
+	<entry id="5251" string="Create cue sheets">ایجاد فایل‌های Cue</entry>
+	<entry id="5252" string="Embedded cue sheets">فایل‌های Cue تعبیه‌شده</entry>
+	<entry id="5253" string="Read cue sheets embedded in metadata">فایل‌های Cue پیوست‌شده به فراداده خوانده شوند</entry>
+	<entry id="5254" string="Prefer cue sheets over chapter information">فایل‌های Cue بر اطلاعات بخش‌ها ارجحیت داشته باشند</entry>
+	<entry id="5255" string="Output folder and filenames">پوشه خروجی و نام فایل‌ها</entry>
+	<entry id="5256" string="Note">نکته</entry>
+	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">پوشه خروجی و نام فایل‌های Cue در بخش لیست‌های پخش تنظیم می‌شوند.</entry>
       </section>
 
       <section name="Metadata">
+	<entry id="5300" string="Metadata providers">ارائه‌دهندگان فراداده</entry>
 	<entry id="5301" string="Up">بالا</entry>
-	<entry id="5302" string="Down">پايين</entry>
-	<entry id="5303" string="Options">تنظيمات</entry>
-	<entry id="5305" string="Always select first entry">هميشه اولين نتيجه انتخاب شود</entry>
+	<entry id="5302" string="Down">پایین</entry>
+	<entry id="5303" string="Options">تنظیمات</entry>
+	<entry id="5304" string="Query online databases automatically">جستجوی خودکار در پایگاه‌های داده آنلاین</entry>
+	<entry id="5305" string="Always select first entry">همیشه اولین نتیجه انتخاب شود</entry>
+	<entry id="5306" string="Prefer online data over CD-Text">اطلاعات آنلاین بر CD-Text ارجحیت داشته باشد</entry>
+	<entry id="5307" string="Show a note when no record is found">نمایش یادداشت در صورت یافت نشدن رکورد</entry>
+	<entry id="5309" string="Configure provider">تنظیمات ارائه‌دهنده</entry>
       </section>
 
       <section name="Language">
 	<entry id="5400" string="Select language">انتخاب زبان</entry>
-	<entry id="5401" string="Edit language file">ويرايش فايل زبان</entry>
+	<entry id="5401" string="Edit language file">ویرایش فایل زبان</entry>
 	<entry id="5402" string="Information">اطلاعات</entry>
-	<entry id="5403" string="Encoding">کدگذاري</entry>
-	<entry id="5404" string="Author(s)">نويسنده</entry>
-	<entry id="5405" string="URL">وبسايت</entry>
+	<entry id="5403" string="Encoding">کدگذاری نویسه‌ها</entry>
+	<entry id="5404" string="Author(s)">نویسنده</entry>
+	<entry id="5405" string="URL">وبسایت</entry>
       </section>
 
       <section name="Tags">
 	<entry id="5500" string="Tag formats">فرمت تگ</entry>
-	<entry id="5502" string="Default comment string">توضيحات پيشفرض</entry>
-	<entry id="5503" string="Replace existing comments with default comment">توضيحات پيشفرض را جايگزين توضيحات فعلي کن</entry>
-	<entry id="5504" string="Filename pattern">الگوي نام فايل‌ها</entry>
-	<entry id="5505" string="Encoding">کدگذاري</entry>
-	<entry id="5506" string="Comments">توضيحات</entry>
-	<entry id="5507" string="Album art">تصوير روي آلبوم</entry>
-	<entry id="5509" string="Read album art from tags">تصوير آلبوم براساس تگ‌ها بارگذاري شود</entry>
-	<entry id="5510" string="Read album art from files">تصوير آلبوم از روي فايلها بارگذاري شود</entry>
-	<entry id="5512" string="Write album art to tags">تصوير آلبوم بروي تگ‌ها ثبت شود</entry>
-	<entry id="5513" string="Write album art to files">تصوير آلبوم به روي فايل‌ها ثبت شود</entry>
-	<entry id="5514" string="Add reference to audio file tag">مرجع بروي تگ اضافه شود</entry>
-	<entry id="5515" string="Other">غيره</entry>
+	<entry id="5501" string="Tag fields">فیلدهای تگ</entry>
+	<entry id="5502" string="Default comment string">توضیحات پیشفرض</entry>
+	<entry id="5503" string="Replace existing comments with default comment">توضیحات پیشفرض را جایگزین توضیحات فعلی کن</entry>
+	<entry id="5504" string="Filename pattern">الگوی نام فایل‌ها</entry>
+	<entry id="5505" string="Encoding">کدگذاری نویسه‌ها</entry>
+	<entry id="5506" string="Comments">توضیحات</entry>
+	<entry id="5507" string="Album art">تصویر روی آلبوم</entry>
+	<entry id="5509" string="Read album art from tags">تصویر آلبوم براساس تگ‌ها بارگذاری شود</entry>
+	<entry id="5510" string="Read album art from files">تصویر آلبوم از روی فایلها بارگذاری شود</entry>
+	<entry id="5512" string="Write album art to tags">تصویر آلبوم بروی تگ‌ها ثبت شود</entry>
+	<entry id="5513" string="Write album art to files">تصویر آلبوم به روی فایل‌ها ثبت شود</entry>
+	<entry id="5514" string="Add reference to audio file tag">مرجع بروی تگ اضافه شود</entry>
+	<entry id="5515" string="Other">غیره</entry>
 	<entry id="5516" string="Chapters">بخش‌ها</entry>
-	<entry id="5517" string="Read chapters from files">بخش‌ها از روي فايلها بارگذاري شود</entry>
-	<entry id="5518" string="Write chapters to files">بخش‌ها بروي فايل ثبت شود</entry>
-	<entry id="5519" string="Special fields">قسمت‌هاي ويژه</entry>
-	<entry id="5520" string="Write CD table of contents">جدول محتواي ديسک نوشته شود</entry>
+	<entry id="5517" string="Read chapters from files">بخش‌ها از روی فایلها بارگذاری شود</entry>
+	<entry id="5518" string="Write chapters to files">بخش‌ها بروی فایل ثبت شود</entry>
+	<entry id="5519" string="Special fields">قسمت‌های ویژه</entry>
+	<entry id="5520" string="Write CD table of contents">جدول محتوای دیسک نوشته شود</entry>
 	<entry id="5521" string="Preserve Replay Gain information">اطلاعات ReplayGain حفظ شود</entry>
-	<entry id="5525" string="Prepend zero to track numbers below 10">به قبل از شماره آهنگ‌هايي که تک رقمي هستند يه صفر اضافه شود</entry>
-	<entry id="5526" string="File size limit">محدوديت اندازه فايل</entry>
+	<entry id="5525" string="Prepend zero to track numbers below 10">به قبل از شماره آهنگ‌هایی که تک رقمی هستند یه صفر اضافه شود</entry>
+	<entry id="5526" string="File size limit">محدودیت اندازه فایل</entry>
 	<entry id="5527" string="unlimited">نا محدود</entry>
+	<entry id="5528" string="Miscellaneous">متفرقه</entry>
+	<entry id="5529" string="Fill missing fields with information obtained from file names">فیلدهای خالی با اطلاعات به دست آمده از نام فایل‌ها پر شوند</entry>
+	<entry id="5530" string="Restrict file names">محدود کردن نام فایل‌ها</entry>
+	<entry id="5531" string="Album art tags">تگ‌های تصویر آلبوم</entry>
+	<entry id="5532" string="Album art files">فایل‌های تصویر آلبوم</entry>
       </section>
 
       <section name="Joblist">
-	<entry id="5600" string="Joblist">ليست کار‌ها</entry>
+	<entry id="5600" string="Joblist">لیست کار‌ها</entry>
 	<entry id="5601" string="Columns">ستون ها</entry>
 	<entry id="5602" string="Name">نام</entry>
-	<entry id="5603" string="Description">توصيف</entry>
+	<entry id="5603" string="Description">توصیف</entry>
 	<entry id="5604" string="Up">بالا</entry>
-	<entry id="5605" string="Down">پايين</entry>
-	<entry id="5606" string="Jobs">وظايف</entry>
-	<entry id="5607" string="Show Jobs tab">نمايش تب وظايف</entry>
+	<entry id="5605" string="Down">پایین</entry>
+	<entry id="5606" string="Jobs">وظایف</entry>
+	<entry id="5607" string="Show Jobs tab">نمایش تب وظایف</entry>
 
 	<section name="Columns">
 	  <entry id="5650" string="Track artist">هنرمند قطعه</entry>
 	  <entry id="5651" string="Track title">عنوان قطعه</entry>
 	  <entry id="5652" string="Track genre">سبک قطعه</entry>
 	  <entry id="5653" string="Album title">عنوان آلبوم</entry>
-	  <entry id="5654" string="Disc number">شماره ديسک</entry>
+	  <entry id="5654" string="Disc number">شماره دیسک</entry>
 	  <entry id="5655" string="Track number">شماره قطعه</entry>
-	  <entry id="5656" string="Track rating">رتبه بندي قطعه</entry>
+	  <entry id="5656" string="Track rating">رتبه بندی قطعه</entry>
 	  <entry id="5657" string="Track length">طول قطعه</entry>
 	  <entry id="5658" string="Track size">اندازه قطعه</entry>
-	  <entry id="5659" string="File name">نام فايل</entry>
-	  <entry id="5660" string="File type">فرمت فايل</entry>
-	  <entry id="5661" string="Output file name">نام فايل خروجي</entry>
-	  <entry id="5662" string="Bitrate">بيت‌ريت</entry>
-	  <entry id="5663" string="Sampling rate">نرخ نمونه‌گذاري</entry>
+	  <entry id="5659" string="File name">نام فایل</entry>
+	  <entry id="5660" string="File type">فرمت فایل</entry>
+	  <entry id="5661" string="Output file name">نام فایل خروجی</entry>
+	  <entry id="5662" string="Bitrate">بیت‌ریت</entry>
+	  <entry id="5663" string="Sampling rate">نرخ نمونه‌گذاری</entry>
 	  <entry id="5664" string="Channels">کانال‌ها</entry>
 	  <entry id="5665" string="Sample resolution">وضوح نمونه</entry>
-	  <entry id="5666" string="CD drive">درايو ديسک فشرده</entry>
-	  <entry id="5667" string="Disc ID">ديسک ID</entry>
+	  <entry id="5666" string="CD drive">درایو دیسک فشرده</entry>
+	  <entry id="5667" string="Disc ID">شناسه دیسک</entry>
 	</section>
       </section>
 
       <section name="Resources">
-	<entry id="5700" string="Parallel processing">پردازش موازي</entry>
-	<entry id="5701" string="Enable parallel processing">پردازش موازي فعال شود</entry>
-	<entry id="5702" string="Enable SuperFast mode">حالت فوق سريع فعال شود</entry>
-	<entry id="5703" string="Number of conversion threads">تعداد رشته هاي عمليات تبديل</entry>
+	<entry id="5700" string="Parallel processing">پردازش موازی</entry>
+	<entry id="5701" string="Enable parallel processing">پردازش موازی فعال شود</entry>
+	<entry id="5702" string="Enable SuperFast mode">حالت فوق سریع فعال شود</entry>
+	<entry id="5703" string="Number of conversion threads">تعداد رشته های عملیات تبدیل</entry>
 	<entry id="5704" string="auto">خودکار</entry>
-	<entry id="5705" string="Process priority">اولويت پردازش</entry>
-	<entry id="5706" string="lowest">پايين ترين</entry>
-	<entry id="5707" string="lower">پايين تر</entry>
-	<entry id="5708" string="normal">عادي</entry>
+	<entry id="5705" string="Process priority">اولویت پردازش</entry>
+	<entry id="5706" string="lowest">پایین ترین</entry>
+	<entry id="5707" string="lower">پایین تر</entry>
+	<entry id="5708" string="normal">عادی</entry>
 	<entry id="5709" string="higher">بالاتر</entry>
-	<entry id="5710" string="highest">بالاترين</entry>
+	<entry id="5710" string="highest">بالاترین</entry>
       </section>
 
       <section name="Verification">
-	<entry id="5800" string="Verification">تاييديه</entry>
-	<entry id="5801" string="Enable input verification">فايل ورودي تاييديه بگيرد</entry>
-	<entry id="5802" string="Verify that lossless inputs decode to exactly the data&#10;they were originally created from.">بررسي کن که اطلاعات Lossless دقيقا به همان وضعيت اوريجينال کدگشايي شود.</entry>
-	<entry id="5803" string="Enable output verification">فايل خروجي تاييديه بگيرد</entry>
-	<entry id="5804" string="Verify that lossless outputs decode to exactly the data&#10;used when encoding them.">مطمئن شو که خروجي هاي Lossless دقيقا به&#10;اطلاعاتي که جهت تبديل استفاده شده کدگشايي شده است.</entry>
+	<entry id="5800" string="Verification">تاییدیه</entry>
+	<entry id="5801" string="Enable input verification">فایل ورودی تاییدیه بگیرد</entry>
+	<entry id="5802" string="Verify that lossless inputs decode to exactly the data&#10;they were originally created from.">بررسی کن که اطلاعات Lossless دقیقا به همان وضعیت اوریجینال کدگشایی شود.</entry>
+	<entry id="5803" string="Enable output verification">فایل خروجی تاییدیه بگیرد</entry>
+	<entry id="5804" string="Verify that lossless outputs decode to exactly the data&#10;used when encoding them.">مطمئن شو که خروجی های Lossless دقیقا به&#10;اطلاعاتی که جهت تبدیل استفاده شده کدگشایی شده است.</entry>
       </section>
 
       <section name="Processing">
-	<entry id="5900" string="Signal processing">پردازش سيگنال</entry>
-	<entry id="5901" string="Enable signal processing">پردازش سيگنال را فعال کن</entry>
-	<entry id="5902" string="Enable processing during playback">پردازش در حين پخش انجام شود</entry>
+	<entry id="5900" string="Signal processing">پردازش سیگنال</entry>
+	<entry id="5901" string="Enable signal processing">پردازش سیگنال را فعال کن</entry>
+	<entry id="5902" string="Enable processing during playback">پردازش در حین پخش انجام شود</entry>
 	<entry id="5903" string="Components">اجزاء</entry>
 	<entry id="5904" string="Available">در دسترس</entry>
 	<entry id="5905" string="Selected">انتخاب شده</entry>
-	<entry id="5906" string="Configure component">تنظيمات اجزاء</entry>
-	<entry id="5907" string="Conversion to a single output file">تبديل به يک فايل خروجي واحد</entry>
-	<entry id="5908" string="Process each track individually">هر فايل به طور مجزا پردازش شود</entry>
-	<entry id="5909" string="Treat the combined tracks like a single track">قطعات ترکيب شده همچون يک فايل واحد در نظر گرفته شود</entry>
+	<entry id="5906" string="Configure component">تنظیمات اجزاء</entry>
+	<entry id="5907" string="Conversion to a single output file">تبدیل به یک فایل خروجی واحد</entry>
+	<entry id="5908" string="Process each track individually">هر فایل به طور مجزا پردازش شود</entry>
+	<entry id="5909" string="Treat the combined tracks like a single track">قطعات ترکیب شده همچون یک فایل واحد در نظر گرفته شود</entry>
       </section>
     </section>
 
     <section name="About">
       <entry id="6000" string="About %1">درباره %1</entry>
       <entry id="6001" string="Translated by %1.">ترجمه توسط %1</entry>
-      <entry id="6002" string="This program is being distributed under the terms&#10;of the GNU General Public License (GPL).">اين نرم افزار تحت قوانين و شرايط توزيع عمومي GNU قرار دارد.</entry>
+      <entry id="6002" string="This program is being distributed under the terms&#10;of the GNU General Public License (GPL).">این برنامه تحت شرایط&#10;مجوز عمومی همگانی گنو (GPL) توزیع می‌شود.</entry>
     </section>
 
     <section name="Updates">
-      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">بروزرساني براي %1 بطور آنلاين موجود است!&#10;مايل به مشاهده ليست اين بروزرساني ها هستيد ؟</entry>
-      <entry id="6101" string="There are no updates available at the moment!">هيچ بروزرساني در اين لحظه موجود نيست!</entry>
-      <entry id="6102" string="Check for updates at startup">بررسي بروزرساني نرم‌افزار با شروع برنامه</entry>
-      <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">%1 مي تواند با هر بار اجرا به طور خودکار وضعيت بروزرساني را بررسي کند.&#10;تمايل به فعال سازي اين امکان داريد؟</entry>
+      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">بروزرسانی برای %1 بطور آنلاین موجود است!&#10;مایل به مشاهده لیست این بروزرسانی ها هستید ؟</entry>
+      <entry id="6101" string="There are no updates available at the moment!">هیچ بروزرسانی در این لحظه موجود نیست!</entry>
+      <entry id="6102" string="Check for updates at startup">بررسی بروزرسانی نرم‌افزار با شروع برنامه</entry>
+      <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">%1 می‌تواند هنگام اجرای برنامه به‌طور خودکار&#10;بروزرسانی‌های آنلاین را بررسی کند.&#10;&#10;آیا مایلید %1 هنگام اجرا بروزرسانی‌ها را بررسی کند؟</entry>
     </section>
 
     <section name="Messages">
-      <entry id="7000" string="Currently converting">در حال تبديل فرمت</entry>
-      <entry id="7001" string="A conversion process is still active! Do you really want to quit?">هم اکنون يک عمليات تبديل فرمت در حال اجراست! آيا واقعا مايل به خروج از برنامه هستيد ؟</entry>
-      <entry id="7002" string="Delete original files after encoding">فايل اصلي پس از تبديل حذف شود</entry>
-      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">اين گزينه فايل هاي اصلي را پس از عمليات تبديل از کامپيوتر حذف مي کند!&#10;آيا مايل هستيد اين قابليت فعال شود ؟</entry>
-      <entry id="7004" string="Keep this option enabled even after restarting %1">اين تنظيم را حتي پس از راه اندازي مجدد %1 فعال نگه دار</entry>
-      <entry id="7005" string="File already exists">فايل پيش از اين ساخته شده</entry>
-      <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">فايل خروجي %1 پيش از اين ساخته شده&#10;آيا مايل به بازنويسي آن هستيد ؟</entry>
-      <entry id="7007" string="Overwrite all further files">همه فايل هاي باقي مانده را باز نويسي کن</entry>
-      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">شما در حال تبديل به فرمت Lossy به Lossless هستيد.&#10;درنظر داشته باشيد کيفيت از دست رفته قابل بازيابي نيست بنابراين اين عمليات گرچه حجم فايل خروجي را بالا مي‌برد&#10;اما بر کيفيت آن نمي افزايد.&#10;&#10;مايل به ادامه هستيد ؟</entry>
+      <entry id="7000" string="Currently converting">در حال تبدیل فرمت</entry>
+      <entry id="7001" string="A conversion process is still active! Do you really want to quit?">هم اکنون یک عملیات تبدیل فرمت در حال اجراست! آیا واقعا مایل به خروج از برنامه هستید ؟</entry>
+      <entry id="7002" string="Delete original files after encoding">فایل اصلی پس از تبدیل حذف شود</entry>
+      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">این گزینه فایل های اصلی را پس از عملیات تبدیل از کامپیوتر حذف می کند!&#10;آیا مایل هستید این قابلیت فعال شود ؟</entry>
+      <entry id="7004" string="Keep this option enabled even after restarting %1">این تنظیم را حتی پس از راه اندازی مجدد %1 فعال نگه دار</entry>
+      <entry id="7005" string="File already exists">فایل پیش از این ساخته شده</entry>
+      <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">فایل خروجی %1 پیش از این ساخته شده&#10;آیا مایل به بازنویسی آن هستید ؟</entry>
+      <entry id="7007" string="Overwrite all further files">همه فایل های باقی مانده را باز نویسی کن</entry>
+      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">شما در حال تبدیل به فرمت Lossy به Lossless هستید.&#10;درنظر داشته باشید کیفیت از دست رفته قابل بازیابی نیست بنابراین این عملیات گرچه حجم فایل خروجی را بالا می‌برد&#10;اما بر کیفیت آن نمی افزاید.&#10;&#10;مایل به ادامه هستید ؟</entry>
     </section>
 
     <section name="Errors">
-      <entry id="7100" string="Could not create decoder component: %1&#10;&#10;File: %1&#10;Path: %2">مؤلفه کدگشا قابل ساخت نيست: %1&#10;&#10;فايل: %1&#10;مسير: %2</entry>
-      <entry id="7101" string="Could not create encoder component: %1">مؤلفه کدگذاري قابل ساخت نيست: %1</entry>
-      <entry id="7102" string="Could not set up decoder for input file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">تنظيم سيستم کدگشايي براي فايل مورد نظر ممکن نبود: %1&#10;&#10;فايل: %1&#10;مسير: %2</entry>
-      <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">تنظيم سيستم کدگذاري براي فايل موردنظر ممکن نبود: %1&#10;&#10;فايل: %1&#10;مسير: %2</entry>
-      <entry id="7104" string="Could not set up DSP processor: %1&#10;&#10;Error: %2">تنظيم پردازشگر DSP ممکن نشد: %1&#10;&#10;خطا: %2</entry>
-      <entry id="7105" string="Unable to access input file: %1&#10;&#10;File: %1&#10;Path: %2">دسترسي به فايل مورد نظر امکان پذير نيست: %1&#10;&#10;فايل: %1&#10;مسير: %2</entry>
-      <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">ساخت فايل خروجي امکان پذير نشد: %1&#10;&#10;فايل: %1&#10;مسير: %2</entry>
-      <entry id="7107" string="Failed to verify input file: %1">بررسي صحت فايل موردنظر ممکن نشد: %1</entry>
-      <entry id="7108" string="Failed to verify input track: %1">بررسي صحت قطعه موردنظر ممکن نشد: %1</entry>
-      <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">بررسي محاسباتي صحت فايل (CheckSum) مورد تاييد نبود: %1&#10;&#10;محاسبات کدگذاري: %2&#10;محاسبات تاييد: %3</entry>
-      <entry id="7110" string="File not found">فايل يافت نشد</entry>
-      <entry id="7111" string="Unknown file type">فرمت فايل مورد نظر ناشناس است</entry>
-      <entry id="7112" string="Invalid file format">فرمت فايل صحيح نيست</entry>
-      <entry id="7113" string="Unsupported audio format">فرمت صوتي موردنظر پشتيباني نمي‌شود</entry>
-      <entry id="7114" string="Unknown error">خطاي ناشناخته</entry>
-      <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">بارگذاري درايور هاي NT SCSI ممکن نيست! تبديل از روي ديسک غيرفعال شد!</entry>
-      <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">فايل مورد نظر قابل دسترسي نيست: %1&#10;خطا: %2</entry>
-      <entry id="7117" string="Cannot play a CD track while ripping from the same drive!">پخش قطعه از روي ديسک در حالي که تبديل از روي همان درايو انجام مي‌شود ممکن نيست!</entry>
-      <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">تبديل فرمت قطعه وقتي از روي همان درايو انجام مي‌شود ممکن نيست!</entry>
-      <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">پشتيباني پايگاه داده ديسک غيرفعال شده!&#10;لطفا از بخش تنظيمات پشتيباني آنلاين يا آفلاين پايگاه را فعال کنيد.</entry>
-      <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">دسترسي از راه دور به پايگاه داده ديسک غير فعال است!&#10;لطفا اين ويژگي را از قسمت تنظيمات فعال کنيد.</entry>
-      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">ويندوز اجازه دسترسي به درايو ديسک را نمي‌دهد.&#10;&#10;لطفا با مدير سيستم يا شبکه جهت دريافت اجازه دسترسي صحبت کنيد.</entry>
-      <entry id="7122" string="No configuration dialog available for:&#10;&#10;%1">هيچ قابليت محاوره اي براي تنظيمات در دسترس نيست:&#10;&#10;%1</entry>
-      <entry id="7123" string="The selected folder does not exist anymore!">پوشه انتخاب شده ديگر موجود نيست!</entry>
+      <entry id="7100" string="Could not create decoder component: %1&#10;&#10;File: %1&#10;Path: %2">مؤلفه کدگشا قابل ساخت نیست: %1&#10;&#10;فایل: %1&#10;مسیر: %2</entry>
+      <entry id="7101" string="Could not create encoder component: %1">مؤلفه کدگذاری قابل ساخت نیست: %1</entry>
+      <entry id="7102" string="Could not set up decoder for input file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">تنظیم سیستم کدگشایی برای فایل مورد نظر ممکن نبود: %1&#10;&#10;فایل: %1&#10;مسیر: %2&#10;&#10;خطا: %3</entry>
+      <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">تنظیم سیستم کدگذاری برای فایل مورد نظر ممکن نبود: %1&#10;&#10;فایل: %1&#10;مسیر: %2&#10;&#10;خطا: %3</entry>
+      <entry id="7104" string="Could not set up DSP processor: %1&#10;&#10;Error: %2">تنظیم پردازشگر DSP ممکن نشد: %1&#10;&#10;خطا: %2</entry>
+      <entry id="7105" string="Unable to access input file: %1&#10;&#10;File: %1&#10;Path: %2">دسترسی به فایل مورد نظر امکان پذیر نیست: %1&#10;&#10;فایل: %1&#10;مسیر: %2</entry>
+      <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">ساخت فایل خروجی امکان پذیر نشد: %1&#10;&#10;فایل: %1&#10;مسیر: %2</entry>
+      <entry id="7107" string="Failed to verify input file: %1">بررسی صحت فایل موردنظر ممکن نشد: %1</entry>
+      <entry id="7108" string="Failed to verify input track: %1">بررسی صحت قطعه موردنظر ممکن نشد: %1</entry>
+      <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">بررسی محاسباتی صحت فایل (CheckSum) مورد تایید نبود: %1&#10;&#10;محاسبات کدگذاری: %2&#10;محاسبات تایید: %3</entry>
+      <entry id="7110" string="File not found">فایل یافت نشد</entry>
+      <entry id="7111" string="Unknown file type">فرمت فایل مورد نظر ناشناس است</entry>
+      <entry id="7112" string="Invalid file format">فرمت فایل صحیح نیست</entry>
+      <entry id="7113" string="Unsupported audio format">فرمت صوتی موردنظر پشتیبانی نمی‌شود</entry>
+      <entry id="7114" string="Unknown error">خطای ناشناخته</entry>
+      <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">بارگذاری درایور های NT SCSI ممکن نیست! تبدیل از روی دیسک غیرفعال شد!</entry>
+      <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">فایل مورد نظر قابل دسترسی نیست: %1&#10;خطا: %2</entry>
+      <entry id="7117" string="Cannot play a CD track while ripping from the same drive!">پخش قطعه از روی دیسک در حالی که تبدیل از روی همان درایو انجام می‌شود ممکن نیست!</entry>
+      <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">هنگام پخش قطعه‌ای از همان درایو، شروع تبدیل از روی دیسک ممکن نیست!</entry>
+      <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">پشتیبانی پایگاه داده دیسک غیرفعال شده!&#10;لطفا از بخش تنظیمات پشتیبانی آنلاین یا آفلاین پایگاه را فعال کنید.</entry>
+      <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">دسترسی از راه دور به پایگاه داده دیسک غیر فعال است!&#10;لطفا این ویژگی را از قسمت تنظیمات فعال کنید.</entry>
+      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">ویندوز اجازه دسترسی به درایو دیسک را نمی‌دهد.&#10;&#10;لطفا با مدیر سیستم یا شبکه جهت دریافت اجازه دسترسی صحبت کنید.</entry>
+      <entry id="7122" string="No configuration dialog available for:&#10;&#10;%1">هیچ قابلیت محاوره ای برای تنظیمات در دسترس نیست:&#10;&#10;%1</entry>
+      <entry id="7123" string="The selected folder does not exist anymore!">پوشه انتخاب شده دیگر موجود نیست!</entry>
+      <entry id="7124" string="Access denied">دسترسی رد شد</entry>
     </section>
 
     <section name="Dialogs">
 
       <section name="Overwrite">
-	<entry id="8000" string="Confirm overwrite">بازنويسي را تاييد کنيد</entry>
-	<entry id="8001" string="Confirm">تاييديه</entry>
-	<entry id="8002" string="Skip all">همه را ناديده بگير</entry>
-	<entry id="8003" string="The following %1 files already exist or have duplicate file names">تعداد %1 فايل از پيش موجود بوده يا اسامي تکرار دارند</entry>
-	<entry id="8004" string="Action">فعاليت</entry>
-	<entry id="8005" string="Overwrite">بازنويسي</entry>
-	<entry id="8006" string="Skip">ناديده گيري</entry>
+	<entry id="8000" string="Confirm overwrite">بازنویسی را تایید کنید</entry>
+	<entry id="8001" string="Confirm">تاییدیه</entry>
+	<entry id="8002" string="Skip all">همه را نادیده بگیر</entry>
+	<entry id="8003" string="The following %1 files already exist or have duplicate file names">تعداد %1 فایل از پیش موجود بوده یا اسامی تکرار دارند</entry>
+	<entry id="8004" string="Action">فعالیت</entry>
+	<entry id="8005" string="Overwrite">بازنویسی</entry>
+	<entry id="8006" string="Skip">نادیده گیری</entry>
       </section>
 
       <section name="Format">
 	<entry id="8100" string="Select sample format">فرمت نمونه را انتخاب کن</entry>
-	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">قطعه هاي انتخاب شده نمونه فرمت هاي متفاوتي دارند.&#10;لطفا نمونه فرمت مدنظر براي فايل خروجي را انتخاب کنيد:&#10;</entry>
+	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">قطعه های انتخاب شده نمونه فرمت های متفاوتی دارند.&#10;لطفا نمونه فرمت مدنظر برای فایل خروجی را انتخاب کنید:&#10;</entry>
 	<entry id="8102" string="Select">انتخاب</entry>
       </section>
 
       <section name="Errors">
 	<entry id="8200" string="Errors">خطاها</entry>
-	<entry id="8201" string="%1 errors while processing job">تعداد %1 خطا به هنگام عمليات پردازش رخ داد</entry>
-	<entry id="8202" string="select an entry for details">يک مورد را براي جزييات انتخاب کنيد</entry>
+	<entry id="8201" string="%1 errors while processing job">تعداد %1 خطا به هنگام عملیات پردازش رخ داد</entry>
+	<entry id="8202" string="select an entry for details">یک مورد را برای جزییات انتخاب کنید</entry>
+      </section>
+
+      <section name="Splitter">
+	<entry id="8300" string="Output splitting tool">ابزار تقسیم خروجی</entry>
+	<entry id="8301" string="%1 track(s) in joblist">%1 قطعه در لیست کارها</entry>
+	<entry id="8302" string="Split mode">حالت تقسیم</entry>
+	<entry id="8303" string="Split by duration">تقسیم بر اساس مدت زمان</entry>
+	<entry id="8304" string="Duration per part">مدت زمان هر بخش</entry>
+	<entry id="8305" string="at least">حداقل</entry>
+	<entry id="8306" string="approximately">تقریباً</entry>
+	<entry id="8307" string="at most">حداکثر</entry>
+	<entry id="8308" string="exactly">دقیقاً</entry>
+	<entry id="8309" string="second(s)">ثانیه</entry>
+	<entry id="8310" string="minute(s)">دقیقه</entry>
+	<entry id="8311" string="hour(s)">ساعت</entry>
+	<entry id="8312" string="Fixed number of parts">تعداد ثابت بخش‌ها</entry>
+	<entry id="8313" string="Number of parts">تعداد بخش‌ها</entry>
+	<entry id="8314" string="Split upon metadata change">تقسیم هنگام تغییر فراداده</entry>
+	<entry id="8315" string="Metadata pattern to compare">الگوی فراداده برای مقایسه</entry>
+	<entry id="8316" string="Split at track boundaries">تقسیم در مرز قطعه‌ها</entry>
+	<entry id="8317" string="Repeat end of previous part at beginning of each part">تکرار انتهای بخش قبلی در ابتدای هر بخش</entry>
+	<entry id="8318" string="Repeat duration">مدت تکرار</entry>
+	<entry id="8319" string="Output filenames">نام فایل‌های خروجی</entry>
+	<entry id="8320" string="Filename pattern">الگوی نام فایل</entry>
+	<entry id="8321" string="Convert">تبدیل</entry>
+	<entry id="8322" string="Save">ذخیره</entry>
       </section>
     </section>
 
     <section name="Ripper">
-      <entry id="9000" string="Active CD-ROM drive">سي دي درايو فعال</entry>
-      <entry id="9001" string="Set drive speed limit">محدوديت سرعت درايو را تعيين کنيد</entry>
+      <entry id="9000" string="Active CD-ROM drive">سی دی درایو فعال</entry>
+      <entry id="9001" string="Set drive speed limit">محدودیت سرعت درایو را تعیین کنید</entry>
       <entry id="9002" string="CD information">اطلاعات CD</entry>
-      <entry id="9003" string="Read CD-Text">متن ديسک را بخوان</entry>
-      <entry id="9004" string="Read cdplayer.ini">فايل cdplayer.ini را بخوان</entry>
-      <entry id="9005" string="Ripper settings">تنظيمات تبديل از روي ديسک</entry>
+      <entry id="9003" string="Read CD-Text">متن دیسک را بخوان</entry>
+      <entry id="9004" string="Read cdplayer.ini">فایل cdplayer.ini را بخوان</entry>
+      <entry id="9005" string="Ripper settings">تنظیمات تبدیل از روی دیسک</entry>
       <entry id="9006" string="Activate cdparanoia mode">حالت cdparanoia فعال شود</entry>
       <entry id="9007" string="Overlap only">فقط Overlap</entry>
-      <entry id="9008" string="No verify">بدون تاييديه صحت</entry>
-      <entry id="9009" string="No scratch repair">بدون تعمير خط و خش</entry>
+      <entry id="9008" string="No verify">بدون تاییدیه صحت</entry>
+      <entry id="9009" string="No scratch repair">بدون تعمیر خط و خش</entry>
       <entry id="9010" string="Full cdparanoia mode">حالت Full cdparanoia</entry>
       <entry id="9011" string="Activate jitter correction">فعال کردن Jitter Correction</entry>
-      <entry id="9012" string="Switch stereo channels">سوييچ کردن به کانال‌هاي استريو</entry>
-      <entry id="9013" string="Automatization">خودکارسازي</entry>
-      <entry id="9014" string="Read CD contents on insert">اطلاعات ديسک را به محض قرار گيري در درايو بخوان</entry>
-      <entry id="9015" string="Start ripping automatically">تبديل از روي ديسک به طور خودکار انجام شود</entry>
-      <entry id="9016" string="Eject disc after ripping">ديسک پس از اتمام تبديل از درايو خارج شود</entry>
-      <entry id="9017" string="CD options">تنظيمات ديسک</entry>
-      <entry id="9018" string="Use read offset">از آفست هاي خواندن استفاده کن</entry>
+      <entry id="9012" string="Switch stereo channels">جابجایی کانال‌های استریو</entry>
+      <entry id="9013" string="Automatization">خودکارسازی</entry>
+      <entry id="9014" string="Read CD contents on insert">اطلاعات دیسک را به محض قرار گیری در درایو بخوان</entry>
+      <entry id="9015" string="Start ripping automatically">تبدیل از روی دیسک به طور خودکار انجام شود</entry>
+      <entry id="9016" string="Eject disc after ripping">دیسک پس از اتمام تبدیل از درایو خارج شود</entry>
+      <entry id="9017" string="CD options">تنظیمات دیسک</entry>
+      <entry id="9018" string="Use read offset">از آفست های خواندن استفاده کن</entry>
       <entry id="9019" string="samples">نمونه ها</entry>
-      <entry id="9020" string="Read ISRC when adding tracks to joblist">به هنگام افزودن قطعات به ليست کاري ISRC را بررسي کن</entry>
-      <entry id="9021" string="Spin up before ripping">قبل از شروع تبديل سرعت دوران ديسک را بالا برود</entry>
-      <entry id="9022" string="%1 seconds">%1 ثانيه</entry>
+      <entry id="9020" string="Read ISRC when adding tracks to joblist">به هنگام افزودن قطعات به لیست کاری ISRC را بررسی کن</entry>
+      <entry id="9021" string="Spin up before ripping">قبل از شروع تبدیل سرعت دوران دیسک را بالا برود</entry>
+      <entry id="9022" string="%1 seconds">%1 ثانیه</entry>
     </section>
 
     <section name="Components">
 
       <section name="Decoders">
-	<entry id="10000" string="Cue Sheet Reader">بررسي گر فايل لاگ</entry>
+	<entry id="10000" string="Cue Sheet Reader">خواننده فایل‌های Cue</entry>
       </section>
 
       <section name="Encoders">
-	<entry id="11001" string="SndFile Output Component">مؤلفه خروجي SndFile</entry>
+	<entry id="11000" string="meh! - multi encoder hub">meh! - multi encoder hub</entry>
+	<entry id="11001" string="SndFile Output Component">مؤلفه خروجی SndFile</entry>
       </section>
 
       <section name="DSP">
 	<entry id="12000" string="Channel Converter">مبدل کانال‌ها</entry>
-	<entry id="12001" string="Sample Format Converter">مبدل فرمت نمونه برداي شده</entry>
-	<entry id="12002" string="Sample Rate Converter">مبدل نرخ نمونه برداري شده</entry>
-	<entry id="12003" string="RNNoise Noise Reduction">کاهش دهنده نويز RNNoise</entry>
+	<entry id="12001" string="Sample Format Converter">مبدل فرمت نمونه</entry>
+	<entry id="12002" string="Sample Rate Converter">مبدل نرخ نمونه برداری شده</entry>
+	<entry id="12003" string="RNNoise Noise Reduction">کاهش دهنده نویز RNNoise</entry>
 	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">ماژول Rubber Band Tempo/Pitch Changer</entry>
+	<entry id="12005" string="HDCD Decoder">کدگشای HDCD</entry>
+	<entry id="12006" string="Matrix Surround Decoder">کدگشای Matrix Surround</entry>
+	<entry id="12007" string="Volume Adjustment">تنظیم بلندی صدا</entry>
+      </section>
+
+      <section name="Verifiers">
+	<entry id="14000" string="AccurateRip Verifier">تأییدگر AccurateRip</entry>
       </section>
 
       <section name="Extensions">
 	<entry id="15000" string="Notifications">تذکرات</entry>
-	<entry id="15001" string="Logging">گزارش نويسي</entry>
-	<entry id="15002" string="Video Downloader">دانلود کننده ويديو</entry>
+	<entry id="15001" string="Logging">گزارش نویسی</entry>
+	<entry id="15002" string="Video Downloader">دانلود کننده ویدیو</entry>
+	<entry id="15003" string="Tag Editor">ویرایشگر تگ</entry>
       </section>
     </section>
 
     <section name="Decoders">
 
       <section name="MAD">
-	<entry id="20000" string="Decoding">کدگشايي</entry>
-	<entry id="20001" string="Enable %1 bit decoding">کدگشايي %1 بيتي فعال شود</entry>
+	<entry id="20000" string="Decoding">کدگشایی</entry>
+	<entry id="20001" string="Enable %1 bit decoding">کدگشایی %1 بیتی فعال شود</entry>
       </section>
 
       <section name="mpg123">
 	<entry id="21000" string="Decoder">کدگشا</entry>
-	<entry id="21001" string="Active decoder">کدگشاي فعال</entry>
+	<entry id="21001" string="Active decoder">کدگشای فعال</entry>
 	<entry id="21002" string="auto select">انتخاب خودکار</entry>
       </section>
 
       <section name="CueSheet">
 	<entry id="22000" string="Title information">اطلاعات عنوان</entry>
-	<entry id="22001" string="Read tags from referenced files">تگ ها را از فايل مرجع بخوان</entry>
-	<entry id="22002" string="Prefer cue sheet metadata over referenced files' tags">لاگ هاي متاديتا بر تگ فايل هاي مرجع اولويت دارد</entry>
-	<entry id="22003" string="Alternative files">فايل هاي جايگزين</entry>
-	<entry id="22004" string="Look for compressed alternatives if referenced Wave files cannot be located">اگر فايل هاي Wave مدنظر قابل جايگيري نبود به دنبال جايگزين هاي فشرده شده باش</entry>
-	<entry id="22005" string="Error handling">رسيدگي به خطا</entry>
-	<entry id="22006" string="Ignore errors during cue sheet processing">به هنگام پردازش فايل هاي لاگ خطاها را ناديده بگير</entry>
+	<entry id="22001" string="Read tags from referenced files">تگ ها را از فایل مرجع بخوان</entry>
+	<entry id="22002" string="Prefer cue sheet metadata over referenced files' tags">فراداده فایل Cue بر تگ‌های فایل‌های مرجع اولویت دارد</entry>
+	<entry id="22003" string="Alternative files">فایل های جایگزین</entry>
+	<entry id="22004" string="Look for compressed alternatives if referenced Wave files cannot be located">اگر فایل های Wave مدنظر قابل جایگیری نبود به دنبال جایگزین های فشرده شده باش</entry>
+	<entry id="22005" string="Error handling">رسیدگی به خطا</entry>
+	<entry id="22006" string="Ignore errors during cue sheet processing">به هنگام پردازش فایل‌های Cue خطاها را نادیده بگیر</entry>
       </section>
 
       <section name="Opus">
-	<entry id="23000" string="Quality">کيفيت</entry>
-	<entry id="23001" string="Complexity">پيچيدگي</entry>
+	<entry id="23000" string="Quality">کیفیت</entry>
+	<entry id="23001" string="Complexity">پیچیدگی</entry>
+	<entry id="23002" string="Enable Speech Bandwidth Extension">فعال‌سازی گسترش پهنای باند گفتار</entry>
+	<entry id="23003" string="Format">فرمت</entry>
+	<entry id="23004" string="Sample format">فرمت نمونه</entry>
+	<entry id="23005" string="%1 bit integer">عدد صحیح %1 بیتی</entry>
+	<entry id="23006" string="%1 bit float">ممیز شناور %1 بیتی</entry>
       </section>
     </section>
 
     <section name="Encoders">
 
       <section name="BladeEnc">
-	<entry id="30000" string="Bitrate">بيت‌ريت</entry>
-	<entry id="30001" string="Copyright bit">بيت کاپي رايت</entry>
+	<entry id="30000" string="Bitrate">بیت‌ریت</entry>
+	<entry id="30001" string="Copyright bit">بیت کاپی رایت</entry>
 	<entry id="30002" string="CRC">CRC</entry>
-	<entry id="30003" string="Original bit">بيت فايل اصلي</entry>
+	<entry id="30003" string="Original bit">بیت فایل اصلی</entry>
 	<entry id="30004" string="Channels">کانال‌ها</entry>
-	<entry id="30005" string="Private bit">بيت فايل خصوصي</entry>
-	<entry id="30006" string="Set Copyright bit">بيت کاپي ريت را ثبت کن</entry>
+	<entry id="30005" string="Private bit">بیت فایل خصوصی</entry>
+	<entry id="30006" string="Set Copyright bit">بیت کاپی ریت را ثبت کن</entry>
 	<entry id="30007" string="Enable CRC">CRC را فعال کن</entry>
-	<entry id="30008" string="Set Original bit">بيت فايل اوريجينال را فعال کن</entry>
-	<entry id="30009" string="Dual channel encoding">کدگذاري دوکاناله</entry>
-	<entry id="30010" string="Set Private bit">بيت فايل خصوصي را ثبت کن</entry>
+	<entry id="30008" string="Set Original bit">بیت فایل اوریجینال را فعال کن</entry>
+	<entry id="30009" string="Dual channel encoding">کدگذاری دوکاناله</entry>
+	<entry id="30010" string="Set Private bit">بیت فایل خصوصی را ثبت کن</entry>
       </section>
 
       <section name="Bonk">
-	<entry id="31000" string="Encoder mode">حالت تبديل گر</entry>
-	<entry id="31001" string="Stereo mode">حالت استريو</entry>
-	<entry id="31002" string="Quantization">تصحيح خودکار (يک ويژگي تخصصي)</entry>
+	<entry id="31000" string="Encoder mode">حالت تبدیل گر</entry>
+	<entry id="31001" string="Stereo mode">حالت استریو</entry>
+	<entry id="31002" string="Quantization">کوانتیزاسیون</entry>
 	<entry id="31003" string="Downsampling ratio">نسبت Downsampling</entry>
-	<entry id="31004" string="Predictor size">تخمين زدن حجم فايل</entry>
-	<entry id="31005" string="Enable lossless encoding">تبديل بصورت Lossless</entry>
-	<entry id="31006" string="Enable Joint Stereo">فعال سازي فناوري Joint Stereo</entry>
+	<entry id="31004" string="Predictor size">اندازه پیش‌بینی‌کننده</entry>
+	<entry id="31005" string="Enable lossless encoding">تبدیل بصورت Lossless</entry>
+	<entry id="31006" string="Enable Joint Stereo">فعال سازی فناوری Joint Stereo</entry>
       </section>
 
       <section name="LAME">
-	<entry id="32000" string="Basic">تنظيمات پايه</entry>
-	<entry id="32001" string="Misc">جزييات</entry>
-	<entry id="32002" string="Expert">تخصصي</entry>
+	<entry id="32000" string="Basic">تنظیمات پایه</entry>
+	<entry id="32001" string="Misc">جزییات</entry>
+	<entry id="32002" string="Expert">تخصصی</entry>
 	<entry id="32003" string="Audio processing">پردازش صدا</entry>
 
 	<section name="Basic">
-	  <entry id="32100" string="Presets">پروفايل‌ هاي تعريف شده</entry>
-	  <entry id="32101" string="Use preset">استفاده از پروفايل هاي تعريف شده</entry>
-	  <entry id="32102" string="Custom settings">تنظيمات سفارشي</entry>
-	  <entry id="32103" string="Medium">کيفيت متوسط</entry>
-	  <entry id="32104" string="Standard">کيفيت استاندارد</entry>
-	  <entry id="32105" string="Extreme">کيفيت عالي</entry>
-	  <entry id="32106" string="Bitrate">بيت‌ريت</entry>
-	  <entry id="32107" string="Quality">کيفيت</entry>
-	  <entry id="32108" string="Set bitrate">تنظيم بيت‌ريت</entry>
-	  <entry id="32109" string="Set ratio">تنظيم نسبت</entry>
-	  <entry id="32110" string="Set quality">تنظيم کيفيت</entry>
+	  <entry id="32100" string="Presets">پروفایل‌ های تعریف شده</entry>
+	  <entry id="32101" string="Use preset">استفاده از پروفایل های تعریف شده</entry>
+	  <entry id="32102" string="Custom settings">تنظیمات سفارشی</entry>
+	  <entry id="32103" string="Medium">کیفیت متوسط</entry>
+	  <entry id="32104" string="Standard">کیفیت استاندارد</entry>
+	  <entry id="32105" string="Extreme">کیفیت عالی</entry>
+	  <entry id="32106" string="Bitrate">بیت‌ریت</entry>
+	  <entry id="32107" string="Quality">کیفیت</entry>
+	  <entry id="32108" string="Set bitrate">تنظیم بیت‌ریت</entry>
+	  <entry id="32109" string="Set ratio">تنظیم نسبت</entry>
+	  <entry id="32110" string="Set quality">تنظیم کیفیت</entry>
 	  <entry id="32111" string="worse">بدتر</entry>
 	  <entry id="32112" string="better">بهتر</entry>
 	  <entry id="32113" string="VBR mode">حالت VBR</entry>
 	  <entry id="32114" string="no VBR">بدون VBR</entry>
-	  <entry id="32115" string="VBR quality">کيفيت VBR</entry>
-	  <entry id="32116" string="ABR target bitrate">بيت‌ريت مورد انتظار ABR</entry>
+	  <entry id="32115" string="VBR quality">کیفیت VBR</entry>
+	  <entry id="32116" string="ABR target bitrate">بیت‌ریت مورد انتظار ABR</entry>
 	</section>
 
 	<section name="Misc">
-	  <entry id="32200" string="Control bits">کنترل بيت‌ها</entry>
-	  <entry id="32201" string="Set Copyright bit">بيت کاپي ريت را ثبت کن</entry>
-	  <entry id="32202" string="Set Original bit">بيت فايل اوريجينال را ثبت کن</entry>
-	  <entry id="32203" string="Set Private bit">بيت فايل خصوصي را ثبت کن</entry>
+	  <entry id="32200" string="Control bits">کنترل بیت‌ها</entry>
+	  <entry id="32201" string="Set Copyright bit">بیت کاپی ریت را ثبت کن</entry>
+	  <entry id="32202" string="Set Original bit">بیت فایل اوریجینال را ثبت کن</entry>
+	  <entry id="32203" string="Set Private bit">بیت فایل خصوصی را ثبت کن</entry>
 	  <entry id="32204" string="CRC">CRC</entry>
 	  <entry id="32205" string="Enable CRC">CRC را فعال کن</entry>
-	  <entry id="32206" string="Stereo mode">حالت استريو</entry>
+	  <entry id="32206" string="Stereo mode">حالت استریو</entry>
 	  <entry id="32207" string="auto">خودکار</entry>
-	  <entry id="32208" string="Stereo">استريو</entry>
+	  <entry id="32208" string="Stereo">استریو</entry>
 	  <entry id="32209" string="Joint Stereo">حالت Joint Stereo</entry>
-	  <entry id="32210" string="Force Joint Stereo">حالت Joint Setero تحميل شود</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">محدوده بيت‌ريت VBR/ABR</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">حداقل بيت‌ريت VBR/ABR</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">حداکثر بيت‌ريت VBR/ABR</entry>
+	  <entry id="32210" string="Force Joint Stereo">حالت Joint Stereo تحمیل شود</entry>
+	  <entry id="32211" string="VBR/ABR bitrate range">محدوده بیت‌ریت VBR/ABR</entry>
+	  <entry id="32212" string="Set minimum VBR/ABR bitrate">حداقل بیت‌ریت VBR/ABR</entry>
+	  <entry id="32213" string="Set maximum VBR/ABR bitrate">حداکثر بیت‌ریت VBR/ABR</entry>
 	</section>
 
 	<section name="Expert">
 	  <entry id="32300" string="ATH">ATH</entry>
 	  <entry id="32301" string="Enable ATH">فعال‌کردن ATH</entry>
-	  <entry id="32302" string="Use default setting">استفاده از تنظيمات پيشفرض</entry>
-	  <entry id="32303" string="Psycho acoustic model">حالت Psycho acoustic</entry>
+	  <entry id="32302" string="Use default setting">استفاده از تنظیمات پیشفرض</entry>
+	  <entry id="32303" string="Psycho acoustic model">مدل روان‌آکوستیک</entry>
 	  <entry id="32304" string="Use Temporal Masking Effect">استفاده از Temporal Masking Effect</entry>
 	  <entry id="32305" string="Stream format">فرمت Stream</entry>
-	  <entry id="32306" string="Enforce strict ISO compliance">تحميل رعايت دامنه فريم ها بر طبق ISO</entry>
+	  <entry id="32306" string="Enforce strict ISO compliance">اعمال سخت‌گیرانه انطباق با ISO</entry>
 	  <entry id="32307" string="automatic">خودکار</entry>
 	  <entry id="32308" string="always">همیشه</entry>
 	</section>
 
 	<section name="Audio processing">
-	  <entry id="32400" string="Highpass filter">فيلتر Highpass</entry>
-	  <entry id="32401" string="Set Highpass frequency (Hz)">تنظيم فرکانس Highpass (هرتز)</entry>
-	  <entry id="32402" string="Set Highpass width (Hz)">تنظيم وسعت Highpass (هرتز)</entry>
-	  <entry id="32403" string="Lowpass filter">فيلتر Lowpass</entry>
-	  <entry id="32404" string="Set Lowpass frequency (Hz)">تنظيم فرکانس Lowpass (هرتز)</entry>
-	  <entry id="32405" string="Set Lowpass width (Hz)">تنظيم وسعت Lowpass (هرتز)</entry>
-	  <entry id="32406" string="Misc settings">تنظيمات متنوع و جزئي</entry>
-	  <entry id="32407" string="Disable all filtering">همه فيلترها غير فعال باشد</entry>
+	  <entry id="32400" string="Highpass filter">فیلتر Highpass</entry>
+	  <entry id="32401" string="Set Highpass frequency (Hz)">تنظیم فرکانس Highpass (هرتز)</entry>
+	  <entry id="32402" string="Set Highpass width (Hz)">تنظیم وسعت Highpass (هرتز)</entry>
+	  <entry id="32403" string="Lowpass filter">فیلتر Lowpass</entry>
+	  <entry id="32404" string="Set Lowpass frequency (Hz)">تنظیم فرکانس Lowpass (هرتز)</entry>
+	  <entry id="32405" string="Set Lowpass width (Hz)">تنظیم وسعت Lowpass (هرتز)</entry>
+	  <entry id="32406" string="Misc settings">تنظیمات متنوع و جزئی</entry>
+	  <entry id="32407" string="Disable all filtering">همه فیلترها غیر فعال باشد</entry>
 	</section>
       </section>
 
       <section name="AAC">
-	<entry id="33000" string="Codec">سيستم کدگذاري</entry>
+	<entry id="33000" string="Codec">سیستم کدگذاری</entry>
 	<entry id="33001" string="Format">فرمت</entry>
 
 	<section name="Codec">
-	  <entry id="33100" string="Audio codec">سيستم کدگذاري صدا</entry>
+	  <entry id="33100" string="Audio codec">سیستم کدگذاری صدا</entry>
 	  <entry id="33101" string="auto select">انتخاب خودکار</entry>
 	</section>
 
 	<section name="Quality">
-	  <entry id="33200" string="Bitrate">بيت‌ريت</entry>
-	  <entry id="33201" string="Bitrate / Quality">بيت‌ريت / کيفيت</entry>
-	  <entry id="33202" string="Bitrate per channel">مقدار بيت‌ريت بر هر کانال</entry>
-	  <entry id="33203" string="Set quality">تنظيم کيفيت</entry>
-	  <entry id="33204" string="Stereo mode">حالت استريو</entry>
+	  <entry id="33200" string="Bitrate">بیت‌ریت</entry>
+	  <entry id="33201" string="Bitrate / Quality">بیت‌ریت / کیفیت</entry>
+	  <entry id="33202" string="Bitrate per channel">مقدار بیت‌ریت بر هر کانال</entry>
+	  <entry id="33203" string="Set quality">تنظیم کیفیت</entry>
+	  <entry id="33204" string="Stereo mode">حالت استریو</entry>
 	  <entry id="33205" string="Allow Joint Stereo">حالت Joint Stereo مجاز باشد</entry>
+	  <entry id="33206" string="Temporal Noise Shaping">شکل‌دهی زمانی نویز</entry>
 	  <entry id="33207" string="Use Temporal Noise Shaping">استفاده از Temporal Noise Shaping</entry>
-	  <entry id="33208" string="Maximum bandwidth">حداکثر پهناي باند</entry>
-	  <entry id="33209" string="Maximum AAC frequency bandwidth to use (Hz)">حداکثر فرکانس پهناي باند AAC (هرتز)</entry>
+	  <entry id="33208" string="Maximum bandwidth">حداکثر پهنای باند</entry>
+	  <entry id="33209" string="Maximum AAC frequency bandwidth to use (Hz)">حداکثر فرکانس پهنای باند AAC (هرتز)</entry>
 	  <entry id="33210" string="worse">بدتر</entry>
 	  <entry id="33211" string="better">بهتر</entry>
 	  <entry id="33212" string="auto">خودکار</entry>
+	  <entry id="33213" string="Enable Afterburner processing">فعال‌سازی پردازش Afterburner</entry>
 	</section>
 
 	<section name="Format">
-	  <entry id="33300" string="MPEG version">نسخه‌ي MPEG</entry>
-	  <entry id="33302" string="File format">فرمت فايل</entry>
-	  <entry id="33303" string="File extension">پسوند فايل</entry>
+	  <entry id="33300" string="MPEG version">نسخه‌ی MPEG</entry>
+	  <entry id="33301" string="AAC object type">نوع شیء AAC</entry>
+	  <entry id="33302" string="File format">فرمت فایل</entry>
+	  <entry id="33303" string="File extension">پسوند فایل</entry>
 	  <entry id="33304" string="Tags">تگ‌ها</entry>
 	  <entry id="33305" string="Allow ID3v2 tags in AAC files">ثبت اطلاعات ID3v2 در تگ AAC مجاز باشد</entry>
 	  <entry id="33306" string="Note">نکته</entry>
-	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">بعضي پليرها ممکن است در اجراي فايل هاي AAC که داراي تگ ID3 هستند&#10;دچار مشکل شوند. فقط در صورتي از اين گزينه استفاده کنيد که از پشتياني&#10;سيستم پخش مطمئن هستيد.</entry>
+	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">بعضی پلیرها ممکن است در اجرای فایل های AAC که دارای تگ ID3 هستند&#10;دچار مشکل شوند. فقط در صورتی از این گزینه استفاده کنید که از پشتیانی&#10;سیستم پخش مطمئن هستید.</entry>
 	</section>
       </section>
 
       <section name="FLAC">
-	<entry id="34000" string="Basic">تنظيمات پايه</entry>
+	<entry id="34000" string="Basic">تنظیمات پایه</entry>
 	<entry id="34001" string="Format">فرمت</entry>
-	<entry id="34002" string="Expert">تخصصي</entry>
+	<entry id="34002" string="Expert">تخصصی</entry>
 
 	<section name="Basic">
-	  <entry id="34100" string="Presets">پروفايل‌ هاي تعريف شده</entry>
-	  <entry id="34101" string="Use preset">استفاده از پروفايل هاي تعريف شده</entry>
-	  <entry id="34102" string="Custom settings">تنظيمات سفارشي</entry>
-	  <entry id="34103" string="Fastest encoding">سريع ترين تبديل</entry>
-	  <entry id="34104" string="Best compression">بهترين فشرده سازي</entry>
-	  <entry id="34105" string="Stereo mode">حالت استريو</entry>
+	  <entry id="34100" string="Presets">پروفایل‌ های تعریف شده</entry>
+	  <entry id="34101" string="Use preset">استفاده از پروفایل های تعریف شده</entry>
+	  <entry id="34102" string="Custom settings">تنظیمات سفارشی</entry>
+	  <entry id="34103" string="Fastest encoding">سریع ترین تبدیل</entry>
+	  <entry id="34104" string="Best compression">بهترین فشرده سازی</entry>
+	  <entry id="34105" string="Stereo mode">حالت استریو</entry>
 	  <entry id="34106" string="Joint Stereo">حالت Joint Stereo</entry>
-	  <entry id="34107" string="Adaptive Joint Stereo">Joint Stereo تطبيقي</entry>
-	  <entry id="34108" string="File format">فرمت فايل</entry>
-	  <entry id="34109" string="Default">پيشفرض</entry>
+	  <entry id="34107" string="Adaptive Joint Stereo">Joint Stereo تطبیقی</entry>
+	  <entry id="34108" string="File format">فرمت فایل</entry>
+	  <entry id="34109" string="Default">پیشفرض</entry>
 	</section>
 
 	<section name="Format">
-	  <entry id="34201" string="Blocksize">سايز بلوک</entry>
+	  <entry id="34200" string="Use streamable subset">استفاده از زیرمجموعه قابل پخش جریانی</entry>
+	  <entry id="34201" string="Blocksize">سایز بلوک</entry>
 	  <entry id="34202" string="%1 samples">%1 نمونه</entry>
 	</section>
 
 	<section name="Expert">
-	  <entry id="34300" string="Signal processing">پردازش سيگنال</entry>
+	  <entry id="34300" string="Signal processing">پردازش سیگنال</entry>
 	  <entry id="34301" string="Window function(s)">توابع پنجره</entry>
 	  <entry id="34302" string="Note">نکته</entry>
-	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">مي‌توانيد چندين تابع مختلف را با استفاده از &quot;;&quot; جدا کرده و همزمان استفاده کنيد.</entry>
-	  <entry id="34304" string="Linear predictor">پيش بيني کننده خطي</entry>
-	  <entry id="34305" string="Maximum LPC order">حداکثر سفارش LPC</entry>
-	  <entry id="34306" string="disabled">غيرفعال</entry>
-	  <entry id="34307" string="Exhaustive model search">جستجوي جامع</entry>
-	  <entry id="34308" string="Quantized LPC precision">اندازه گيري دقيق LPC</entry>
+	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">می‌توانید چندین تابع مختلف را با استفاده از &quot;;&quot; جدا کرده و همزمان استفاده کنید.</entry>
+	  <entry id="34304" string="Linear predictor">پیش بینی کننده خطی</entry>
+	  <entry id="34305" string="Maximum LPC order">حداکثر مرتبه LPC</entry>
+	  <entry id="34306" string="disabled">غیرفعال</entry>
+	  <entry id="34307" string="Exhaustive model search">جستجوی جامع</entry>
+	  <entry id="34308" string="Quantized LPC precision">دقت کوانتیزه LPC</entry>
 	  <entry id="34309" string="auto">خودکار</entry>
-	  <entry id="34310" string="Optimize LPC quantization">اندازگيري LPC را بهينه کن</entry>
-	  <entry id="34311" string="Residual coding">متد Residual coding مدنظر باشد</entry>
-	  <entry id="34312" string="Minimum partition order">حداقل درخواست پارتيشن</entry>
-	  <entry id="34313" string="Maximum partition order">حداکثر درخواست پارتيشن</entry>
+	  <entry id="34310" string="Optimize LPC quantization">بهینه‌سازی کوانتیزاسیون LPC</entry>
+	  <entry id="34311" string="Residual coding">کدگذاری باقیمانده</entry>
+	  <entry id="34312" string="Minimum partition order">حداقل مرتبه پارتیشن</entry>
+	  <entry id="34313" string="Maximum partition order">حداکثر مرتبه پارتیشن</entry>
 	</section>
       </section>
 
       <section name="Vorbis">
-	<entry id="35000" string="Encoding Mode">روش تبديل فرمت</entry>
-	<entry id="35001" string="Variable Bitrate">بيت‌ريت متغير</entry>
-	<entry id="35002" string="Average Bitrate">بيت ريت ميانگين</entry>
-	<entry id="35003" string="Quality">کيفيت</entry>
-	<entry id="35004" string="Bitrate">بيت‌ريت</entry>
-	<entry id="35005" string="Minimum bitrate">حداقل بيت ريت</entry>
-	<entry id="35006" string="Average bitrate">بيت ريت ميانگين</entry>
-	<entry id="35007" string="Maximum bitrate">حداکثر بيت‌ريت</entry>
-	<entry id="35008" string="File extension">پسوند فايل</entry>
+	<entry id="35000" string="Encoding Mode">روش تبدیل فرمت</entry>
+	<entry id="35001" string="Variable Bitrate">بیت‌ریت متغیر</entry>
+	<entry id="35002" string="Average Bitrate">بیت ریت میانگین</entry>
+	<entry id="35003" string="Quality">کیفیت</entry>
+	<entry id="35004" string="Bitrate">بیت‌ریت</entry>
+	<entry id="35005" string="Minimum bitrate">حداقل بیت ریت</entry>
+	<entry id="35006" string="Average bitrate">بیت ریت میانگین</entry>
+	<entry id="35007" string="Maximum bitrate">حداکثر بیت‌ریت</entry>
+	<entry id="35008" string="File extension">پسوند فایل</entry>
       </section>
 
       <section name="WMA">
 	<entry id="36000" string="Select codec">انتخاب کدک</entry>
 	<entry id="36001" string="Select codec format">انتخاب فرمت کدک</entry>
-	<entry id="36002" string="Codec settings">تنظيمات کدک</entry>
+	<entry id="36002" string="Codec settings">تنظیمات کدک</entry>
 	<entry id="36003" string="Use codec">استفاده از کدک</entry>
 	<entry id="36004" string="Use format">استفاده از فرمت</entry>
-	<entry id="36005" string="Write uncompressed WMA files">فايل هاي WMA بصورت غير فشرده نوشته شوند</entry>
-	<entry id="36006" string="Automatically select format based on settings and input format">باتوجه به تنظيمات و فرمت ورودي، متد و فرمت مناسب براي تبديل انتخاب شود</entry>
-	<entry id="36007" string="Use VBR encoding">تبديل با بيت‌ريت متغير استفاده شود</entry>
-	<entry id="36008" string="Quality">کيفيت</entry>
-	<entry id="36009" string="Target bitrate">بيت‌ريت مورد انتظار</entry>
+	<entry id="36005" string="Write uncompressed WMA files">فایل های WMA بصورت غیر فشرده نوشته شوند</entry>
+	<entry id="36006" string="Automatically select format based on settings and input format">باتوجه به تنظیمات و فرمت ورودی، متد و فرمت مناسب برای تبدیل انتخاب شود</entry>
+	<entry id="36007" string="Use VBR encoding">تبدیل با بیت‌ریت متغیر استفاده شود</entry>
+	<entry id="36008" string="Quality">کیفیت</entry>
+	<entry id="36009" string="Target bitrate">بیت‌ریت مورد انتظار</entry>
 	<entry id="36010" string="Use 2-pass encoding">استفاده از two-pass encoding</entry>
       </section>
 
       <section name="TwinVQ">
-	<entry id="37000" string="Bitrate">بيت‌ريت</entry>
-	<entry id="37001" string="Bitrate per channel">مقدار بيت‌ريت بر هر کانال</entry>
-	<entry id="37002" string="Preselection">انتخاب مقدماتي</entry>
-	<entry id="37003" string="Number of preselection candidates">تعداد کانديدهاي انتخاب مقدماتي</entry>
+	<entry id="37000" string="Bitrate">بیت‌ریت</entry>
+	<entry id="37001" string="Bitrate per channel">مقدار بیت‌ریت بر هر کانال</entry>
+	<entry id="37002" string="Preselection">انتخاب مقدماتی</entry>
+	<entry id="37003" string="Number of preselection candidates">تعداد کاندیدهای انتخاب مقدماتی</entry>
       </section>
 
       <section name="Monkey's Audio">
-	<entry id="38000" string="Compression">فشرده‌سازي</entry>
-	<entry id="38001" string="Compression mode">حالت فشرده سازي</entry>
-	<entry id="38002" string="Fast">سريع</entry>
-	<entry id="38003" string="Normal">عادي</entry>
+	<entry id="38000" string="Compression">فشرده‌سازی</entry>
+	<entry id="38001" string="Compression mode">حالت فشرده سازی</entry>
+	<entry id="38002" string="Fast">سریع</entry>
+	<entry id="38003" string="Normal">عادی</entry>
 	<entry id="38004" string="High">بالا</entry>
-	<entry id="38005" string="Extra high">خيلي بالا</entry>
-	<entry id="38006" string="Insane">ديوانه وار!</entry>
+	<entry id="38005" string="Extra high">خیلی بالا</entry>
+	<entry id="38006" string="Insane">دیوانه وار!</entry>
       </section>
 
       <section name="Speex">
-	<entry id="39000" string="Profile">پروفايل</entry>
-	<entry id="39001" string="Select encoding profile">انتخاب پروفايل تبديل</entry>
+	<entry id="39000" string="Profile">پروفایل</entry>
+	<entry id="39001" string="Select encoding profile">انتخاب پروفایل تبدیل</entry>
 	<entry id="39002" string="auto">خودکار</entry>
-	<entry id="39003" string="Narrowband (%1 kHz)">باند باريک (%1 کيلوهرتز)</entry>
-	<entry id="39004" string="Wideband (%1 kHz)">باند وسيع (%1 کيلوهرتز)</entry>
-	<entry id="39005" string="Ultra-Wideband (%1 kHz)">باند بسيار وسيع (%1 کيلوهرتز)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">باند باریک (%1 کیلوهرتز)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">باند وسیع (%1 کیلوهرتز)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">باند بسیار وسیع (%1 کیلوهرتز)</entry>
 	<entry id="39006" string="VBR mode">حالت VBR</entry>
 	<entry id="39007" string="CBR (no VBR)">حالت CBR</entry>
 	<entry id="39008" string="VBR">VBR</entry>
 	<entry id="39009" string="ABR">ABR</entry>
-	<entry id="39010" string="Options">تنظيمات</entry>
-	<entry id="39011" string="Voice Activity Detection">تشخيص فعاليت صدا</entry>
-	<entry id="39012" string="Discontinuous Transmission">ارسال ناپيوسته</entry>
-	<entry id="39013" string="Algorithm complexity">پيچيدگي الگوريتم</entry>
-	<entry id="39014" string="Complexity">پيچيدگي</entry>
-	<entry id="39015" string="CBR quality">کيفيت CBR</entry>
-	<entry id="39016" string="VBR quality">کيفيت VBR</entry>
-	<entry id="39017" string="ABR target bitrate">بيت‌ريت مورد انتظار ABR</entry>
-	<entry id="39018" string="Bitrate">بيت‌ريت</entry>
-	<entry id="39019" string="Quality">کيفيت</entry>
-	<entry id="39020" string="Max. bitrate">حداکثر بيت ريت</entry>
+	<entry id="39010" string="Options">تنظیمات</entry>
+	<entry id="39011" string="Voice Activity Detection">تشخیص فعالیت صدا</entry>
+	<entry id="39012" string="Discontinuous Transmission">ارسال ناپیوسته</entry>
+	<entry id="39013" string="Algorithm complexity">پیچیدگی الگوریتم</entry>
+	<entry id="39014" string="Complexity">پیچیدگی</entry>
+	<entry id="39015" string="CBR quality">کیفیت CBR</entry>
+	<entry id="39016" string="VBR quality">کیفیت VBR</entry>
+	<entry id="39017" string="ABR target bitrate">بیت‌ریت مورد انتظار ABR</entry>
+	<entry id="39018" string="Bitrate">بیت‌ریت</entry>
+	<entry id="39019" string="Quality">کیفیت</entry>
+	<entry id="39020" string="Max. bitrate">حداکثر بیت ریت</entry>
       </section>
 
       <section name="Opus">
-	<entry id="40000" string="Basic settings">تنظيمات پايه</entry>
-	<entry id="40001" string="Encoding mode">حالت کدگذاري</entry>
+	<entry id="40000" string="Basic settings">تنظیمات پایه</entry>
+	<entry id="40001" string="Encoding mode">حالت کدگذاری</entry>
 	<entry id="40002" string="auto">خودکار</entry>
 	<entry id="40003" string="Voice">صدا</entry>
-	<entry id="40004" string="Music">موسيقي</entry>
-	<entry id="40005" string="Bandwidth">پهناي باند</entry>
-	<entry id="40006" string="Narrowband">باند باريک</entry>
-	<entry id="40007" string="Mediumband">باند عادي</entry>
-	<entry id="40008" string="Wideband">باند باز</entry>
-	<entry id="40009" string="Superwideband">باند بسيار وسيع</entry>
-	<entry id="40010" string="Fullband">باند بدون دامنه</entry>
-	<entry id="40011" string="File extension">پسوند فايل</entry>
-	<entry id="40012" string="Variable bitrate">بيت‌ريت متغير</entry>
-	<entry id="40013" string="Enable variable bitrate encoding">تبديل با بيت ريت متغير فعال باشد</entry>
-	<entry id="40014" string="Constrain bitrate to target value">بيت ريت به مقدار هدف تحميل شود</entry>
-	<entry id="40015" string="Quality">کيفيت</entry>
-	<entry id="40016" string="Bitrate">بيت‌ريت</entry>
-	<entry id="40017" string="Complexity">پيچيدگي</entry>
-	<entry id="40018" string="Stream">رشته</entry>
-	<entry id="40019" string="Frame length">طول فريم</entry>
-	<entry id="40020" string="Options">تنظيمات</entry>
-	<entry id="40021" string="Enable discontinuous transmission">انتقال ناپيوسته فعال شود</entry>
+	<entry id="40004" string="Music">موسیقی</entry>
+	<entry id="40005" string="Bandwidth">پهنای باند</entry>
+	<entry id="40006" string="Narrowband">باند باریک</entry>
+	<entry id="40007" string="Mediumband">باند عادی</entry>
+	<entry id="40008" string="Wideband">باند وسیع</entry>
+	<entry id="40009" string="Superwideband">باند فوق وسیع</entry>
+	<entry id="40010" string="Fullband">باند کامل</entry>
+	<entry id="40011" string="File extension">پسوند فایل</entry>
+	<entry id="40012" string="Variable bitrate">بیت‌ریت متغیر</entry>
+	<entry id="40013" string="Enable variable bitrate encoding">تبدیل با بیت ریت متغیر فعال باشد</entry>
+	<entry id="40014" string="Constrain bitrate to target value">بیت ریت به مقدار هدف تحمیل شود</entry>
+	<entry id="40015" string="Quality">کیفیت</entry>
+	<entry id="40016" string="Bitrate">بیت‌ریت</entry>
+	<entry id="40017" string="Complexity">پیچیدگی</entry>
+	<entry id="40018" string="Stream">جریان</entry>
+	<entry id="40019" string="Frame length">طول فریم</entry>
+	<entry id="40020" string="Options">تنظیمات</entry>
+	<entry id="40021" string="Enable discontinuous transmission">انتقال ناپیوسته فعال شود</entry>
 	<entry id="40022" string="Expected packet loss">Packet loss مورد انتظار</entry>
+	<entry id="40023" string="Disable intensity stereo phase inversion">غیرفعال کردن وارونگی فاز Intensity Stereo</entry>
       </section>
 
       <section name="SndFile">
-	<entry id="41000" string="Output format">فرمت خروجي</entry>
-	<entry id="41001" string="File format">فرمت فايل</entry>
-	<entry id="41002" string="Audio format">فرمت صوتي</entry>
+	<entry id="41000" string="Output format">فرمت خروجی</entry>
+	<entry id="41001" string="File format">فرمت فایل</entry>
+	<entry id="41002" string="Audio format">فرمت صوتی</entry>
 	<entry id="41003" string="mono">مونو</entry>
 	<entry id="41004" string="auto select">انتخاب خودکار</entry>
 
 	<section name="Errors">
-	  <entry id="41100" string="Could not find suitable audio format.">فرمت صداي مناسب يافت نشد.</entry>
-	  <entry id="41101" string="Unable to use selected audio format.">امکان استفاده از فرمت صوتي انتخاب شده وجود ندارد.</entry>
+	  <entry id="41100" string="Could not find suitable audio format.">فرمت صدای مناسب یافت نشد.</entry>
+	  <entry id="41101" string="Unable to use selected audio format.">امکان استفاده از فرمت صوتی انتخاب شده وجود ندارد.</entry>
 	</section>
       </section>
 
@@ -1024,9 +1182,9 @@
 	<entry id="42000" string="Encoders">مبدل‌‌ها</entry>
 	<entry id="42001" string="Available">در دسترس</entry>
 	<entry id="42002" string="Selected">انتخاب شده</entry>
-	<entry id="42003" string="Configure encoder">تنظيم مبدل صوت</entry>
-	<entry id="42004" string="Options">تنظيمات</entry>
-	<entry id="42005" string="Create a separate folder for each output format">براي هر فرمت خروجي يک پوشه جدا بساز</entry>
+	<entry id="42003" string="Configure encoder">تنظیم مبدل صوت</entry>
+	<entry id="42004" string="Options">تنظیمات</entry>
+	<entry id="42005" string="Create a separate folder for each output format">برای هر فرمت خروجی یک پوشه جدا بساز</entry>
       </section>
     </section>
 
@@ -1034,75 +1192,90 @@
 
       <section name="Format">
 	<entry id="50000" string="Sample format">فرمت نمونه</entry>
-	<entry id="50001" string="Number format">شماره فرمت</entry>
+	<entry id="50001" string="Number format">فرمت عدد</entry>
 	<entry id="50002" string="Sample resolution">وضوح نمونه</entry>
-	<entry id="50003" string="bit">بيت</entry>
-	<entry id="50004" string="unsigned">بي علامت</entry>
-	<entry id="50005" string="Integer">عدد صحيح</entry>
-	<entry id="50006" string="Float">اعشاري</entry>
+	<entry id="50003" string="bit">بیت</entry>
+	<entry id="50004" string="unsigned">بی علامت</entry>
+	<entry id="50005" string="Integer">عدد صحیح</entry>
+	<entry id="50006" string="Float">اعشاری</entry>
+	<entry id="50007" string="Dithering">دیترینگ</entry>
+	<entry id="50008" string="Apply dither when reducing sample resolution">اعمال دیتر هنگام کاهش وضوح نمونه</entry>
+	<entry id="50009" string="Dither type">نوع دیتر</entry>
       </section>
 
       <section name="Channels">
-	<entry id="50100" string="Output channels">کانال هاي خروجي</entry>
-	<entry id="50101" string="Channel configuration">تنظيمات کانال</entry>
-	<entry id="50102" string="Mono">مونو (تک کانال)</entry>
-	<entry id="50103" string="Stereo">استريو</entry>
-	<entry id="50104" string="Switch stereo channels">سوييچ کردن به کانال‌هاي استريو</entry>
+	<entry id="50100" string="Output channels">کانال های خروجی</entry>
+	<entry id="50101" string="Channel configuration">تنظیمات کانال</entry>
+	<entry id="50102" string="Mono">مونو</entry>
+	<entry id="50103" string="Stereo">استریو</entry>
+	<entry id="50104" string="Switch stereo channels">جابجایی کانال‌های استریو</entry>
       </section>
 
       <section name="Resample">
-	<entry id="50200" string="Converter">تبديل کننده</entry>
-	<entry id="50201" string="Sampling rate">نرخ نمونه‌گذاري</entry>
-	<entry id="50202" string="Output sampling rate">نرخ نمونه برداري خروجي</entry>
+	<entry id="50200" string="Converter">تبدیل کننده</entry>
+	<entry id="50201" string="Sampling rate">نرخ نمونه‌گذاری</entry>
+	<entry id="50202" string="Output sampling rate">نرخ نمونه برداری خروجی</entry>
       </section>
 
       <section name="RubberBand">
-	<entry id="50300" string="Basic controls">تنظيمات ابتدايي</entry>
+	<entry id="50300" string="Basic controls">تنظیمات ابتدایی</entry>
 	<entry id="50301" string="Tempo">ضرب آهنگ</entry>
-	<entry id="50302" string="Pitch">زيرو بم صدا</entry>
-	<entry id="50303" string="Semitones">نيم گام</entry>
-	<entry id="50304" string="Advanced options">تنظيمات پيشرفته</entry>
-	<entry id="50305" string="Transient detection">تشخيص کوتاه</entry>
+	<entry id="50302" string="Pitch">زیر و بم صدا</entry>
+	<entry id="50303" string="Semitones">نیم گام</entry>
+	<entry id="50304" string="Advanced options">تنظیمات پیشرفته</entry>
+	<entry id="50305" string="Transient detection">تشخیص گذراها</entry>
 	<entry id="50306" string="Compound">مرکب</entry>
-	<entry id="50307" string="Percussive">تصادمي</entry>
+	<entry id="50307" string="Percussive">تصادمی</entry>
 	<entry id="50308" string="Soft">نرم</entry>
-	<entry id="50309" string="Transient handling">تنظيم و رسيدگي به بلندي صدا ناگهاني</entry>
-	<entry id="50310" string="Crisp">ترد</entry>
-	<entry id="50311" string="Mixed">ترکيب شده</entry>
-	<entry id="50312" string="Smooth">ملايم</entry>
-	<entry id="50313" string="Transformation window">پنجره تغيير شکل</entry>
+	<entry id="50309" string="Transient handling">مدیریت گذراها</entry>
+	<entry id="50310" string="Crisp">شفاف</entry>
+	<entry id="50311" string="Mixed">ترکیب شده</entry>
+	<entry id="50312" string="Smooth">ملایم</entry>
+	<entry id="50313" string="Transformation window">پنجره تغییر شکل</entry>
 	<entry id="50314" string="Standard">استاندارد</entry>
 	<entry id="50315" string="Short">کوتاه</entry>
 	<entry id="50316" string="Long">بلند</entry>
 	<entry id="50317" string="Use time-domain smoothing">استفاده از time-domain smoothing</entry>
-	<entry id="50318" string="Phase handling">بررسي Phase</entry>
-	<entry id="50319" string="Laminar">لايه دار</entry>
+	<entry id="50318" string="Phase handling">بررسی Phase</entry>
+	<entry id="50319" string="Laminar">لایه دار</entry>
 	<entry id="50320" string="Independent">مستقل</entry>
-	<entry id="50321" string="Formant handling">رسيدگي به سازند</entry>
+	<entry id="50321" string="Formant handling">رسیدگی به سازند</entry>
 	<entry id="50322" string="Shift">Shift</entry>
 	<entry id="50323" string="Preserve">حفظ کردن</entry>
-	<entry id="50324" string="Pitch processing">پردازش زير و بم صدا</entry>
-	<entry id="50325" string="High quality">کيفيت بالا</entry>
+	<entry id="50324" string="Pitch processing">پردازش زیر و بم صدا</entry>
+	<entry id="50325" string="High quality">کیفیت بالا</entry>
 	<entry id="50326" string="High speed">سرعت بالا</entry>
-	<entry id="50327" string="High consistency">ثبات و سازگاري بالا</entry>
-	<entry id="50328" string="Stereo processing">پردازش استريو</entry>
+	<entry id="50327" string="High consistency">ثبات و سازگاری بالا</entry>
+	<entry id="50328" string="Stereo processing">پردازش استریو</entry>
 	<entry id="50329" string="Separate">جداگانه</entry>
-	<entry id="50330" string="Combined">ترکيب شده</entry>
+	<entry id="50330" string="Combined">ترکیب شده</entry>
+	<entry id="50331" string="Frequency ratio">نسبت فرکانس</entry>
+	<entry id="50332" string="Hz">هرتز</entry>
+	<entry id="50333" string=":">:</entry>
+	<entry id="50334" string="=">=</entry>
+	<entry id="50335" string="invalid">نامعتبر</entry>
       </section>
 
       <section name="RNNoise">
-	<entry id="50400" string="Signal/noise type">نوع سيگنال/ نويز</entry>
-	<entry id="50401" string="Signal type">نوع سيگنال</entry>
-	<entry id="50402" string="Noise type">نوع نويز</entry>
-	<entry id="50403" string="General">عمومي</entry>
-	<entry id="50404" string="Recording">در حال ضبط</entry>
-	<entry id="50405" string="Voice (incl. laughter etc.)">صدا (شامل خنده بلند يا هرچيز)</entry>
+	<entry id="50400" string="Signal/noise type">نوع سیگنال/ نویز</entry>
+	<entry id="50401" string="Signal type">نوع سیگنال</entry>
+	<entry id="50402" string="Noise type">نوع نویز</entry>
+	<entry id="50403" string="General">عمومی</entry>
+	<entry id="50404" string="Recording">ضبط</entry>
+	<entry id="50405" string="Voice (incl. laughter etc.)">صدا (شامل خنده و غیره)</entry>
 	<entry id="50406" string="Speech">گفتگو</entry>
       </section>
 
       <section name="Surround">
-	<entry id="50500" string="Output channels">کانال هاي خروجي</entry>
-	<entry id="50501" string="Channel configuration">تنظيمات کانال</entry>
+	<entry id="50500" string="Output channels">کانال های خروجی</entry>
+	<entry id="50501" string="Channel configuration">تنظیمات کانال</entry>
+	<entry id="50502" string="Redirect bass content to LFE channel">هدایت محتوای بم به کانال LFE</entry>
+      </section>
+
+      <section name="Volume">
+	<entry id="50600" string="Volume adjustment">تنظیم بلندی صدا</entry>
+	<entry id="50601" string="Adjustment">تنظیم</entry>
+	<entry id="50602" string="%1 dB">%1 دسی‌بل</entry>
       </section>
     </section>
 
@@ -1114,121 +1287,169 @@
       </section>
     </section>
 
+    <section name="Verifiers">
+
+      <section name="AccurateRip">
+	<entry id="70000" string="Configure AccurateRip">تنظیمات AccurateRip</entry>
+	<entry id="70001" string="General settings">تنظیمات عمومی</entry>
+	<entry id="70002" string="Enable AccurateRip">فعال‌سازی AccurateRip</entry>
+	<entry id="70003" string="Database URL">آدرس پایگاه داده</entry>
+	<entry id="70004" string="Cache">حافظه نهان</entry>
+	<entry id="70005" string="Enable cache">فعال‌سازی حافظه نهان</entry>
+	<entry id="70006" string="Expires after">انقضا پس از</entry>
+	<entry id="70007" string="%1 day(s)">%1 روز</entry>
+	<entry id="70008" string="%1 week(s)">%1 هفته</entry>
+	<entry id="70009" string="%1 month(s)">%1 ماه</entry>
+	<entry id="70010" string="%1 year(s)">%1 سال</entry>
+	<entry id="70011" string="never">هرگز</entry>
+	<entry id="70012" string="Drives">درایوها</entry>
+	<entry id="70013" string="Drive">درایو</entry>
+	<entry id="70014" string="Offset configuration">تنظیم آفست</entry>
+	<entry id="70015" string="Offset in drive database">آفست در پایگاه داده درایوها</entry>
+	<entry id="70016" string="Detected offset">آفست شناسایی‌شده</entry>
+	<entry id="70017" string="Configured offset">آفست تنظیم‌شده</entry>
+	<entry id="70018" string="Detect offset now">شناسایی آفست</entry>
+	<entry id="70019" string="not configured">تنظیم نشده</entry>
+	<entry id="70020" string="automatically configured">به‌صورت خودکار تنظیم شده</entry>
+	<entry id="70021" string="configured by offset detection">تنظیم‌شده با شناسایی آفست</entry>
+	<entry id="70022" string="manually configured">به‌صورت دستی تنظیم شده</entry>
+	<entry id="70023" string="not present">موجود نیست</entry>
+	<entry id="70024" string="not detected">شناسایی نشد</entry>
+	<entry id="70025" string="disabled">غیرفعال</entry>
+	<entry id="70026" string="Options">تنظیمات</entry>
+	<entry id="70027" string="Notify when a disc is not found in the database">اطلاع‌رسانی در صورت یافت نشدن دیسک در پایگاه داده</entry>
+	<entry id="70028" string="Notify when all tracks have been successfully verified">اطلاع‌رسانی پس از تأیید موفق همه قطعه‌ها</entry>
+
+	<section name="Messages">
+	  <entry id="70050" string="AccurateRip configuration">تنظیمات AccurateRip</entry>
+	  <entry id="70051" string="Your CD drive could not be found in the AccurateRip database.&#10;&#10;Drive name: %1&#10;&#10;Would you like to run an automatic drive offset detection now?">درایو سی‌دی شما در پایگاه داده AccurateRip یافت نشد.&#10;&#10;نام درایو: %1&#10;&#10;آیا مایلید اکنون شناسایی خودکار آفست درایو انجام شود؟</entry>
+	  <entry id="70052" string="Do not ask again">دوباره سؤال نکن</entry>
+	  <entry id="70053" string="AccurateRip offset detection">شناسایی آفست AccurateRip</entry>
+	  <entry id="70054" string="The inserted disc could not be found in the AccurateRip database.">دیسک واردشده در پایگاه داده AccurateRip یافت نشد.</entry>
+	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">لطفاً دیسک دیگری را در درایو سی‌دی قرار دهید و روی تأیید کلیک کنید.&#10;&#10;دیسک باید در پایگاه داده AccurateRip موجود باشد. این احتمال&#10;برای سی‌دی‌های پرطرفدار که احتمالاً پیش‌تر توسط کاربران دیگر ریپ شده‌اند بیشتر است.</entry>
+	  <entry id="70056" string="Offset detection needs to check another disc.">برای شناسایی آفست باید دیسک دیگری بررسی شود.</entry>
+	  <entry id="70057" string="The drive offset has been successfully detected and configured to %1 samples.">آفست درایو با موفقیت شناسایی و روی %1 نمونه تنظیم شد.</entry>
+	  <entry id="70058" string="All tracks successfully verified with AccurateRip.">همه قطعه‌ها با موفقیت توسط AccurateRip تأیید شدند.</entry>
+	</section>
+      </section>
+    </section>
+
     <section name="External">
-      <entry id="80000" string="Downmix multi-channel audio to stereo">Downmix صداي چند کاناله به استريو</entry>
+      <entry id="80000" string="Downmix multi-channel audio to stereo">Downmix صدای چند کاناله به استریو</entry>
 
       <section name="Musepack Audio Encoder">
-	<entry id="80100" string="Quality">کيفيت</entry>
-	<entry id="80101" string="poor">ضعيف</entry>
-	<entry id="80102" string="excellent">عالي</entry>
-	<entry id="80103" string="Mid/Side stereo mode">حالت Mid/Side stereo</entry>
+	<entry id="80100" string="Quality">کیفیت</entry>
+	<entry id="80101" string="poor">ضعیف</entry>
+	<entry id="80102" string="excellent">عالی</entry>
+	<entry id="80103" string="Mid/Side stereo mode">حالت استریو میانی/جانبی</entry>
 	<entry id="80104" string="off">خاموش</entry>
-	<entry id="80105" string="reduced">کاهش يافته</entry>
+	<entry id="80105" string="reduced">کاهش یافته</entry>
 	<entry id="80106" string="on">روشن</entry>
 	<entry id="80107" string="decoupled">جداشده</entry>
-	<entry id="80108" string="enhanced %2/%3 dB">%2\%3 دسيبل بهبود يافته</entry>
-	<entry id="80109" string="enhanced %2/inf dB">%2\نامحدود دسيبل بهبود يافته</entry>
-	<entry id="80110" string="Adaptive noise shaping order">دستور Adaptive noise shaping</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">بهبودیافته %2/%3 دسی‌بل</entry>
+	<entry id="80109" string="enhanced %2/inf dB">بهبودیافته %2/نامحدود دسی‌بل</entry>
+	<entry id="80110" string="Adaptive noise shaping order">مرتبه شکل‌دهی تطبیقی نویز</entry>
 	<entry id="80111" string="high">بالا</entry>
-	<entry id="80112" string="Clear Voice Detection">شناسايي صداي واضح</entry>
+	<entry id="80112" string="Clear Voice Detection">شناسایی صدای واضح</entry>
 	<entry id="80113" string="dual">دوگانه</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">
-	<entry id="80200" string="Encoding mode">حالت تبديل و کدگذاري</entry>
-	<entry id="80201" string="fast">سريع</entry>
-	<entry id="80202" string="normal">عادي</entry>
+	<entry id="80200" string="Encoding mode">حالت تبدیل و کدگذاری</entry>
+	<entry id="80201" string="fast">سریع</entry>
+	<entry id="80202" string="normal">عادی</entry>
 	<entry id="80203" string="high">بالا</entry>
-	<entry id="80204" string="extra">خيلي خوب</entry>
-	<entry id="80205" string="best">بهترين</entry>
-	<entry id="80206" string="high, new">بالا- جديد</entry>
-	<entry id="80207" string="extra, new">خيلي خوب - جديد</entry>
-	<entry id="80208" string="best, new">بهترين - جديد</entry>
+	<entry id="80204" string="extra">خیلی بالا</entry>
+	<entry id="80205" string="best">بهترین</entry>
+	<entry id="80206" string="high, new">بالا- جدید</entry>
+	<entry id="80207" string="extra, new">خیلی بالا - جدید</entry>
+	<entry id="80208" string="best, new">بهترین - جدید</entry>
 	<entry id="80209" string="Add MD5 checksum">محاسبات MD5 را اضافه کن</entry>
 	<entry id="80210" string="Seeking">در حال جستجو</entry>
 	<entry id="80211" string="slow">آهسته</entry>
 	<entry id="80212" string="minimum">حداقل</entry>
-	<entry id="80213" string="Optimization">بهينه سازي</entry>
-	<entry id="80214" string="disabled">غيرفعال</entry>
-	<entry id="80215" string="low">پايين</entry>
+	<entry id="80213" string="Optimization">بهینه سازی</entry>
+	<entry id="80214" string="disabled">غیرفعال</entry>
+	<entry id="80215" string="low">پایین</entry>
       </section>
 
       <section name="Tom's Audiokompressor">
-	<entry id="80300" string="Encoder preset">پروفايل هاي تبديل</entry>
-	<entry id="80301" string="fastest">سريعترين</entry>
-	<entry id="80302" string="strongest">قوي ترين</entry>
-	<entry id="80303" string="Frame size limit">محدوديت اندازه فريم</entry>
+	<entry id="80300" string="Encoder preset">پروفایل های تبدیل</entry>
+	<entry id="80301" string="fastest">سریعترین</entry>
+	<entry id="80302" string="strongest">قوی ترین</entry>
+	<entry id="80303" string="Frame size limit">محدودیت اندازه فریم</entry>
 	<entry id="80304" string="Add MD5 checksum">محاسبات MD5 را اضافه کن</entry>
       </section>
 
       <section name="WavPack Audio Encoder">
-	<entry id="80400" string="Enable lossy compression">فشرده سازي با افت کيفيت فعال شود</entry>
-	<entry id="80401" string="Compression mode">حالت فشرده سازي</entry>
-	<entry id="80402" string="fast">سريع</entry>
-	<entry id="80403" string="high quality">کيفيت بالا</entry>
-	<entry id="80404" string="very high quality">کيفيت بسيار بالا</entry>
-	<entry id="80405" string="Extra encode processing">پردازش کدگذاري اضافي</entry>
-	<entry id="80406" string="faster">سريعتر</entry>
+	<entry id="80400" string="Enable lossy compression">فشرده سازی با افت کیفیت فعال شود</entry>
+	<entry id="80401" string="Compression mode">حالت فشرده سازی</entry>
+	<entry id="80402" string="fast">سریع</entry>
+	<entry id="80403" string="high quality">کیفیت بالا</entry>
+	<entry id="80404" string="very high quality">کیفیت بسیار بالا</entry>
+	<entry id="80405" string="Extra encode processing">پردازش کدگذاری اضافی</entry>
+	<entry id="80406" string="faster">سریعتر</entry>
 	<entry id="80407" string="better">بهتر</entry>
-	<entry id="80408" string="%1 kbps">کيلوبيت بر ثانيه</entry>
+	<entry id="80408" string="%1 kbps">%1 کیلوبیت بر ثانیه</entry>
+	<entry id="80409" string="Create correction file">ایجاد فایل تصحیح</entry>
       </section>
 
       <section name="Nero AAC Encoder">
-	<entry id="80500" string="Encoding mode">حالت تبديل</entry>
+	<entry id="80500" string="Encoding mode">حالت تبدیل</entry>
 	<entry id="80501" string="auto">خودکار</entry>
-	<entry id="80502" string="Quality">کيفيت</entry>
+	<entry id="80502" string="Quality">کیفیت</entry>
 	<entry id="80503" string="worse">بدتر</entry>
 	<entry id="80504" string="better">بهتر</entry>
-	<entry id="80505" string="Bitrate">بيت‌ريت</entry>
-	<entry id="80506" string="Bitrate (Streaming)">بيت‌ريت (پخش رشته اي)</entry>
-	<entry id="80507" string="%1 kbps">کيلوبيت بر ثانيه</entry>
+	<entry id="80505" string="Bitrate">بیت‌ریت</entry>
+	<entry id="80506" string="Bitrate (Streaming)">بیت‌ریت (پخش رشته ای)</entry>
+	<entry id="80507" string="%1 kbps">%1 کیلوبیت بر ثانیه</entry>
       </section>
 
       <section name="Windows Media Audio Encoder">
-	<entry id="80600" string="Bitrate">بيت‌ريت</entry>
-	<entry id="80601" string="%1 kbps">کيلوبيت بر ثانيه</entry>
+	<entry id="80600" string="Bitrate">بیت‌ریت</entry>
+	<entry id="80601" string="%1 kbps">%1 کیلوبیت بر ثانیه</entry>
       </section>
     </section>
 
     <section name="Extensions">
 
       <section name="Donate">
-	<entry id="100000" string="Support this project">حمايت از اين پروژه</entry>
-	<entry id="100001" string="Please support this project!">لطفا از اين پروژه حمايت کنيد!</entry>
-	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">با حمايت مالي ناچيز به رايگان ماندن پروژه %1 کمک کنيد.</entry>
-	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">اگر مايل به ارسال چک يا وجه نقد براي حمايت هستيد به %1 اعلام کنيد.</entry>
-	<entry id="100004" string="Thank you very much!">از شما ممنونيم!</entry>
-	<entry id="100005" string="Remind me later">بعدا يادآوري کن</entry>
+	<entry id="100000" string="Support this project">حمایت از این پروژه</entry>
+	<entry id="100001" string="Please support this project!">لطفا از این پروژه حمایت کنید!</entry>
+	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">با حمایت مالی ناچیز به رایگان ماندن پروژه %1 کمک کنید.</entry>
+	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">اگر مایل به ارسال چک یا وجه نقد برای حمایت هستید به %1 اعلام کنید.</entry>
+	<entry id="100004" string="Thank you very much!">از شما ممنونیم!</entry>
+	<entry id="100005" string="Remind me later">بعدا یادآوری کن</entry>
 	<entry id="100006" string="paypal,donorbox,bitcoin,ethereum">paypal,donorbox,bitcoin,ethereum</entry>
-	<entry id="100007" string="Donate to the %1 project">حمايت مالي از پروژه %1</entry>
+	<entry id="100007" string="Donate to the %1 project">حمایت مالی از پروژه %1</entry>
 
 	<section name="PayPal">
-	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">لطفا يک مقدار انتخاب کنيد و روي دکمه بزنيد تا از پي پل از ما حمايت کنيد:</entry>
-	  <entry id="100101" string="You can also send money directly to %1 with PayPal.">ارسال مستقيم پول توسط پي پل به %1 نيز ممکن است.</entry>
+	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">لطفا یک مقدار انتخاب کنید و روی دکمه بزنید تا از پی پل از ما حمایت کنید:</entry>
+	  <entry id="100101" string="You can also send money directly to %1 with PayPal.">ارسال مستقیم پول توسط پی پل به %1 نیز ممکن است.</entry>
 	  <entry id="100102" string="usd">usd</entry>
 	  <entry id="100103" string="$%1">$%1</entry>
-	  <entry id="100104" string="10,15,20,other amount">10,15,20,ساير مبالغ</entry>
+	  <entry id="100104" string="10,15,20,other amount">10,15,20,سایر مبالغ</entry>
 	  <entry id="100105" string="monthly recurring">تکرار ماهانه</entry>
-	  <entry id="100106" string="Donate">حمايت مالي</entry>
+	  <entry id="100106" string="Donate">حمایت مالی</entry>
 	</section>
 
 	<section name="Donorbox">
-	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">با استفاده از Donorbox ميتوانيد از طريق کارت اعتباري از ما حمايت کنيد.&#10;لطفا بروي اين دکمه کليک کنيد:</entry>
-	  <entry id="100201" string="Donate">حمايت مالي</entry>
+	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">با استفاده از Donorbox میتوانید از طریق کارت اعتباری از ما حمایت کنید.&#10;لطفا بروی این دکمه کلیک کنید:</entry>
+	  <entry id="100201" string="Donate">حمایت مالی</entry>
 	  <entry id="100202" string="usd">usd</entry>
 	</section>
 
 	<section name="Bitcoin">
-	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">با اسکن يا کليک بروي کد مي توانيد به&#10;شکل بيت کوين از برنامه نويس حمايت کنيد:</entry>
+	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">با اسکن یا کلیک بروی کد می توانید به&#10;شکل بیت کوین از برنامه نویس حمایت کنید:</entry>
 	</section>
 
 	<section name="Ethereum">
-	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">با کليک بروي کد يا اسکن آن مي‌توانيد از برنامه حمايت کنيد:</entry>
-	  <entry id="100401" string="This address also accepts Ether Classic and ERC20 tokens.">اين آدرس از Ether Classic و ERC20 نيز حمايت مي‌کند.</entry>
+	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">با اسکن یا کلیک روی کد QR یا کپی کردن آدرس زیر&#10;می‌توانید به شکل اتریوم از برنامه حمایت کنید:</entry>
+	  <entry id="100401" string="This address also accepts Ether Classic and ERC20 tokens.">این آدرس Ether Classic و توکن‌های ERC20 را نیز می‌پذیرد.</entry>
 	</section>
 
 	<section name="SEPA">
-	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">مي‌توانيد با يک انتقال الکترونيکي ازنويسنده برنامه حمايت کنيد:</entry>
+	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">می‌توانید با یک انتقال الکترونیکی ازنویسنده برنامه حمایت کنید:</entry>
 	  <entry id="100501" string="Account holder:">دارنده حساب:</entry>
 	  <entry id="100502" string="IBAN:">IBAN:</entry>
 	  <entry id="100503" string="BIC:">BIC:</entry>
@@ -1236,25 +1457,25 @@
       </section>
 
       <section name="Winamp Adapter">
-	<entry id="101000" string="Configure">تنظيم</entry>
+	<entry id="101000" string="Configure">تنظیم</entry>
 	<entry id="101001" string="About">درباره</entry>
       </section>
 
       <section name="Video Downloader">
-	<entry id="102000" string="Video">ويدئو</entry>
-	<entry id="102001" string="Enter video URL here">آدرس وبسايت ويدئو را وارد کنيد</entry>
+	<entry id="102000" string="Video">ویدئو</entry>
+	<entry id="102001" string="Enter video URL here">آدرس وبسایت ویدئو را وارد کنید</entry>
 	<entry id="102002" string="Download">دانلود</entry>
-	<entry id="102003" string="Automatically download URLs copied to clipboard">آدرس وبسايت هايي که روي کليپ بورد کپي مي‌شوند را خودکار دانلود کن</entry>
-	<entry id="102004" string="Save downloaded video files">ويدئوهاي دانلود شده را ذخيره کن</entry>
-	<entry id="102005" string="Video downloads">دانلود‌ ويدئوها</entry>
-	<entry id="102006" string="Downloaded tracks">قطعه‌هاي دانلود شده</entry>
+	<entry id="102003" string="Automatically download URLs copied to clipboard">آدرس وبسایت هایی که روی کلیپ بورد کپی می‌شوند را خودکار دانلود کن</entry>
+	<entry id="102004" string="Save downloaded video files">ویدئوهای دانلود شده را ذخیره کن</entry>
+	<entry id="102005" string="Video downloads">دانلود‌ ویدئوها</entry>
+	<entry id="102006" string="Downloaded tracks">قطعه‌های دانلود شده</entry>
 	<entry id="102007" string="Uploader">آپلود کننده</entry>
-	<entry id="102008" string="Video URL">آدرس ويدئو</entry>
-	<entry id="102009" string="Video title">عنوان ويدئو</entry>
-	<entry id="102010" string="Video description">توضيح ويدئو</entry>
-	<entry id="102011" string="Site name">نام وبسايت</entry>
+	<entry id="102008" string="Video URL">آدرس ویدئو</entry>
+	<entry id="102009" string="Video title">عنوان ویدئو</entry>
+	<entry id="102010" string="Video description">توضیح ویدئو</entry>
+	<entry id="102011" string="Site name">نام وبسایت</entry>
 	<entry id="102012" string="Uploaded by">آپلود توسط</entry>
-	<entry id="102013" string="Uploaded on">آپلود شده بروي</entry>
+	<entry id="102013" string="Uploaded on">تاریخ آپلود</entry>
 	<entry id="102014" string="Length">طول</entry>
 	<entry id="102015" string="Size">اندازه</entry>
 	<entry id="102016" string="Cancel download">دانلود لغو شود</entry>
@@ -1262,21 +1483,21 @@
 	<entry id="102018" string="Note">نکته</entry>
 
 	<section name="Configuration">
-	  <entry id="102101" string="Automatization">خودکارسازي</entry>
-	  <entry id="102102" string="Video files">فايل هاي ويدئويي</entry>
+	  <entry id="102101" string="Automatization">خودکارسازی</entry>
+	  <entry id="102102" string="Video files">فایل های ویدئویی</entry>
 	  <entry id="102103" string="Select">انتخاب</entry>
-	  <entry id="102104" string="Select the folder to save downloaded video files to">پوشه اي براي ذخيره فايل هاي ويدئويي دانلود شده انتخاب کنيد</entry>
+	  <entry id="102104" string="Select the folder to save downloaded video files to">پوشه ای برای ذخیره فایل های ویدئویی دانلود شده انتخاب کنید</entry>
 	  <entry id="102105" string="Downloads">دانلودها</entry>
-	  <entry id="102106" string="Maximum number of simultaneous downloads">حداکثر تعداد دانلودهاي همزمان</entry>
-	  <entry id="102107" string="Output format">فرمت خروجي</entry>
-	  <entry id="102108" string="keep original format">فرمت اصلي را نگه دار</entry>
+	  <entry id="102106" string="Maximum number of simultaneous downloads">حداکثر تعداد دانلودهای همزمان</entry>
+	  <entry id="102107" string="Output format">فرمت خروجی</entry>
+	  <entry id="102108" string="keep original format">فرمت اصلی را نگه دار</entry>
 	</section>
 
 	<section name="Errors">
-	  <entry id="102201" string="This URL is not supported or not a video page URL!">اين وبسايت پشتيباني نمي شود. ممکن است يک وبسايت ويدئويي نباشد!</entry>
-	  <entry id="102202" string="Error downloading video!">خطاي دانلود ويدئو!</entry>
-	  <entry id="102203" string="You are already downloading this video!">شما هم اکنون در حال دانلود اين ويدئو هستيد!</entry>
-	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">برخي کدگشا هاي مورد نياز يافت نشد بنابراين امکان افزودن ويدئو ها&#10;به ليست جهت تبديل به فايل صوتي وجود ندارد.&#10;&#10;براي حل اين مشکل مي‌توانيد اقدام به نصب FFmpeg يا avconv نماييد!</entry>
+	  <entry id="102201" string="This URL is not supported or not a video page URL!">این وبسایت پشتیبانی نمی شود. ممکن است یک وبسایت ویدئویی نباشد!</entry>
+	  <entry id="102202" string="Error downloading video!">خطای دانلود ویدئو!</entry>
+	  <entry id="102203" string="You are already downloading this video!">شما هم اکنون در حال دانلود این ویدئو هستید!</entry>
+	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">برخی کدگشا های مورد نیاز یافت نشد بنابراین امکان افزودن ویدئو ها&#10;به لیست جهت تبدیل به فایل صوتی وجود ندارد.&#10;&#10;برای حل این مشکل می‌توانید اقدام به نصب FFmpeg یا avconv نمایید!</entry>
 	</section>
       </section>
 
@@ -1285,99 +1506,125 @@
 	<entry id="103001" string="Length">طول</entry>
 	<entry id="103002" string="Size">اندازه</entry>
 	<entry id="103003" string="Albums">آلبوم‌ ها</entry>
-	<entry id="103004" string="Files">فايل‌ها</entry>
-	<entry id="103005" string="File">فايل</entry>
+	<entry id="103004" string="Files">فایل‌ها</entry>
+	<entry id="103005" string="File">فایل</entry>
 	<entry id="103006" string="Tracks">قطعه‌ها</entry>
-	<entry id="103007" string="Save">ذخيره</entry>
-	<entry id="103008" string="Save all">ذخيره همه</entry>
-	<entry id="103009" string="no audio files found">هيچ فايل صوتي يافت نشد</entry>
+	<entry id="103007" string="Save">ذخیره</entry>
+	<entry id="103008" string="Save all">ذخیره همه</entry>
+	<entry id="103009" string="no audio files found">هیچ فایل صوتی یافت نشد</entry>
 
 	<section name="Basic">
-	  <entry id="103100" string="Basic">تنظيمات پايه</entry>
+	  <entry id="103100" string="Basic">تنظیمات پایه</entry>
 	  <entry id="103101" string="Title information">اطلاعات عنوان</entry>
-	  <entry id="103102" string="Disc">شماره ديسک</entry>
-	  <entry id="103103" string="Album art">تصوير روي آلبوم</entry>
-	  <entry id="103104" string="Artwork">تصاوير</entry>
+	  <entry id="103102" string="Disc">شماره دیسک</entry>
+	  <entry id="103103" string="Album art">تصویر روی آلبوم</entry>
+	  <entry id="103104" string="Artwork">تصاویر</entry>
 	  <entry id="103105" string="Type">نوع</entry>
-	  <entry id="103106" string="Description">توصيف</entry>
+	  <entry id="103106" string="Description">توصیف</entry>
 	  <entry id="103107" string="Add">افزودن</entry>
 	  <entry id="103108" string="Remove">حذف کردن</entry>
 	</section>
 
 	<section name="Details">
-	  <entry id="103200" string="Details">جزييات</entry>
-	  <entry id="103201" string="Detailed information">اطلاعات تکميلي</entry>
+	  <entry id="103200" string="Details">جزییات</entry>
+	  <entry id="103201" string="Detailed information">اطلاعات تکمیلی</entry>
 	  <entry id="103202" string="Band / orchestra">گروه / ارکستر</entry>
-	  <entry id="103205" string="Lyrics writer">شاعر</entry>
-	  <entry id="103206" string="Modified / remixed by">ريميکس يا بازنويسي توسط</entry>
-	  <entry id="103207" string="Original information">اطلاعات اوريجينال</entry>
-	  <entry id="103208" string="Original artist">هنرمند اصلي</entry>
-	  <entry id="103209" string="Original album">آلبوم اصلي</entry>
-	  <entry id="103210" string="Original lyrics writer">شاعر اصلي</entry>
-	  <entry id="103211" string="Original release year">سال انتشار اصلي</entry>
+	  <entry id="103205" string="Lyrics writer">ترانه‌سرا</entry>
+	  <entry id="103206" string="Modified / remixed by">ریمیکس یا بازنویسی توسط</entry>
+	  <entry id="103207" string="Original information">اطلاعات اوریجینال</entry>
+	  <entry id="103208" string="Original artist">هنرمند اصلی</entry>
+	  <entry id="103209" string="Original album">آلبوم اصلی</entry>
+	  <entry id="103210" string="Original lyrics writer">ترانه‌سرای اصلی</entry>
+	  <entry id="103211" string="Original release year">سال انتشار اصلی</entry>
+	  <entry id="103212" string="Musical key/tempo">کلید موسیقی/ضرب‌آهنگ</entry>
 	  <entry id="103213" string="BPM">BPM</entry>
+	  <entry id="103214" string="Initial key">کلید آغازین</entry>
 	</section>
 
 	<section name="Publisher">
 	  <entry id="103300" string="Publisher">ناشر</entry>
 	  <entry id="103301" string="Publisher information">اطلاعات ناشر</entry>
-	  <entry id="103302" string="Publisher / label">ناشر / سند</entry>
-	  <entry id="103307" string="Webpage URLs">وبسايت ها</entry>
-	  <entry id="103308" string="Artist webpage">وبسايت هنرمند</entry>
-	  <entry id="103309" string="Publisher webpage">وبسايت ناشر</entry>
-	  <entry id="103310" string="Internet radio station">ايستگاه راديو اينترنتي</entry>
-	  <entry id="103311" string="Audio source webpage">وبسايت منبع صدا</entry>
-	  <entry id="103312" string="Copyright information">اطلاعات حق کاپي رايت</entry>
-	  <entry id="103313" string="Commercial information">اطلاعات تجاري</entry>
+	  <entry id="103302" string="Publisher / label">ناشر / لیبل</entry>
+	  <entry id="103303" string="Media type">نوع رسانه</entry>
+	  <entry id="103304" string="Catalog number">شماره کاتالوگ</entry>
+	  <entry id="103305" string="Barcode">بارکد</entry>
+	  <entry id="103307" string="Webpage URLs">وبسایت ها</entry>
+	  <entry id="103308" string="Artist webpage">وبسایت هنرمند</entry>
+	  <entry id="103309" string="Publisher webpage">وبسایت ناشر</entry>
+	  <entry id="103310" string="Internet radio station">ایستگاه رادیو اینترنتی</entry>
+	  <entry id="103311" string="Audio source webpage">وبسایت منبع صدا</entry>
+	  <entry id="103312" string="Copyright information">اطلاعات حق کاپی رایت</entry>
+	  <entry id="103313" string="Commercial information">اطلاعات تجاری</entry>
+	</section>
+
+	<section name="Lyrics">
+	  <entry id="103350" string="Lyrics">متن ترانه</entry>
 	</section>
 
 	<section name="Rating">
-	  <entry id="103360" string="Rating">امتياز</entry>
+	  <entry id="103360" string="Rating">امتیاز</entry>
+	  <entry id="103361" string="none">هیچ</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="103400" string="Behavior">رفتار</entry>
+	  <entry id="103401" string="Clear album artist field if it matches track artist">اگر هنرمند آلبوم با هنرمند قطعه یکسان باشد، فیلد هنرمند آلبوم پاک شود</entry>
 	</section>
 
 	<section name="Errors">
-	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">فايل مورد نظر قابل دسترسي نيست: %1&#10;خطا: %2</entry>
-	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">بروز رساني اين تگ ممکن نشد: %1&#10;&#10;خطا: %2</entry>
+	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">فایل مورد نظر قابل دسترسی نیست: %1&#10;خطا: %2</entry>
+	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">بروز رسانی این تگ ممکن نشد: %1&#10;&#10;خطا: %2</entry>
+	</section>
+
+	<section name="Value list">
+	  <entry id="103600" string="Edit values">ویرایش مقادیر</entry>
+	  <entry id="103601" string="Double-click to edit values">برای ویرایش مقادیر دوبار کلیک کنید</entry>
+	  <entry id="103602" string="Add">افزودن</entry>
+	  <entry id="103603" string="Remove">حذف کردن</entry>
+	  <entry id="103604" string="Move up">انتقال به بالا</entry>
+	  <entry id="103605" string="Move down">انتقال به پایین</entry>
+	  <entry id="103606" string="Close">بستن</entry>
 	</section>
       </section>
 
       <section name="Logging">
 	<entry id="104000" string="Logs">گزارشات</entry>
 	<entry id="104001" string="Log">گزارش</entry>
-	<entry id="104002" string="Save as">ذخيره به عنوان</entry>
-	<entry id="104003" string="Log Files">فايل گزارشات</entry>
+	<entry id="104002" string="Save as">ذخیره به عنوان</entry>
+	<entry id="104003" string="Log Files">فایل گزارشات</entry>
 	<entry id="104004" string="Time">زمان</entry>
-	<entry id="104005" string="Message">پيام</entry>
+	<entry id="104005" string="Message">پیام</entry>
 
 	<section name="Configuration">
-	  <entry id="104100" string="User interface">رابط کاربري</entry>
-	  <entry id="104101" string="Show Logs tab in main window">تب گزارشات را در پنجره اصلي نمايش بده</entry>
-	  <entry id="104102" string="Log files">فايلهاي گزارشات</entry>
-	  <entry id="104103" string="Archive log files">فايل‌هاي گزارش را آرشيو کن</entry>
+	  <entry id="104100" string="User interface">رابط کاربری</entry>
+	  <entry id="104101" string="Show Logs tab in main window">تب گزارشات را در پنجره اصلی نمایش بده</entry>
+	  <entry id="104102" string="Log files">فایلهای گزارشات</entry>
+	  <entry id="104103" string="Archive log files">فایل‌های گزارش را آرشیو کن</entry>
 	  <entry id="104104" string="Log file folder">پوشه گزارشات</entry>
 	  <entry id="104105" string="Select">انتخاب</entry>
-	  <entry id="104106" string="Select the folder for saving log files">پوشه اي براي ذخيره گزارشات انتخاب کن</entry>
-	  <entry id="104107" string="Delete old log files after">فايل‌هاي گزارش قديمي بعد از اين مدت حذف شوند:</entry>
+	  <entry id="104106" string="Select the folder for saving log files">پوشه ای برای ذخیره گزارشات انتخاب کن</entry>
+	  <entry id="104107" string="Delete old log files after">فایل‌های گزارش قدیمی بعد از این مدت حذف شوند:</entry>
 	  <entry id="104108" string="days">روز</entry>
-	  <entry id="104109" string="Conversion logs">گزارشات تبديل</entry>
-	  <entry id="104110" string="Save conversion logs with audio files">گزارشات تبديل را به همراه فايل هاي صدا ذخيره کن</entry>
-	  <entry id="104111" string="Audio CD ripping logs only">فقط گزارش تبديل از روي ديسک صوتي</entry>
-	  <entry id="104112" string="Filename pattern">الگوي نام فايل‌ها</entry>
+	  <entry id="104109" string="Conversion logs">گزارشات تبدیل</entry>
+	  <entry id="104110" string="Save conversion logs with audio files">گزارشات تبدیل را به همراه فایل های صدا ذخیره کن</entry>
+	  <entry id="104111" string="Audio CD ripping logs only">فقط گزارش تبدیل از روی دیسک صوتی</entry>
+	  <entry id="104112" string="Filename pattern">الگوی نام فایل‌ها</entry>
+	  <entry id="104113" string="Log complete file paths">ثبت مسیر کامل فایل‌ها در گزارش</entry>
 	</section>
       </section>
 
       <section name="Notifier">
-	<entry id="105000" string="Conversion process finished!">عمليات تبديل به اتمام رسيد!</entry>
+	<entry id="105000" string="Conversion process finished!">عملیات تبدیل به اتمام رسید!</entry>
 
 	<section name="Configuration">
 	  <entry id="105100" string="Notifications">تذکرات</entry>
-	  <entry id="105101" string="Notify on finished conversion">با پايان عمليات تبديل خبر بده</entry>
-	  <entry id="105102" string="Play sound">صدايي پخش شود</entry>
-	  <entry id="105103" string="Display message">پيامي نمايش داده شود</entry>
+	  <entry id="105101" string="Notify on finished conversion">با پایان عملیات تبدیل خبر بده</entry>
+	  <entry id="105102" string="Play sound">صدایی پخش شود</entry>
+	  <entry id="105103" string="Display message">پیامی نمایش داده شود</entry>
 	  <entry id="105104" string="Select">انتخاب</entry>
-	  <entry id="105105" string="Only for conversions running longer than">فقط براي تبديل هاي طولاني تر از</entry>
-	  <entry id="105106" string="second(s)">ثانيه</entry>
-	  <entry id="105107" string="minute(s)">دقيقه</entry>
+	  <entry id="105105" string="Only for conversions running longer than">فقط برای تبدیل های طولانی تر از</entry>
+	  <entry id="105106" string="second(s)">ثانیه</entry>
+	  <entry id="105107" string="minute(s)">دقیقه</entry>
 	</section>
       </section>
     </section>
