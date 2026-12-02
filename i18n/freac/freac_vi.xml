@@ -489,12 +489,13 @@
 	  <entry id="32205" string="Enable CRC">Cho phép CRC</entry>
 	  <entry id="32206" string="Stereo mode">Chế độ Stereo</entry>
 	  <entry id="32207" string="auto">tự động</entry>
-	  <entry id="32208" string="Stereo">Stereo</entry>
-	  <entry id="32209" string="Joint Stereo">Joint Stereo</entry>
-	  <entry id="32210" string="Force Joint Stereo">Bắt buộc Joint Stereo</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">Phạm vi VBR/ABR bitrate</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Tạo tối thiểu VBR/ABR bitrate</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Tạo tối đa VBR/ABR bitrate</entry>
+	  <entry id="32208" string="Mono">Mono</entry>
+	  <entry id="32209" string="Stereo">Stereo</entry>
+	  <entry id="32210" string="Joint Stereo">Joint Stereo</entry>
+	  <entry id="32211" string="Force Joint Stereo">Bắt buộc Joint Stereo</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">Phạm vi VBR/ABR bitrate</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Tạo tối thiểu VBR/ABR bitrate</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Tạo tối đa VBR/ABR bitrate</entry>
 	</section>
 
 	<section name="Expert">

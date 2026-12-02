@@ -876,12 +876,13 @@
 	  <entry id="32205" string="Enable CRC">Habilita el CRC</entry>
 	  <entry id="32206" string="Stereo mode">Mode estéreo</entry>
 	  <entry id="32207" string="auto">automàtic</entry>
-	  <entry id="32208" string="Stereo">Estéreo</entry>
-	  <entry id="32209" string="Joint Stereo">Joint Stereo</entry>
-	  <entry id="32210" string="Force Joint Stereo">Força el Joint Stereo</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">Rang de la taxa de bits VBR/ABR</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Estableix la taxa de bits mínima VBR/ABR</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Estableix la taxa de bits màxima VBR/ABR</entry>
+	  <entry id="32208" string="Mono">Mono</entry>
+	  <entry id="32209" string="Stereo">Estéreo</entry>
+	  <entry id="32210" string="Joint Stereo">Joint Stereo</entry>
+	  <entry id="32211" string="Force Joint Stereo">Força el Joint Stereo</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">Rang de la taxa de bits VBR/ABR</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Estableix la taxa de bits mínima VBR/ABR</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Estableix la taxa de bits màxima VBR/ABR</entry>
 	</section>
 
 	<section name="Expert">

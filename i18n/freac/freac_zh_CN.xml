@@ -877,12 +877,13 @@
 	  <entry id="32205" string="Enable CRC">启用 CRC</entry>
 	  <entry id="32206" string="Stereo mode">立体声模式</entry>
 	  <entry id="32207" string="auto">自动</entry>
-	  <entry id="32208" string="Stereo">立体声</entry>
-	  <entry id="32209" string="Joint Stereo">混合立体声</entry>
-	  <entry id="32210" string="Force Joint Stereo">强制混合立体声</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">VBR/ABR 比特率范围</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">设置最小 VBR/ABR 比特率</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">设置最大 VBR/ABR 比特率</entry>
+	  <entry id="32208" string="Mono">单声道</entry>
+	  <entry id="32209" string="Stereo">立体声</entry>
+	  <entry id="32210" string="Joint Stereo">混合立体声</entry>
+	  <entry id="32211" string="Force Joint Stereo">强制混合立体声</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">VBR/ABR 比特率范围</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">设置最小 VBR/ABR 比特率</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">设置最大 VBR/ABR 比特率</entry>
 	</section>
 
 	<section name="Expert">

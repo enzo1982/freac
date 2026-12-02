@@ -903,12 +903,13 @@ Information about Corsican localization:
 	  <entry id="32205" string="Enable CRC">Permette CRC</entry>
 	  <entry id="32206" string="Stereo mode">Modu stereo</entry>
 	  <entry id="32207" string="auto">autumaticu</entry>
-	  <entry id="32208" string="Stereo">Stereo</entry>
-	  <entry id="32209" string="Joint Stereo">Joint Stereo</entry>
-	  <entry id="32210" string="Force Joint Stereo">Furzà Joint Stereo</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">Stesa di flussu binariu VBR/ABR</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Definisce u flussu binariu VBR/ABR minimu</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Definisce u flussu binariu VBR/ABR massimu</entry>
+	  <entry id="32208" string="Mono">Mono</entry>
+	  <entry id="32209" string="Stereo">Stereo</entry>
+	  <entry id="32210" string="Joint Stereo">Joint Stereo</entry>
+	  <entry id="32211" string="Force Joint Stereo">Furzà Joint Stereo</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">Stesa di flussu binariu VBR/ABR</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Definisce u flussu binariu VBR/ABR minimu</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Definisce u flussu binariu VBR/ABR massimu</entry>
 	</section>
 
 	<section name="Expert">

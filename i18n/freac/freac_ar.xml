@@ -959,12 +959,13 @@
 	  <entry id="32205" string="Enable CRC">تنشيط التحقق من التكرار الدوري</entry>
 	  <entry id="32206" string="Stereo mode">وضع الصوت المجسم</entry>
 	  <entry id="32207" string="auto">تلقائي</entry>
-	  <entry id="32208" string="Stereo">صوت مجسم</entry>
-	  <entry id="32209" string="Joint Stereo">صوت مجسم مشترك</entry>
-	  <entry id="32210" string="Force Joint Stereo">فرض صوت مجسم مشترك</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">نطاق معدل البت لـ VBR/ABR</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">تعيين الحد الأدنى لمعدل البت VBR/ABR</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">تعيين الحد الأقصى لمعدل البت VBR/ABR</entry>
+	  <entry id="32208" string="Mono">أحادي</entry>
+	  <entry id="32209" string="Stereo">صوت مجسم</entry>
+	  <entry id="32210" string="Joint Stereo">صوت مجسم مشترك</entry>
+	  <entry id="32211" string="Force Joint Stereo">فرض صوت مجسم مشترك</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">نطاق معدل البت لـ VBR/ABR</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">تعيين الحد الأدنى لمعدل البت VBR/ABR</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">تعيين الحد الأقصى لمعدل البت VBR/ABR</entry>
 	</section>
 
 	<section name="Expert">

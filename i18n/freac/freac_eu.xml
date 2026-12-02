@@ -494,12 +494,13 @@
 	  <entry id="32205" string="Enable CRC">Gaitu CRC</entry>
 	  <entry id="32206" string="Stereo mode">Estereo modua</entry>
 	  <entry id="32207" string="auto">berez</entry>
-	  <entry id="32208" string="Stereo">Estereoa</entry>
-	  <entry id="32209" string="Joint Stereo">Estereoa Batzea</entry>
-	  <entry id="32210" string="Force Joint Stereo">Behartu Batzea</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">BNA/BBBN bitneurri maila</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Ezarri gutx. BNA/BBBN bitneurria</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Ezarri geh. BNA/BBBN bitneurria</entry>
+	  <entry id="32208" string="Mono">Monoa</entry>
+	  <entry id="32209" string="Stereo">Estereoa</entry>
+	  <entry id="32210" string="Joint Stereo">Estereoa Batzea</entry>
+	  <entry id="32211" string="Force Joint Stereo">Behartu Batzea</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">BNA/BBBN bitneurri maila</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Ezarri gutx. BNA/BBBN bitneurria</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Ezarri geh. BNA/BBBN bitneurria</entry>
 	</section>
 
 	<section name="Expert">

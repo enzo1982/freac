@@ -876,12 +876,13 @@
 	  <entry id="32205" string="Enable CRC">Включено CRC</entry>
 	  <entry id="32206" string="Stereo mode">Стерео режим</entry>
 	  <entry id="32207" string="auto">автоматично</entry>
-	  <entry id="32208" string="Stereo">Стерео</entry>
-	  <entry id="32209" string="Joint Stereo">Joint Stereo</entry>
-	  <entry id="32210" string="Force Joint Stereo">Принудително Joint Stereo</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">Диапазон на VBR/ABR bitrate</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Зад. миним. VBR/ABR bitrate</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Максимален VBR/ABR bitrate</entry>
+	  <entry id="32208" string="Mono">Моно</entry>
+	  <entry id="32209" string="Stereo">Стерео</entry>
+	  <entry id="32210" string="Joint Stereo">Joint Stereo</entry>
+	  <entry id="32211" string="Force Joint Stereo">Принудително Joint Stereo</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">Диапазон на VBR/ABR bitrate</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Зад. миним. VBR/ABR bitrate</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Максимален VBR/ABR bitrate</entry>
 	</section>
 
 	<section name="Expert">

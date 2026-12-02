@@ -489,12 +489,13 @@
 	  <entry id="32205" string="Enable CRC">CRC aktif</entry>
 	  <entry id="32206" string="Stereo mode">Stereo biçimi</entry>
 	  <entry id="32207" string="auto">otomatik</entry>
-	  <entry id="32208" string="Stereo">Stereo</entry>
-	  <entry id="32209" string="Joint Stereo">Birleşik Stereo</entry>
-	  <entry id="32210" string="Force Joint Stereo">Zorla Birleşik Stereo yap</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">VBR/ABR bit oranı menzili</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Minimum VBR/ABR bit oranı</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Maksimum VBR/ABR bit oranı</entry>
+	  <entry id="32208" string="Mono">Mono</entry>
+	  <entry id="32209" string="Stereo">Stereo</entry>
+	  <entry id="32210" string="Joint Stereo">Birleşik Stereo</entry>
+	  <entry id="32211" string="Force Joint Stereo">Zorla Birleşik Stereo yap</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">VBR/ABR bit oranı menzili</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Minimum VBR/ABR bit oranı</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Maksimum VBR/ABR bit oranı</entry>
 	</section>
 
 	<section name="Expert">

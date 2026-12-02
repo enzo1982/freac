@@ -862,12 +862,13 @@
 	  <entry id="32205" string="Enable CRC">Ota CRC käyttöön</entry>
 	  <entry id="32206" string="Stereo mode">Stereotila</entry>
 	  <entry id="32207" string="auto">automaattinen</entry>
-	  <entry id="32208" string="Stereo">Stereo</entry>
-	  <entry id="32209" string="Joint Stereo">Yhteinen Stereo</entry>
-	  <entry id="32210" string="Force Joint Stereo">Pakota yhteinen Stereo</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">VBR:n/ABR:n bittinopeusalue</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Aseta pienin VBR-/ABR-bittinopeus</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Aseta suurin VBR-/ABR-bittinopeus</entry>
+	  <entry id="32208" string="Mono">Mono</entry>
+	  <entry id="32209" string="Stereo">Stereo</entry>
+	  <entry id="32210" string="Joint Stereo">Yhteinen Stereo</entry>
+	  <entry id="32211" string="Force Joint Stereo">Pakota yhteinen Stereo</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">VBR:n/ABR:n bittinopeusalue</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Aseta pienin VBR-/ABR-bittinopeus</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Aseta suurin VBR-/ABR-bittinopeus</entry>
 	</section>
 
 	<section name="Expert">

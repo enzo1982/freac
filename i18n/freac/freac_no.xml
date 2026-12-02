@@ -719,12 +719,13 @@
 	  <entry id="32205" string="Enable CRC">Aktiver CRC</entry>
 	  <entry id="32206" string="Stereo mode">Stereomodus</entry>
 	  <entry id="32207" string="auto">automatisk</entry>
-	  <entry id="32208" string="Stereo">Stereo</entry>
-	  <entry id="32209" string="Joint Stereo">Joint Stereo</entry>
-	  <entry id="32210" string="Force Joint Stereo">Tving Joint-Stereo</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">VBR-/ABR-bitrateomfang</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Minimum VBR-/ABR-bitrate</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Maksimal VBR-/ABR-bitrate</entry>
+	  <entry id="32208" string="Mono">Mono</entry>
+	  <entry id="32209" string="Stereo">Stereo</entry>
+	  <entry id="32210" string="Joint Stereo">Joint Stereo</entry>
+	  <entry id="32211" string="Force Joint Stereo">Tving Joint-Stereo</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">VBR-/ABR-bitrateomfang</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Minimum VBR-/ABR-bitrate</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Maksimal VBR-/ABR-bitrate</entry>
 	</section>
 
 	<section name="Expert">
