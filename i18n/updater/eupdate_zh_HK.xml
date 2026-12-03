@@ -17,19 +17,21 @@
     <entry id="4" string="Select the updated program version to be installed:">選取安裝的新程式版本：</entry>
     <entry id="5" string="You can select optional components to be installed:">選取安裝的自選元件：</entry>
     <entry id="6" string="Version ID">版本代號</entry>
-    <entry id="7" string="Package">封裝</entry>
+    <entry id="7" string="Package">套件</entry>
     <entry id="8" string="Description">描述</entry>
     <entry id="9" string="Latest">最新</entry>
     <entry id="10" string="Size">大小</entry>
     <entry id="11" string="Yes">是</entry>
     <entry id="12" string="No">否</entry>
     <entry id="13" string="unknown">未知</entry>
-    <entry id="14" string="Installing files...">安裝進行中...</entry>
-    <entry id="15" string="Installing file:">安裝中檔案：</entry>
-    <entry id="16" string="Downloading file:">下載中檔案：</entry>
+    <entry id="14" string="Installing files...">正在安裝檔案...</entry>
+    <entry id="15" string="Installing file:">正在安裝檔案：</entry>
+    <entry id="16" string="Downloading file:">正在下載檔案：</entry>
+    <entry id="17" string="Extracting file:">正在解壓檔案：</entry>
     <entry id="18" string="Update complete">更新完成</entry>
-    <entry id="19" string="Your application has been successfully updated!">成功更新程式。</entry>
+    <entry id="19" string="Your application has been successfully updated!">你的應用程式已成功更新！</entry>
     <entry id="20" string="Error">錯誤</entry>
-    <entry id="21" string="Error downloading package!">下載封裝錯誤。</entry>
+    <entry id="21" string="Error downloading package!">下載套件時發生錯誤！</entry>
+    <entry id="22" string="Error installing &quot;%1&quot;!&#10;&#10;Access to the application directory was denied.">安裝「%1」時發生錯誤！&#10;&#10;存取應用程式資料夾被拒。</entry>
   </data>
 </LangFile>

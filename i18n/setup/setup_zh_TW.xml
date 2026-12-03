@@ -38,7 +38,7 @@
     <entry id="1" string="%LONGNAME% Setup">%LONGNAME% 安裝程式</entry>
     <entry id="2" string="Welcome to the %NAME% Setup Wizard&#10;&#10;&#10;This will install %NAME% %VERSION% on your computer.&#10;&#10;It is recommended that you close all other applications you have running&#10;before continuing. This will help avoiding possible conflicts during the&#10;installation process.&#10;&#10;Click Next to continue, or Cancel to exit Setup.">歡迎使用 %NAME% 安裝精靈！&#10;&#10;&#10;正在準備安裝 %NAME% %VERSION% 到您的電腦上。&#10;&#10;建議您先關閉所有其他程式再繼續安裝，&#10;這樣可以避免安裝過程可能發生的衝突。&#10;&#10;請按下一步來繼續，或按取消以離開安裝程式。</entry>
     <entry id="3" string="Setup - License Agreement">安裝程式 - 許可協議</entry>
-    <entry id="4" string="Please read the following license agreement. Click Yes to accept&#10;the agreement, or No to cancel the Setup.">請閱讀以下的許可協議。&#10;按確認以同意協議，或按取消以離開安裝程式。</entry>
+    <entry id="4" string="Please read the following license agreement. Click Yes to accept&#10;the agreement, or No to cancel the Setup.">請閱讀以下的授權協議。按「是」以接受&#10;協議，或按「否」以取消安裝。</entry>
     <entry id="5" string="Setup - Destination Directory">安裝程式 - 目標資料夾</entry>
     <entry id="6" string="Setup will install %NAME% in the following folder.&#10;&#10;To install into a different folder, click Browse, and select another folder.">本程式將安裝 %NAME% 在以下資料夾。&#10;&#10;如果要安裝在不同的資料夾，請按瀏覽，並選擇其他資料夾。</entry>
     <entry id="7" string="Setup - Components to install">安裝程式 - 要安裝的元件</entry>

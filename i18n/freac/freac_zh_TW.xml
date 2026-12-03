@@ -38,6 +38,7 @@
     <entry id="313" string="Composer">作曲者</entry>
     <entry id="314" string="Tempo">節奏</entry>
     <entry id="315" string="ISRC">ISRC</entry>
+    <entry id="316" string="Musical key">調性</entry>
 
     <entry id="350" string="unknown artist">未知的演出者</entry>
     <entry id="351" string="unknown title">未知的標題</entry>
@@ -47,6 +48,8 @@
     <entry id="355" string="unknown conductor">未知的指揮者</entry>
     <entry id="356" string="unknown composer">未知的作曲者</entry>
     <entry id="357" string="unknown album artist">未知的專輯演出者</entry>
+    <entry id="358" string="unknown tempo">未知的節奏</entry>
+    <entry id="359" string="unknown key">未知的調性</entry>
 
     <entry id="380" string="hidden track">隱藏的音軌</entry>
 
@@ -61,9 +64,9 @@
       <entry id="511" string="%1 Hz">%1 Hz</entry>
       <entry id="512" string="%1 kHz">%1 kHz</entry>
       <entry id="513" string="%1 ms">%1 ms</entry>
-      <entry id="514" string="%1 min">%1 min</entry>
-      <entry id="515" string="%1 bit">%1 bit</entry>
-      <entry id="516" string="%1 bytes">%1 bytes</entry>
+      <entry id="514" string="%1 min">%1 分鐘</entry>
+      <entry id="515" string="%1 bit">%1 位元</entry>
+      <entry id="516" string="%1 bytes">%1 位元組</entry>
       <entry id="517" string="%1 kB">%1 kB</entry>
       <entry id="518" string="%1%">%1%</entry>
       <entry id="519" string="%1x">%1倍</entry>
@@ -78,7 +81,7 @@
       <entry id="605" string="Vinyl">黑膠唱片</entry>
       <entry id="606" string="DVD">DVD</entry>
       <entry id="607" string="LaserDisc">雷射影碟 (LaserDisc)</entry>
-      <entry id="608" string="TV">TV</entry>
+      <entry id="608" string="TV">電視</entry>
       <entry id="609" string="Video">影片</entry>
       <entry id="610" string="Radio">廣播</entry>
       <entry id="611" string="Telephone">電話</entry>
@@ -103,6 +106,14 @@
 	<entry id="1107" string="Audio CD contents">音訊 CD 內容</entry>
 	<entry id="1108" string="By pattern">依照檔名規則</entry>
 	<entry id="1109" string="From folder">從資料夾</entry>
+      </section>
+
+      <section name="Database">
+	<entry id="1200" string="Query online databases">查詢線上資料庫</entry>
+	<entry id="1201" string="Submit disc data">上傳光碟資料</entry>
+	<entry id="1202" string="Query online databases later">稍後查詢線上資料庫</entry>
+	<entry id="1204" string="Show queued database queries">顯示已排程的資料庫查詢</entry>
+	<entry id="1207" string="Automatic online database queries">自動查詢線上資料庫</entry>
       </section>
 
       <section name="Options">
@@ -147,10 +158,12 @@
     </section>
 
     <section name="Toolbar">
-      <entry id="2000" string="Add audio file(s) to the joblist">新增音訊檔案</entry>
-      <entry id="2001" string="Add audio CD contents to the joblist">新增音訊 CD 內容</entry>
-      <entry id="2002" string="Remove the selected entry from the joblist">移除選擇的項目</entry>
-      <entry id="2003" string="Clear the entire joblist">清除工作清單</entry>
+      <entry id="2000" string="Add audio file(s) to the joblist">將音訊檔案新增到工作清單</entry>
+      <entry id="2001" string="Add audio CD contents to the joblist">將音訊 CD 內容新增到工作清單</entry>
+      <entry id="2002" string="Remove the selected entry from the joblist">從工作清單移除選擇的項目</entry>
+      <entry id="2003" string="Clear the entire joblist">清除整個工作清單</entry>
+      <entry id="2004" string="Query online databases">查詢線上資料庫</entry>
+      <entry id="2005" string="Submit disc data">上傳光碟資料</entry>
       <entry id="2006" string="Configure general settings">調整一般設定</entry>
       <entry id="2007" string="Configure signal processing">訊號處理組態</entry>
       <entry id="2008" string="Configure the selected audio encoder">調整目前的編碼器組態</entry>
@@ -158,6 +171,7 @@
       <entry id="2010" string="Start the encoding process (deleting original files)">開始編碼 (刪除原始檔案)</entry>
       <entry id="2011" string="Pause/resume encoding">暫停 / 繼續編碼</entry>
       <entry id="2012" string="Stop encoding">停止編碼</entry>
+      <entry id="2013" string="Open the output splitting tool">開啟輸出分割工具</entry>
     </section>
 
     <section name="Joblist">
@@ -171,7 +185,7 @@
       <entry id="3007" string="Select all">全選</entry>
       <entry id="3008" string="Select none">全不選</entry>
       <entry id="3009" string="Toggle selection">反選</entry>
-      <entry id="3010" string="ripping/decoding">正在轉檔 / 解碼</entry>
+      <entry id="3010" string="ripping/decoding">正在擷取 / 解碼</entry>
       <entry id="3011" string="encoding">正在編碼</entry>
       <entry id="3012" string="Create playlist">建立播放清單</entry>
       <entry id="3013" string="Create cue sheet">建立 cue 描述檔</entry>
@@ -180,7 +194,7 @@
       <entry id="3016" string="Remove">移除</entry>
       <entry id="3017" string="Clear joblist">清除工作清單</entry>
       <entry id="3018" string="Use for all selected tracks">使用於所有選擇的音軌</entry>
-      <entry id="3019" string="Interpret string as">將字串轉換為</entry>
+      <entry id="3019" string="Interpret string as">將字串解譯為</entry>
       <entry id="3020" string="selected tracks">選擇的音軌</entry>
       <entry id="3021" string="Adjust upper/lower case">調整 大/小寫</entry>
       <entry id="3022" string="all words upper case">所有單字大寫</entry>
@@ -211,7 +225,7 @@
       <entry id="3047" string="Disc ID">光碟 ID</entry>
 
       <section name="File">
-	<entry id="3050" string="Current file">正在編碼</entry>
+	<entry id="3050" string="Current file">目前的檔案</entry>
 	<entry id="3051" string="none">無</entry>
 	<entry id="3052" string="Skip current file">跳過</entry>
       </section>
@@ -305,25 +319,57 @@
     <section name="Metadata">
 
       <section name="Query">
+	<entry id="4000" string="Online database query">線上資料庫查詢</entry>
+	<entry id="4001" string="Querying %1">正在查詢 %1</entry>
+	<entry id="4002" string="No record for this disc was found in the online databases.">在線上資料庫中找不到這片光碟的資料。</entry>
 	<entry id="4003" string="Would you like to perform this query again later?">您想要稍後再查詢一次嗎？</entry>
 	<entry id="4004" string="Would you like to perform the remaining queries again later?">您想要稍後再查詢剩餘的項目嗎？</entry>
+	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">尚未啟用任何後設資料提供者。請在組態對話方塊的「後設資料查詢」頁面中啟用一個。</entry>
 	<entry id="4007" string="Multiple matches found">找到多個符合的項目</entry>
 	<entry id="4008" string="No exact matches found">找不到符合的項目</entry>
 	<entry id="4009" string="Matches">符合的項目</entry>
 	<entry id="4010" string="Select the entry that best fits your CD">選擇與您的 CD 最相符的資料</entry>
+	<entry id="4011" string="Provider">提供者</entry>
+	<entry id="4012" string="Match">相符</entry>
 	<entry id="4013" string="none">無</entry>
+	<entry id="4017" string="No matches found">找不到相符的資料</entry>
+	<entry id="4018" string="No record was found for %1.">找不到 %1 的資料。</entry>
 	<entry id="4019" string="Preview">預覽</entry>
 	<entry id="4020" string="loading preview">正在讀取預覽</entry>
+	<entry id="4021" string="Unable to load preview.">無法讀取預覽。</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">或依發行 ID 或網址查詢項目</entry>
+	<entry id="4023" string="ID or URL">ID 或網址</entry>
+	<entry id="4024" string="Look up">查詢</entry>
+	<entry id="4025" string="Looking up">正在查詢</entry>
+	<entry id="4026" string="No provider accepts this ID or URL.">沒有提供者接受此 ID 或網址。</entry>
+	<entry id="4027" string="No release with a disc like this one was found for this ID.">找不到此 ID 下含有與這片光碟相符之光碟的發行。</entry>
+	<entry id="4028" string="Unable to look up this ID: %1">無法查詢此 ID: %1</entry>
+	<entry id="4029" string="Look up a release">查詢發行</entry>
+	<entry id="4030" string="The online databases could not be queried for %1.">無法在線上資料庫中查詢 %1。</entry>
+	<entry id="4031" string="No provider can look up %1 automatically.">沒有提供者能自動查詢 %1。</entry>
+	<entry id="4032" string="Downloading album art">正在下載封面藝術</entry>
+	<entry id="4033" string="loading album art">正在讀取封面藝術</entry>
       </section>
 
       <section name="Queue">
+	<entry id="4100" string="%1 tracks, disc ID %2">%1 個音軌，光碟 ID %2</entry>
+	<entry id="4101" string="Queued queries">已排程的查詢</entry>
+	<entry id="4102" string="Discs to look up">要查詢的光碟</entry>
 	<entry id="4104" string="Remove entry">移除項目</entry>
 	<entry id="4105" string="Query">查詢</entry>
 	<entry id="4106" string="Query all">全部查詢</entry>
 	<entry id="4107" string="Querying CD information">正在查詢 CD 資訊</entry>
+	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">工作清單中沒有這片光碟的音軌。請加入光碟或其檔案後再查詢一次。</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">工作清單中沒有 %1 片已排程光碟的音軌。請加入這些光碟或其檔案後再查詢一次。</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">在線上資料庫中找不到 %1 片已排程光碟的資料。</entry>
+	<entry id="4112" string="Unable to save the queue of metadata queries.">無法儲存後設資料查詢排程。</entry>
       </section>
 
       <section name="Submit">
+	<entry id="4200" string="Disc data">光碟資料</entry>
+	<entry id="4201" string="Online database">線上資料庫</entry>
+	<entry id="4202" string="No enabled online database takes submits.">沒有已啟用的線上資料庫接受上傳。</entry>
+	<entry id="4203" string="You finish the submit on the web site.">您需要在網站上完成上傳。</entry>
 	<entry id="4205" string="Submit">上傳</entry>
 	<entry id="4206" string="Submitting CD information">正在上傳 CD 資訊</entry>
 	<entry id="4207" string="Update joblist with this information">使用這項資訊更新工作清單</entry>
@@ -335,6 +381,8 @@
 
 	<section name="Errors">
 	  <entry id="4220" string="Please fill all fields and track titles before submitting.">上傳前請填入所有欄位及音軌標題。</entry>
+	  <entry id="4221" string="The web browser could not be opened.">無法開啟網頁瀏覽器。</entry>
+	  <entry id="4222" string="Unable to submit CD information.">無法上傳 CD 資訊。</entry>
 	</section>
       </section>
 
@@ -348,13 +396,19 @@
 
 	  <section name="Errors">
 	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">與 freedb 伺服器連線時發生錯誤。</entry>
+	    <entry id="4531" string="The disc has no table of contents.">這片光碟沒有目錄。</entry>
+	    <entry id="4532" string="Unable to write to the local CDDB database.">無法寫入本機 CDDB 資料庫。</entry>
+	    <entry id="4533" string="Unable to add the record to the submit queue.">無法將資料加入上傳排程。</entry>
 	  </section>
 	</section>
 
 	<section name="Query">
-
 	  <section name="Errors">
 	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">與 freedb 伺服器連線時發生錯誤。</entry>
+	    <entry id="4541" string="Unable to read the local CDDB database.">無法讀取本機 CDDB 資料庫。</entry>
+	    <entry id="4542" string="The record ID %1 is not valid.">資料 ID %1 無效。</entry>
+	    <entry id="4543" string="The record %1 is not in the result of the last query.">資料 %1 不在上次查詢的結果中。</entry>
+	    <entry id="4544" string="Unable to download album art.">無法下載封面藝術。</entry>
 	  </section>
 	</section>
 
@@ -372,6 +426,8 @@
 	  <entry id="4560" string="Proxy settings">Proxy 設定</entry>
 	  <entry id="4561" string="Cache">快取</entry>
 	  <entry id="4562" string="Enable CDDB cache">啟用 CDDB 快取</entry>
+	  <entry id="4564" string="Submits">上傳</entry>
+	  <entry id="4565" string="Queue submits and send them later">排程上傳並稍後傳送</entry>
 
 	  <section name="Extended">
 	    <entry id="4570" string="Extended CDDB settings">CDDB 延伸設定</entry>
@@ -414,6 +470,63 @@
 	  <entry id="4657" string="Save entry">儲存項目</entry>
 	</section>
       </section>
+
+      <section name="MusicBrainz">
+
+	<section name="Errors">
+	  <entry id="4700" string="Unable to connect to %1.">無法連線到 %1。</entry>
+	  <entry id="4701" string="The server %1 returned the HTTP status %2.">伺服器 %1 傳回 HTTP 狀態 %2。</entry>
+	  <entry id="4702" string="The answer of %1 could not be read.">無法讀取 %1 的回應。</entry>
+	  <entry id="4703" string="The record %1 is not in the answer of the server.">資料 %1 不在伺服器的回應中。</entry>
+	  <entry id="4704" string="The disc has no table of contents.">這片光碟沒有目錄。</entry>
+	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 不是有效的 MusicBrainz 發行 ID。</entry>
+	  <entry id="4706" string="Unable to download album art.">無法下載封面藝術。</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4750" string="Server">伺服器</entry>
+	  <entry id="4751" string="Server URL">伺服器網址</entry>
+	  <entry id="4752" string="Enter the address of a mirror to use it instead of musicbrainz.org.">輸入鏡像站的位址，以取代 musicbrainz.org。</entry>
+
+	  <section name="Errors">
+	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">請輸入以 http:// 或 https:// 開頭的伺服器網址。</entry>
+	  </section>
+	</section>
+      </section>
+
+      <section name="Album art">
+
+	<section name="Configuration">
+	  <entry id="4800" string="Album art">封面藝術</entry>
+	  <entry id="4801" string="Enable Cover Art Archive lookup">啟用 Cover Art Archive 查詢</entry>
+	  <entry id="4802" string="Cover Art Archive URL">Cover Art Archive 網址</entry>
+	  <entry id="4803" string="Album art size">封面藝術尺寸</entry>
+	  <entry id="4804" string="%1 pixels">%1 像素</entry>
+	  <entry id="4805" string="Original size">原始尺寸</entry>
+	  <entry id="4806" string="Album art types">封面藝術類型</entry>
+
+	  <section name="Types">
+	    <entry id="4810" string="Front">正面</entry>
+	    <entry id="4811" string="Back">背面</entry>
+	    <entry id="4812" string="Booklet">小冊子</entry>
+	    <entry id="4813" string="Medium">媒體</entry>
+	    <entry id="4814" string="Tray">托盤</entry>
+	    <entry id="4815" string="Obi">側標</entry>
+	    <entry id="4816" string="Spine">書脊</entry>
+	    <entry id="4817" string="Track">音軌</entry>
+	    <entry id="4818" string="Liner">內封套</entry>
+	    <entry id="4819" string="Sticker">貼紙</entry>
+	    <entry id="4820" string="Poster">海報</entry>
+	    <entry id="4821" string="Matrix/Runout">母盤編號</entry>
+	    <entry id="4822" string="Top">頂部</entry>
+	    <entry id="4823" string="Bottom">底部</entry>
+	    <entry id="4824" string="Panel">折頁</entry>
+	    <entry id="4825" string="Watermark">浮水印</entry>
+	    <entry id="4826" string="Raw/Unedited">原始/未編輯</entry>
+	    <entry id="4827" string="Other">其他</entry>
+	  </section>
+	</section>
+      </section>
     </section>
 
     <section name="Configuration">
@@ -422,6 +535,7 @@
       <entry id="5002" string="Playlists">播放清單</entry>
       <entry id="5003" string="Language">語言</entry>
       <entry id="5005" string="Interface">介面</entry>
+      <entry id="5006" string="Metadata">後設資料</entry>
       <entry id="5007" string="Components">元件</entry>
       <entry id="5013" string="Active configuration">使用中的組態</entry>
       <entry id="5014" string="New">新增</entry>
@@ -435,13 +549,16 @@
       <entry id="5022" string="Resources">資源</entry>
       <entry id="5025" string="Processing">處理</entry>
       <entry id="5026" string="Additional arguments">額外引數</entry>
+      <entry id="5027" string="Output files">輸出檔案</entry>
+      <entry id="5028" string="Metadata lookup">後設資料查詢</entry>
 
       <section name="Components">
 	<entry id="5050" string="Extensions">擴充套件</entry>
 	<entry id="5051" string="Encoders">編碼器</entry>
 	<entry id="5052" string="Decoders">解碼器</entry>
-	<entry id="5053" string="Verifiers">驗證</entry>
-	<entry id="5055" string="Taggers">標籤</entry>
+	<entry id="5053" string="Verifiers">驗證器</entry>
+	<entry id="5054" string="Metadata">後設資料</entry>
+	<entry id="5055" string="Taggers">標籤器</entry>
 	<entry id="5056" string="Playlists">播放清單</entry>
 	<entry id="5057" string="DSP">數位訊號處理</entry>
 	<entry id="5058" string="Output">輸出</entry>
@@ -471,6 +588,7 @@
 	<entry id="5158" string="Replace spaces with underscores">使用底線取代空白符號</entry>
 	<entry id="5159" string="Append sequential numbers to otherwise identical filenames">在名稱重複的檔案後方加上序號</entry>
 	<entry id="5160" string="Keep time stamps of source files">保留原始檔案的時間戳記</entry>
+	<entry id="5161" string="Use &lt;filename&gt; when title information is not available">沒有標題資訊時使用 &lt;filename&gt;</entry>
 
 	<section name="Errors">
 	  <entry id="5180" string="The output folder does not exist! Do you want to create it?">輸出資料夾不存在！您想要建立該資料夾嗎？</entry>
@@ -492,15 +610,24 @@
       <section name="Cue Sheets">
 	<entry id="5250" string="Cue sheets">cue 描述檔</entry>
 	<entry id="5251" string="Create cue sheets">建立 cue 描述檔</entry>
+	<entry id="5252" string="Embedded cue sheets">內嵌 cue 描述檔</entry>
 	<entry id="5253" string="Read cue sheets embedded in metadata">讀取嵌入後設資料的 cue 描述檔</entry>
 	<entry id="5254" string="Prefer cue sheets over chapter information">cue 描述檔優先於章節資訊</entry>
+	<entry id="5255" string="Output folder and filenames">輸出資料夾及檔案名稱</entry>
+	<entry id="5256" string="Note">備註</entry>
+	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">cue 描述檔的輸出資料夾及檔案名稱設定位於「播放清單」區段。</entry>
       </section>
 
       <section name="Metadata">
+	<entry id="5300" string="Metadata providers">後設資料提供者</entry>
 	<entry id="5301" string="Up">上移</entry>
 	<entry id="5302" string="Down">下移</entry>
 	<entry id="5303" string="Options">選項</entry>
+	<entry id="5304" string="Query online databases automatically">自動查詢線上資料庫</entry>
 	<entry id="5305" string="Always select first entry">總是選擇第一個項目</entry>
+	<entry id="5306" string="Prefer online data over CD-Text">線上資料優先於 CD-Text</entry>
+	<entry id="5307" string="Show a note when no record is found">找不到資料時顯示提示</entry>
+	<entry id="5309" string="Configure provider">提供者組態</entry>
       </section>
 
       <section name="Language">
@@ -514,6 +641,7 @@
 
       <section name="Tags">
 	<entry id="5500" string="Tag formats">標籤格式</entry>
+	<entry id="5501" string="Tag fields">標籤欄位</entry>
 	<entry id="5502" string="Default comment string">預設註解字串</entry>
 	<entry id="5503" string="Replace existing comments with default comment">使用預設註解取代原有註解</entry>
 	<entry id="5504" string="Filename pattern">檔名規則</entry>
@@ -529,12 +657,17 @@
 	<entry id="5516" string="Chapters">章節</entry>
 	<entry id="5517" string="Read chapters from files">從檔案讀取章節</entry>
 	<entry id="5518" string="Write chapters to files">將章節寫入檔案</entry>
-	<entry id="5519" string="Special fields">特殊</entry>
+	<entry id="5519" string="Special fields">特殊欄位</entry>
 	<entry id="5520" string="Write CD table of contents">寫入 CD 目錄</entry>
 	<entry id="5521" string="Preserve Replay Gain information">保留回放增益資訊</entry>
 	<entry id="5525" string="Prepend zero to track numbers below 10">在小於 10 的音軌編號前面加上 0</entry>
 	<entry id="5526" string="File size limit">檔案大小限制</entry>
 	<entry id="5527" string="unlimited">不限制</entry>
+	<entry id="5528" string="Miscellaneous">雜項</entry>
+	<entry id="5529" string="Fill missing fields with information obtained from file names">使用從檔案名稱取得的資訊填入缺少的欄位</entry>
+	<entry id="5530" string="Restrict file names">限制檔案名稱</entry>
+	<entry id="5531" string="Album art tags">封面藝術標籤</entry>
+	<entry id="5532" string="Album art files">封面藝術檔案</entry>
       </section>
 
       <section name="Joblist">
@@ -612,21 +745,21 @@
     </section>
 
     <section name="Updates">
-      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">找到更新的 %1 版本！&#10;您想要立即更新嗎？</entry>
+      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">%1 有新的線上更新可用！&#10;您想要現在檢視可用更新的清單嗎？</entry>
       <entry id="6101" string="There are no updates available at the moment!">目前沒有更新的版本！</entry>
       <entry id="6102" string="Check for updates at startup">啟動時檢查更新</entry>
-      <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">%1 能在啟動時自動檢查更新。&#10;&#10;&#10;請問您想要 %1 在啟動時檢查更新嗎？</entry>
+      <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">%1 能在啟動時自動檢查線上&#10;程式更新。&#10;&#10;您想要 %1 在啟動時檢查更新嗎？</entry>
     </section>
 
     <section name="Messages">
       <entry id="7000" string="Currently converting">正在轉換</entry>
-      <entry id="7001" string="A conversion process is still active! Do you really want to quit?">正在執行編碼！您確定要離開嗎？</entry>
+      <entry id="7001" string="A conversion process is still active! Do you really want to quit?">轉換程序仍在執行中！您確定要離開嗎？</entry>
       <entry id="7002" string="Delete original files after encoding">編碼完成後刪除原始檔案</entry>
       <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">啟用這個選項將在編碼完成後&#10;刪除您電腦中的原始檔案！&#10;&#10;您真的確定要啟用這項功能嗎？</entry>
       <entry id="7004" string="Keep this option enabled even after restarting %1">即使重新啟動 %1，仍保持這個選項為啟用</entry>
       <entry id="7005" string="File already exists">檔案已經存在</entry>
       <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">輸出檔案 %1&#10;已經存在！您想要覆寫它嗎？</entry>
-      <entry id="7007" string="Overwrite all further files">覆寫所有已存在的檔案</entry>
+      <entry id="7007" string="Overwrite all further files">覆寫之後所有的檔案</entry>
       <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">您似乎正在由破壞性壓縮格式轉換為無失真格式。&#10;&#10;請注意您無法復原已損失的音訊品質，這項動作&#10;不可能改善音訊品質，並極有可能增加檔案大小。&#10;&#10;您確定要繼續嗎？</entry>
     </section>
 
@@ -640,7 +773,7 @@
       <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">無法建立輸出檔案: %1&#10;&#10;檔案: %1&#10;路徑: %2</entry>
       <entry id="7107" string="Failed to verify input file: %1">無法驗證輸入檔案: %1</entry>
       <entry id="7108" string="Failed to verify input track: %1">無法驗證輸入音軌: %1</entry>
-      <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">輸出檔案的校驗碼不相符: %1&#10;&#10;編碼校驗: %2&#10;驗證核對: %3</entry>
+      <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">驗證輸出檔案時校驗碼不相符: %1&#10;&#10;編碼校驗碼: %2&#10;驗證校驗碼: %3</entry>
       <entry id="7110" string="File not found">找不到檔案</entry>
       <entry id="7111" string="Unknown file type">未知的檔案類型</entry>
       <entry id="7112" string="Invalid file format">無效的檔案格式</entry>
@@ -653,7 +786,7 @@
       <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">已停用 CDDB 支援！請到設定&#10;啟用本機或遠端 CDDB 支援。</entry>
       <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">已停用遠端 CDDB 支援！&#10;請到設定啟用遠端 CDDB 支援。</entry>
       <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">Windows 拒絕存取 CD-ROM 光碟機。&#10;&#10;請聯繫您的系統管理員以獲得&#10;存取 CD-ROM 光碟機的權限。</entry>
-      <entry id="7122" string="No configuration dialog available for:&#10;&#10;%1">沒有可用的組態:&#10;&#10;%1</entry>
+      <entry id="7122" string="No configuration dialog available for:&#10;&#10;%1">下列元件沒有可用的組態對話方塊:&#10;&#10;%1</entry>
       <entry id="7123" string="The selected folder does not exist anymore!">選擇的資料夾已不存在！</entry>
       <entry id="7124" string="Access denied">存取遭拒</entry>
     </section>
@@ -664,7 +797,7 @@
 	<entry id="8000" string="Confirm overwrite">確認覆寫</entry>
 	<entry id="8001" string="Confirm">確認</entry>
 	<entry id="8002" string="Skip all">全部跳過</entry>
-	<entry id="8003" string="The following %1 files already exist or have duplicate file names">已存在或名稱重複的檔案 %1</entry>
+	<entry id="8003" string="The following %1 files already exist or have duplicate file names">下列 %1 個檔案已存在或檔案名稱重複</entry>
 	<entry id="8004" string="Action">動作</entry>
 	<entry id="8005" string="Overwrite">覆寫</entry>
 	<entry id="8006" string="Skip">跳過</entry>
@@ -681,13 +814,39 @@
 	<entry id="8201" string="%1 errors while processing job">處理時發生 %1 個錯誤</entry>
 	<entry id="8202" string="select an entry for details">選擇一個項目來檢視詳細資料</entry>
       </section>
+
+      <section name="Splitter">
+	<entry id="8300" string="Output splitting tool">輸出分割工具</entry>
+	<entry id="8301" string="%1 track(s) in joblist">工作清單有 %1 個音軌</entry>
+	<entry id="8302" string="Split mode">分割模式</entry>
+	<entry id="8303" string="Split by duration">依時間長度分割</entry>
+	<entry id="8304" string="Duration per part">每個部分的長度</entry>
+	<entry id="8305" string="at least">至少</entry>
+	<entry id="8306" string="approximately">大約</entry>
+	<entry id="8307" string="at most">至多</entry>
+	<entry id="8308" string="exactly">剛好</entry>
+	<entry id="8309" string="second(s)">秒</entry>
+	<entry id="8310" string="minute(s)">分鐘</entry>
+	<entry id="8311" string="hour(s)">小時</entry>
+	<entry id="8312" string="Fixed number of parts">固定部分數量</entry>
+	<entry id="8313" string="Number of parts">部分數量</entry>
+	<entry id="8314" string="Split upon metadata change">後設資料變更時分割</entry>
+	<entry id="8315" string="Metadata pattern to compare">要比較的後設資料規則</entry>
+	<entry id="8316" string="Split at track boundaries">在音軌邊界分割</entry>
+	<entry id="8317" string="Repeat end of previous part at beginning of each part">在每個部分的開頭重複前一部分的結尾</entry>
+	<entry id="8318" string="Repeat duration">重複長度</entry>
+	<entry id="8319" string="Output filenames">輸出檔案名稱</entry>
+	<entry id="8320" string="Filename pattern">檔名規則</entry>
+	<entry id="8321" string="Convert">轉換</entry>
+	<entry id="8322" string="Save">儲存</entry>
+      </section>
     </section>
 
     <section name="Ripper">
       <entry id="9000" string="Active CD-ROM drive">使用中的 CD-ROM 光碟機</entry>
       <entry id="9001" string="Set drive speed limit">光碟機最大倍速</entry>
       <entry id="9002" string="CD information">CD 資訊</entry>
-      <entry id="9003" string="Read CD-Text">讀取 CD 資訊</entry>
+      <entry id="9003" string="Read CD-Text">讀取 CD-Text</entry>
       <entry id="9004" string="Read cdplayer.ini">讀取 cdplayer.ini</entry>
       <entry id="9005" string="Ripper settings">轉檔設定</entry>
       <entry id="9006" string="Activate cdparanoia mode">啟用 cdparanoia 模式</entry>
@@ -703,16 +862,16 @@
       <entry id="9016" string="Eject disc after ripping">轉檔完成後退出光碟</entry>
       <entry id="9017" string="CD options">CD 選項</entry>
       <entry id="9018" string="Use read offset">使用讀取偏移</entry>
-      <entry id="9019" string="samples">個取樣數</entry>
+      <entry id="9019" string="samples">個取樣</entry>
       <entry id="9020" string="Read ISRC when adding tracks to joblist">新增音軌到工作清單時讀取 ISRC</entry>
-      <entry id="9021" string="Spin up before ripping">轉檔前讓光碟機預轉</entry>
+      <entry id="9021" string="Spin up before ripping">擷取前讓光碟機預轉</entry>
       <entry id="9022" string="%1 seconds">%1 秒</entry>
     </section>
 
     <section name="Components">
 
       <section name="Decoders">
-	<entry id="10000" string="Cue Sheet Reader">cue 敘述檔讀取器</entry>
+	<entry id="10000" string="Cue Sheet Reader">cue 描述檔讀取器</entry>
       </section>
 
       <section name="Encoders">
@@ -727,6 +886,8 @@
 	<entry id="12003" string="RNNoise Noise Reduction">RNNoise 噪音抑制</entry>
 	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">Rubber Band 節奏/音高調整器</entry>
 	<entry id="12005" string="HDCD Decoder">HDCD 解碼器</entry>
+	<entry id="12006" string="Matrix Surround Decoder">矩陣環繞解碼器</entry>
+	<entry id="12007" string="Volume Adjustment">音量調整</entry>
       </section>
 
       <section name="Verifiers">
@@ -767,6 +928,11 @@
       <section name="Opus">
 	<entry id="23000" string="Quality">品質</entry>
 	<entry id="23001" string="Complexity">複雜度</entry>
+	<entry id="23002" string="Enable Speech Bandwidth Extension">啟用語音頻寬延伸</entry>
+	<entry id="23003" string="Format">格式</entry>
+	<entry id="23004" string="Sample format">取樣格式</entry>
+	<entry id="23005" string="%1 bit integer">%1 位元整數</entry>
+	<entry id="23006" string="%1 bit float">%1 位元浮點數</entry>
       </section>
     </section>
 
@@ -803,9 +969,9 @@
 	<entry id="32003" string="Audio processing">音訊處理</entry>
 
 	<section name="Basic">
-	  <entry id="32100" string="Presets">預設</entry>
-	  <entry id="32101" string="Use preset">使用預設值</entry>
-	  <entry id="32102" string="Custom settings">自訂</entry>
+	  <entry id="32100" string="Presets">預設集</entry>
+	  <entry id="32101" string="Use preset">使用預設集</entry>
+	  <entry id="32102" string="Custom settings">自訂設定</entry>
 	  <entry id="32103" string="Medium">中等</entry>
 	  <entry id="32104" string="Standard">標準</entry>
 	  <entry id="32105" string="Extreme">極限</entry>
@@ -859,7 +1025,7 @@
 	  <entry id="32403" string="Lowpass filter">低通濾波器</entry>
 	  <entry id="32404" string="Set Lowpass frequency (Hz)">設定低通頻率 (Hz)</entry>
 	  <entry id="32405" string="Set Lowpass width (Hz)">設定低通頻寬 (Hz)</entry>
-	  <entry id="32406" string="Misc settings">雜項</entry>
+	  <entry id="32406" string="Misc settings">雜項設定</entry>
 	  <entry id="32407" string="Disable all filtering">停用所有濾波器</entry>
 	</section>
       </section>
@@ -887,6 +1053,7 @@
 	  <entry id="33210" string="worse">較差</entry>
 	  <entry id="33211" string="better">較好</entry>
 	  <entry id="33212" string="auto">自動</entry>
+	  <entry id="33213" string="Enable Afterburner processing">啟用 Afterburner 處理</entry>
 	</section>
 
 	<section name="Format">
@@ -907,9 +1074,9 @@
 	<entry id="34002" string="Expert">專家</entry>
 
 	<section name="Basic">
-	  <entry id="34100" string="Presets">預設</entry>
-	  <entry id="34101" string="Use preset">使用預設值</entry>
-	  <entry id="34102" string="Custom settings">自訂</entry>
+	  <entry id="34100" string="Presets">預設集</entry>
+	  <entry id="34101" string="Use preset">使用預設集</entry>
+	  <entry id="34102" string="Custom settings">自訂設定</entry>
 	  <entry id="34103" string="Fastest encoding">最快編碼</entry>
 	  <entry id="34104" string="Best compression">最佳壓縮</entry>
 	  <entry id="34105" string="Stereo mode">立體聲模式</entry>
@@ -922,7 +1089,7 @@
 	<section name="Format">
 	  <entry id="34200" string="Use streamable subset">使用可串流子集</entry>
 	  <entry id="34201" string="Blocksize">區塊大小</entry>
-	  <entry id="34202" string="%1 samples">%1 個取樣數</entry>
+	  <entry id="34202" string="%1 samples">%1 個取樣</entry>
 	</section>
 
 	<section name="Expert">
@@ -982,7 +1149,7 @@
 	<entry id="38002" string="Fast">快速</entry>
 	<entry id="38003" string="Normal">標準</entry>
 	<entry id="38004" string="High">高</entry>
-	<entry id="38005" string="Extra high">更高</entry>
+	<entry id="38005" string="Extra high">極高</entry>
 	<entry id="38006" string="Insane">極限</entry>
       </section>
 
@@ -1034,6 +1201,7 @@
 	<entry id="40020" string="Options">選項</entry>
 	<entry id="40021" string="Enable discontinuous transmission">啟用非連續性傳輸</entry>
 	<entry id="40022" string="Expected packet loss">預期封包損失</entry>
+	<entry id="40023" string="Disable intensity stereo phase inversion">停用強度立體聲相位反轉</entry>
       </section>
 
       <section name="SndFile">
@@ -1063,12 +1231,15 @@
 
       <section name="Format">
 	<entry id="50000" string="Sample format">取樣格式</entry>
-	<entry id="50001" string="Number format">編號格式</entry>
+	<entry id="50001" string="Number format">數值格式</entry>
 	<entry id="50002" string="Sample resolution">取樣解析度</entry>
 	<entry id="50003" string="bit">位元</entry>
-	<entry id="50004" string="unsigned">無符號數</entry>
+	<entry id="50004" string="unsigned">無符號</entry>
 	<entry id="50005" string="Integer">整數</entry>
 	<entry id="50006" string="Float">浮點數</entry>
+	<entry id="50007" string="Dithering">遞色</entry>
+	<entry id="50008" string="Apply dither when reducing sample resolution">降低取樣解析度時套用遞色</entry>
+	<entry id="50009" string="Dither type">遞色類型</entry>
       </section>
 
       <section name="Channels">
@@ -1094,7 +1265,7 @@
 	<entry id="50305" string="Transient detection">暫態偵測</entry>
 	<entry id="50306" string="Compound">複合</entry>
 	<entry id="50307" string="Percussive">打擊樂</entry>
-	<entry id="50308" string="Soft">軟式</entry>
+	<entry id="50308" string="Soft">柔和</entry>
 	<entry id="50309" string="Transient handling">暫態處理</entry>
 	<entry id="50310" string="Crisp">清晰</entry>
 	<entry id="50311" string="Mixed">混合</entry>
@@ -1108,7 +1279,7 @@
 	<entry id="50319" string="Laminar">分層</entry>
 	<entry id="50320" string="Independent">獨立</entry>
 	<entry id="50321" string="Formant handling">共振峰處理</entry>
-	<entry id="50322" string="Shift">相移</entry>
+	<entry id="50322" string="Shift">偏移</entry>
 	<entry id="50323" string="Preserve">保留</entry>
 	<entry id="50324" string="Pitch processing">音高處理</entry>
 	<entry id="50325" string="High quality">高品質</entry>
@@ -1116,7 +1287,12 @@
 	<entry id="50327" string="High consistency">高一致性</entry>
 	<entry id="50328" string="Stereo processing">立體聲處理</entry>
 	<entry id="50329" string="Separate">分離</entry>
-	<entry id="50330" string="Combined">混合</entry>
+	<entry id="50330" string="Combined">合併</entry>
+	<entry id="50331" string="Frequency ratio">頻率比</entry>
+	<entry id="50332" string="Hz">Hz</entry>
+	<entry id="50333" string=":">:</entry>
+	<entry id="50334" string="=">=</entry>
+	<entry id="50335" string="invalid">無效</entry>
       </section>
 
       <section name="RNNoise">
@@ -1126,12 +1302,19 @@
 	<entry id="50403" string="General">一般</entry>
 	<entry id="50404" string="Recording">錄音</entry>
 	<entry id="50405" string="Voice (incl. laughter etc.)">人聲 (包含笑聲等)</entry>
-	<entry id="50406" string="Speech">演說</entry>
+	<entry id="50406" string="Speech">語音</entry>
       </section>
 
       <section name="Surround">
 	<entry id="50500" string="Output channels">輸出聲道</entry>
 	<entry id="50501" string="Channel configuration">聲道組態</entry>
+	<entry id="50502" string="Redirect bass content to LFE channel">將低音內容導向 LFE 聲道</entry>
+      </section>
+
+      <section name="Volume">
+	<entry id="50600" string="Volume adjustment">音量調整</entry>
+	<entry id="50601" string="Adjustment">調整</entry>
+	<entry id="50602" string="%1 dB">%1 dB</entry>
       </section>
     </section>
 
@@ -1152,7 +1335,7 @@
 	<entry id="70003" string="Database URL">資料庫網址</entry>
 	<entry id="70004" string="Cache">快取</entry>
 	<entry id="70005" string="Enable cache">啟用快取</entry>
-	<entry id="70006" string="Expires after">過期於</entry>
+	<entry id="70006" string="Expires after">有效期限</entry>
 	<entry id="70007" string="%1 day(s)">%1 天</entry>
 	<entry id="70008" string="%1 week(s)">%1 週</entry>
 	<entry id="70009" string="%1 month(s)">%1 個月</entry>
@@ -1172,6 +1355,9 @@
 	<entry id="70023" string="not present">不存在</entry>
 	<entry id="70024" string="not detected">未偵測到</entry>
 	<entry id="70025" string="disabled">停用</entry>
+	<entry id="70026" string="Options">選項</entry>
+	<entry id="70027" string="Notify when a disc is not found in the database">資料庫中找不到光碟時通知</entry>
+	<entry id="70028" string="Notify when all tracks have been successfully verified">所有音軌皆驗證成功時通知</entry>
 
 	<section name="Messages">
 	  <entry id="70050" string="AccurateRip configuration">AccurateRip 組態</entry>
@@ -1181,7 +1367,8 @@
 	  <entry id="70054" string="The inserted disc could not be found in the AccurateRip database.">在 AccurateRip 資料庫中找不到您放入的光碟。</entry>
 	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">請將另一片光碟放入 CD 光碟機，並按下確定。&#10;&#10;使用的光碟必須存在於 AccurateRip 資料庫中。&#10;暢銷的 CD 有最高的機會已由其他使用者轉檔完成。</entry>
 	  <entry id="70056" string="Offset detection needs to check another disc.">偏移偵測需要再檢查另一片光碟。</entry>
-	  <entry id="70057" string="The drive offset has been successfully detected and configured to %1 samples.">已成功完成光碟機的偏移偵測，並調整為 %1 個取樣數。</entry>
+	  <entry id="70057" string="The drive offset has been successfully detected and configured to %1 samples.">已成功完成光碟機的偏移偵測，並調整為 %1 個取樣。</entry>
+	  <entry id="70058" string="All tracks successfully verified with AccurateRip.">所有音軌皆已通過 AccurateRip 驗證。</entry>
 	</section>
       </section>
     </section>
@@ -1202,7 +1389,7 @@
 	<entry id="80109" string="enhanced %2/inf dB">增強 %2/inf 分貝</entry>
 	<entry id="80110" string="Adaptive noise shaping order">自適應噪音修整階層</entry>
 	<entry id="80111" string="high">高</entry>
-	<entry id="80112" string="Clear Voice Detection">聲音清晰度偵測</entry>
+	<entry id="80112" string="Clear Voice Detection">清晰語音偵測</entry>
 	<entry id="80113" string="dual">雙重</entry>
       </section>
 
@@ -1217,7 +1404,7 @@
 	<entry id="80207" string="extra, new">更高，新版</entry>
 	<entry id="80208" string="best, new">最佳，新版</entry>
 	<entry id="80209" string="Add MD5 checksum">新增 MD5 校驗碼</entry>
-	<entry id="80210" string="Seeking">探索</entry>
+	<entry id="80210" string="Seeking">定位</entry>
 	<entry id="80211" string="slow">慢</entry>
 	<entry id="80212" string="minimum">最小</entry>
 	<entry id="80213" string="Optimization">最佳化</entry>
@@ -1238,11 +1425,12 @@
 	<entry id="80401" string="Compression mode">壓縮模式</entry>
 	<entry id="80402" string="fast">快速</entry>
 	<entry id="80403" string="high quality">高品質</entry>
-	<entry id="80404" string="very high quality">更高品質</entry>
+	<entry id="80404" string="very high quality">極高品質</entry>
 	<entry id="80405" string="Extra encode processing">額外編碼處理</entry>
 	<entry id="80406" string="faster">較快</entry>
 	<entry id="80407" string="better">較好</entry>
 	<entry id="80408" string="%1 kbps">%1 kbps</entry>
+	<entry id="80409" string="Create correction file">建立校正檔案</entry>
       </section>
 
       <section name="Nero AAC Encoder">
@@ -1268,7 +1456,7 @@
 	<entry id="100000" string="Support this project">支援本專案</entry>
 	<entry id="100001" string="Please support this project!">請支援本專案！</entry>
 	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">透過捐款，您可以幫助 %1 專案 繼續維持免費。</entry>
-	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">如果您想使用支票或郵寄現金，&#10;請先寄電子郵件給 %1。</entry>
+	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">如果您想使用支票或郵寄現金，請先寄電子郵件給 %1。</entry>
 	<entry id="100004" string="Thank you very much!">感激不盡！</entry>
 	<entry id="100005" string="Remind me later">稍後提醒我</entry>
 	<entry id="100006" string="paypal,donorbox,bitcoin,ethereum">paypal,donorbox,bitcoin,ethereum</entry>
@@ -1277,25 +1465,25 @@
 	<section name="PayPal">
 	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">要使用 PayPal 捐款，請選擇金額並按下捐款按鈕:</entry>
 	  <entry id="100101" string="You can also send money directly to %1 with PayPal.">您也可以使用 PayPal 直接付款給 %1。</entry>
-	  <entry id="100102" string="usd">usd</entry>
-	  <entry id="100103" string="$%1">$%1 美金</entry>
-	  <entry id="100104" string="10,15,20,other amount">10,15,20,元或其他金額</entry>
+	  <entry id="100102" string="usd">twd</entry>
+	  <entry id="100103" string="$%1">NT$%1</entry>
+	  <entry id="100104" string="10,15,20,other amount">300,450,600,其他金額</entry>
 	  <entry id="100105" string="monthly recurring">每個月自動捐款</entry>
 	  <entry id="100106" string="Donate">捐款</entry>
 	</section>
 
 	<section name="Donorbox">
-	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox 讓信用卡捐款簡單又快速。&#10;請按下這個按鈕使用 Donorbox 捐款:</entry>
+	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox 讓信用卡捐款簡單又快速。請按下這個按鈕使用 Donorbox 捐款:</entry>
 	  <entry id="100201" string="Donate">捐款</entry>
 	  <entry id="100202" string="usd">usd</entry>
 	</section>
 
 	<section name="Bitcoin">
-	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">請掃描或按下 QR code，或複製下方位址&#10;用 Bitcoin 捐款:</entry>
+	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">請掃描或按下 QR code，或複製下方位址用 Bitcoin 捐款:</entry>
 	</section>
 
 	<section name="Ethereum">
-	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">請掃描或按下 QR code，或複製下方位址&#10;用 Ethereum 捐款:</entry>
+	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">請掃描或按下 QR code，或複製下方位址用 Ethereum 捐款:</entry>
 	  <entry id="100401" string="This address also accepts Ether Classic and ERC20 tokens.">這個位址也接受 Ether Classic 及 ERC20 代幣。</entry>
 	</section>
 
@@ -1326,7 +1514,7 @@
 	<entry id="102010" string="Video description">影片描述</entry>
 	<entry id="102011" string="Site name">網站名稱</entry>
 	<entry id="102012" string="Uploaded by">上傳者</entry>
-	<entry id="102013" string="Uploaded on">上傳到</entry>
+	<entry id="102013" string="Uploaded on">上傳日期</entry>
 	<entry id="102014" string="Length">長度</entry>
 	<entry id="102015" string="Size">大小</entry>
 	<entry id="102016" string="Cancel download">取消下載</entry>
@@ -1387,13 +1575,15 @@
 	  <entry id="103209" string="Original album">原始專輯</entry>
 	  <entry id="103210" string="Original lyrics writer">原始作詞者</entry>
 	  <entry id="103211" string="Original release year">原始發行年份</entry>
+	  <entry id="103212" string="Musical key/tempo">調性/節奏</entry>
 	  <entry id="103213" string="BPM">BPM</entry>
+	  <entry id="103214" string="Initial key">起始調性</entry>
 	</section>
 
 	<section name="Publisher">
 	  <entry id="103300" string="Publisher">發行者</entry>
 	  <entry id="103301" string="Publisher information">發行者資訊</entry>
-	  <entry id="103302" string="Publisher / label">發行者</entry>
+	  <entry id="103302" string="Publisher / label">發行者 / 唱片公司</entry>
 	  <entry id="103303" string="Media type">媒體類型</entry>
 	  <entry id="103304" string="Catalog number">目錄編號</entry>
 	  <entry id="103305" string="Barcode">條碼</entry>
@@ -1404,6 +1594,10 @@
 	  <entry id="103311" string="Audio source webpage">音訊來源網站</entry>
 	  <entry id="103312" string="Copyright information">版權資訊</entry>
 	  <entry id="103313" string="Commercial information">商業資訊</entry>
+	</section>
+
+	<section name="Lyrics">
+	  <entry id="103350" string="Lyrics">歌詞</entry>
 	</section>
 
 	<section name="Rating">
@@ -1419,6 +1613,16 @@
 	<section name="Errors">
 	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">無法開啟檔案: %1&#10;&#10;錯誤: %2</entry>
 	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">無法更新標籤: %1&#10;&#10;錯誤: %2</entry>
+	</section>
+
+	<section name="Value list">
+	  <entry id="103600" string="Edit values">編輯值</entry>
+	  <entry id="103601" string="Double-click to edit values">按兩下以編輯值</entry>
+	  <entry id="103602" string="Add">新增</entry>
+	  <entry id="103603" string="Remove">移除</entry>
+	  <entry id="103604" string="Move up">上移</entry>
+	  <entry id="103605" string="Move down">下移</entry>
+	  <entry id="103606" string="Close">關閉</entry>
 	</section>
       </section>
 
@@ -1438,13 +1642,13 @@
 	  <entry id="104104" string="Log file folder">記錄檔資料夾</entry>
 	  <entry id="104105" string="Select">瀏覽</entry>
 	  <entry id="104106" string="Select the folder for saving log files">選擇儲存記錄檔的資料夾</entry>
-	  <entry id="104107" string="Delete old log files after">刪除舊的紀錄檔</entry>
+	  <entry id="104107" string="Delete old log files after">刪除舊的記錄檔，期限為</entry>
 	  <entry id="104108" string="days">天後</entry>
 	  <entry id="104109" string="Conversion logs">轉換記錄</entry>
-	  <entry id="104110" string="Save conversion logs with audio files">和音訊檔案儲存於相同位置</entry>
+	  <entry id="104110" string="Save conversion logs with audio files">將轉換記錄與音訊檔案儲存在一起</entry>
 	  <entry id="104111" string="Audio CD ripping logs only">僅限音訊 CD 轉檔記錄</entry>
 	  <entry id="104112" string="Filename pattern">檔名規則</entry>
-	  <entry id="104113" string="Log complete file paths">紀錄完整的檔案路徑</entry>
+	  <entry id="104113" string="Log complete file paths">記錄完整的檔案路徑</entry>
 	</section>
       </section>
 
