@@ -9,7 +9,6 @@
     <property name="template">freac.xml</property>
     <property name="author">ODYSSEY &lt;sebastian_ryu@hotmail.com&gt;</property>
     <property name="url">https://www.freac.org/</property>
-    <property name="incomplete">true</property>
   </info>
   <data>
     <entry id="100" string="OK">확인</entry>
@@ -24,7 +23,7 @@
     <entry id="211" string="Do not display this note again">이 노트를 다시 표시하지 않음</entry>
 
     <entry id="300" string="Artist">아티스트</entry>
-    <entry id="301" string="Title">이름</entry>
+    <entry id="301" string="Title">제목</entry>
     <entry id="302" string="Album">앨범</entry>
     <entry id="303" string="Track">트랙</entry>
     <entry id="304" string="Genre">장르</entry>
@@ -35,15 +34,22 @@
     <entry id="309" string="File name">파일명</entry>
     <entry id="310" string="File type">파일 형식</entry>
     <entry id="311" string="Album artist">앨범 아티스트</entry>
+    <entry id="312" string="Conductor">지휘자</entry>
+    <entry id="313" string="Composer">작곡가</entry>
+    <entry id="314" string="Tempo">템포</entry>
+    <entry id="315" string="ISRC">ISRC</entry>
+    <entry id="316" string="Musical key">조성</entry>
 
     <entry id="350" string="unknown artist">알 수 없는 아티스트</entry>
-    <entry id="351" string="unknown title">알 수 없는 이름</entry>
+    <entry id="351" string="unknown title">알 수 없는 제목</entry>
     <entry id="352" string="unknown album">알 수 없는 앨범</entry>
     <entry id="353" string="unknown genre">알 수 없는 장르</entry>
     <entry id="354" string="unknown year">알 수 없는 연도</entry>
     <entry id="355" string="unknown conductor">알 수 없는 지휘자</entry>
     <entry id="356" string="unknown composer">알 수 없는 작곡가</entry>
     <entry id="357" string="unknown album artist">알 수 없는 앨범 아티스트</entry>
+    <entry id="358" string="unknown tempo">알 수 없는 템포</entry>
+    <entry id="359" string="unknown key">알 수 없는 조성</entry>
 
     <entry id="380" string="hidden track">히든 트랙</entry>
 
@@ -66,11 +72,26 @@
       <entry id="519" string="%1x">%1X</entry>
     </section>
 
+    <section name="Media types">
+      <entry id="600" string="CD">CD</entry>
+      <entry id="601" string="DAT">DAT</entry>
+      <entry id="602" string="MiniDisc">미니디스크</entry>
+      <entry id="603" string="Compact Cassette">카세트테이프</entry>
+      <entry id="604" string="Reel tape">릴 테이프</entry>
+      <entry id="605" string="Vinyl">LP 레코드</entry>
+      <entry id="606" string="DVD">DVD</entry>
+      <entry id="607" string="LaserDisc">레이저디스크</entry>
+      <entry id="608" string="TV">TV</entry>
+      <entry id="609" string="Video">비디오</entry>
+      <entry id="610" string="Radio">라디오</entry>
+      <entry id="611" string="Telephone">전화</entry>
+    </section>
+
     <section name="Menu">
       <entry id="1000" string="File">파일</entry>
       <entry id="1001" string="Options">옵션</entry>
       <entry id="1002" string="Database">데이터베이스</entry>
-      <entry id="1003" string="Processing">처리중</entry>
+      <entry id="1003" string="Processing">처리</entry>
       <entry id="1004" string="Encode">인코딩</entry>
       <entry id="1005" string="Help">도움말</entry>
 
@@ -85,6 +106,14 @@
 	<entry id="1107" string="Audio CD contents">오디오 CD 트랙</entry>
 	<entry id="1108" string="By pattern">패턴으로 추가</entry>
 	<entry id="1109" string="From folder">폴더에서 추가</entry>
+      </section>
+
+      <section name="Database">
+	<entry id="1200" string="Query online databases">온라인 데이터베이스에 쿼리</entry>
+	<entry id="1201" string="Submit disc data">디스크 데이터 전송</entry>
+	<entry id="1202" string="Query online databases later">나중에 온라인 데이터베이스에 쿼리</entry>
+	<entry id="1204" string="Show queued database queries">쿼리할 예정인 데이터베이스 쿼리 보기</entry>
+	<entry id="1207" string="Automatic online database queries">자동으로 온라인 데이터베이스에 쿼리</entry>
       </section>
 
       <section name="Options">
@@ -105,12 +134,12 @@
       <section name="Encode">
 	<entry id="1500" string="Start encoding">인코딩 시작</entry>
 	<entry id="1501" string="Start encoding (deleting original files)">인코딩 시작 (기존 파일 삭제)</entry>
-	<entry id="1502" string="Start encoding with">옵션과 함께 인코딩 시작</entry>
+	<entry id="1502" string="Start encoding with">다음 인코더로 인코딩 시작</entry>
 	<entry id="1503" string="Pause/resume encoding">인코딩 일시 정지/재개</entry>
 	<entry id="1504" string="Stop encoding">인코딩 정지</entry>
 	<entry id="1505" string="Encoder options">인코더 옵션</entry>
 	<entry id="1506" string="Encode to a single file">단일 파일로 인코딩</entry>
-	<entry id="1507" string="Encode to input file folder if possible">기존 파일 경로에 내보내기</entry>
+	<entry id="1507" string="Encode to input file folder if possible">가능하면 입력 파일 폴더로 인코딩</entry>
 	<entry id="1508" string="Allow overwriting input file">기존 파일 덮어쓰기 허용</entry>
 	<entry id="1509" string="Delete original files after encoding">인코딩 완료 후 원본 파일 삭제</entry>
 	<entry id="1510" string="Shutdown after encoding">인코딩 완료 후 시스템 종료</entry>
@@ -119,12 +148,12 @@
       <section name="Help">
 	<entry id="1600" string="Help topics">도움말</entry>
 	<entry id="1601" string="Show Tip of the Day">오늘의 팁 표시</entry>
-	<entry id="1602" string="Check for updates now">최신 업데이트 체크</entry>
-	<entry id="1603" string="Check for updates at startup">시작 시 업데이트 체크</entry>
-	<entry id="1604" string="About %1">%1 에 대하여</entry>
+	<entry id="1602" string="Check for updates now">지금 업데이트 확인</entry>
+	<entry id="1603" string="Check for updates at startup">시작 시 업데이트 확인</entry>
+	<entry id="1604" string="About %1">%1 정보</entry>
 	<entry id="1605" string="index_en.html">index.html</entry>
-	<entry id="1606" string="Report an issue">버그 리포트</entry>
-	<entry id="1607" string="Suggest a feature">기능 추가 요청</entry>
+	<entry id="1606" string="Report an issue">문제 보고</entry>
+	<entry id="1607" string="Suggest a feature">기능 제안</entry>
       </section>
     </section>
 
@@ -133,6 +162,8 @@
       <entry id="2001" string="Add audio CD contents to the joblist">오디오 CD 트랙을 작업 목록에 추가</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">선택된 항목을 작업 목록에서 제거</entry>
       <entry id="2003" string="Clear the entire joblist">작업 목록 초기화</entry>
+      <entry id="2004" string="Query online databases">온라인 데이터베이스에 쿼리</entry>
+      <entry id="2005" string="Submit disc data">디스크 데이터 전송</entry>
       <entry id="2006" string="Configure general settings">일반 설정</entry>
       <entry id="2007" string="Configure signal processing">시그널 프로세싱 설정</entry>
       <entry id="2008" string="Configure the selected audio encoder">선택된 오디오 인코더 설정</entry>
@@ -140,21 +171,22 @@
       <entry id="2010" string="Start the encoding process (deleting original files)">인코딩 작업 시작 (원본 파일 삭제)</entry>
       <entry id="2011" string="Pause/resume encoding">인코딩 일시 정지/재개</entry>
       <entry id="2012" string="Stop encoding">인코딩 정지</entry>
+      <entry id="2013" string="Open the output splitting tool">출력 분할 도구 열기</entry>
     </section>
 
     <section name="Joblist">
       <entry id="3000" string="Time left">남은 시간</entry>
-      <entry id="3001" string="File progress">파일 진행</entry>
+      <entry id="3001" string="File progress">파일 진행률</entry>
       <entry id="3002" string="Output folder">내보낼 위치</entry>
       <entry id="3003" string="%1 file(s) in joblist">%1 개의 파일이 작업목록에 있습니다</entry>
-      <entry id="3004" string="Show title info">정보 표시</entry>
+      <entry id="3004" string="Show title info">제목 정보 표시</entry>
       <entry id="3005" string="Play">재생</entry>
       <entry id="3006" string="Stop">정지</entry>
       <entry id="3007" string="Select all">전체 선택</entry>
       <entry id="3008" string="Select none">전부 선택 해제</entry>
       <entry id="3009" string="Toggle selection">선택 반전</entry>
-      <entry id="3010" string="ripping/decoding">리핑/디코딩</entry>
-      <entry id="3011" string="encoding">인코딩</entry>
+      <entry id="3010" string="ripping/decoding">리핑/디코딩 중</entry>
+      <entry id="3011" string="encoding">인코딩 중</entry>
       <entry id="3012" string="Create playlist">재생 목록 생성</entry>
       <entry id="3013" string="Create cue sheet">큐시트 생성</entry>
       <entry id="3014" string="Select">찾아보기</entry>
@@ -190,6 +222,7 @@
       <entry id="3044" string="verifying">무결성 검증 중</entry>
       <entry id="3045" string="Open">열기</entry>
       <entry id="3046" string="CD drive">CD 드라이브</entry>
+      <entry id="3047" string="Disc ID">디스크 ID</entry>
 
       <section name="File">
 	<entry id="3050" string="Current file">현재 파일</entry>
@@ -231,8 +264,8 @@
       </section>
 
       <section name="Character set">
-	<entry id="3300" string="Character set">캐릭터 집합</entry>
-	<entry id="3301" string="Choose character set">캐릭터 집합 선택</entry>
+	<entry id="3300" string="Character set">문자 집합</entry>
+	<entry id="3301" string="Choose character set">문자 집합 선택</entry>
       </section>
 
       <section name="Errors">
@@ -243,9 +276,9 @@
 
     <section name="Jobs">
       <entry id="3500" string="Jobs">작업</entry>
-      <entry id="3501" string="Progress">진행중</entry>
+      <entry id="3501" string="Progress">진행률</entry>
       <entry id="3502" string="Errors / Warnings">오류 / 경고</entry>
-      <entry id="3503" string="Details">더 보기</entry>
+      <entry id="3503" string="Details">세부 정보</entry>
       <entry id="3504" string="Error details">오류 내용</entry>
       <entry id="3505" string="Time left">남은 시간</entry>
       <entry id="3506" string="Waiting for other jobs to finish">다른 작업이 완료되기를 기다리는 중입니다</entry>
@@ -265,10 +298,10 @@
 
       <section name="Convert">
 	<entry id="3700" string="Checking sample formats">샘플 형식을 확인하는 중</entry>
-	<entry id="3701" string="Checking for lossy to lossless conversion">무손실 코덱에서 손실 코덱으로의 변환을 확인하는 중</entry>
+	<entry id="3701" string="Checking for lossy to lossless conversion">손실 형식에서 무손실 형식으로의 변환을 확인하는 중</entry>
 	<entry id="3702" string="Checking output file names">내보낼 파일 이름을 확인하는 중</entry>
-	<entry id="3703" string="Converting %1">변환 중 %1</entry>
-	<entry id="3704" string="Verifying %1">검증하는 중 %1</entry>
+	<entry id="3703" string="Converting %1">%1 변환 중</entry>
+	<entry id="3704" string="Verifying %1">%1 검증 중</entry>
 	<entry id="3705" string="Conversion canceled">변환이 취소되었습니다</entry>
 	<entry id="3706" string="Conversion finished">변환이 완료되었습니다</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">변환이 완료되었습니다. %1 개의 경고 발생</entry>
@@ -276,7 +309,7 @@
       </section>
 
       <section name="Update">
-	<entry id="3800" string="Preparing update check">업데이트 체크를 준비하는 중</entry>
+	<entry id="3800" string="Preparing update check">업데이트 확인을 준비하는 중</entry>
 	<entry id="3801" string="Contacting update server">업데이트 서버에 연결하는 중</entry>
 	<entry id="3802" string="Updates found">새로운 업데이트가 있습니다</entry>
 	<entry id="3803" string="No updates found">새로운 업데이트를 찾을 수 없습니다</entry>
@@ -286,25 +319,57 @@
     <section name="Metadata">
 
       <section name="Query">
+	<entry id="4000" string="Online database query">온라인 데이터베이스 쿼리</entry>
+	<entry id="4001" string="Querying %1">%1에 쿼리하는 중</entry>
+	<entry id="4002" string="No record for this disc was found in the online databases.">온라인 데이터베이스에서 이 디스크에 대한 레코드를 찾을 수 없습니다.</entry>
 	<entry id="4003" string="Would you like to perform this query again later?">이 쿼리를 나중에 다시 시도하시겠습니까?</entry>
 	<entry id="4004" string="Would you like to perform the remaining queries again later?">남은 쿼리를 나중에 다시 시도하시겠습니까?</entry>
+	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">활성화된 메타데이터 제공자가 없습니다. 설정 대화 상자의 메타데이터 조회 페이지에서 제공자를 활성화하십시오.</entry>
 	<entry id="4007" string="Multiple matches found">여러 항목이 발견되었습니다</entry>
-	<entry id="4008" string="No exact matches found">검색 결과가 없습니다</entry>
+	<entry id="4008" string="No exact matches found">정확히 일치하는 항목이 없습니다</entry>
 	<entry id="4009" string="Matches">검색 결과</entry>
 	<entry id="4010" string="Select the entry that best fits your CD">이 CD에 대한 항목을 선택하십시오</entry>
+	<entry id="4011" string="Provider">제공자</entry>
+	<entry id="4012" string="Match">일치도</entry>
 	<entry id="4013" string="none">없음</entry>
+	<entry id="4017" string="No matches found">일치하는 항목을 찾을 수 없음</entry>
+	<entry id="4018" string="No record was found for %1.">%1에 대한 레코드를 찾을 수 없습니다.</entry>
 	<entry id="4019" string="Preview">미리보기</entry>
-	<entry id="4020" string="loading preview">로드 중</entry>
+	<entry id="4020" string="loading preview">미리보기를 불러오는 중</entry>
+	<entry id="4021" string="Unable to load preview.">미리보기를 불러올 수 없습니다.</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">또는 릴리스 ID나 URL로 항목 조회</entry>
+	<entry id="4023" string="ID or URL">ID 또는 URL</entry>
+	<entry id="4024" string="Look up">조회</entry>
+	<entry id="4025" string="Looking up">조회하는 중</entry>
+	<entry id="4026" string="No provider accepts this ID or URL.">이 ID나 URL을 받아들이는 제공자가 없습니다.</entry>
+	<entry id="4027" string="No release with a disc like this one was found for this ID.">이 ID에서 이 디스크와 같은 디스크가 포함된 릴리스를 찾을 수 없습니다.</entry>
+	<entry id="4028" string="Unable to look up this ID: %1">이 ID를 조회할 수 없습니다: %1</entry>
+	<entry id="4029" string="Look up a release">릴리스 조회</entry>
+	<entry id="4030" string="The online databases could not be queried for %1.">%1에 대해 온라인 데이터베이스에 쿼리할 수 없습니다.</entry>
+	<entry id="4031" string="No provider can look up %1 automatically.">%1을(를) 자동으로 조회할 수 있는 제공자가 없습니다.</entry>
+	<entry id="4032" string="Downloading album art">앨범 아트를 다운로드하는 중</entry>
+	<entry id="4033" string="loading album art">앨범 아트를 불러오는 중</entry>
       </section>
 
       <section name="Queue">
+	<entry id="4100" string="%1 tracks, disc ID %2">%1개 트랙, 디스크 ID %2</entry>
+	<entry id="4101" string="Queued queries">예정된 쿼리</entry>
+	<entry id="4102" string="Discs to look up">조회할 디스크</entry>
 	<entry id="4104" string="Remove entry">항목 제거</entry>
 	<entry id="4105" string="Query">쿼리</entry>
 	<entry id="4106" string="Query all">전부 쿼리</entry>
 	<entry id="4107" string="Querying CD information">CD 정보를 쿼리하는 중</entry>
+	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">이 디스크의 트랙이 작업목록에 없습니다. 디스크나 해당 파일을 추가하고 다시 쿼리하십시오.</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">예정된 디스크 %1개의 트랙이 작업목록에 없습니다. 디스크나 해당 파일을 추가하고 다시 쿼리하십시오.</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">온라인 데이터베이스에서 예정된 디스크 %1개에 대한 레코드를 찾을 수 없습니다.</entry>
+	<entry id="4112" string="Unable to save the queue of metadata queries.">메타데이터 쿼리 대기열을 저장할 수 없습니다.</entry>
       </section>
 
       <section name="Submit">
+	<entry id="4200" string="Disc data">디스크 데이터</entry>
+	<entry id="4201" string="Online database">온라인 데이터베이스</entry>
+	<entry id="4202" string="No enabled online database takes submits.">전송을 받는 활성화된 온라인 데이터베이스가 없습니다.</entry>
+	<entry id="4203" string="You finish the submit on the web site.">웹 사이트에서 전송을 완료하게 됩니다.</entry>
 	<entry id="4205" string="Submit">전송</entry>
 	<entry id="4206" string="Submitting CD information">CD 정보를 전송하는 중</entry>
 	<entry id="4207" string="Update joblist with this information">이 정보로 작업 목록을 업데이트</entry>
@@ -316,6 +381,8 @@
 
 	<section name="Errors">
 	  <entry id="4220" string="Please fill all fields and track titles before submitting.">전송하기 전에 모든 항목과 트랙 이름을 입력하십시오.</entry>
+	  <entry id="4221" string="The web browser could not be opened.">웹 브라우저를 열 수 없습니다.</entry>
+	  <entry id="4222" string="Unable to submit CD information.">CD 정보를 전송할 수 없습니다.</entry>
 	</section>
       </section>
 
@@ -325,44 +392,53 @@
 	<entry id="4502" string="Show queued CDDB entries">CDDB에 전송 예정인 항목 보기</entry>
 
 	<section name="Submit">
-	  <entry id="4520" string="Various artists">Various artists</entry>
+	  <entry id="4520" string="Various artists">여러 아티스트</entry>
 
 	  <section name="Errors">
 	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">freedb 서버로 접속중 오류가 발생하였습니다.</entry>
+	    <entry id="4531" string="The disc has no table of contents.">디스크에 목차(TOC)가 없습니다.</entry>
+	    <entry id="4532" string="Unable to write to the local CDDB database.">로컬 CDDB 데이터베이스에 쓸 수 없습니다.</entry>
+	    <entry id="4533" string="Unable to add the record to the submit queue.">레코드를 전송 대기열에 추가할 수 없습니다.</entry>
 	  </section>
 	</section>
 
 	<section name="Query">
-
 	  <section name="Errors">
 	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">freedb 서버에 접속하는 중에 오류가 발생하였습니다.</entry>
+	    <entry id="4541" string="Unable to read the local CDDB database.">로컬 CDDB 데이터베이스를 읽을 수 없습니다.</entry>
+	    <entry id="4542" string="The record ID %1 is not valid.">레코드 ID %1이(가) 올바르지 않습니다.</entry>
+	    <entry id="4543" string="The record %1 is not in the result of the last query.">레코드 %1이(가) 마지막 쿼리 결과에 없습니다.</entry>
+	    <entry id="4544" string="Unable to download album art.">앨범 아트를 다운로드할 수 없습니다.</entry>
 	  </section>
 	</section>
 
 	<section name="Configuration">
 	  <entry id="4550" string="Enable local CDDB database">로컬 CDDB 데이터베이스 활성화</entry>
 	  <entry id="4551" string="Enable remote CDDB database">외부 CDDB 데이터베이스 활성화</entry>
-	  <entry id="4552" string="CDDB path">CDDB 주소</entry>
+	  <entry id="4552" string="CDDB path">CDDB 경로</entry>
 	  <entry id="4553" string="Select">찾아보기</entry>
 	  <entry id="4554" string="Select the folder of the CDDB database">CDDB 데이터베이스 폴더를 선택하십시오</entry>
-	  <entry id="4555" string="CDDB access mode">CDDB 엑세스 모드</entry>
+	  <entry id="4555" string="CDDB access mode">CDDB 액세스 모드</entry>
 	  <entry id="4556" string="CDDB server">CDDB 서버</entry>
 	  <entry id="4557" string="Port">포트</entry>
 	  <entry id="4558" string="eMail address">이메일 주소</entry>
 	  <entry id="4559" string="HTTP settings">HTTP 설정</entry>
 	  <entry id="4560" string="Proxy settings">프록시 설정</entry>
+	  <entry id="4561" string="Cache">캐시</entry>
 	  <entry id="4562" string="Enable CDDB cache">CDDB 캐시 허용</entry>
+	  <entry id="4564" string="Submits">전송</entry>
+	  <entry id="4565" string="Queue submits and send them later">전송을 대기열에 넣고 나중에 보내기</entry>
 
 	  <section name="Extended">
-	    <entry id="4570" string="Extended CDDB settings">CDDB 설정 더보기</entry>
+	    <entry id="4570" string="Extended CDDB settings">확장 CDDB 설정</entry>
 	    <entry id="4571" string="CGI scripts">CGI 스크립트</entry>
 	    <entry id="4572" string="CDDB query script">CDDB 쿼리 스크립트</entry>
 	    <entry id="4573" string="CDDB submit script">CDDB 전송 스크립트</entry>
 	    <entry id="4574" string="no proxy">프록시 없음</entry>
 	    <entry id="4575" string="Proxy type">프록시 유형</entry>
 	    <entry id="4576" string="Proxy server">프록시 서버</entry>
-	    <entry id="4577" string="User name">유저네임</entry>
-	    <entry id="4578" string="Password">패스워드</entry>
+	    <entry id="4577" string="User name">사용자 이름</entry>
+	    <entry id="4578" string="Password">비밀번호</entry>
 	  </section>
 
 	  <section name="Errors">
@@ -394,6 +470,63 @@
 	  <entry id="4657" string="Save entry">항목 저장</entry>
 	</section>
       </section>
+
+      <section name="MusicBrainz">
+
+	<section name="Errors">
+	  <entry id="4700" string="Unable to connect to %1.">%1에 연결할 수 없습니다.</entry>
+	  <entry id="4701" string="The server %1 returned the HTTP status %2.">서버 %1이(가) HTTP 상태 %2을(를) 반환했습니다.</entry>
+	  <entry id="4702" string="The answer of %1 could not be read.">%1의 응답을 읽을 수 없습니다.</entry>
+	  <entry id="4703" string="The record %1 is not in the answer of the server.">레코드 %1이(가) 서버의 응답에 없습니다.</entry>
+	  <entry id="4704" string="The disc has no table of contents.">디스크에 목차(TOC)가 없습니다.</entry>
+	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1은(는) 올바른 MusicBrainz 릴리스 ID가 아닙니다.</entry>
+	  <entry id="4706" string="Unable to download album art.">앨범 아트를 다운로드할 수 없습니다.</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4750" string="Server">서버</entry>
+	  <entry id="4751" string="Server URL">서버 URL</entry>
+	  <entry id="4752" string="Enter the address of a mirror to use it instead of musicbrainz.org.">musicbrainz.org 대신 사용할 미러의 주소를 입력하십시오.</entry>
+
+	  <section name="Errors">
+	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">http:// 또는 https://로 시작하는 서버 URL을 입력하십시오.</entry>
+	  </section>
+	</section>
+      </section>
+
+      <section name="Album art">
+
+	<section name="Configuration">
+	  <entry id="4800" string="Album art">앨범 아트</entry>
+	  <entry id="4801" string="Enable Cover Art Archive lookup">Cover Art Archive 조회 활성화</entry>
+	  <entry id="4802" string="Cover Art Archive URL">Cover Art Archive URL</entry>
+	  <entry id="4803" string="Album art size">앨범 아트 크기</entry>
+	  <entry id="4804" string="%1 pixels">%1 픽셀</entry>
+	  <entry id="4805" string="Original size">원본 크기</entry>
+	  <entry id="4806" string="Album art types">앨범 아트 종류</entry>
+
+	  <section name="Types">
+	    <entry id="4810" string="Front">앞면</entry>
+	    <entry id="4811" string="Back">뒷면</entry>
+	    <entry id="4812" string="Booklet">소책자</entry>
+	    <entry id="4813" string="Medium">미디어</entry>
+	    <entry id="4814" string="Tray">트레이</entry>
+	    <entry id="4815" string="Obi">오비</entry>
+	    <entry id="4816" string="Spine">책등</entry>
+	    <entry id="4817" string="Track">트랙</entry>
+	    <entry id="4818" string="Liner">내부 슬리브</entry>
+	    <entry id="4819" string="Sticker">스티커</entry>
+	    <entry id="4820" string="Poster">포스터</entry>
+	    <entry id="4821" string="Matrix/Runout">매트릭스 번호</entry>
+	    <entry id="4822" string="Top">윗면</entry>
+	    <entry id="4823" string="Bottom">아랫면</entry>
+	    <entry id="4824" string="Panel">패널</entry>
+	    <entry id="4825" string="Watermark">워터마크</entry>
+	    <entry id="4826" string="Raw/Unedited">원본/미편집</entry>
+	    <entry id="4827" string="Other">기타</entry>
+	  </section>
+	</section>
+      </section>
     </section>
 
     <section name="Configuration">
@@ -402,6 +535,7 @@
       <entry id="5002" string="Playlists">재생목록</entry>
       <entry id="5003" string="Language">언어</entry>
       <entry id="5005" string="Interface">인터페이스</entry>
+      <entry id="5006" string="Metadata">메타데이터</entry>
       <entry id="5007" string="Components">구성 요소</entry>
       <entry id="5013" string="Active configuration">현재 설정</entry>
       <entry id="5014" string="New">새 구성</entry>
@@ -411,16 +545,20 @@
       <entry id="5018" string="Default configuration">기본 설정</entry>
       <entry id="5019" string="New configuration">새로운 구성</entry>
       <entry id="5020" string="Ripper">리퍼</entry>
-      <entry id="5021" string="Settings">옵션</entry>
+      <entry id="5021" string="Settings">설정</entry>
       <entry id="5022" string="Resources">리소스 관리</entry>
-      <entry id="5025" string="Processing">처리중</entry>
+      <entry id="5025" string="Processing">처리</entry>
+      <entry id="5026" string="Additional arguments">추가 인수</entry>
+      <entry id="5027" string="Output files">출력 파일</entry>
+      <entry id="5028" string="Metadata lookup">메타데이터 조회</entry>
 
       <section name="Components">
 	<entry id="5050" string="Extensions">확장 기능</entry>
 	<entry id="5051" string="Encoders">인코더</entry>
 	<entry id="5052" string="Decoders">디코더</entry>
-	<entry id="5053" string="Verifiers">무결성 검증</entry>
-	<entry id="5055" string="Taggers">태그 옵션</entry>
+	<entry id="5053" string="Verifiers">검증기</entry>
+	<entry id="5054" string="Metadata">메타데이터</entry>
+	<entry id="5055" string="Taggers">태거</entry>
 	<entry id="5056" string="Playlists">재생목록</entry>
 	<entry id="5057" string="DSP">DSP</entry>
 	<entry id="5058" string="Output">내보내기</entry>
@@ -431,7 +569,7 @@
 	<entry id="5100" string="Configure encoder">인코더 설정</entry>
 	<entry id="5101" string="Encoder">인코더</entry>
 	<entry id="5102" string="Options">옵션</entry>
-	<entry id="5103" string="Encode 'On-The-Fly'">실시간 패킷 인코딩</entry>
+	<entry id="5103" string="Encode 'On-The-Fly'">실시간 인코딩</entry>
 	<entry id="5104" string="Keep ripped Wave files">리핑된 wav 파일 유지</entry>
 	<entry id="5105" string="Encode to a single file">단일 파일로 인코딩</entry>
 	<entry id="5106" string="Remove processed tracks from joblist">처리된 트랙을 작업목록에서 제거</entry>
@@ -440,16 +578,17 @@
 
       <section name="Files">
 	<entry id="5150" string="Output folder">내보낼 위치</entry>
-	<entry id="5151" string="Use input file folder if possible">기존 파일 경로에 내보내기</entry>
+	<entry id="5151" string="Use input file folder if possible">가능하면 입력 파일 폴더 사용</entry>
 	<entry id="5152" string="Allow overwriting input file">기존 파일 덮어쓰기 허용</entry>
 	<entry id="5153" string="Select">찾아보기</entry>
 	<entry id="5154" string="Select the folder in which the encoded files will be placed">인코딩된 파일을 내보낼 위치를 선택하십시오</entry>
 	<entry id="5155" string="Output filenames">내보낼 파일 이름</entry>
 	<entry id="5156" string="Filename pattern">파일명 패턴</entry>
-	<entry id="5157" string="Allow Unicode characters">유니코드 허용</entry>
+	<entry id="5157" string="Allow Unicode characters">유니코드 문자 허용</entry>
 	<entry id="5158" string="Replace spaces with underscores">공백을 _로 변환</entry>
 	<entry id="5159" string="Append sequential numbers to otherwise identical filenames">같은 이름의 파일이 존재할 시 숫자를 붙여서 구분하기</entry>
 	<entry id="5160" string="Keep time stamps of source files">원본 파일의 타임스탬프 유지</entry>
+	<entry id="5161" string="Use &lt;filename&gt; when title information is not available">제목 정보가 없을 때 &lt;filename&gt; 사용</entry>
 
 	<section name="Errors">
 	  <entry id="5180" string="The output folder does not exist! Do you want to create it?">내보낼 폴더가 존재하지 않습니다! 폴더를 생성하시겠습니까?</entry>
@@ -471,15 +610,24 @@
       <section name="Cue Sheets">
 	<entry id="5250" string="Cue sheets">큐시트</entry>
 	<entry id="5251" string="Create cue sheets">큐시트 생성</entry>
+	<entry id="5252" string="Embedded cue sheets">포함된 큐시트</entry>
 	<entry id="5253" string="Read cue sheets embedded in metadata">메타데이터에서 큐시트 읽어오기</entry>
 	<entry id="5254" string="Prefer cue sheets over chapter information">챕터 정보보다 큐시트를 우선</entry>
+	<entry id="5255" string="Output folder and filenames">내보낼 폴더 및 파일 이름</entry>
+	<entry id="5256" string="Note">참고</entry>
+	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">큐시트의 내보낼 폴더 및 파일 이름은 재생목록 섹션에서 설정합니다.</entry>
       </section>
 
       <section name="Metadata">
+	<entry id="5300" string="Metadata providers">메타데이터 제공자</entry>
 	<entry id="5301" string="Up">올리기</entry>
 	<entry id="5302" string="Down">내리기</entry>
 	<entry id="5303" string="Options">옵션</entry>
+	<entry id="5304" string="Query online databases automatically">자동으로 온라인 데이터베이스에 쿼리</entry>
 	<entry id="5305" string="Always select first entry">항상 첫번째 항목을 선택</entry>
+	<entry id="5306" string="Prefer online data over CD-Text">CD 텍스트보다 온라인 데이터를 우선</entry>
+	<entry id="5307" string="Show a note when no record is found">레코드를 찾을 수 없을 때 알림 표시</entry>
+	<entry id="5309" string="Configure provider">제공자 설정</entry>
       </section>
 
       <section name="Language">
@@ -487,23 +635,24 @@
 	<entry id="5401" string="Edit language file">언어 파일 수정</entry>
 	<entry id="5402" string="Information">정보</entry>
 	<entry id="5403" string="Encoding">인코딩</entry>
-	<entry id="5404" string="Author(s)">번역자</entry>
+	<entry id="5404" string="Author(s)">작성자</entry>
 	<entry id="5405" string="URL">URL</entry>
       </section>
 
       <section name="Tags">
-	<entry id="5500" string="Tag formats">태그 포맷</entry>
+	<entry id="5500" string="Tag formats">태그 형식</entry>
+	<entry id="5501" string="Tag fields">태그 필드</entry>
 	<entry id="5502" string="Default comment string">주석 기본값</entry>
-	<entry id="5503" string="Replace existing comments with default comment">기존 주석이 존재할 경우 덮어쓰기</entry>
+	<entry id="5503" string="Replace existing comments with default comment">기존 주석을 기본 주석으로 바꾸기</entry>
 	<entry id="5504" string="Filename pattern">파일명 패턴</entry>
 	<entry id="5505" string="Encoding">인코딩</entry>
 	<entry id="5506" string="Comments">주석</entry>
 	<entry id="5507" string="Album art">앨범 아트</entry>
-	<entry id="5509" string="Read album art from tags">태그에서 엘범 아트 읽어오기</entry>
+	<entry id="5509" string="Read album art from tags">태그에서 앨범 아트 읽어오기</entry>
 	<entry id="5510" string="Read album art from files">파일에서 앨범 아트 읽어오기</entry>
 	<entry id="5512" string="Write album art to tags">앨범 아트를 태그에 작성하기</entry>
 	<entry id="5513" string="Write album art to files">앨범 아트를 파일에 작성하기</entry>
-	<entry id="5514" string="Add reference to audio file tag">오디오 파일에 태그 레퍼런스 추가하기</entry>
+	<entry id="5514" string="Add reference to audio file tag">오디오 파일 태그에 참조 추가하기</entry>
 	<entry id="5515" string="Other">기타</entry>
 	<entry id="5516" string="Chapters">챕터</entry>
 	<entry id="5517" string="Read chapters from files">파일에서 챕터 읽어오기</entry>
@@ -514,6 +663,11 @@
 	<entry id="5525" string="Prepend zero to track numbers below 10">10보다 작은 트랙 번호 앞에 0을 추가</entry>
 	<entry id="5526" string="File size limit">파일 크기 제한</entry>
 	<entry id="5527" string="unlimited">제한 없음</entry>
+	<entry id="5528" string="Miscellaneous">기타</entry>
+	<entry id="5529" string="Fill missing fields with information obtained from file names">파일 이름에서 얻은 정보로 비어 있는 필드 채우기</entry>
+	<entry id="5530" string="Restrict file names">파일 이름 제한</entry>
+	<entry id="5531" string="Album art tags">앨범 아트 태그</entry>
+	<entry id="5532" string="Album art files">앨범 아트 파일</entry>
       </section>
 
       <section name="Joblist">
@@ -528,9 +682,9 @@
 
 	<section name="Columns">
 	  <entry id="5650" string="Track artist">트랙 아티스트</entry>
-	  <entry id="5651" string="Track title">트랙 이름</entry>
+	  <entry id="5651" string="Track title">트랙 제목</entry>
 	  <entry id="5652" string="Track genre">트랙 장르</entry>
-	  <entry id="5653" string="Album title">앨범 이름</entry>
+	  <entry id="5653" string="Album title">앨범 제목</entry>
 	  <entry id="5654" string="Disc number">디스크 번호</entry>
 	  <entry id="5655" string="Track number">트랙 번호</entry>
 	  <entry id="5656" string="Track rating">트랙 평점</entry>
@@ -544,6 +698,7 @@
 	  <entry id="5664" string="Channels">채널</entry>
 	  <entry id="5665" string="Sample resolution">샘플 해상도</entry>
 	  <entry id="5666" string="CD drive">CD 드라이브</entry>
+	  <entry id="5667" string="Disc ID">디스크 ID</entry>
 	</section>
       </section>
 
@@ -564,9 +719,9 @@
       <section name="Verification">
 	<entry id="5800" string="Verification">무결성 검증</entry>
 	<entry id="5801" string="Enable input verification">읽어올 때 무결성 검증 활성화</entry>
-	<entry id="5802" string="Verify that lossless inputs decode to exactly the data&#10;they were originally created from.">무손실 음원과 디코딩된 데이터가 일치하는지 확인합니다.</entry>
+	<entry id="5802" string="Verify that lossless inputs decode to exactly the data&#10;they were originally created from.">무손실 입력이 원래 생성에 사용된 데이터와&#10;정확히 일치하도록 디코딩되는지 확인합니다.</entry>
 	<entry id="5803" string="Enable output verification">내보낼 때 무결성 검증 활성화</entry>
-	<entry id="5804" string="Verify that lossless outputs decode to exactly the data&#10;used when encoding them.">무손실 출력 파일과 인코딩된 데이터가 일치하는지 확인합니다.</entry>
+	<entry id="5804" string="Verify that lossless outputs decode to exactly the data&#10;used when encoding them.">무손실 출력이 인코딩에 사용된 데이터와&#10;정확히 일치하도록 디코딩되는지 확인합니다.</entry>
       </section>
 
       <section name="Processing">
@@ -576,15 +731,15 @@
 	<entry id="5903" string="Components">구성 요소</entry>
 	<entry id="5904" string="Available">사용 가능</entry>
 	<entry id="5905" string="Selected">선택됨</entry>
-	<entry id="5906" string="Configure component">컴포넌트 구성</entry>
+	<entry id="5906" string="Configure component">구성 요소 설정</entry>
 	<entry id="5907" string="Conversion to a single output file">단일 파일로 변환하기</entry>
-	<entry id="5908" string="Process each track individually">각 파일을 개별적으로 처리</entry>
-	<entry id="5909" string="Treat the combined tracks like a single track">합쳐진 파일을 한 트랙으로 취급하기</entry>
+	<entry id="5908" string="Process each track individually">각 트랙을 개별적으로 처리</entry>
+	<entry id="5909" string="Treat the combined tracks like a single track">합쳐진 트랙을 하나의 트랙처럼 취급하기</entry>
       </section>
     </section>
 
     <section name="About">
-      <entry id="6000" string="About %1">%1 에 대하여</entry>
+      <entry id="6000" string="About %1">%1 정보</entry>
       <entry id="6001" string="Translated by %1.">번역자: %1</entry>
       <entry id="6002" string="This program is being distributed under the terms&#10;of the GNU General Public License (GPL).">이 프로그램은 GNU General Public License (GPL)의&#10;조항에 의거하여 배포되고 있습니다.</entry>
     </section>
@@ -592,51 +747,192 @@
     <section name="Updates">
       <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">%1 의 신규 업데이트가 존재합니다!&#10;사용 가능한 업데이트 목록을 보시겠습니까?</entry>
       <entry id="6101" string="There are no updates available at the moment!">새로운 업데이트가 존재하지 않습니다!</entry>
-      <entry id="6102" string="Check for updates at startup">시작 시 업데이트 체크</entry>
+      <entry id="6102" string="Check for updates at startup">시작 시 업데이트 확인</entry>
+      <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">%1은(는) 시작 시 온라인 프로그램 업데이트를&#10;자동으로 확인할 수 있습니다.&#10;&#10;%1이(가) 시작 시 업데이트를 확인하도록 하시겠습니까?</entry>
     </section>
 
     <section name="Messages">
-      <entry id="7000" string="Currently converting">현재 인코딩 중</entry>
-      <entry id="7001" string="A conversion process is still active! Do you really want to quit?">인코딩 중입니다. 정말로 끝내시겠습니까?</entry>
+      <entry id="7000" string="Currently converting">현재 변환 중</entry>
+      <entry id="7001" string="A conversion process is still active! Do you really want to quit?">변환 작업이 아직 진행 중입니다! 정말로 종료하시겠습니까?</entry>
       <entry id="7002" string="Delete original files after encoding">인코딩 완료 후 원본 파일 삭제</entry>
+      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">이 옵션을 사용하면 인코딩이 끝난 후 원본 파일이&#10;컴퓨터에서 삭제됩니다!&#10;&#10;이 기능을 정말로 활성화하시겠습니까?</entry>
+      <entry id="7004" string="Keep this option enabled even after restarting %1">%1을(를) 다시 시작한 후에도 이 옵션 유지</entry>
+      <entry id="7005" string="File already exists">파일이 이미 존재합니다</entry>
+      <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">내보낼 파일 %1이(가)&#10;이미 존재합니다! 덮어쓰시겠습니까?</entry>
+      <entry id="7007" string="Overwrite all further files">이후의 모든 파일 덮어쓰기</entry>
+      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">손실 형식에서 무손실 형식으로 변환하려는 것 같습니다.&#10;&#10;손실된 음질은 되돌릴 수 없으므로 이 작업으로 음질이&#10;향상되지 않으며, 파일 크기만 커질 가능성이 높습니다.&#10;&#10;그래도 계속하시겠습니까?</entry>
     </section>
 
     <section name="Errors">
-      <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">NT SCSI 드라이버 로드할수 없습니다! CD 리핑 불가!</entry>
-      <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">파일 열기 실패: %1&#10;&#10;%2</entry>
+      <entry id="7100" string="Could not create decoder component: %1&#10;&#10;File: %1&#10;Path: %2">디코더 구성 요소를 만들 수 없습니다: %1&#10;&#10;파일: %1&#10;경로: %2</entry>
+      <entry id="7101" string="Could not create encoder component: %1">인코더 구성 요소를 만들 수 없습니다: %1</entry>
+      <entry id="7102" string="Could not set up decoder for input file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">입력 파일의 디코더를 설정할 수 없습니다: %1&#10;&#10;파일: %1&#10;경로: %2&#10;&#10;오류: %3</entry>
+      <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">내보낼 파일의 인코더를 설정할 수 없습니다: %1&#10;&#10;파일: %1&#10;경로: %2&#10;&#10;오류: %3</entry>
+      <entry id="7104" string="Could not set up DSP processor: %1&#10;&#10;Error: %2">DSP 프로세서를 설정할 수 없습니다: %1&#10;&#10;오류: %2</entry>
+      <entry id="7105" string="Unable to access input file: %1&#10;&#10;File: %1&#10;Path: %2">입력 파일에 액세스할 수 없습니다: %1&#10;&#10;파일: %1&#10;경로: %2</entry>
+      <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">내보낼 파일을 만들 수 없습니다: %1&#10;&#10;파일: %1&#10;경로: %2</entry>
+      <entry id="7107" string="Failed to verify input file: %1">입력 파일 검증 실패: %1</entry>
+      <entry id="7108" string="Failed to verify input track: %1">입력 트랙 검증 실패: %1</entry>
+      <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">내보낸 파일 검증 중 체크섬 불일치: %1&#10;&#10;인코딩 체크섬: %2&#10;검증 체크섬: %3</entry>
+      <entry id="7110" string="File not found">파일을 찾을 수 없습니다</entry>
+      <entry id="7111" string="Unknown file type">알 수 없는 파일 형식</entry>
+      <entry id="7112" string="Invalid file format">잘못된 파일 형식</entry>
+      <entry id="7113" string="Unsupported audio format">지원되지 않는 오디오 형식</entry>
+      <entry id="7114" string="Unknown error">알 수 없는 오류</entry>
+      <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">NT SCSI 드라이버를 로드할 수 없습니다! CD 리핑이 비활성화되었습니다!</entry>
+      <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">파일을 열 수 없습니다: %1&#10;&#10;오류: %2</entry>
+      <entry id="7117" string="Cannot play a CD track while ripping from the same drive!">같은 드라이브에서 리핑하는 동안에는 CD 트랙을 재생할 수 없습니다!</entry>
+      <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">같은 드라이브에서 트랙을 재생하는 동안에는 리핑을 시작할 수 없습니다!</entry>
+      <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">CDDB 지원이 비활성화되어 있습니다! 설정 대화 상자에서&#10;로컬 또는 외부 CDDB 지원을 활성화하십시오.</entry>
+      <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">외부 CDDB 지원이 비활성화되어 있습니다! 설정 대화 상자에서&#10;외부 CDDB 지원을 활성화하십시오.</entry>
+      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">Windows가 CD-ROM 드라이브에 대한 액세스를 거부했습니다.&#10;&#10;CD-ROM 드라이브에 액세스할 수 있는 권한을 얻으려면&#10;시스템 관리자에게 문의하십시오.</entry>
+      <entry id="7122" string="No configuration dialog available for:&#10;&#10;%1">다음 항목에 사용할 수 있는 설정 대화 상자가 없습니다:&#10;&#10;%1</entry>
+      <entry id="7123" string="The selected folder does not exist anymore!">선택한 폴더가 더 이상 존재하지 않습니다!</entry>
+      <entry id="7124" string="Access denied">액세스 거부됨</entry>
     </section>
 
     <section name="Dialogs">
 
       <section name="Overwrite">
-	<entry id="8006" string="Skip">건너 뛰기</entry>
+	<entry id="8000" string="Confirm overwrite">덮어쓰기 확인</entry>
+	<entry id="8001" string="Confirm">확인</entry>
+	<entry id="8002" string="Skip all">모두 건너뛰기</entry>
+	<entry id="8003" string="The following %1 files already exist or have duplicate file names">다음 %1개의 파일이 이미 존재하거나 파일 이름이 중복됩니다</entry>
+	<entry id="8004" string="Action">동작</entry>
+	<entry id="8005" string="Overwrite">덮어쓰기</entry>
+	<entry id="8006" string="Skip">건너뛰기</entry>
       </section>
 
       <section name="Format">
-	<entry id="8102" string="Select">찾아보기</entry>
+	<entry id="8100" string="Select sample format">샘플 형식 선택</entry>
+	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">선택한 트랙의 샘플 형식이 서로 다릅니다.&#10;내보낼 파일의 샘플 형식을 선택하십시오:</entry>
+	<entry id="8102" string="Select">선택</entry>
+      </section>
+
+      <section name="Errors">
+	<entry id="8200" string="Errors">오류</entry>
+	<entry id="8201" string="%1 errors while processing job">작업 처리 중 %1개의 오류 발생</entry>
+	<entry id="8202" string="select an entry for details">자세한 내용을 보려면 항목을 선택하십시오</entry>
+      </section>
+
+      <section name="Splitter">
+	<entry id="8300" string="Output splitting tool">출력 분할 도구</entry>
+	<entry id="8301" string="%1 track(s) in joblist">%1개의 트랙이 작업 목록에 있습니다</entry>
+	<entry id="8302" string="Split mode">분할 모드</entry>
+	<entry id="8303" string="Split by duration">길이로 분할</entry>
+	<entry id="8304" string="Duration per part">부분당 길이</entry>
+	<entry id="8305" string="at least">최소</entry>
+	<entry id="8306" string="approximately">약</entry>
+	<entry id="8307" string="at most">최대</entry>
+	<entry id="8308" string="exactly">정확히</entry>
+	<entry id="8309" string="second(s)">초</entry>
+	<entry id="8310" string="minute(s)">분</entry>
+	<entry id="8311" string="hour(s)">시간</entry>
+	<entry id="8312" string="Fixed number of parts">고정된 부분 수</entry>
+	<entry id="8313" string="Number of parts">부분 수</entry>
+	<entry id="8314" string="Split upon metadata change">메타데이터가 바뀔 때 분할</entry>
+	<entry id="8315" string="Metadata pattern to compare">비교할 메타데이터 패턴</entry>
+	<entry id="8316" string="Split at track boundaries">트랙 경계에서 분할</entry>
+	<entry id="8317" string="Repeat end of previous part at beginning of each part">각 부분의 시작에서 이전 부분의 끝을 반복</entry>
+	<entry id="8318" string="Repeat duration">반복 길이</entry>
+	<entry id="8319" string="Output filenames">내보낼 파일 이름</entry>
+	<entry id="8320" string="Filename pattern">파일명 패턴</entry>
+	<entry id="8321" string="Convert">변환</entry>
+	<entry id="8322" string="Save">저장</entry>
       </section>
     </section>
 
     <section name="Ripper">
-      <entry id="9000" string="Active CD-ROM drive">CD-ROM 드라이브 활성화</entry>
-      <entry id="9005" string="Ripper settings">리퍼 세팅</entry>
-      <entry id="9006" string="Activate cdparanoia mode">CD 파라노어 모드</entry>
-      <entry id="9007" string="Overlap only">오버랩</entry>
-      <entry id="9008" string="No verify">확인 안함</entry>
+      <entry id="9000" string="Active CD-ROM drive">활성화된 CD-ROM 드라이브</entry>
+      <entry id="9001" string="Set drive speed limit">드라이브 속도 제한 설정</entry>
+      <entry id="9002" string="CD information">CD 정보</entry>
+      <entry id="9003" string="Read CD-Text">CD-Text 읽기</entry>
+      <entry id="9004" string="Read cdplayer.ini">cdplayer.ini 읽기</entry>
+      <entry id="9005" string="Ripper settings">리퍼 설정</entry>
+      <entry id="9006" string="Activate cdparanoia mode">cdparanoia 모드 활성화</entry>
+      <entry id="9007" string="Overlap only">오버랩만</entry>
+      <entry id="9008" string="No verify">검증 안 함</entry>
       <entry id="9009" string="No scratch repair">스크래치 복구 없음</entry>
-      <entry id="9010" string="Full cdparanoia mode">전체 CD 모드</entry>
-      <entry id="9011" string="Activate jitter correction">지터 정정</entry>
-      <entry id="9012" string="Switch stereo channels">좌우 채널 스왑</entry>
+      <entry id="9010" string="Full cdparanoia mode">전체 cdparanoia 모드</entry>
+      <entry id="9011" string="Activate jitter correction">지터 보정 활성화</entry>
+      <entry id="9012" string="Switch stereo channels">좌우 채널 바꾸기</entry>
       <entry id="9013" string="Automatization">자동화</entry>
-      <entry id="9014" string="Read CD contents on insert">삽입 CD 내용 읽기</entry>
-      <entry id="9016" string="Eject disc after ripping">리핑후 디스크 배출</entry>
+      <entry id="9014" string="Read CD contents on insert">CD 삽입 시 내용 읽기</entry>
+      <entry id="9015" string="Start ripping automatically">자동으로 리핑 시작</entry>
+      <entry id="9016" string="Eject disc after ripping">리핑 후 디스크 꺼내기</entry>
       <entry id="9017" string="CD options">CD 옵션</entry>
+      <entry id="9018" string="Use read offset">읽기 오프셋 사용</entry>
+      <entry id="9019" string="samples">샘플</entry>
+      <entry id="9020" string="Read ISRC when adding tracks to joblist">작업 목록에 트랙을 추가할 때 ISRC 읽기</entry>
+      <entry id="9021" string="Spin up before ripping">리핑 전에 디스크 회전시키기</entry>
+      <entry id="9022" string="%1 seconds">%1초</entry>
+    </section>
+
+    <section name="Components">
+
+      <section name="Decoders">
+	<entry id="10000" string="Cue Sheet Reader">큐시트 리더</entry>
+      </section>
+
+      <section name="Encoders">
+	<entry id="11000" string="meh! - multi encoder hub">meh! - multi encoder hub</entry>
+	<entry id="11001" string="SndFile Output Component">SndFile 출력 구성 요소</entry>
+      </section>
+
+      <section name="DSP">
+	<entry id="12000" string="Channel Converter">채널 변환기</entry>
+	<entry id="12001" string="Sample Format Converter">샘플 형식 변환기</entry>
+	<entry id="12002" string="Sample Rate Converter">샘플 레이트 변환기</entry>
+	<entry id="12003" string="RNNoise Noise Reduction">RNNoise 노이즈 감소</entry>
+	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">Rubber Band 템포/피치 변경기</entry>
+	<entry id="12005" string="HDCD Decoder">HDCD 디코더</entry>
+	<entry id="12006" string="Matrix Surround Decoder">매트릭스 서라운드 디코더</entry>
+	<entry id="12007" string="Volume Adjustment">볼륨 조정</entry>
+      </section>
+
+      <section name="Verifiers">
+	<entry id="14000" string="AccurateRip Verifier">AccurateRip 검증기</entry>
+      </section>
+
+      <section name="Extensions">
+	<entry id="15000" string="Notifications">알림</entry>
+	<entry id="15001" string="Logging">로그 기록</entry>
+	<entry id="15002" string="Video Downloader">비디오 다운로더</entry>
+	<entry id="15003" string="Tag Editor">태그 편집기</entry>
+      </section>
     </section>
 
     <section name="Decoders">
 
+      <section name="MAD">
+	<entry id="20000" string="Decoding">디코딩</entry>
+	<entry id="20001" string="Enable %1 bit decoding">%1비트 디코딩 활성화</entry>
+      </section>
+
       <section name="mpg123">
+	<entry id="21000" string="Decoder">디코더</entry>
 	<entry id="21001" string="Active decoder">사용중인 디코더</entry>
+	<entry id="21002" string="auto select">자동 선택</entry>
+      </section>
+
+      <section name="CueSheet">
+	<entry id="22000" string="Title information">제목 정보</entry>
+	<entry id="22001" string="Read tags from referenced files">참조된 파일에서 태그 읽기</entry>
+	<entry id="22002" string="Prefer cue sheet metadata over referenced files' tags">참조된 파일의 태그보다 큐시트 메타데이터를 우선</entry>
+	<entry id="22003" string="Alternative files">대체 파일</entry>
+	<entry id="22004" string="Look for compressed alternatives if referenced Wave files cannot be located">참조된 Wave 파일을 찾을 수 없는 경우 압축된 대체 파일 찾기</entry>
+	<entry id="22005" string="Error handling">오류 처리</entry>
+	<entry id="22006" string="Ignore errors during cue sheet processing">큐시트 처리 중 오류 무시</entry>
+      </section>
+
+      <section name="Opus">
+	<entry id="23000" string="Quality">음질</entry>
+	<entry id="23001" string="Complexity">복잡도</entry>
+	<entry id="23002" string="Enable Speech Bandwidth Extension">음성 대역폭 확장 활성화</entry>
+	<entry id="23003" string="Format">포맷</entry>
+	<entry id="23004" string="Sample format">샘플 형식</entry>
+	<entry id="23005" string="%1 bit integer">%1비트 정수</entry>
+	<entry id="23006" string="%1 bit float">%1비트 부동 소수점</entry>
       </section>
     </section>
 
@@ -652,18 +948,18 @@
 	<entry id="30006" string="Set Copyright bit">저작권 비트 설정</entry>
 	<entry id="30007" string="Enable CRC">CRC 사용</entry>
 	<entry id="30008" string="Set Original bit">오리지널 비트 설정</entry>
-	<entry id="30009" string="Dual channel encoding">듀얼 채널 인코드</entry>
+	<entry id="30009" string="Dual channel encoding">듀얼 채널 인코딩</entry>
 	<entry id="30010" string="Set Private bit">비공개 비트 설정</entry>
       </section>
 
       <section name="Bonk">
 	<entry id="31000" string="Encoder mode">인코더 모드</entry>
-	<entry id="31001" string="Stereo mode">스테레오</entry>
+	<entry id="31001" string="Stereo mode">스테레오 모드</entry>
 	<entry id="31002" string="Quantization">양자화</entry>
 	<entry id="31003" string="Downsampling ratio">다운샘플링 비율</entry>
-	<entry id="31004" string="Predictor size">프레딕터 크기</entry>
+	<entry id="31004" string="Predictor size">예측기 크기</entry>
 	<entry id="31005" string="Enable lossless encoding">무손실 인코딩 사용</entry>
-	<entry id="31006" string="Enable Joint Stereo">조인트스테레오 사용</entry>
+	<entry id="31006" string="Enable Joint Stereo">조인트 스테레오 사용</entry>
       </section>
 
       <section name="LAME">
@@ -673,23 +969,23 @@
 	<entry id="32003" string="Audio processing">오디오 처리</entry>
 
 	<section name="Basic">
-	  <entry id="32100" string="Presets">초기설정</entry>
-	  <entry id="32101" string="Use preset">초기설정 사용</entry>
+	  <entry id="32100" string="Presets">프리셋</entry>
+	  <entry id="32101" string="Use preset">프리셋 사용</entry>
 	  <entry id="32102" string="Custom settings">사용자 정의</entry>
 	  <entry id="32103" string="Medium">보통</entry>
 	  <entry id="32104" string="Standard">표준</entry>
-	  <entry id="32105" string="Extreme">최저</entry>
+	  <entry id="32105" string="Extreme">익스트림</entry>
 	  <entry id="32106" string="Bitrate">비트레이트</entry>
 	  <entry id="32107" string="Quality">음질</entry>
-	  <entry id="32108" string="Set bitrate">비트레이트</entry>
-	  <entry id="32109" string="Set ratio">비율</entry>
-	  <entry id="32110" string="Set quality">음질</entry>
-	  <entry id="32111" string="worse">고</entry>
-	  <entry id="32112" string="better">저</entry>
+	  <entry id="32108" string="Set bitrate">비트레이트 설정</entry>
+	  <entry id="32109" string="Set ratio">비율 설정</entry>
+	  <entry id="32110" string="Set quality">음질 설정</entry>
+	  <entry id="32111" string="worse">나쁨</entry>
+	  <entry id="32112" string="better">좋음</entry>
 	  <entry id="32113" string="VBR mode">VBR 모드</entry>
-	  <entry id="32114" string="no VBR">VBR 사용안함</entry>
+	  <entry id="32114" string="no VBR">VBR 사용 안 함</entry>
 	  <entry id="32115" string="VBR quality">VBR 음질</entry>
-	  <entry id="32116" string="ABR target bitrate">ABR 타겟 비트레이트</entry>
+	  <entry id="32116" string="ABR target bitrate">ABR 목표 비트레이트</entry>
 	</section>
 
 	<section name="Misc">
@@ -699,68 +995,76 @@
 	  <entry id="32203" string="Set Private bit">비공개 비트 설정</entry>
 	  <entry id="32204" string="CRC">CRC</entry>
 	  <entry id="32205" string="Enable CRC">CRC 사용</entry>
-	  <entry id="32206" string="Stereo mode">스테레오</entry>
+	  <entry id="32206" string="Stereo mode">스테레오 모드</entry>
 	  <entry id="32207" string="auto">자동</entry>
 	  <entry id="32208" string="Mono">모노</entry>
 	  <entry id="32209" string="Stereo">스테레오</entry>
 	  <entry id="32210" string="Joint Stereo">조인트 스테레오</entry>
-	  <entry id="32211" string="Force Joint Stereo">조인트스테레오 사용</entry>
-	  <entry id="32212" string="VBR/ABR bitrate range">VBR/ABR 비트레이트 영역</entry>
+	  <entry id="32211" string="Force Joint Stereo">조인트 스테레오 강제</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">VBR/ABR 비트레이트 범위</entry>
 	  <entry id="32213" string="Set minimum VBR/ABR bitrate">최소 VBR/ABR 비트레이트 설정</entry>
 	  <entry id="32214" string="Set maximum VBR/ABR bitrate">최대 VBR/ABR 비트레이트 설정</entry>
 	</section>
 
 	<section name="Expert">
 	  <entry id="32300" string="ATH">ATH</entry>
-	  <entry id="32301" string="Enable ATH">ATH 허용</entry>
-	  <entry id="32302" string="Use default setting">초기설정 사용</entry>
-	  <entry id="32303" string="Psycho acoustic model">청각 모델</entry>
-	  <entry id="32304" string="Use Temporal Masking Effect">마스킹효과 사용</entry>
+	  <entry id="32301" string="Enable ATH">ATH 사용</entry>
+	  <entry id="32302" string="Use default setting">기본 설정 사용</entry>
+	  <entry id="32303" string="Psycho acoustic model">심리 음향 모델</entry>
+	  <entry id="32304" string="Use Temporal Masking Effect">시간적 마스킹 효과 사용</entry>
 	  <entry id="32305" string="Stream format">스트림 포맷</entry>
-	  <entry id="32306" string="Enforce strict ISO compliance">ISO 표준에 따라 제한</entry>
+	  <entry id="32306" string="Enforce strict ISO compliance">엄격한 ISO 규격 준수</entry>
 	  <entry id="32307" string="automatic">자동</entry>
 	  <entry id="32308" string="always">항상</entry>
 	</section>
 
 	<section name="Audio processing">
-	  <entry id="32400" string="Highpass filter">HPF</entry>
-	  <entry id="32401" string="Set Highpass frequency (Hz)">하이패스 주파수설정(Hz)</entry>
-	  <entry id="32402" string="Set Highpass width (Hz)">하이패스 대역폭설정(Hz)</entry>
+	  <entry id="32400" string="Highpass filter">하이패스 필터</entry>
+	  <entry id="32401" string="Set Highpass frequency (Hz)">하이패스 주파수 설정 (Hz)</entry>
+	  <entry id="32402" string="Set Highpass width (Hz)">하이패스 대역폭 설정 (Hz)</entry>
 	  <entry id="32403" string="Lowpass filter">로우패스 필터</entry>
-	  <entry id="32404" string="Set Lowpass frequency (Hz)">로우패스 주파수설정(Hz)</entry>
-	  <entry id="32405" string="Set Lowpass width (Hz)">로우패스 대역폭설정(Hz)</entry>
+	  <entry id="32404" string="Set Lowpass frequency (Hz)">로우패스 주파수 설정 (Hz)</entry>
+	  <entry id="32405" string="Set Lowpass width (Hz)">로우패스 대역폭 설정 (Hz)</entry>
 	  <entry id="32406" string="Misc settings">기타 설정</entry>
-	  <entry id="32407" string="Disable all filtering">모든 필터링 허용안함</entry>
+	  <entry id="32407" string="Disable all filtering">모든 필터링 사용 안 함</entry>
 	</section>
       </section>
 
       <section name="AAC">
+	<entry id="33000" string="Codec">코덱</entry>
 	<entry id="33001" string="Format">포맷</entry>
+
+	<section name="Codec">
+	  <entry id="33100" string="Audio codec">오디오 코덱</entry>
+	  <entry id="33101" string="auto select">자동 선택</entry>
+	</section>
 
 	<section name="Quality">
 	  <entry id="33200" string="Bitrate">비트레이트</entry>
 	  <entry id="33201" string="Bitrate / Quality">비트레이트 / 음질</entry>
 	  <entry id="33202" string="Bitrate per channel">채널당 비트레이트</entry>
-	  <entry id="33203" string="Set quality">음질</entry>
-	  <entry id="33204" string="Stereo mode">스테레오</entry>
+	  <entry id="33203" string="Set quality">음질 설정</entry>
+	  <entry id="33204" string="Stereo mode">스테레오 모드</entry>
 	  <entry id="33205" string="Allow Joint Stereo">조인트 스테레오 허용</entry>
-	  <entry id="33206" string="Temporal Noise Shaping">노이즈 제거</entry>
-	  <entry id="33207" string="Use Temporal Noise Shaping">노이즈제거 사용</entry>
+	  <entry id="33206" string="Temporal Noise Shaping">시간적 노이즈 셰이핑 (TNS)</entry>
+	  <entry id="33207" string="Use Temporal Noise Shaping">시간적 노이즈 셰이핑 사용</entry>
 	  <entry id="33208" string="Maximum bandwidth">최대 대역폭</entry>
-	  <entry id="33209" string="Maximum AAC frequency bandwidth to use (Hz)">사용가능 최대 AAC주파수 대역폭(Hz)</entry>
-	  <entry id="33210" string="worse">고</entry>
-	  <entry id="33211" string="better">저</entry>
+	  <entry id="33209" string="Maximum AAC frequency bandwidth to use (Hz)">사용할 최대 AAC 주파수 대역폭 (Hz)</entry>
+	  <entry id="33210" string="worse">나쁨</entry>
+	  <entry id="33211" string="better">좋음</entry>
 	  <entry id="33212" string="auto">자동</entry>
+	  <entry id="33213" string="Enable Afterburner processing">Afterburner 처리 활성화</entry>
 	</section>
 
 	<section name="Format">
 	  <entry id="33300" string="MPEG version">MPEG 버전</entry>
-	  <entry id="33301" string="AAC object type">AAC 오브젝트 형태</entry>
+	  <entry id="33301" string="AAC object type">AAC 오브젝트 유형</entry>
 	  <entry id="33302" string="File format">파일 포맷</entry>
-	  <entry id="33304" string="Tags">정보 태그</entry>
-	  <entry id="33305" string="Allow ID3v2 tags in AAC files">AAC 파일에서 ID3v2 태그 지원</entry>
+	  <entry id="33303" string="File extension">파일 확장자</entry>
+	  <entry id="33304" string="Tags">태그</entry>
+	  <entry id="33305" string="Allow ID3v2 tags in AAC files">AAC 파일에서 ID3v2 태그 허용</entry>
 	  <entry id="33306" string="Note">주의</entry>
-	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">ID3 태그가 포함된 AAC파일은 문제가 될 수&#10;있습니다. 태그를 플레이어에서 사용할 경우에만,&#10;이 옵션을 사용하기 바랍니다.</entry>
+	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">일부 플레이어는 ID3 태그가 포함된 AAC 파일을 재생하는 데 문제가&#10;있을 수 있습니다. 플레이어가 이 태그를 처리할 수 있는 경우에만 이&#10;옵션을 사용하십시오.</entry>
 	</section>
       </section>
 
@@ -770,59 +1074,147 @@
 	<entry id="34002" string="Expert">고급 설정</entry>
 
 	<section name="Basic">
-	  <entry id="34100" string="Presets">초기설정</entry>
-	  <entry id="34101" string="Use preset">초기설정 사용</entry>
+	  <entry id="34100" string="Presets">프리셋</entry>
+	  <entry id="34101" string="Use preset">프리셋 사용</entry>
 	  <entry id="34102" string="Custom settings">사용자 정의</entry>
-	  <entry id="34105" string="Stereo mode">스테레오</entry>
+	  <entry id="34103" string="Fastest encoding">가장 빠른 인코딩</entry>
+	  <entry id="34104" string="Best compression">최고 압축</entry>
+	  <entry id="34105" string="Stereo mode">스테레오 모드</entry>
 	  <entry id="34106" string="Joint Stereo">조인트 스테레오</entry>
+	  <entry id="34107" string="Adaptive Joint Stereo">적응형 조인트 스테레오</entry>
 	  <entry id="34108" string="File format">파일 포맷</entry>
+	  <entry id="34109" string="Default">기본값</entry>
+	</section>
+
+	<section name="Format">
+	  <entry id="34200" string="Use streamable subset">스트리밍 가능한 서브셋 사용</entry>
+	  <entry id="34201" string="Blocksize">블록 크기</entry>
+	  <entry id="34202" string="%1 samples">%1 샘플</entry>
 	</section>
 
 	<section name="Expert">
 	  <entry id="34300" string="Signal processing">시그널 프로세싱</entry>
+	  <entry id="34301" string="Window function(s)">윈도 함수</entry>
 	  <entry id="34302" string="Note">주의</entry>
+	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">세미콜론으로 구분하여 여러 함수를 지정할 수 있습니다.</entry>
+	  <entry id="34304" string="Linear predictor">선형 예측기</entry>
+	  <entry id="34305" string="Maximum LPC order">최대 LPC 차수</entry>
+	  <entry id="34306" string="disabled">비활성화됨</entry>
+	  <entry id="34307" string="Exhaustive model search">철저한 모델 검색</entry>
+	  <entry id="34308" string="Quantized LPC precision">양자화된 LPC 정밀도</entry>
+	  <entry id="34309" string="auto">자동</entry>
+	  <entry id="34310" string="Optimize LPC quantization">LPC 양자화 최적화</entry>
+	  <entry id="34311" string="Residual coding">잔차 코딩</entry>
+	  <entry id="34312" string="Minimum partition order">최소 파티션 차수</entry>
+	  <entry id="34313" string="Maximum partition order">최대 파티션 차수</entry>
 	</section>
       </section>
 
       <section name="Vorbis">
 	<entry id="35000" string="Encoding Mode">인코딩 모드</entry>
-	<entry id="35001" string="Variable Bitrate">VBR 사용</entry>
-	<entry id="35002" string="Average Bitrate">ABR 사용</entry>
+	<entry id="35001" string="Variable Bitrate">가변 비트레이트</entry>
+	<entry id="35002" string="Average Bitrate">평균 비트레이트</entry>
 	<entry id="35003" string="Quality">음질</entry>
 	<entry id="35004" string="Bitrate">비트레이트</entry>
+	<entry id="35005" string="Minimum bitrate">최소 비트레이트</entry>
+	<entry id="35006" string="Average bitrate">평균 비트레이트</entry>
+	<entry id="35007" string="Maximum bitrate">최대 비트레이트</entry>
+	<entry id="35008" string="File extension">파일 확장자</entry>
       </section>
 
       <section name="WMA">
+	<entry id="36000" string="Select codec">코덱 선택</entry>
+	<entry id="36001" string="Select codec format">코덱 포맷 선택</entry>
+	<entry id="36002" string="Codec settings">코덱 설정</entry>
+	<entry id="36003" string="Use codec">사용할 코덱</entry>
+	<entry id="36004" string="Use format">사용할 포맷</entry>
+	<entry id="36005" string="Write uncompressed WMA files">비압축 WMA 파일 작성</entry>
+	<entry id="36006" string="Automatically select format based on settings and input format">설정 및 입력 형식에 따라 포맷 자동 선택</entry>
+	<entry id="36007" string="Use VBR encoding">VBR 인코딩 사용</entry>
 	<entry id="36008" string="Quality">음질</entry>
+	<entry id="36009" string="Target bitrate">목표 비트레이트</entry>
+	<entry id="36010" string="Use 2-pass encoding">2-pass 인코딩 사용</entry>
       </section>
 
       <section name="TwinVQ">
 	<entry id="37000" string="Bitrate">비트레이트</entry>
 	<entry id="37001" string="Bitrate per channel">채널당 비트레이트</entry>
-	<entry id="37002" string="Preselection">초기선택</entry>
-	<entry id="37003" string="Number of preselection candidates">초기선택 수</entry>
+	<entry id="37002" string="Preselection">사전 선택</entry>
+	<entry id="37003" string="Number of preselection candidates">사전 선택 후보 수</entry>
+      </section>
+
+      <section name="Monkey's Audio">
+	<entry id="38000" string="Compression">압축</entry>
+	<entry id="38001" string="Compression mode">압축 모드</entry>
+	<entry id="38002" string="Fast">빠름</entry>
+	<entry id="38003" string="Normal">보통</entry>
+	<entry id="38004" string="High">높음</entry>
+	<entry id="38005" string="Extra high">매우 높음</entry>
+	<entry id="38006" string="Insane">극한</entry>
       </section>
 
       <section name="Speex">
+	<entry id="39000" string="Profile">프로필</entry>
+	<entry id="39001" string="Select encoding profile">인코딩 프로필 선택</entry>
 	<entry id="39002" string="auto">자동</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">협대역 (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">광대역 (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">초광대역 (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">VBR 모드</entry>
+	<entry id="39007" string="CBR (no VBR)">CBR (VBR 없음)</entry>
+	<entry id="39008" string="VBR">VBR</entry>
+	<entry id="39009" string="ABR">ABR</entry>
 	<entry id="39010" string="Options">옵션</entry>
+	<entry id="39011" string="Voice Activity Detection">음성 활동 감지</entry>
+	<entry id="39012" string="Discontinuous Transmission">불연속 전송</entry>
+	<entry id="39013" string="Algorithm complexity">알고리즘 복잡도</entry>
+	<entry id="39014" string="Complexity">복잡도</entry>
+	<entry id="39015" string="CBR quality">CBR 음질</entry>
 	<entry id="39016" string="VBR quality">VBR 음질</entry>
-	<entry id="39017" string="ABR target bitrate">ABR 타겟 비트레이트</entry>
+	<entry id="39017" string="ABR target bitrate">ABR 목표 비트레이트</entry>
 	<entry id="39018" string="Bitrate">비트레이트</entry>
 	<entry id="39019" string="Quality">음질</entry>
+	<entry id="39020" string="Max. bitrate">최대 비트레이트</entry>
       </section>
 
       <section name="Opus">
+	<entry id="40000" string="Basic settings">기본 설정</entry>
+	<entry id="40001" string="Encoding mode">인코딩 모드</entry>
 	<entry id="40002" string="auto">자동</entry>
+	<entry id="40003" string="Voice">음성</entry>
+	<entry id="40004" string="Music">음악</entry>
+	<entry id="40005" string="Bandwidth">대역폭</entry>
+	<entry id="40006" string="Narrowband">협대역</entry>
+	<entry id="40007" string="Mediumband">중대역</entry>
+	<entry id="40008" string="Wideband">광대역</entry>
+	<entry id="40009" string="Superwideband">초광대역</entry>
+	<entry id="40010" string="Fullband">전대역</entry>
+	<entry id="40011" string="File extension">파일 확장자</entry>
+	<entry id="40012" string="Variable bitrate">가변 비트레이트</entry>
+	<entry id="40013" string="Enable variable bitrate encoding">가변 비트레이트 인코딩 활성화</entry>
+	<entry id="40014" string="Constrain bitrate to target value">비트레이트를 목표값으로 제한</entry>
 	<entry id="40015" string="Quality">음질</entry>
 	<entry id="40016" string="Bitrate">비트레이트</entry>
+	<entry id="40017" string="Complexity">복잡도</entry>
+	<entry id="40018" string="Stream">스트림</entry>
+	<entry id="40019" string="Frame length">프레임 길이</entry>
 	<entry id="40020" string="Options">옵션</entry>
+	<entry id="40021" string="Enable discontinuous transmission">불연속 전송 활성화</entry>
+	<entry id="40022" string="Expected packet loss">예상 패킷 손실</entry>
+	<entry id="40023" string="Disable intensity stereo phase inversion">인텐시티 스테레오 위상 반전 비활성화</entry>
       </section>
 
       <section name="SndFile">
+	<entry id="41000" string="Output format">출력 포맷</entry>
 	<entry id="41001" string="File format">파일 포맷</entry>
+	<entry id="41002" string="Audio format">오디오 형식</entry>
 	<entry id="41003" string="mono">모노</entry>
+	<entry id="41004" string="auto select">자동 선택</entry>
+
+	<section name="Errors">
+	  <entry id="41100" string="Could not find suitable audio format.">적합한 오디오 형식을 찾을 수 없습니다.</entry>
+	  <entry id="41101" string="Unable to use selected audio format.">선택한 오디오 형식을 사용할 수 없습니다.</entry>
+	</section>
       </section>
 
       <section name="meh!">
@@ -831,48 +1223,224 @@
 	<entry id="42002" string="Selected">선택됨</entry>
 	<entry id="42003" string="Configure encoder">인코더 설정</entry>
 	<entry id="42004" string="Options">옵션</entry>
+	<entry id="42005" string="Create a separate folder for each output format">출력 포맷마다 별도의 폴더 만들기</entry>
       </section>
     </section>
 
     <section name="DSP">
 
       <section name="Format">
+	<entry id="50000" string="Sample format">샘플 형식</entry>
+	<entry id="50001" string="Number format">숫자 형식</entry>
 	<entry id="50002" string="Sample resolution">샘플 해상도</entry>
 	<entry id="50003" string="bit">비트</entry>
+	<entry id="50004" string="unsigned">부호 없음</entry>
+	<entry id="50005" string="Integer">정수</entry>
+	<entry id="50006" string="Float">부동 소수점</entry>
+	<entry id="50007" string="Dithering">디더링</entry>
+	<entry id="50008" string="Apply dither when reducing sample resolution">샘플 해상도를 줄일 때 디더 적용</entry>
+	<entry id="50009" string="Dither type">디더 유형</entry>
       </section>
 
       <section name="Channels">
+	<entry id="50100" string="Output channels">출력 채널</entry>
+	<entry id="50101" string="Channel configuration">채널 구성</entry>
 	<entry id="50102" string="Mono">모노</entry>
 	<entry id="50103" string="Stereo">스테레오</entry>
-	<entry id="50104" string="Switch stereo channels">좌우 채널 스왑</entry>
+	<entry id="50104" string="Switch stereo channels">좌우 채널 바꾸기</entry>
       </section>
 
       <section name="Resample">
+	<entry id="50200" string="Converter">변환기</entry>
 	<entry id="50201" string="Sampling rate">샘플링 레이트</entry>
 	<entry id="50202" string="Output sampling rate">출력 샘플레이트</entry>
+      </section>
+
+      <section name="RubberBand">
+	<entry id="50300" string="Basic controls">기본 컨트롤</entry>
+	<entry id="50301" string="Tempo">템포</entry>
+	<entry id="50302" string="Pitch">피치</entry>
+	<entry id="50303" string="Semitones">반음</entry>
+	<entry id="50304" string="Advanced options">고급 옵션</entry>
+	<entry id="50305" string="Transient detection">트랜지언트 감지</entry>
+	<entry id="50306" string="Compound">복합</entry>
+	<entry id="50307" string="Percussive">타악기</entry>
+	<entry id="50308" string="Soft">부드럽게</entry>
+	<entry id="50309" string="Transient handling">트랜지언트 처리</entry>
+	<entry id="50310" string="Crisp">선명하게</entry>
+	<entry id="50311" string="Mixed">혼합</entry>
+	<entry id="50312" string="Smooth">매끄럽게</entry>
+	<entry id="50313" string="Transformation window">변환 윈도</entry>
+	<entry id="50314" string="Standard">표준</entry>
+	<entry id="50315" string="Short">짧게</entry>
+	<entry id="50316" string="Long">길게</entry>
+	<entry id="50317" string="Use time-domain smoothing">시간 영역 스무딩 사용</entry>
+	<entry id="50318" string="Phase handling">위상 처리</entry>
+	<entry id="50319" string="Laminar">층류</entry>
+	<entry id="50320" string="Independent">독립</entry>
+	<entry id="50321" string="Formant handling">포먼트 처리</entry>
+	<entry id="50322" string="Shift">이동</entry>
+	<entry id="50323" string="Preserve">보존</entry>
+	<entry id="50324" string="Pitch processing">피치 처리</entry>
+	<entry id="50325" string="High quality">고음질</entry>
+	<entry id="50326" string="High speed">고속</entry>
+	<entry id="50327" string="High consistency">높은 일관성</entry>
+	<entry id="50328" string="Stereo processing">스테레오 처리</entry>
+	<entry id="50329" string="Separate">분리</entry>
+	<entry id="50330" string="Combined">결합</entry>
+	<entry id="50331" string="Frequency ratio">주파수 비율</entry>
+	<entry id="50332" string="Hz">Hz</entry>
+	<entry id="50333" string=":">:</entry>
+	<entry id="50334" string="=">=</entry>
+	<entry id="50335" string="invalid">잘못됨</entry>
+      </section>
+
+      <section name="RNNoise">
+	<entry id="50400" string="Signal/noise type">신호/노이즈 유형</entry>
+	<entry id="50401" string="Signal type">신호 유형</entry>
+	<entry id="50402" string="Noise type">노이즈 유형</entry>
+	<entry id="50403" string="General">일반</entry>
+	<entry id="50404" string="Recording">녹음</entry>
+	<entry id="50405" string="Voice (incl. laughter etc.)">목소리 (웃음소리 등 포함)</entry>
+	<entry id="50406" string="Speech">말소리</entry>
+      </section>
+
+      <section name="Surround">
+	<entry id="50500" string="Output channels">출력 채널</entry>
+	<entry id="50501" string="Channel configuration">채널 구성</entry>
+	<entry id="50502" string="Redirect bass content to LFE channel">저음 성분을 LFE 채널로 보내기</entry>
+      </section>
+
+      <section name="Volume">
+	<entry id="50600" string="Volume adjustment">볼륨 조정</entry>
+	<entry id="50601" string="Adjustment">조정</entry>
+	<entry id="50602" string="%1 dB">%1 dB</entry>
+      </section>
+    </section>
+
+    <section name="Taggers">
+
+      <section name="MP4">
+	<entry id="60000" string="Chapter format">챕터 형식</entry>
+	<entry id="60001" string="both">둘 다</entry>
+      </section>
+    </section>
+
+    <section name="Verifiers">
+
+      <section name="AccurateRip">
+	<entry id="70000" string="Configure AccurateRip">AccurateRip 설정</entry>
+	<entry id="70001" string="General settings">일반 설정</entry>
+	<entry id="70002" string="Enable AccurateRip">AccurateRip 활성화</entry>
+	<entry id="70003" string="Database URL">데이터베이스 URL</entry>
+	<entry id="70004" string="Cache">캐시</entry>
+	<entry id="70005" string="Enable cache">캐시 활성화</entry>
+	<entry id="70006" string="Expires after">만료 기간</entry>
+	<entry id="70007" string="%1 day(s)">%1일</entry>
+	<entry id="70008" string="%1 week(s)">%1주</entry>
+	<entry id="70009" string="%1 month(s)">%1개월</entry>
+	<entry id="70010" string="%1 year(s)">%1년</entry>
+	<entry id="70011" string="never">만료 안 됨</entry>
+	<entry id="70012" string="Drives">드라이브</entry>
+	<entry id="70013" string="Drive">드라이브</entry>
+	<entry id="70014" string="Offset configuration">오프셋 설정</entry>
+	<entry id="70015" string="Offset in drive database">드라이브 데이터베이스의 오프셋</entry>
+	<entry id="70016" string="Detected offset">감지된 오프셋</entry>
+	<entry id="70017" string="Configured offset">설정된 오프셋</entry>
+	<entry id="70018" string="Detect offset now">지금 오프셋 감지</entry>
+	<entry id="70019" string="not configured">설정되지 않음</entry>
+	<entry id="70020" string="automatically configured">자동으로 설정됨</entry>
+	<entry id="70021" string="configured by offset detection">오프셋 감지로 설정됨</entry>
+	<entry id="70022" string="manually configured">수동으로 설정됨</entry>
+	<entry id="70023" string="not present">없음</entry>
+	<entry id="70024" string="not detected">감지되지 않음</entry>
+	<entry id="70025" string="disabled">비활성화됨</entry>
+	<entry id="70026" string="Options">옵션</entry>
+	<entry id="70027" string="Notify when a disc is not found in the database">데이터베이스에서 디스크를 찾을 수 없으면 알림</entry>
+	<entry id="70028" string="Notify when all tracks have been successfully verified">모든 트랙이 검증되면 알림</entry>
+
+	<section name="Messages">
+	  <entry id="70050" string="AccurateRip configuration">AccurateRip 설정</entry>
+	  <entry id="70051" string="Your CD drive could not be found in the AccurateRip database.&#10;&#10;Drive name: %1&#10;&#10;Would you like to run an automatic drive offset detection now?">AccurateRip 데이터베이스에서 CD 드라이브를 찾을 수 없습니다.&#10;&#10;드라이브 이름: %1&#10;&#10;지금 드라이브 오프셋 자동 감지를 실행하시겠습니까?</entry>
+	  <entry id="70052" string="Do not ask again">다시 묻지 않음</entry>
+	  <entry id="70053" string="AccurateRip offset detection">AccurateRip 오프셋 감지</entry>
+	  <entry id="70054" string="The inserted disc could not be found in the AccurateRip database.">AccurateRip 데이터베이스에서 삽입된 디스크를 찾을 수 없습니다.</entry>
+	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">CD 드라이브에 다른 디스크를 넣고 확인을 클릭하십시오.&#10;&#10;디스크가 AccurateRip 데이터베이스에 있어야 합니다. 다른 사용자가&#10;이미 리핑했을 가능성이 높은 인기 CD일수록 그럴 가능성이 높습니다.</entry>
+	  <entry id="70056" string="Offset detection needs to check another disc.">오프셋 감지를 위해 다른 디스크를 확인해야 합니다.</entry>
+	  <entry id="70057" string="The drive offset has been successfully detected and configured to %1 samples.">드라이브 오프셋이 감지되어 %1 샘플로 설정되었습니다.</entry>
+	  <entry id="70058" string="All tracks successfully verified with AccurateRip.">모든 트랙이 AccurateRip으로 검증되었습니다.</entry>
+	</section>
       </section>
     </section>
 
     <section name="External">
+      <entry id="80000" string="Downmix multi-channel audio to stereo">멀티채널 오디오를 스테레오로 다운믹스</entry>
 
       <section name="Musepack Audio Encoder">
 	<entry id="80100" string="Quality">음질</entry>
+	<entry id="80101" string="poor">낮음</entry>
+	<entry id="80102" string="excellent">최고</entry>
+	<entry id="80103" string="Mid/Side stereo mode">미드/사이드 스테레오 모드</entry>
+	<entry id="80104" string="off">끔</entry>
+	<entry id="80105" string="reduced">감소</entry>
+	<entry id="80106" string="on">켬</entry>
+	<entry id="80107" string="decoupled">분리</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">향상 %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">향상 %2/inf dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">적응형 노이즈 셰이핑 차수</entry>
+	<entry id="80111" string="high">높음</entry>
+	<entry id="80112" string="Clear Voice Detection">클리어 보이스 감지</entry>
+	<entry id="80113" string="dual">이중</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">
+	<entry id="80200" string="Encoding mode">인코딩 모드</entry>
+	<entry id="80201" string="fast">빠름</entry>
 	<entry id="80202" string="normal">보통</entry>
+	<entry id="80203" string="high">높음</entry>
+	<entry id="80204" string="extra">매우 높음</entry>
+	<entry id="80205" string="best">최고</entry>
+	<entry id="80206" string="high, new">높음, 새 방식</entry>
+	<entry id="80207" string="extra, new">매우 높음, 새 방식</entry>
+	<entry id="80208" string="best, new">최고, 새 방식</entry>
+	<entry id="80209" string="Add MD5 checksum">MD5 체크섬 추가</entry>
+	<entry id="80210" string="Seeking">탐색</entry>
+	<entry id="80211" string="slow">느림</entry>
+	<entry id="80212" string="minimum">최소</entry>
+	<entry id="80213" string="Optimization">최적화</entry>
+	<entry id="80214" string="disabled">비활성화됨</entry>
+	<entry id="80215" string="low">낮음</entry>
+      </section>
+
+      <section name="Tom's Audiokompressor">
+	<entry id="80300" string="Encoder preset">인코더 프리셋</entry>
+	<entry id="80301" string="fastest">가장 빠름</entry>
+	<entry id="80302" string="strongest">가장 강함</entry>
+	<entry id="80303" string="Frame size limit">프레임 크기 제한</entry>
+	<entry id="80304" string="Add MD5 checksum">MD5 체크섬 추가</entry>
       </section>
 
       <section name="WavPack Audio Encoder">
-	<entry id="80407" string="better">저</entry>
+	<entry id="80400" string="Enable lossy compression">손실 압축 활성화</entry>
+	<entry id="80401" string="Compression mode">압축 모드</entry>
+	<entry id="80402" string="fast">빠름</entry>
+	<entry id="80403" string="high quality">고음질</entry>
+	<entry id="80404" string="very high quality">매우 높은 음질</entry>
+	<entry id="80405" string="Extra encode processing">추가 인코딩 처리</entry>
+	<entry id="80406" string="faster">더 빠르게</entry>
+	<entry id="80407" string="better">좋음</entry>
 	<entry id="80408" string="%1 kbps">%1 kbps</entry>
+	<entry id="80409" string="Create correction file">보정 파일 만들기</entry>
       </section>
 
       <section name="Nero AAC Encoder">
+	<entry id="80500" string="Encoding mode">인코딩 모드</entry>
+	<entry id="80501" string="auto">자동</entry>
 	<entry id="80502" string="Quality">음질</entry>
-	<entry id="80503" string="worse">고</entry>
-	<entry id="80504" string="better">저</entry>
+	<entry id="80503" string="worse">나쁨</entry>
+	<entry id="80504" string="better">좋음</entry>
 	<entry id="80505" string="Bitrate">비트레이트</entry>
+	<entry id="80506" string="Bitrate (Streaming)">비트레이트 (스트리밍)</entry>
 	<entry id="80507" string="%1 kbps">%1 kbps</entry>
       </section>
 
@@ -885,52 +1453,151 @@
     <section name="Extensions">
 
       <section name="Donate">
+	<entry id="100000" string="Support this project">이 프로젝트 후원</entry>
+	<entry id="100001" string="Please support this project!">이 프로젝트를 후원해 주십시오!</entry>
+	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">%1 프로젝트에 기부하여 이 소프트웨어가 계속 무료로 유지될 수 있도록&#10;도와주십시오.</entry>
+	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">수표나 현금을 우편으로 보내려면 %1(으)로 연락해 주십시오.</entry>
+	<entry id="100004" string="Thank you very much!">대단히 감사합니다!</entry>
+	<entry id="100005" string="Remind me later">나중에 알림</entry>
 	<entry id="100006" string="paypal,donorbox,bitcoin,ethereum">paypal,donorbox,bitcoin,ethereum</entry>
+	<entry id="100007" string="Donate to the %1 project">%1 프로젝트에 기부</entry>
 
 	<section name="PayPal">
-	  <entry id="100102" string="usd">krw</entry>
-	  <entry id="100103" string="$%1">₩%1</entry>
-	  <entry id="100104" string="10,15,20,other amount">10000,15000,20000,다른 금액</entry>
+	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">금액을 선택하고 버튼을 클릭하여 PayPal로 기부하십시오:</entry>
+	  <entry id="100101" string="You can also send money directly to %1 with PayPal.">PayPal을 통해 %1(으)로 직접 송금할 수도 있습니다.</entry>
+	  <entry id="100102" string="usd">usd</entry>
+	  <entry id="100103" string="$%1">$%1</entry>
+	  <entry id="100104" string="10,15,20,other amount">10,15,20,다른 금액</entry>
+	  <entry id="100105" string="monthly recurring">매월 정기 기부</entry>
+	  <entry id="100106" string="Donate">기부</entry>
 	</section>
 
 	<section name="Donorbox">
+	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox를 사용하면 신용카드로 빠르고 간편하게 기부할 수 있습니다. 이&#10;버튼을 클릭하여 Donorbox로 기부하십시오:</entry>
+	  <entry id="100201" string="Donate">기부</entry>
 	  <entry id="100202" string="usd">usd</entry>
+	</section>
+
+	<section name="Bitcoin">
+	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">비트코인을 기부하려면 QR 코드를 스캔 또는 클릭하거나&#10;다음 주소를 복사하십시오:</entry>
+	</section>
+
+	<section name="Ethereum">
+	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">이더리움을 기부하려면 QR 코드를 스캔 또는 클릭하거나&#10;다음 주소를 복사하십시오:</entry>
+	  <entry id="100401" string="This address also accepts Ether Classic and ERC20 tokens.">이 주소는 이더리움 클래식 및 ERC20 토큰도 받습니다.</entry>
+	</section>
+
+	<section name="SEPA">
+	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">다음 계좌로 계좌 이체하여&#10;기부할 수 있습니다:</entry>
+	  <entry id="100501" string="Account holder:">예금주:</entry>
+	  <entry id="100502" string="IBAN:">IBAN:</entry>
+	  <entry id="100503" string="BIC:">BIC:</entry>
 	</section>
       </section>
 
       <section name="Winamp Adapter">
 	<entry id="101000" string="Configure">설정</entry>
-	<entry id="101001" string="About">About</entry>
+	<entry id="101001" string="About">정보</entry>
       </section>
 
       <section name="Video Downloader">
+	<entry id="102000" string="Video">비디오</entry>
+	<entry id="102001" string="Enter video URL here">여기에 비디오 URL 입력</entry>
+	<entry id="102002" string="Download">다운로드</entry>
+	<entry id="102003" string="Automatically download URLs copied to clipboard">클립보드에 복사된 URL 자동 다운로드</entry>
+	<entry id="102004" string="Save downloaded video files">다운로드한 비디오 파일 저장</entry>
+	<entry id="102005" string="Video downloads">비디오 다운로드</entry>
+	<entry id="102006" string="Downloaded tracks">다운로드한 트랙</entry>
+	<entry id="102007" string="Uploader">업로더</entry>
+	<entry id="102008" string="Video URL">비디오 URL</entry>
+	<entry id="102009" string="Video title">비디오 제목</entry>
+	<entry id="102010" string="Video description">비디오 설명</entry>
+	<entry id="102011" string="Site name">사이트 이름</entry>
+	<entry id="102012" string="Uploaded by">업로드한 사람</entry>
+	<entry id="102013" string="Uploaded on">업로드 날짜</entry>
 	<entry id="102014" string="Length">시간</entry>
 	<entry id="102015" string="Size">크기</entry>
+	<entry id="102016" string="Cancel download">다운로드 취소</entry>
+	<entry id="102017" string="unknown">알 수 없음</entry>
 	<entry id="102018" string="Note">주의</entry>
 
 	<section name="Configuration">
 	  <entry id="102101" string="Automatization">자동화</entry>
-	  <entry id="102103" string="Select">브라우즈</entry>
+	  <entry id="102102" string="Video files">비디오 파일</entry>
+	  <entry id="102103" string="Select">찾아보기</entry>
+	  <entry id="102104" string="Select the folder to save downloaded video files to">다운로드한 비디오 파일을 저장할 폴더를 선택하십시오</entry>
+	  <entry id="102105" string="Downloads">다운로드</entry>
+	  <entry id="102106" string="Maximum number of simultaneous downloads">최대 동시 다운로드 수</entry>
+	  <entry id="102107" string="Output format">출력 포맷</entry>
+	  <entry id="102108" string="keep original format">원본 포맷 유지</entry>
+	</section>
+
+	<section name="Errors">
+	  <entry id="102201" string="This URL is not supported or not a video page URL!">지원되지 않는 URL이거나 비디오 페이지 URL이 아닙니다!</entry>
+	  <entry id="102202" string="Error downloading video!">비디오를 다운로드하는 중 오류가 발생했습니다!</entry>
+	  <entry id="102203" string="You are already downloading this video!">이 비디오를 이미 다운로드하고 있습니다!</entry>
+	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">필요한 비디오 디코더 중 일부를 찾을 수 없습니다. 비디오 파일을&#10;오디오 파일로 변환하기 위해 작업 목록에 추가할 수 없습니다.&#10;&#10;이 문제를 해결하려면 FFmpeg 또는 avconv를 설치하십시오!</entry>
 	</section>
       </section>
 
       <section name="Tag Editor">
-	<entry id="103000" string="Tags">정보 태그</entry>
+	<entry id="103000" string="Tags">태그</entry>
 	<entry id="103001" string="Length">시간</entry>
 	<entry id="103002" string="Size">크기</entry>
+	<entry id="103003" string="Albums">앨범</entry>
+	<entry id="103004" string="Files">파일</entry>
 	<entry id="103005" string="File">파일</entry>
+	<entry id="103006" string="Tracks">트랙</entry>
+	<entry id="103007" string="Save">저장</entry>
+	<entry id="103008" string="Save all">모두 저장</entry>
+	<entry id="103009" string="no audio files found">오디오 파일을 찾을 수 없음</entry>
 
 	<section name="Basic">
 	  <entry id="103100" string="Basic">기본</entry>
+	  <entry id="103101" string="Title information">제목 정보</entry>
 	  <entry id="103102" string="Disc">디스크</entry>
 	  <entry id="103103" string="Album art">앨범 아트</entry>
+	  <entry id="103104" string="Artwork">아트워크</entry>
+	  <entry id="103105" string="Type">유형</entry>
 	  <entry id="103106" string="Description">설명</entry>
 	  <entry id="103107" string="Add">추가</entry>
 	  <entry id="103108" string="Remove">제거</entry>
 	</section>
 
 	<section name="Details">
-	  <entry id="103200" string="Details">더 보기</entry>
+	  <entry id="103200" string="Details">세부 정보</entry>
+	  <entry id="103201" string="Detailed information">자세한 정보</entry>
+	  <entry id="103202" string="Band / orchestra">밴드 / 오케스트라</entry>
+	  <entry id="103205" string="Lyrics writer">작사가</entry>
+	  <entry id="103206" string="Modified / remixed by">수정 / 리믹스</entry>
+	  <entry id="103207" string="Original information">원곡 정보</entry>
+	  <entry id="103208" string="Original artist">원곡 아티스트</entry>
+	  <entry id="103209" string="Original album">원곡 앨범</entry>
+	  <entry id="103210" string="Original lyrics writer">원곡 작사가</entry>
+	  <entry id="103211" string="Original release year">원곡 발매 연도</entry>
+	  <entry id="103212" string="Musical key/tempo">조성/템포</entry>
+	  <entry id="103213" string="BPM">BPM</entry>
+	  <entry id="103214" string="Initial key">시작 조성</entry>
+	</section>
+
+	<section name="Publisher">
+	  <entry id="103300" string="Publisher">발행처</entry>
+	  <entry id="103301" string="Publisher information">발행처 정보</entry>
+	  <entry id="103302" string="Publisher / label">발행처 / 레이블</entry>
+	  <entry id="103303" string="Media type">미디어 유형</entry>
+	  <entry id="103304" string="Catalog number">카탈로그 번호</entry>
+	  <entry id="103305" string="Barcode">바코드</entry>
+	  <entry id="103307" string="Webpage URLs">웹 페이지 URL</entry>
+	  <entry id="103308" string="Artist webpage">아티스트 웹 페이지</entry>
+	  <entry id="103309" string="Publisher webpage">발행처 웹 페이지</entry>
+	  <entry id="103310" string="Internet radio station">인터넷 라디오 방송국</entry>
+	  <entry id="103311" string="Audio source webpage">오디오 출처 웹 페이지</entry>
+	  <entry id="103312" string="Copyright information">저작권 정보</entry>
+	  <entry id="103313" string="Commercial information">상업 정보</entry>
+	</section>
+
+	<section name="Lyrics">
+	  <entry id="103350" string="Lyrics">가사</entry>
 	</section>
 
 	<section name="Rating">
@@ -938,23 +1605,65 @@
 	  <entry id="103361" string="none">없음</entry>
 	</section>
 
+	<section name="Configuration">
+	  <entry id="103400" string="Behavior">동작</entry>
+	  <entry id="103401" string="Clear album artist field if it matches track artist">트랙 아티스트와 같으면 앨범 아티스트 필드 지우기</entry>
+	</section>
+
 	<section name="Errors">
-	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">파일 열기 실패: %1&#10;&#10;%2</entry>
+	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">파일을 열 수 없습니다: %1&#10;&#10;오류: %2</entry>
+	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">태그를 업데이트할 수 없습니다: %1&#10;&#10;오류: %2</entry>
+	</section>
+
+	<section name="Value list">
+	  <entry id="103600" string="Edit values">값 편집</entry>
+	  <entry id="103601" string="Double-click to edit values">값을 편집하려면 두 번 클릭</entry>
+	  <entry id="103602" string="Add">추가</entry>
+	  <entry id="103603" string="Remove">제거</entry>
+	  <entry id="103604" string="Move up">위로 이동</entry>
+	  <entry id="103605" string="Move down">아래로 이동</entry>
+	  <entry id="103606" string="Close">닫기</entry>
 	</section>
       </section>
 
       <section name="Logging">
+	<entry id="104000" string="Logs">로그</entry>
+	<entry id="104001" string="Log">로그</entry>
+	<entry id="104002" string="Save as">다른 이름으로 저장</entry>
+	<entry id="104003" string="Log Files">로그 파일</entry>
+	<entry id="104004" string="Time">시간</entry>
+	<entry id="104005" string="Message">메시지</entry>
 
 	<section name="Configuration">
+	  <entry id="104100" string="User interface">사용자 인터페이스</entry>
+	  <entry id="104101" string="Show Logs tab in main window">메인 창에 로그 탭 표시</entry>
+	  <entry id="104102" string="Log files">로그 파일</entry>
+	  <entry id="104103" string="Archive log files">로그 파일 보관</entry>
+	  <entry id="104104" string="Log file folder">로그 파일 폴더</entry>
 	  <entry id="104105" string="Select">찾아보기</entry>
-	  <entry id="104112" string="Filename pattern">파일명 방식</entry>
+	  <entry id="104106" string="Select the folder for saving log files">로그 파일을 저장할 폴더를 선택하십시오</entry>
+	  <entry id="104107" string="Delete old log files after">다음 기간이 지난 오래된 로그 파일 삭제</entry>
+	  <entry id="104108" string="days">일</entry>
+	  <entry id="104109" string="Conversion logs">변환 로그</entry>
+	  <entry id="104110" string="Save conversion logs with audio files">변환 로그를 오디오 파일과 함께 저장</entry>
+	  <entry id="104111" string="Audio CD ripping logs only">오디오 CD 리핑 로그만</entry>
+	  <entry id="104112" string="Filename pattern">파일명 패턴</entry>
+	  <entry id="104113" string="Log complete file paths">전체 파일 경로 기록</entry>
 	</section>
       </section>
 
       <section name="Notifier">
+	<entry id="105000" string="Conversion process finished!">변환 작업이 완료되었습니다!</entry>
 
 	<section name="Configuration">
+	  <entry id="105100" string="Notifications">알림</entry>
+	  <entry id="105101" string="Notify on finished conversion">변환이 끝나면 알림</entry>
+	  <entry id="105102" string="Play sound">소리 재생</entry>
+	  <entry id="105103" string="Display message">메시지 표시</entry>
 	  <entry id="105104" string="Select">찾아보기</entry>
+	  <entry id="105105" string="Only for conversions running longer than">다음 시간보다 오래 걸린 변환에만</entry>
+	  <entry id="105106" string="second(s)">초</entry>
+	  <entry id="105107" string="minute(s)">분</entry>
 	</section>
       </section>
     </section>

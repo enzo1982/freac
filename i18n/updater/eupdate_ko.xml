@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LangFile>
+  <info>
+    <property name="program">easyUpdate</property>
+    <property name="version">0.3</property>
+    <property name="language">Korean / 한국어</property>
+    <property name="righttoleft">false</property>
+    <property name="encoding">UTF-8</property>
+    <property name="template">eupdate.xml</property>
+    <property name="author">Robert Kausch &lt;robert.kausch@freac.org&gt;</property>
+    <property name="url">http://www.chapter0.net/easyUpdate/</property>
+  </info>
+  <data>
+    <entry id="1" string="Cancel">취소</entry>
+    <entry id="2" string="Install">설치</entry>
+    <entry id="3" string="Show unstable releases">불안정한 릴리스 표시</entry>
+    <entry id="4" string="Select the updated program version to be installed:">설치할 업데이트 버전을 선택하십시오:</entry>
+    <entry id="5" string="You can select optional components to be installed:">설치할 선택적 구성 요소를 선택할 수 있습니다:</entry>
+    <entry id="6" string="Version ID">버전 ID</entry>
+    <entry id="7" string="Package">패키지</entry>
+    <entry id="8" string="Description">설명</entry>
+    <entry id="9" string="Latest">최신</entry>
+    <entry id="10" string="Size">크기</entry>
+    <entry id="11" string="Yes">예</entry>
+    <entry id="12" string="No">아니요</entry>
+    <entry id="13" string="unknown">알 수 없음</entry>
+    <entry id="14" string="Installing files...">파일 설치 중...</entry>
+    <entry id="15" string="Installing file:">설치 중인 파일:</entry>
+    <entry id="16" string="Downloading file:">다운로드 중인 파일:</entry>
+    <entry id="17" string="Extracting file:">압축 해제 중인 파일:</entry>
+    <entry id="18" string="Update complete">업데이트 완료</entry>
+    <entry id="19" string="Your application has been successfully updated!">응용 프로그램이 업데이트되었습니다!</entry>
+    <entry id="20" string="Error">오류</entry>
+    <entry id="21" string="Error downloading package!">패키지를 다운로드하는 중 오류가 발생했습니다!</entry>
+    <entry id="22" string="Error installing &quot;%1&quot;!&#10;&#10;Access to the application directory was denied.">&quot;%1&quot; 설치 중 오류가 발생했습니다!&#10;&#10;응용 프로그램 디렉터리에 대한 액세스가 거부되었습니다.</entry>
+  </data>
+</LangFile>
