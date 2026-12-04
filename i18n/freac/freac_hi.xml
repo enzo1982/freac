@@ -12,7 +12,7 @@
   </info>
   <data>
     <entry id="100" string="OK">ठीक</entry>
-    <entry id="101" string="Cancel">रद्द कर</entry>
+    <entry id="101" string="Cancel">रद्द करें</entry>
     <entry id="102" string="Close">बंद करें</entry>
 
     <entry id="200" string="Error">त्रुटि</entry>
@@ -20,7 +20,7 @@
     <entry id="202" string="Info">जानकारी</entry>
 
     <entry id="210" string="Do not display this warning again">इस चेतावनी को फिर से प्रदर्शित न करें</entry>
-    <entry id="211" string="Do not display this note again">इस चेतावनी को फिर से प्रदर्शित न करें</entry>
+    <entry id="211" string="Do not display this note again">इस सूचना को फिर से प्रदर्शित न करें</entry>
 
     <entry id="300" string="Artist">कलाकार</entry>
     <entry id="301" string="Title">शीर्षक</entry>
@@ -30,25 +30,28 @@
     <entry id="305" string="Comment">टिप्पणी</entry>
     <entry id="306" string="Year">साल</entry>
     <entry id="307" string="Disc">डिस्क</entry>
-    <entry id="308" string="Rating">दर्ज़ा</entry>
+    <entry id="308" string="Rating">रेटिंग</entry>
     <entry id="309" string="File name">फ़ाइल नाम</entry>
     <entry id="310" string="File type">फ़ाइल प्रकार</entry>
-    <entry id="311" string="Album artist">चित्राधार कलाकार</entry>
+    <entry id="311" string="Album artist">एल्बम कलाकार</entry>
     <entry id="312" string="Conductor">कंडक्टर</entry>
     <entry id="313" string="Composer">संगीतकार</entry>
     <entry id="314" string="Tempo">गति</entry>
     <entry id="315" string="ISRC">आईएसआरसी</entry>
+    <entry id="316" string="Musical key">संगीत की कुंजी</entry>
 
     <entry id="350" string="unknown artist">अज्ञात कलाकार</entry>
     <entry id="351" string="unknown title">अज्ञात शीर्षक</entry>
-    <entry id="352" string="unknown album">अज्ञात एलबम</entry>
+    <entry id="352" string="unknown album">अज्ञात एल्बम</entry>
     <entry id="353" string="unknown genre">अज्ञात शैली</entry>
     <entry id="354" string="unknown year">अज्ञात साल</entry>
-    <entry id="355" string="unknown conductor">अज्ञात संवाहक</entry>
+    <entry id="355" string="unknown conductor">अज्ञात कंडक्टर</entry>
     <entry id="356" string="unknown composer">अज्ञात संगीतकार</entry>
     <entry id="357" string="unknown album artist">अज्ञात एल्बम कलाकार</entry>
+    <entry id="358" string="unknown tempo">अज्ञात गति</entry>
+    <entry id="359" string="unknown key">अज्ञात कुंजी</entry>
 
-    <entry id="380" string="hidden track">छिपा हुआ गीत</entry>
+    <entry id="380" string="hidden track">छिपा हुआ ट्रैक</entry>
 
     <section name="Characters">
       <entry id="500" string="%1:">%1:</entry>
@@ -66,6 +69,22 @@
       <entry id="516" string="%1 bytes">%1 बाइट्स</entry>
       <entry id="517" string="%1 kB">%1 किलोबाइट</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">%1x</entry>
+    </section>
+
+    <section name="Media types">
+      <entry id="600" string="CD">सीडी</entry>
+      <entry id="601" string="DAT">DAT</entry>
+      <entry id="602" string="MiniDisc">मिनीडिस्क</entry>
+      <entry id="603" string="Compact Cassette">कॉम्पैक्ट कैसेट</entry>
+      <entry id="604" string="Reel tape">रील टेप</entry>
+      <entry id="605" string="Vinyl">विनाइल</entry>
+      <entry id="606" string="DVD">डीवीडी</entry>
+      <entry id="607" string="LaserDisc">लेज़रडिस्क</entry>
+      <entry id="608" string="TV">टीवी</entry>
+      <entry id="609" string="Video">वीडियो</entry>
+      <entry id="610" string="Radio">रेडियो</entry>
+      <entry id="611" string="Telephone">टेलीफ़ोन</entry>
     </section>
 
     <section name="Menu">
@@ -73,20 +92,28 @@
       <entry id="1001" string="Options">विकल्प</entry>
       <entry id="1002" string="Database">डेटाबेस</entry>
       <entry id="1003" string="Processing">प्रसंस्करण</entry>
-      <entry id="1004" string="Encode">परिवर्तित</entry>
+      <entry id="1004" string="Encode">एनकोड</entry>
       <entry id="1005" string="Help">मदद</entry>
 
       <section name="File">
-	<entry id="1100" string="Add">जोड़ना</entry>
-	<entry id="1101" string="Remove">हटाना</entry>
-	<entry id="1102" string="Load joblist">लोड जॉबलिस्ट</entry>
-	<entry id="1103" string="Save joblist">सेव जॉबलिस्ट</entry>
-	<entry id="1104" string="Clear joblist">क्लीयर जॉबलिस्ट</entry>
+	<entry id="1100" string="Add">जोड़ें</entry>
+	<entry id="1101" string="Remove">हटाएँ</entry>
+	<entry id="1102" string="Load joblist">कार्यसूची लोड करें</entry>
+	<entry id="1103" string="Save joblist">कार्यसूची सहेजें</entry>
+	<entry id="1104" string="Clear joblist">कार्यसूची साफ़ करें</entry>
 	<entry id="1105" string="Exit">बाहर जाएं</entry>
 	<entry id="1106" string="Audio file(s)">ऑडियो फाइल</entry>
 	<entry id="1107" string="Audio CD contents">ऑडियो सीडी सामग्री</entry>
 	<entry id="1108" string="By pattern">पैटर्न द्वारा</entry>
 	<entry id="1109" string="From folder">फ़ोल्डर से</entry>
+      </section>
+
+      <section name="Database">
+	<entry id="1200" string="Query online databases">ऑनलाइन डेटाबेस से क्वेरी करें</entry>
+	<entry id="1201" string="Submit disc data">डिस्क डेटा सबमिट करें</entry>
+	<entry id="1202" string="Query online databases later">बाद में ऑनलाइन डेटाबेस से क्वेरी करें</entry>
+	<entry id="1204" string="Show queued database queries">कतार में रखी गई डेटाबेस क्वेरी दिखाएँ</entry>
+	<entry id="1207" string="Automatic online database queries">स्वचालित ऑनलाइन डेटाबेस क्वेरी</entry>
       </section>
 
       <section name="Options">
@@ -107,25 +134,25 @@
       <section name="Encode">
 	<entry id="1500" string="Start encoding">एन्कोडिंग शुरू करें</entry>
 	<entry id="1501" string="Start encoding (deleting original files)">एन्कोडिंग शुरू करें (मूल फ़ाइलों को हटाते हुए)</entry>
-	<entry id="1502" string="Start encoding with">साथ एन्कोडिंग शुरू करें</entry>
+	<entry id="1502" string="Start encoding with">इसके साथ एन्कोडिंग शुरू करें</entry>
 	<entry id="1503" string="Pause/resume encoding">एन्कोडिंग को रोकें / फिर से शुरू करें</entry>
-	<entry id="1504" string="Stop encoding">एन्कोडिंग बंद करो</entry>
+	<entry id="1504" string="Stop encoding">एन्कोडिंग बंद करें</entry>
 	<entry id="1505" string="Encoder options">एनकोडर विकल्प</entry>
-	<entry id="1506" string="Encode to a single file">एक ही फाइल को सांकेतिक शब्दों में बदलना</entry>
-	<entry id="1507" string="Encode to input file folder if possible">यदि संभव हो तो इनपुट फ़ाइल फ़ोल्डर को सांकेतिक शब्दों में बदलना</entry>
-	<entry id="1508" string="Allow overwriting input file">ओवरराइटिंग इनपुट फ़ाइल की अनुमति दें</entry>
+	<entry id="1506" string="Encode to a single file">एक ही फ़ाइल में एन्कोड करें</entry>
+	<entry id="1507" string="Encode to input file folder if possible">यदि संभव हो तो इनपुट फ़ाइल के फ़ोल्डर में एन्कोड करें</entry>
+	<entry id="1508" string="Allow overwriting input file">इनपुट फ़ाइल को ओवरराइट करने की अनुमति दें</entry>
 	<entry id="1509" string="Delete original files after encoding">एन्कोडिंग के बाद मूल फ़ाइलों को हटाएं</entry>
-	<entry id="1510" string="Shutdown after encoding">एन्कोडिंग के बाद बंद</entry>
+	<entry id="1510" string="Shutdown after encoding">एन्कोडिंग के बाद शटडाउन करें</entry>
       </section>
 
       <section name="Help">
 	<entry id="1600" string="Help topics">सहायता के विषय</entry>
-	<entry id="1601" string="Show Tip of the Day">दिन के टिप दिखाएँ</entry>
+	<entry id="1601" string="Show Tip of the Day">दिन का सुझाव दिखाएँ</entry>
 	<entry id="1602" string="Check for updates now">अपडेट के लिए अभी जाँच करें</entry>
 	<entry id="1603" string="Check for updates at startup">स्टार्टअप पर अपडेट के लिए जाँच करें</entry>
 	<entry id="1604" string="About %1">%1 के बारे में</entry>
 	<entry id="1605" string="index_en.html">index.html</entry>
-	<entry id="1606" string="Report an issue">मामले की रिपोर्ट करें</entry>
+	<entry id="1606" string="Report an issue">समस्या की रिपोर्ट करें</entry>
 	<entry id="1607" string="Suggest a feature">एक सुविधा का सुझाव दें</entry>
       </section>
     </section>
@@ -135,53 +162,56 @@
       <entry id="2001" string="Add audio CD contents to the joblist">कार्यसूची में ऑडियो सीडी सामग्री जोड़ें</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">कार्यसूची से चयनित प्रविष्टि को हटा दें</entry>
       <entry id="2003" string="Clear the entire joblist">संपूर्ण कार्यसूची साफ़ करें</entry>
+      <entry id="2004" string="Query online databases">ऑनलाइन डेटाबेस से क्वेरी करें</entry>
+      <entry id="2005" string="Submit disc data">डिस्क डेटा सबमिट करें</entry>
       <entry id="2006" string="Configure general settings">सामान्य सेटिंग्स कॉन्फ़िगर करें</entry>
       <entry id="2007" string="Configure signal processing">सिग्नल प्रोसेसिंग को कॉन्फ़िगर करें</entry>
       <entry id="2008" string="Configure the selected audio encoder">चयनित ऑडियो एनकोडर कॉन्फ़िगर करें</entry>
       <entry id="2009" string="Start the encoding process">एन्कोडिंग प्रक्रिया शुरू करें</entry>
       <entry id="2010" string="Start the encoding process (deleting original files)">एन्कोडिंग शुरू करें (मूल फ़ाइलों को हटाते हुए)</entry>
       <entry id="2011" string="Pause/resume encoding">एन्कोडिंग को रोकें / फिर से शुरू करें</entry>
-      <entry id="2012" string="Stop encoding">एन्कोडिंग बंद करो</entry>
+      <entry id="2012" string="Stop encoding">एन्कोडिंग बंद करें</entry>
+      <entry id="2013" string="Open the output splitting tool">आउटपुट विभाजन टूल खोलें</entry>
     </section>
 
     <section name="Joblist">
       <entry id="3000" string="Time left">शेष समय</entry>
       <entry id="3001" string="File progress">फ़ाइल प्रगति</entry>
       <entry id="3002" string="Output folder">आउटपुट फ़ोल्डर</entry>
-      <entry id="3003" string="%1 file(s) in joblist">%1 कार्यसूची में फ़ाइल</entry>
+      <entry id="3003" string="%1 file(s) in joblist">कार्यसूची में %1 फ़ाइलें</entry>
       <entry id="3004" string="Show title info">शीर्षक जानकारी दिखाएँ</entry>
-      <entry id="3005" string="Play">शुरू</entry>
-      <entry id="3006" string="Stop">बंद</entry>
+      <entry id="3005" string="Play">चलाएँ</entry>
+      <entry id="3006" string="Stop">रोकें</entry>
       <entry id="3007" string="Select all">सभी का चयन करे</entry>
       <entry id="3008" string="Select none">किसी का चयन न करें</entry>
       <entry id="3009" string="Toggle selection">चयन टॉगल करें</entry>
-      <entry id="3010" string="ripping/decoding">रिप्पिंग / डिकोडिंग</entry>
+      <entry id="3010" string="ripping/decoding">रिपिंग/डिकोडिंग</entry>
       <entry id="3011" string="encoding">एन्कोडिंग</entry>
       <entry id="3012" string="Create playlist">प्लेलिस्ट बनायें</entry>
       <entry id="3013" string="Create cue sheet">क्यू शीट बनाएँ</entry>
       <entry id="3014" string="Select">चयन करें</entry>
-      <entry id="3015" string="Encode to a single file">एक ही फाइल में एनकोड करें</entry>
+      <entry id="3015" string="Encode to a single file">एक ही फ़ाइल में एन्कोड करें</entry>
       <entry id="3016" string="Remove">हटाए</entry>
-      <entry id="3017" string="Clear joblist">स्पष्ट कार्यसूची</entry>
+      <entry id="3017" string="Clear joblist">कार्यसूची साफ़ करें</entry>
       <entry id="3018" string="Use for all selected tracks">सभी चयनित ट्रैक के लिए उपयोग करें</entry>
       <entry id="3019" string="Interpret string as">स्ट्रिंग के रूप में व्याख्या करें</entry>
       <entry id="3020" string="selected tracks">चयनित ट्रैक</entry>
-      <entry id="3021" string="Adjust upper/lower case">ऊपरी / निचले मामले को समायोजित करें</entry>
-      <entry id="3022" string="all words upper case">सभी शब्द ऊपरी मामला</entry>
-      <entry id="3023" string="long words upper case">लंबे शब्द ऊपरी मामला</entry>
-      <entry id="3024" string="first letter upper case">पहला पत्र ऊपरी मामला</entry>
+      <entry id="3021" string="Adjust upper/lower case">बड़े/छोटे अक्षर समायोजित करें</entry>
+      <entry id="3022" string="all words upper case">सभी शब्द बड़े अक्षर से शुरू</entry>
+      <entry id="3023" string="long words upper case">लंबे शब्द बड़े अक्षर से शुरू</entry>
+      <entry id="3024" string="first letter upper case">पहला अक्षर बड़ा</entry>
       <entry id="3025" string="all lower case">सभी छोटे अक्षर</entry>
-      <entry id="3026" string="all upper case">सभी ऊपरी मामले</entry>
+      <entry id="3026" string="all upper case">सभी बड़े अक्षर</entry>
       <entry id="3027" string="Select the folder in which the encoded files will be placed">उस फ़ोल्डर का चयन करें जिसमें एन्कोडेड फाइलें रखी जाएंगी</entry>
       <entry id="3028" string="Sampling rate">नमूनाकरण दर</entry>
-      <entry id="3029" string="Sample resolution">नमूना संकल्प</entry>
+      <entry id="3029" string="Sample resolution">नमूना रिज़ॉल्यूशन</entry>
       <entry id="3030" string="Number of samples">नमूनों की संख्या</entry>
       <entry id="3031" string="Channels">चैनल</entry>
       <entry id="3032" string="Mono">मोनो</entry>
       <entry id="3033" string="Stereo">स्टीरियो</entry>
       <entry id="3034" string="Length">लंबाई</entry>
       <entry id="3035" string="File">फ़ाइल</entry>
-      <entry id="3036" string="Size">साइज</entry>
+      <entry id="3036" string="Size">आकार</entry>
       <entry id="3037" string="Bitrate">बिटरेट</entry>
       <entry id="3038" string="Audio Files">ऑडियो फ़ाइलें</entry>
       <entry id="3039" string="All Files">सभी फ़ाइल</entry>
@@ -189,25 +219,25 @@
       <entry id="3041" string="Joblist">कार्यसूची</entry>
       <entry id="3042" string="Other">अन्य</entry>
       <entry id="3043" string="Output file name">आउटपुट फ़ाइल नाम</entry>
-      <entry id="3044" string="verifying">पुष्टि करने</entry>
-      <entry id="3045" string="Open">ओपन</entry>
+      <entry id="3044" string="verifying">सत्यापित किया जा रहा है</entry>
+      <entry id="3045" string="Open">खोलें</entry>
       <entry id="3046" string="CD drive">सीडी ड्राइव</entry>
       <entry id="3047" string="Disc ID">डिस्क आईडी</entry>
 
       <section name="File">
-	<entry id="3050" string="Current file">मौजूदा फ़ाइल</entry>
-	<entry id="3051" string="none">रिक्त</entry>
-	<entry id="3052" string="Skip current file">स्किप</entry>
+	<entry id="3050" string="Current file">वर्तमान फ़ाइल</entry>
+	<entry id="3051" string="none">कोई नहीं</entry>
+	<entry id="3052" string="Skip current file">वर्तमान फ़ाइल छोड़ें</entry>
       </section>
 
       <section name="Decoder">
-	<entry id="3060" string="Active decoder">सकृिय डीकोडर</entry>
-	<entry id="3061" string="none">रिक्त</entry>
+	<entry id="3060" string="Active decoder">सक्रिय डिकोडर</entry>
+	<entry id="3061" string="none">कोई नहीं</entry>
       </section>
 
       <section name="Filters">
 	<entry id="3070" string="Selected filters">चयनित फ़िल्टर</entry>
-	<entry id="3071" string="none">रिक्त</entry>
+	<entry id="3071" string="none">कोई नहीं</entry>
 	<entry id="3072" string="disabled">बंद</entry>
 	<entry id="3073" string="Configure signal processing">सिग्नल प्रोसेसिंग को कॉन्फ़िगर करें</entry>
       </section>
@@ -227,51 +257,51 @@
       <section name="Add by pattern">
 	<entry id="3200" string="Add files by pattern">पैटर्न द्वारा फाइलें जोड़ें</entry>
 	<entry id="3201" string="Pattern">पैटर्न</entry>
-	<entry id="3202" string="Start folder">फ़ोल्डर प्रारंभ करें</entry>
+	<entry id="3202" string="Start folder">प्रारंभिक फ़ोल्डर</entry>
 	<entry id="3203" string="Filename pattern">फ़ाइल नाम पैटर्न</entry>
 	<entry id="3204" string="Search subfolders">सबफ़ोल्डर्स खोजें</entry>
 	<entry id="3205" string="Select the folder to add to the joblist">कार्यसूची में जोड़ने के लिए फ़ोल्डर का चयन करें</entry>
       </section>
 
       <section name="Character set">
-	<entry id="3300" string="Character set">अक्षरों का समूह</entry>
-	<entry id="3301" string="Choose character set">अक्षर सेट चुनें</entry>
+	<entry id="3300" string="Character set">वर्ण सेट</entry>
+	<entry id="3301" string="Choose character set">वर्ण सेट चुनें</entry>
       </section>
 
       <section name="Errors">
 	<entry id="3400" string="You did not select a track!">आपने एक ट्रैक का चयन नहीं किया!</entry>
-	<entry id="3401" string="No files found matching pattern: %1">कोई फाइल नहीं मिली: %1</entry>
+	<entry id="3401" string="No files found matching pattern: %1">पैटर्न से मेल खाती कोई फ़ाइल नहीं मिली: %1</entry>
       </section>
     </section>
 
     <section name="Jobs">
-      <entry id="3500" string="Jobs">काम</entry>
+      <entry id="3500" string="Jobs">कार्य</entry>
       <entry id="3501" string="Progress">प्रगति</entry>
       <entry id="3502" string="Errors / Warnings">त्रुटियां / चेतावनी</entry>
       <entry id="3503" string="Details">विवरण</entry>
       <entry id="3504" string="Error details">गलतियों की जानकारी</entry>
       <entry id="3505" string="Time left">शेष समय</entry>
-      <entry id="3506" string="Waiting for other jobs to finish">अन्य नौकरियों के खत्म होने का इंतजार है</entry>
+      <entry id="3506" string="Waiting for other jobs to finish">अन्य कार्यों के समाप्त होने की प्रतीक्षा की जा रही है</entry>
 
       <section name="Joblist">
-	<entry id="3600" string="Reading folders">फोल्डर पढ़ना</entry>
-	<entry id="3601" string="Filtering duplicates">फ़िल्टरिंग डुप्लिकेट</entry>
-	<entry id="3602" string="Adding files">फाइलें जोड़ना</entry>
-	<entry id="3603" string="Adding tracks">गीत जोड़ना</entry>
+	<entry id="3600" string="Reading folders">फ़ोल्डर पढ़े जा रहे हैं</entry>
+	<entry id="3601" string="Filtering duplicates">डुप्लिकेट फ़िल्टर किए जा रहे हैं</entry>
+	<entry id="3602" string="Adding files">फ़ाइलें जोड़ी जा रही हैं</entry>
+	<entry id="3603" string="Adding tracks">ट्रैक जोड़े जा रहे हैं</entry>
 	<entry id="3604" string="Added %1 files, %2 errors occurred">%1 फाइलें जोड़ी गईं, %2 त्रुटियां हुईं</entry>
-	<entry id="3605" string="Added %1 tracks, %2 errors occurred">%1 गीत जोड़ी गईं, %2 त्रुटियां हुईं</entry>
-	<entry id="3606" string="Removing all tracks">सभी ट्रैक्स को हटाना</entry>
-	<entry id="3607" string="Removing tracks of disc in drive %1">ड्राइव में डिस्क का गाना हटाना %1</entry>
+	<entry id="3605" string="Added %1 tracks, %2 errors occurred">%1 ट्रैक जोड़े गए, %2 त्रुटियाँ हुईं</entry>
+	<entry id="3606" string="Removing all tracks">सभी ट्रैक हटाए जा रहे हैं</entry>
+	<entry id="3607" string="Removing tracks of disc in drive %1">ड्राइव %1 में डिस्क के ट्रैक हटाए जा रहे हैं</entry>
 	<entry id="3608" string="Removed all tracks from joblist">कार्यसूची से सभी ट्रैक हटा दिए गए</entry>
-	<entry id="3609" string="Removed tracks of disc in drive %1 from joblist">नौकरी सूची से %1 में डिस्क का हटा दिया गया गीत</entry>
+	<entry id="3609" string="Removed tracks of disc in drive %1 from joblist">ड्राइव %1 में डिस्क के ट्रैक कार्यसूची से हटा दिए गए</entry>
       </section>
 
       <section name="Convert">
-	<entry id="3700" string="Checking sample formats">नमूना स्वरूपों की जाँच</entry>
-	<entry id="3701" string="Checking for lossy to lossless conversion">दोषरहित दोषरहित रूपांतरण की जाँच करना</entry>
-	<entry id="3702" string="Checking output file names">आउटपुट फ़ाइल नामों की जाँच करना</entry>
-	<entry id="3703" string="Converting %1">परिवर्तित %1</entry>
-	<entry id="3704" string="Verifying %1">जांचना</entry>
+	<entry id="3700" string="Checking sample formats">नमूना स्वरूपों की जाँच की जा रही है</entry>
+	<entry id="3701" string="Checking for lossy to lossless conversion">हानिपूर्ण से दोषरहित रूपांतरण की जाँच की जा रही है</entry>
+	<entry id="3702" string="Checking output file names">आउटपुट फ़ाइल नामों की जाँच की जा रही है</entry>
+	<entry id="3703" string="Converting %1">%1 परिवर्तित किया जा रहा है</entry>
+	<entry id="3704" string="Verifying %1">%1 सत्यापित किया जा रहा है</entry>
 	<entry id="3705" string="Conversion canceled">रूपांतरण रद्द किया गया</entry>
 	<entry id="3706" string="Conversion finished">रूपांतरण समाप्त हुआ</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">रूपांतरण %1 चेतावनी के साथ समाप्त हुआ</entry>
@@ -279,9 +309,9 @@
       </section>
 
       <section name="Update">
-	<entry id="3800" string="Preparing update check">अद्यतन जाँच की तैयारी</entry>
-	<entry id="3801" string="Contacting update server">अपडेट सर्वर से संपर्क करना</entry>
-	<entry id="3802" string="Updates found">अपडेट मिला</entry>
+	<entry id="3800" string="Preparing update check">अपडेट जाँच की तैयारी हो रही है</entry>
+	<entry id="3801" string="Contacting update server">अपडेट सर्वर से संपर्क किया जा रहा है</entry>
+	<entry id="3802" string="Updates found">अपडेट मिले</entry>
 	<entry id="3803" string="No updates found">कोई अपडेट नहीं मिला</entry>
       </section>
     </section>
@@ -289,25 +319,57 @@
     <section name="Metadata">
 
       <section name="Query">
+	<entry id="4000" string="Online database query">ऑनलाइन डेटाबेस क्वेरी</entry>
+	<entry id="4001" string="Querying %1">%1 से क्वेरी की जा रही है</entry>
+	<entry id="4002" string="No record for this disc was found in the online databases.">ऑनलाइन डेटाबेस में इस डिस्क के लिए कोई रिकॉर्ड नहीं मिला।</entry>
 	<entry id="4003" string="Would you like to perform this query again later?">क्या आप इस क्वेरी को बाद में फिर से करना चाहेंगे?</entry>
-	<entry id="4004" string="Would you like to perform the remaining queries again later?">क्या आप बाद में शेष प्रश्नों को करना चाहेंगे</entry>
-	<entry id="4007" string="Multiple matches found">कई मैच मिले</entry>
+	<entry id="4004" string="Would you like to perform the remaining queries again later?">क्या आप शेष क्वेरी बाद में फिर से करना चाहेंगे?</entry>
+	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">कोई मेटाडेटा प्रदाता सक्षम नहीं है। कृपया कॉन्फ़िगरेशन संवाद के मेटाडेटा खोज पृष्ठ पर किसी एक को सक्षम करें।</entry>
+	<entry id="4007" string="Multiple matches found">कई मिलान मिले</entry>
 	<entry id="4008" string="No exact matches found">कोई सटीक मिलान नहीं मिला</entry>
-	<entry id="4009" string="Matches">मैच</entry>
+	<entry id="4009" string="Matches">मिलान</entry>
 	<entry id="4010" string="Select the entry that best fits your CD">उस प्रविष्टि का चयन करें जो आपकी सीडी के लिए सबसे उपयुक्त है</entry>
-	<entry id="4013" string="none">रिक्त</entry>
+	<entry id="4011" string="Provider">प्रदाता</entry>
+	<entry id="4012" string="Match">मिलान</entry>
+	<entry id="4013" string="none">कोई नहीं</entry>
+	<entry id="4017" string="No matches found">कोई मिलान नहीं मिला</entry>
+	<entry id="4018" string="No record was found for %1.">%1 के लिए कोई रिकॉर्ड नहीं मिला।</entry>
 	<entry id="4019" string="Preview">पूर्वावलोकन</entry>
 	<entry id="4020" string="loading preview">पूर्वावलोकन लोड हो रहा है</entry>
+	<entry id="4021" string="Unable to load preview.">पूर्वावलोकन लोड करने में असमर्थ।</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">या रिलीज़ आईडी या URL द्वारा कोई प्रविष्टि खोजें</entry>
+	<entry id="4023" string="ID or URL">आईडी या URL</entry>
+	<entry id="4024" string="Look up">खोजें</entry>
+	<entry id="4025" string="Looking up">खोजा जा रहा है</entry>
+	<entry id="4026" string="No provider accepts this ID or URL.">कोई भी प्रदाता इस आईडी या URL को स्वीकार नहीं करता।</entry>
+	<entry id="4027" string="No release with a disc like this one was found for this ID.">इस आईडी के लिए इस डिस्क जैसी डिस्क वाली कोई रिलीज़ नहीं मिली।</entry>
+	<entry id="4028" string="Unable to look up this ID: %1">इस आईडी को खोजने में असमर्थ: %1</entry>
+	<entry id="4029" string="Look up a release">कोई रिलीज़ खोजें</entry>
+	<entry id="4030" string="The online databases could not be queried for %1.">%1 के लिए ऑनलाइन डेटाबेस से क्वेरी नहीं की जा सकी।</entry>
+	<entry id="4031" string="No provider can look up %1 automatically.">कोई भी प्रदाता %1 को स्वचालित रूप से नहीं खोज सकता।</entry>
+	<entry id="4032" string="Downloading album art">कवर आर्ट डाउनलोड हो रहा है</entry>
+	<entry id="4033" string="loading album art">कवर आर्ट लोड हो रहा है</entry>
       </section>
 
       <section name="Queue">
+	<entry id="4100" string="%1 tracks, disc ID %2">%1 ट्रैक, डिस्क आईडी %2</entry>
+	<entry id="4101" string="Queued queries">कतार में रखी गई क्वेरी</entry>
+	<entry id="4102" string="Discs to look up">खोजने के लिए डिस्क</entry>
 	<entry id="4104" string="Remove entry">प्रविष्टि निकालें</entry>
 	<entry id="4105" string="Query">क्वेरी</entry>
 	<entry id="4106" string="Query all">सभी क्वेरी</entry>
-	<entry id="4107" string="Querying CD information">सीडी की जानकारी से संबंधित क्वेरी</entry>
+	<entry id="4107" string="Querying CD information">सीडी की जानकारी के लिए क्वेरी की जा रही है</entry>
+	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">इस डिस्क का कोई भी ट्रैक कार्यसूची में नहीं है। डिस्क या उसकी फ़ाइलें जोड़ें और फिर से क्वेरी करें।</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">कतार में रखी गई %1 डिस्क का कोई भी ट्रैक कार्यसूची में नहीं है। डिस्क या उनकी फ़ाइलें जोड़ें और फिर से क्वेरी करें।</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">ऑनलाइन डेटाबेस में कतार में रखी गई %1 डिस्क के लिए कोई रिकॉर्ड नहीं मिला।</entry>
+	<entry id="4112" string="Unable to save the queue of metadata queries.">मेटाडेटा क्वेरी की कतार सहेजने में असमर्थ।</entry>
       </section>
 
       <section name="Submit">
+	<entry id="4200" string="Disc data">डिस्क डेटा</entry>
+	<entry id="4201" string="Online database">ऑनलाइन डेटाबेस</entry>
+	<entry id="4202" string="No enabled online database takes submits.">कोई भी सक्षम ऑनलाइन डेटाबेस सबमिशन स्वीकार नहीं करता।</entry>
+	<entry id="4203" string="You finish the submit on the web site.">आप सबमिशन वेबसाइट पर पूरा करेंगे।</entry>
 	<entry id="4205" string="Submit">जमा करें</entry>
 	<entry id="4206" string="Submitting CD information">सीडी की जानकारी जमा करना</entry>
 	<entry id="4207" string="Update joblist with this information">इस जानकारी के साथ कार्यसूची अपडेट करें</entry>
@@ -318,65 +380,76 @@
 	<entry id="4213" string="Active CD-ROM drive">सक्रिय सीडी-रोम ड्राइव</entry>
 
 	<section name="Errors">
-	  <entry id="4220" string="Please fill all fields and track titles before submitting.">कृपया सबमिट करने से पहले सभी फ़ील्ड और ट्रैक शीर्षक भरें ।</entry>
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">कृपया सबमिट करने से पहले सभी फ़ील्ड और ट्रैक शीर्षक भरें।</entry>
+	  <entry id="4221" string="The web browser could not be opened.">वेब ब्राउज़र नहीं खोला जा सका।</entry>
+	  <entry id="4222" string="Unable to submit CD information.">सीडी की जानकारी सबमिट करने में असमर्थ।</entry>
 	</section>
       </section>
 
       <section name="CDDB">
-	<entry id="4500" string="Enable CDDB cache">सीडीडीबी कैशे सक्षम करें</entry>
-	<entry id="4501" string="Manage CDDB cache entries">सीडीडीबी कैशे प्रविष्टियों का पृबंध करें</entry>
-	<entry id="4502" string="Show queued CDDB entries">पंक्ति की गइ सीडीडीबी प्रविष्टियां देखें</entry>
+	<entry id="4500" string="Enable CDDB cache">सीडीडीबी कैश सक्षम करें</entry>
+	<entry id="4501" string="Manage CDDB cache entries">सीडीडीबी कैश प्रविष्टियों का प्रबंधन करें</entry>
+	<entry id="4502" string="Show queued CDDB entries">कतार में रखी गई सीडीडीबी प्रविष्टियाँ दिखाएँ</entry>
 
 	<section name="Submit">
 	  <entry id="4520" string="Various artists">विभिन्न कलाकार</entry>
 
 	  <section name="Errors">
-	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">कुछ त्रुटि फ़्रीडब सर्वर से कनेक्ट करने की कोशिश कर रही थी ।</entry>
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">freedb सर्वर से कनेक्ट करने का प्रयास करते समय कोई त्रुटि हुई।</entry>
+	    <entry id="4531" string="The disc has no table of contents.">डिस्क में कोई विषय-सूची नहीं है।</entry>
+	    <entry id="4532" string="Unable to write to the local CDDB database.">स्थानीय सीडीडीबी डेटाबेस में लिखने में असमर्थ।</entry>
+	    <entry id="4533" string="Unable to add the record to the submit queue.">रिकॉर्ड को सबमिट कतार में जोड़ने में असमर्थ।</entry>
 	  </section>
 	</section>
 
 	<section name="Query">
-
 	  <section name="Errors">
-	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">कुछ त्रुटि फ़्रीडब सर्वर से कनेक्ट करने की कोशिश कर रही थी</entry>
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">freedb सर्वर से कनेक्ट करने का प्रयास करते समय कोई त्रुटि हुई।</entry>
+	    <entry id="4541" string="Unable to read the local CDDB database.">स्थानीय सीडीडीबी डेटाबेस को पढ़ने में असमर्थ।</entry>
+	    <entry id="4542" string="The record ID %1 is not valid.">रिकॉर्ड आईडी %1 मान्य नहीं है।</entry>
+	    <entry id="4543" string="The record %1 is not in the result of the last query.">रिकॉर्ड %1 पिछली क्वेरी के परिणाम में नहीं है।</entry>
+	    <entry id="4544" string="Unable to download album art.">कवर आर्ट डाउनलोड करने में असमर्थ।</entry>
 	  </section>
 	</section>
 
 	<section name="Configuration">
 	  <entry id="4550" string="Enable local CDDB database">स्थानीय सीडीडीबी डेटाबेस सक्षम करें</entry>
-	  <entry id="4551" string="Enable remote CDDB database">दूरस्थ स्थानीय सीडीडीबी डेटाबेस सक्षम करें</entry>
+	  <entry id="4551" string="Enable remote CDDB database">दूरस्थ सीडीडीबी डेटाबेस सक्षम करें</entry>
 	  <entry id="4552" string="CDDB path">सीडीडीबी पथ</entry>
 	  <entry id="4553" string="Select">चयन करें</entry>
 	  <entry id="4554" string="Select the folder of the CDDB database">सीडीडीबी डेटाबेस का फ़ोल्डर चुनें</entry>
 	  <entry id="4555" string="CDDB access mode">सीडीडीबी एक्सेस मोड</entry>
 	  <entry id="4556" string="CDDB server">सीडीडीबी सर्वर</entry>
 	  <entry id="4557" string="Port">पोर्ट</entry>
-	  <entry id="4558" string="eMail address">ईमेल एड्रेस</entry>
+	  <entry id="4558" string="eMail address">ईमेल पता</entry>
 	  <entry id="4559" string="HTTP settings">एचटीटीपी सेटिंग्स</entry>
 	  <entry id="4560" string="Proxy settings">प्रॉक्सी सेटिंग्स</entry>
+	  <entry id="4561" string="Cache">कैश</entry>
 	  <entry id="4562" string="Enable CDDB cache">सीडीडीबी कैश सक्षम करें</entry>
+	  <entry id="4564" string="Submits">सबमिशन</entry>
+	  <entry id="4565" string="Queue submits and send them later">सबमिशन को कतार में रखें और बाद में भेजें</entry>
 
 	  <section name="Extended">
 	    <entry id="4570" string="Extended CDDB settings">विस्तारित सीडीडीबी सेटिंग्स</entry>
 	    <entry id="4571" string="CGI scripts">सीजीआई स्क्रिप्ट</entry>
-	    <entry id="4572" string="CDDB query script">सीजीआई क्वेरी स्क्रिप्ट</entry>
-	    <entry id="4573" string="CDDB submit script">सीजीआई स्क्रिप्ट जमा करें</entry>
-	    <entry id="4574" string="no proxy">नो प्रॉक्सी</entry>
-	    <entry id="4575" string="Proxy type">प्रॉक्सी टाइप</entry>
+	    <entry id="4572" string="CDDB query script">सीडीडीबी क्वेरी स्क्रिप्ट</entry>
+	    <entry id="4573" string="CDDB submit script">सीडीडीबी सबमिट स्क्रिप्ट</entry>
+	    <entry id="4574" string="no proxy">कोई प्रॉक्सी नहीं</entry>
+	    <entry id="4575" string="Proxy type">प्रॉक्सी प्रकार</entry>
 	    <entry id="4576" string="Proxy server">प्रॉक्सी सर्वर</entry>
-	    <entry id="4577" string="User name">यूजरनाम</entry>
+	    <entry id="4577" string="User name">उपयोगकर्ता नाम</entry>
 	    <entry id="4578" string="Password">पासवर्ड</entry>
 	  </section>
 
 	  <section name="Errors">
-	    <entry id="4580" string="Please enter a valid eMail address.">कृपया एक वैध ई - मेल एड्रेस डालें।</entry>
-	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">फ़्रीडब सीजीआई प्रोटोकॉल का उपयोग एचटीटीपी&#10;पर नहीं किया जा सकता है फॉरवर्ड प्रोक्सीज़&#10;&#10;क्या आप प्रोटोकॉल को एचटीटीपी में बदलना चाहेंगे?</entry>
+	    <entry id="4580" string="Please enter a valid eMail address.">कृपया एक मान्य ईमेल पता दर्ज करें।</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb CDDBP प्रोटोकॉल का उपयोग HTTP फ़ॉरवर्ड&#10;प्रॉक्सी पर नहीं किया जा सकता!&#10;&#10;क्या आप प्रोटोकॉल को HTTP में बदलना चाहेंगे?</entry>
 	  </section>
 	</section>
 
 	<section name="Manage submits">
 	  <entry id="4600" string="Remove entry">प्रविष्टि निकालें</entry>
-	  <entry id="4601" string="CDDB entries to submit">सीडीडीबी प्रविष्टियाँ प्रस्तुत करने के लिए</entry>
+	  <entry id="4601" string="CDDB entries to submit">सबमिट करने के लिए सीडीडीबी प्रविष्टियाँ</entry>
 	  <entry id="4602" string="Submit all">सब जमा करें</entry>
 	  <entry id="4603" string="CDDB data">सीडीडीबी डेटा</entry>
 	  <entry id="4604" string="Submit">जमा करें</entry>
@@ -389,44 +462,106 @@
 	<section name="Manage cache">
 	  <entry id="4650" string="CDDB data">सीडीडीबी डेटा</entry>
 	  <entry id="4651" string="Update joblist with this information">इस जानकारी के साथ कार्यसूची अपडेट करें</entry>
-	  <entry id="4652" string="Charset">कैरसेट</entry>
-	  <entry id="4653" string="Downloaded CDDB entries">डाउनलोड की गईं सीडीडीबी प्रविष्टियों</entry>
+	  <entry id="4652" string="Charset">वर्ण सेट</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">डाउनलोड की गई सीडीडीबी प्रविष्टियाँ</entry>
 	  <entry id="4654" string="Disc name">डिस्क का नाम</entry>
 	  <entry id="4655" string="Preview">पूर्वावलोकन</entry>
 	  <entry id="4656" string="Remove entry">प्रविष्टि निकालें</entry>
 	  <entry id="4657" string="Save entry">प्रविष्टि सहेजें</entry>
 	</section>
       </section>
+
+      <section name="MusicBrainz">
+
+	<section name="Errors">
+	  <entry id="4700" string="Unable to connect to %1.">%1 से कनेक्ट करने में असमर्थ।</entry>
+	  <entry id="4701" string="The server %1 returned the HTTP status %2.">सर्वर %1 ने HTTP स्थिति %2 लौटाई।</entry>
+	  <entry id="4702" string="The answer of %1 could not be read.">%1 का उत्तर पढ़ा नहीं जा सका।</entry>
+	  <entry id="4703" string="The record %1 is not in the answer of the server.">रिकॉर्ड %1 सर्वर के उत्तर में नहीं है।</entry>
+	  <entry id="4704" string="The disc has no table of contents.">डिस्क में कोई विषय-सूची नहीं है।</entry>
+	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 एक मान्य MusicBrainz रिलीज़ आईडी नहीं है।</entry>
+	  <entry id="4706" string="Unable to download album art.">कवर आर्ट डाउनलोड करने में असमर्थ।</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4750" string="Server">सर्वर</entry>
+	  <entry id="4751" string="Server URL">सर्वर URL</entry>
+	  <entry id="4752" string="Enter the address of a mirror to use it instead of musicbrainz.org.">musicbrainz.org के बजाय उपयोग करने के लिए किसी मिरर का पता दर्ज करें।</entry>
+
+	  <section name="Errors">
+	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">कृपया ऐसा सर्वर URL दर्ज करें जो http:// या https:// से शुरू होता हो।</entry>
+	  </section>
+	</section>
+      </section>
+
+      <section name="Album art">
+
+	<section name="Configuration">
+	  <entry id="4800" string="Album art">कवर आर्ट</entry>
+	  <entry id="4801" string="Enable Cover Art Archive lookup">Cover Art Archive खोज सक्षम करें</entry>
+	  <entry id="4802" string="Cover Art Archive URL">Cover Art Archive URL</entry>
+	  <entry id="4803" string="Album art size">कवर आर्ट का आकार</entry>
+	  <entry id="4804" string="%1 pixels">%1 पिक्सेल</entry>
+	  <entry id="4805" string="Original size">मूल आकार</entry>
+	  <entry id="4806" string="Album art types">कवर आर्ट के प्रकार</entry>
+
+	  <section name="Types">
+	    <entry id="4810" string="Front">सामने का भाग</entry>
+	    <entry id="4811" string="Back">पीछे का भाग</entry>
+	    <entry id="4812" string="Booklet">पुस्तिका</entry>
+	    <entry id="4813" string="Medium">माध्यम</entry>
+	    <entry id="4814" string="Tray">ट्रे</entry>
+	    <entry id="4815" string="Obi">ओबी</entry>
+	    <entry id="4816" string="Spine">स्पाइन</entry>
+	    <entry id="4817" string="Track">ट्रैक</entry>
+	    <entry id="4818" string="Liner">भीतरी आवरण</entry>
+	    <entry id="4819" string="Sticker">स्टिकर</entry>
+	    <entry id="4820" string="Poster">पोस्टर</entry>
+	    <entry id="4821" string="Matrix/Runout">मैट्रिक्स संख्या</entry>
+	    <entry id="4822" string="Top">ऊपरी भाग</entry>
+	    <entry id="4823" string="Bottom">निचला भाग</entry>
+	    <entry id="4824" string="Panel">पैनल</entry>
+	    <entry id="4825" string="Watermark">वॉटरमार्क</entry>
+	    <entry id="4826" string="Raw/Unedited">असंपादित</entry>
+	    <entry id="4827" string="Other">अन्य</entry>
+	  </section>
+	</section>
+      </section>
     </section>
 
     <section name="Configuration">
       <entry id="5000" string="General settings setup">सामान्य सेटिंग्स सेटअप</entry>
-      <entry id="5001" string="Encoders">इनकोडर्स</entry>
+      <entry id="5001" string="Encoders">एनकोडर</entry>
       <entry id="5002" string="Playlists">प्लेलिस्ट</entry>
       <entry id="5003" string="Language">भाषा</entry>
       <entry id="5005" string="Interface">इंटरफेस</entry>
-      <entry id="5007" string="Components">अवयव</entry>
+      <entry id="5006" string="Metadata">मेटाडेटा</entry>
+      <entry id="5007" string="Components">घटक</entry>
       <entry id="5013" string="Active configuration">सक्रिय कॉन्फ़िगरेशन</entry>
       <entry id="5014" string="New">नया</entry>
       <entry id="5015" string="Delete">हटाएं</entry>
       <entry id="5016" string="Command line arguments">कमांड लाइन तर्क</entry>
-      <entry id="5017" string="Resulting arguments string">परिणाम तर्कों स्ट्रिंग</entry>
+      <entry id="5017" string="Resulting arguments string">परिणामी तर्क स्ट्रिंग</entry>
       <entry id="5018" string="Default configuration">डिफ़ॉल्ट कॉन्फ़िगरेशन</entry>
-      <entry id="5019" string="New configuration">नया विन्यास</entry>
-      <entry id="5020" string="Ripper">रिप्पर</entry>
+      <entry id="5019" string="New configuration">नया कॉन्फ़िगरेशन</entry>
+      <entry id="5020" string="Ripper">रिपर</entry>
       <entry id="5021" string="Settings">सेटिंग</entry>
       <entry id="5022" string="Resources">संसाधन</entry>
       <entry id="5025" string="Processing">प्रसंस्करण</entry>
+      <entry id="5026" string="Additional arguments">अतिरिक्त तर्क</entry>
+      <entry id="5027" string="Output files">आउटपुट फ़ाइलें</entry>
+      <entry id="5028" string="Metadata lookup">मेटाडेटा खोज</entry>
 
       <section name="Components">
 	<entry id="5050" string="Extensions">एक्सटेंशन</entry>
-	<entry id="5051" string="Encoders">इनकोडर्स</entry>
-	<entry id="5052" string="Decoders">डिकोडर्स</entry>
-	<entry id="5053" string="Verifiers">प्रमाणक</entry>
-	<entry id="5055" string="Taggers">टैग</entry>
+	<entry id="5051" string="Encoders">एनकोडर</entry>
+	<entry id="5052" string="Decoders">डिकोडर</entry>
+	<entry id="5053" string="Verifiers">सत्यापनकर्ता</entry>
+	<entry id="5054" string="Metadata">मेटाडेटा</entry>
+	<entry id="5055" string="Taggers">टैगर</entry>
 	<entry id="5056" string="Playlists">प्लेलिस्ट</entry>
 	<entry id="5057" string="DSP">डीएसपी</entry>
-	<entry id="5058" string="Output">उत्पादन</entry>
+	<entry id="5058" string="Output">आउटपुट</entry>
 	<entry id="5059" string="Other">अन्य</entry>
       </section>
 
@@ -436,15 +571,15 @@
 	<entry id="5102" string="Options">विकल्प</entry>
 	<entry id="5103" string="Encode 'On-The-Fly'">'ऑन-द-फ्लाई' एनकोड करें</entry>
 	<entry id="5104" string="Keep ripped Wave files">रिप्ड वेव फाइलें रखें</entry>
-	<entry id="5105" string="Encode to a single file">एक ही फाइल को एनकोड करें</entry>
-	<entry id="5106" string="Remove processed tracks from joblist">जॉबलिस्ट से संसाधित ट्रैक निकालें</entry>
-	<entry id="5107" string="Add output files to joblist">जॉबलिस्ट में एन्कोडेड फ़ाइलों को जोड़ें</entry>
+	<entry id="5105" string="Encode to a single file">एक ही फ़ाइल में एन्कोड करें</entry>
+	<entry id="5106" string="Remove processed tracks from joblist">कार्यसूची से संसाधित ट्रैक हटाएँ</entry>
+	<entry id="5107" string="Add output files to joblist">आउटपुट फ़ाइलों को कार्यसूची में जोड़ें</entry>
       </section>
 
       <section name="Files">
 	<entry id="5150" string="Output folder">आउटपुट फ़ोल्डर</entry>
 	<entry id="5151" string="Use input file folder if possible">यदि संभव हो तो इनपुट फ़ाइल फ़ोल्डर का उपयोग करें</entry>
-	<entry id="5152" string="Allow overwriting input file">ओवरराइटिंग इनपुट फ़ाइल की अनुमति दें</entry>
+	<entry id="5152" string="Allow overwriting input file">इनपुट फ़ाइल को ओवरराइट करने की अनुमति दें</entry>
 	<entry id="5153" string="Select">चयन करें</entry>
 	<entry id="5154" string="Select the folder in which the encoded files will be placed">उस फ़ोल्डर का चयन करें जिसमें एन्कोडेड फाइलें रखी जाएंगी</entry>
 	<entry id="5155" string="Output filenames">आउटपुट फ़ाइल नाम</entry>
@@ -452,7 +587,8 @@
 	<entry id="5157" string="Allow Unicode characters">यूनिकोड वर्णों को अनुमति दें</entry>
 	<entry id="5158" string="Replace spaces with underscores">अंडरस्कोर के साथ रिक्त स्थान बदलें</entry>
 	<entry id="5159" string="Append sequential numbers to otherwise identical filenames">अन्यथा समान फ़ाइलनामों के लिए अनुक्रमिक संख्याएं जोड़ें</entry>
-	<entry id="5160" string="Keep time stamps of source files">स्रोत फ़ाइलों के समय टिकटों को रखें</entry>
+	<entry id="5160" string="Keep time stamps of source files">स्रोत फ़ाइलों के टाइमस्टैम्प बनाए रखें</entry>
+	<entry id="5161" string="Use &lt;filename&gt; when title information is not available">शीर्षक जानकारी उपलब्ध न होने पर &lt;filename&gt; का उपयोग करें</entry>
 
 	<section name="Errors">
 	  <entry id="5180" string="The output folder does not exist! Do you want to create it?">आउटपुट फ़ोल्डर मौजूद नहीं है! क्या आप इसे बनाना चाहते हैं?</entry>
@@ -472,17 +608,26 @@
       </section>
 
       <section name="Cue Sheets">
-	<entry id="5250" string="Cue sheets">क्यू सूची</entry>
-	<entry id="5251" string="Create cue sheets">क्यू सूची बनाएं</entry>
+	<entry id="5250" string="Cue sheets">क्यू शीट</entry>
+	<entry id="5251" string="Create cue sheets">क्यू शीट बनाएँ</entry>
+	<entry id="5252" string="Embedded cue sheets">एम्बेडेड क्यू शीट</entry>
 	<entry id="5253" string="Read cue sheets embedded in metadata">मेटाडेटा में एम्बेडेड क्यू शीट पढ़ें</entry>
 	<entry id="5254" string="Prefer cue sheets over chapter information">अध्याय की जानकारी पर क्यू शीट को प्राथमिकता दें</entry>
+	<entry id="5255" string="Output folder and filenames">आउटपुट फ़ोल्डर और फ़ाइल नाम</entry>
+	<entry id="5256" string="Note">नोट</entry>
+	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">क्यू शीट के आउटपुट फ़ोल्डर और फ़ाइल नाम की सेटिंग्स प्लेलिस्ट अनुभाग में कॉन्फ़िगर की जाती हैं।</entry>
       </section>
 
       <section name="Metadata">
-	<entry id="5301" string="Up">अप</entry>
-	<entry id="5302" string="Down">डाउन</entry>
+	<entry id="5300" string="Metadata providers">मेटाडेटा प्रदाता</entry>
+	<entry id="5301" string="Up">ऊपर</entry>
+	<entry id="5302" string="Down">नीचे</entry>
 	<entry id="5303" string="Options">विकल्प</entry>
+	<entry id="5304" string="Query online databases automatically">ऑनलाइन डेटाबेस से स्वचालित रूप से क्वेरी करें</entry>
 	<entry id="5305" string="Always select first entry">हमेशा पहली प्रविष्टि का चयन करें</entry>
+	<entry id="5306" string="Prefer online data over CD-Text">CD-Text की तुलना में ऑनलाइन डेटा को प्राथमिकता दें</entry>
+	<entry id="5307" string="Show a note when no record is found">कोई रिकॉर्ड न मिलने पर सूचना दिखाएँ</entry>
+	<entry id="5309" string="Configure provider">प्रदाता कॉन्फ़िगर करें</entry>
       </section>
 
       <section name="Language">
@@ -496,6 +641,7 @@
 
       <section name="Tags">
 	<entry id="5500" string="Tag formats">टैग प्रारूप</entry>
+	<entry id="5501" string="Tag fields">टैग फ़ील्ड</entry>
 	<entry id="5502" string="Default comment string">डिफ़ॉल्ट टिप्पणी स्ट्रिंग</entry>
 	<entry id="5503" string="Replace existing comments with default comment">मौजूदा टिप्पणियों को डिफ़ॉल्ट टिप्पणी से बदलें</entry>
 	<entry id="5504" string="Filename pattern">फ़ाइल नाम पैटर्न</entry>
@@ -504,19 +650,24 @@
 	<entry id="5507" string="Album art">कवर आर्ट</entry>
 	<entry id="5509" string="Read album art from tags">टैग से कवर आर्ट पढ़ें</entry>
 	<entry id="5510" string="Read album art from files">फाइलों से कवर आर्ट पढ़ें</entry>
-	<entry id="5512" string="Write album art to tags">टैग्स के लिए कवर आर्ट लिखें</entry>
+	<entry id="5512" string="Write album art to tags">टैग में कवर आर्ट लिखें</entry>
 	<entry id="5513" string="Write album art to files">फाइलों में कवर आर्ट लिखें</entry>
-	<entry id="5514" string="Add reference to audio file tag">ऑडियो फ़ाइल टैग के लिए संदर्भ जोड़ें</entry>
+	<entry id="5514" string="Add reference to audio file tag">ऑडियो फ़ाइल टैग में संदर्भ जोड़ें</entry>
 	<entry id="5515" string="Other">अन्य</entry>
 	<entry id="5516" string="Chapters">अध्याय</entry>
 	<entry id="5517" string="Read chapters from files">फ़ाइलों से अध्याय पढ़ें</entry>
-	<entry id="5518" string="Write chapters to files">फ़ाइलों के लिए अध्याय लिखें</entry>
-	<entry id="5519" string="Special fields">विशेष क्षेत्र</entry>
-	<entry id="5520" string="Write CD table of contents">सामग्री की सीडी तालिका लिखें</entry>
-	<entry id="5521" string="Preserve Replay Gain information">पुन: प्राप्त जानकारी को संरक्षित करें</entry>
-	<entry id="5525" string="Prepend zero to track numbers below 10">10 से नीचे की संख्या ट्रैक करने के लिए शून्य को प्रीपेंड करें</entry>
-	<entry id="5526" string="File size limit">फ़ाइल का आकार सीमा</entry>
+	<entry id="5518" string="Write chapters to files">फ़ाइलों में अध्याय लिखें</entry>
+	<entry id="5519" string="Special fields">विशेष फ़ील्ड</entry>
+	<entry id="5520" string="Write CD table of contents">सीडी की विषय-सूची लिखें</entry>
+	<entry id="5521" string="Preserve Replay Gain information">रीप्ले गेन जानकारी सुरक्षित रखें</entry>
+	<entry id="5525" string="Prepend zero to track numbers below 10">10 से कम ट्रैक संख्याओं के आगे शून्य जोड़ें</entry>
+	<entry id="5526" string="File size limit">फ़ाइल आकार सीमा</entry>
 	<entry id="5527" string="unlimited">असीमित</entry>
+	<entry id="5528" string="Miscellaneous">विविध</entry>
+	<entry id="5529" string="Fill missing fields with information obtained from file names">फ़ाइल नामों से प्राप्त जानकारी से खाली फ़ील्ड भरें</entry>
+	<entry id="5530" string="Restrict file names">फ़ाइल नाम प्रतिबंधित करें</entry>
+	<entry id="5531" string="Album art tags">कवर आर्ट टैग</entry>
+	<entry id="5532" string="Album art files">कवर आर्ट फ़ाइलें</entry>
       </section>
 
       <section name="Joblist">
@@ -524,10 +675,10 @@
 	<entry id="5601" string="Columns">कॉलम</entry>
 	<entry id="5602" string="Name">नाम</entry>
 	<entry id="5603" string="Description">विवरण</entry>
-	<entry id="5604" string="Up">अप</entry>
-	<entry id="5605" string="Down">डाउन</entry>
-	<entry id="5606" string="Jobs">जॉब्स</entry>
-	<entry id="5607" string="Show Jobs tab">जॉब्स टैब दिखाएं</entry>
+	<entry id="5604" string="Up">ऊपर</entry>
+	<entry id="5605" string="Down">नीचे</entry>
+	<entry id="5606" string="Jobs">कार्य</entry>
+	<entry id="5607" string="Show Jobs tab">कार्य टैब दिखाएँ</entry>
 
 	<section name="Columns">
 	  <entry id="5650" string="Track artist">ट्रैक कलाकार</entry>
@@ -542,10 +693,10 @@
 	  <entry id="5659" string="File name">फ़ाइल नाम</entry>
 	  <entry id="5660" string="File type">फ़ाइल प्रकार</entry>
 	  <entry id="5661" string="Output file name">आउटपुट फ़ाइल नाम</entry>
-	  <entry id="5662" string="Bitrate">बिट्रेट</entry>
+	  <entry id="5662" string="Bitrate">बिटरेट</entry>
 	  <entry id="5663" string="Sampling rate">नमूनाकरण दर</entry>
 	  <entry id="5664" string="Channels">चैनल</entry>
-	  <entry id="5665" string="Sample resolution">नमूना संकल्प</entry>
+	  <entry id="5665" string="Sample resolution">नमूना रिज़ॉल्यूशन</entry>
 	  <entry id="5666" string="CD drive">सीडी ड्राइव</entry>
 	  <entry id="5667" string="Disc ID">डिस्क आईडी</entry>
 	</section>
@@ -555,7 +706,7 @@
 	<entry id="5700" string="Parallel processing">समानांतर प्रसंस्करण</entry>
 	<entry id="5701" string="Enable parallel processing">समानांतर प्रसंस्करण सक्षम करें</entry>
 	<entry id="5702" string="Enable SuperFast mode">सुपरफ़ास्ट मोड सक्षम करें</entry>
-	<entry id="5703" string="Number of conversion threads">रूपांतरण सूत्र की संख्या</entry>
+	<entry id="5703" string="Number of conversion threads">रूपांतरण थ्रेड की संख्या</entry>
 	<entry id="5704" string="auto">ऑटो</entry>
 	<entry id="5705" string="Process priority">प्रक्रिया प्राथमिकता</entry>
 	<entry id="5706" string="lowest">सबसे कम</entry>
@@ -568,75 +719,76 @@
       <section name="Verification">
 	<entry id="5800" string="Verification">सत्यापन</entry>
 	<entry id="5801" string="Enable input verification">इनपुट सत्यापन सक्षम करें</entry>
-	<entry id="5802" string="Verify that lossless inputs decode to exactly the data&#10;they were originally created from.">सत्यापित करें कि दोषरहित निविष्टियाँ वास्तव में डेटा को डिकोड करती हैं&#10;वे मूल रूप से बनाए गए थे।</entry>
+	<entry id="5802" string="Verify that lossless inputs decode to exactly the data&#10;they were originally created from.">सत्यापित करें कि दोषरहित इनपुट ठीक उसी डेटा में डिकोड होते हैं&#10;जिससे वे मूल रूप से बनाए गए थे।</entry>
 	<entry id="5803" string="Enable output verification">आउटपुट सत्यापन सक्षम करें</entry>
-	<entry id="5804" string="Verify that lossless outputs decode to exactly the data&#10;used when encoding them.">सत्यापित करें कि दोषरहित आउटपुट वास्तव में डेटा को डिकोड करते हैं&#10;उन्हें एन्कोडिंग करते समय उपयोग किया जाता है।</entry>
+	<entry id="5804" string="Verify that lossless outputs decode to exactly the data&#10;used when encoding them.">सत्यापित करें कि दोषरहित आउटपुट ठीक उसी डेटा में डिकोड होते हैं&#10;जिसका उपयोग उन्हें एन्कोड करते समय किया गया था।</entry>
       </section>
 
       <section name="Processing">
 	<entry id="5900" string="Signal processing">सिग्नल प्रोसेसिंग</entry>
 	<entry id="5901" string="Enable signal processing">सिग्नल प्रोसेसिंग सक्षम करें</entry>
 	<entry id="5902" string="Enable processing during playback">प्लेबैक के दौरान प्रसंस्करण सक्षम करें</entry>
-	<entry id="5903" string="Components">अवयव</entry>
+	<entry id="5903" string="Components">घटक</entry>
 	<entry id="5904" string="Available">उपलब्ध</entry>
-	<entry id="5905" string="Selected">चुन लिया</entry>
+	<entry id="5905" string="Selected">चयनित</entry>
 	<entry id="5906" string="Configure component">घटक को कॉन्फ़िगर करें</entry>
 	<entry id="5907" string="Conversion to a single output file">एकल आउटपुट फ़ाइल में रूपांतरण</entry>
 	<entry id="5908" string="Process each track individually">प्रत्येक ट्रैक को व्यक्तिगत रूप से संसाधित करें</entry>
-	<entry id="5909" string="Treat the combined tracks like a single track">एकल ट्रैक की तरह संयुक्त पटरियों का इलाज करें</entry>
+	<entry id="5909" string="Treat the combined tracks like a single track">संयुक्त ट्रैक को एक ही ट्रैक की तरह मानें</entry>
       </section>
     </section>
 
     <section name="About">
       <entry id="6000" string="About %1">%1 के बारे में</entry>
       <entry id="6001" string="Translated by %1.">%1 द्वारा अनुवादित।</entry>
-      <entry id="6002" string="This program is being distributed under the terms&#10;of the GNU General Public License (GPL).">यह कार्यक्रम शर्तों के तहत वितरित किया जा रहा है जीऐनयू&#10;जनरल पब्लिक लाइसेंस (जीपीऐल)</entry>
+      <entry id="6002" string="This program is being distributed under the terms&#10;of the GNU General Public License (GPL).">यह प्रोग्राम GNU जनरल पब्लिक लाइसेंस (GPL) की&#10;शर्तों के तहत वितरित किया जा रहा है।</entry>
     </section>
 
     <section name="Updates">
       <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">%1 के लिए नए अपडेट ऑनलाइन उपलब्ध हैं!&#10;क्या आप अब उपलब्ध अपडेट की सूची देखना चाहेंगे?</entry>
       <entry id="6101" string="There are no updates available at the moment!">फिलहाल कोई अपडेट उपलब्ध नहीं है!</entry>
       <entry id="6102" string="Check for updates at startup">स्टार्टअप पर अपडेट के लिए जाँच करें</entry>
-      <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">%1 ऑनलाइन के लिए एक स्वचालित जाँच कर सकते हैं&#10;स्टार्टअप पर कार्यक्रम अद्यतन।&#10;&#10;क्या आप स्टार्टअप पर अपडेट देखने के लिए %1 पसंद करेंगे?</entry>
+      <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">%1 स्टार्टअप पर ऑनलाइन प्रोग्राम अपडेट के लिए&#10;स्वचालित जाँच कर सकता है।&#10;&#10;क्या आप चाहते हैं कि %1 स्टार्टअप पर अपडेट की जाँच करे?</entry>
     </section>
 
     <section name="Messages">
       <entry id="7000" string="Currently converting">वर्तमान में परिवर्तित हो रहा है</entry>
       <entry id="7001" string="A conversion process is still active! Do you really want to quit?">रूपांतरण प्रक्रिया अभी भी सक्रिय है! क्या आप वास्तव में छोड़ना चाहते हैं?</entry>
       <entry id="7002" string="Delete original files after encoding">एन्कोडिंग के बाद मूल फ़ाइलों को हटाएँ</entry>
-      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">यह विकल्प आपके कंप्यूटर से मूल फ़ाइलों को हटा देगा&#10;एन्कोडिंग प्रक्रिया के बाद!&#10;&#10;क्या आप वाकई इस फ़ंक्शन को सक्रिय करना चाहते हैं?</entry>
-      <entry id="7004" string="Keep this option enabled even after restarting %1">पुनरारंभ करने के बाद भी इस विकल्प को सक्षम रखें %1</entry>
+      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">यह विकल्प एन्कोडिंग प्रक्रिया के बाद मूल फ़ाइलों को&#10;आपके कंप्यूटर से हटा देगा!&#10;&#10;क्या आप वाकई इस फ़ंक्शन को सक्रिय करना चाहते हैं?</entry>
+      <entry id="7004" string="Keep this option enabled even after restarting %1">%1 को पुनरारंभ करने के बाद भी इस विकल्प को सक्षम रखें</entry>
       <entry id="7005" string="File already exists">फ़ाइल पहले से ही मौजूद है</entry>
-      <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">आउटपुट फ़ाइल %1&#10;पहले से मौजूद हैक्या आप इसे अधिलेखित करना चाहते हैं?</entry>
-      <entry id="7007" string="Overwrite all further files">आगे की सभी फाइलें अधिलेखित करें</entry>
-      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">आप एक दोषरहित से दोषरहित प्रारूप में परिवर्तित होते प्रतीत होते हैं।&#10;&#10;कृपया ध्यान रखें कि गुणवत्ता हानि पूर्ववत नहीं की जा सकती है, इसलिए यह प्रक्रिया&#10;किसी भी तरह से गुणवत्ता में सुधार नहीं करेगी, और सबसे अधिक संभावना फ़ाइल आकार में वृद्धि होगी।&#10;&#10;क्या तुम हर हाल में जारी रखना चाहोगे?</entry>
+      <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">आउटपुट फ़ाइल %1&#10;पहले से मौजूद है! क्या आप इसे ओवरराइट करना चाहते हैं?</entry>
+      <entry id="7007" string="Overwrite all further files">आगे की सभी फ़ाइलें ओवरराइट करें</entry>
+      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">ऐसा लगता है कि आप हानिपूर्ण प्रारूप से दोषरहित प्रारूप में परिवर्तित कर रहे हैं।&#10;&#10;कृपया ध्यान दें कि गुणवत्ता की हानि को पूर्ववत नहीं किया जा सकता, इसलिए यह प्रक्रिया&#10;गुणवत्ता में कोई सुधार नहीं करेगी और संभवतः फ़ाइल का आकार बढ़ा देगी।&#10;&#10;क्या आप फिर भी जारी रखना चाहते हैं?</entry>
     </section>
 
     <section name="Errors">
-      <entry id="7100" string="Could not create decoder component: %1&#10;&#10;File: %1&#10;Path: %2">डीकोडर घटक नहीं बना सका: %1&#10;&#10;फ़ाइल: %1&#10;पाथ: %2</entry>
-      <entry id="7101" string="Could not create encoder component: %1">एनकोडर घटक नहीं बना सका: %1</entry>
-      <entry id="7102" string="Could not set up decoder for input file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">इनपुट फ़ाइल के लिए डिकोडर सेट नहीं किया जा सका: %1&#10;&#10;फ़ाइल: %1&#10;पाथ: %2&#10;&#10;त्रुटि: %3</entry>
-      <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">आउटपुट फ़ाइल के लिए एनकोडर सेट नहीं किया जा सका: %1&#10;&#10;फ़ाइल: %2&#10;&#10;त्रुटि: %3"</entry>
+      <entry id="7100" string="Could not create decoder component: %1&#10;&#10;File: %1&#10;Path: %2">डिकोडर घटक नहीं बनाया जा सका: %1&#10;&#10;फ़ाइल: %1&#10;पथ: %2</entry>
+      <entry id="7101" string="Could not create encoder component: %1">एनकोडर घटक नहीं बनाया जा सका: %1</entry>
+      <entry id="7102" string="Could not set up decoder for input file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">इनपुट फ़ाइल के लिए डिकोडर सेट नहीं किया जा सका: %1&#10;&#10;फ़ाइल: %1&#10;पथ: %2&#10;&#10;त्रुटि: %3</entry>
+      <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">आउटपुट फ़ाइल के लिए एनकोडर सेट नहीं किया जा सका: %1&#10;&#10;फ़ाइल: %1&#10;पथ: %2&#10;&#10;त्रुटि: %3</entry>
       <entry id="7104" string="Could not set up DSP processor: %1&#10;&#10;Error: %2">डीएसपी प्रोसेसर सेट नहीं किया जा सका: %1&#10;&#10;त्रुटि: %2</entry>
       <entry id="7105" string="Unable to access input file: %1&#10;&#10;File: %1&#10;Path: %2">इनपुट फ़ाइल तक पहुँचने में असमर्थ: %1&#10;&#10;फ़ाइल: %1&#10;पथ: %2</entry>
       <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">आउटपुट फ़ाइल बनाने में असमर्थ: %1&#10;&#10;फ़ाइल: %1&#10;पथ: %2</entry>
       <entry id="7107" string="Failed to verify input file: %1">इनपुट फ़ाइल सत्यापित करने में विफल: %1</entry>
       <entry id="7108" string="Failed to verify input track: %1">इनपुट ट्रैक सत्यापित करने में विफल: %1</entry>
-      <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">चेकसम मिसमैच वेरिफाइंग आउटपुट फाइल: %1&#10;&#10;एनकोड चेकसम: %2&#10;चेकसम सत्यापित करें: %3</entry>
+      <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">आउटपुट फ़ाइल सत्यापित करते समय चेकसम मेल नहीं खाया: %1&#10;&#10;एन्कोड चेकसम: %2&#10;सत्यापन चेकसम: %3</entry>
       <entry id="7110" string="File not found">फाइल नहीं मिली</entry>
       <entry id="7111" string="Unknown file type">अज्ञात प्रकार की फ़ाइल</entry>
       <entry id="7112" string="Invalid file format">अमान्य फाइल प्रारूप</entry>
       <entry id="7113" string="Unsupported audio format">असमर्थित ऑडियो प्रारूप</entry>
       <entry id="7114" string="Unknown error">अज्ञात त्रुटि</entry>
-      <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">एनटी ऐससीऐसआई ड्राइवर लोड करने में असमर्थ! सीडी तेजस्वी बंद है!</entry>
+      <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">NT SCSI ड्राइवर लोड करने में असमर्थ! सीडी रिपिंग अक्षम है!</entry>
       <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">फ़ाइल को खोलने में असमर्थ: %1&#10;&#10;त्रुटि: %2</entry>
       <entry id="7117" string="Cannot play a CD track while ripping from the same drive!">एक ही ड्राइव से रिप करते समय सीडी ट्रैक नहीं चला सकते हैं!</entry>
-      <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">एक ही ड्राइव से एक ट्रैक खेलते समय तेजस्वी शुरू नहीं कर सकता!</entry>
+      <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">एक ही ड्राइव से ट्रैक चलाते समय रिपिंग शुरू नहीं की जा सकती!</entry>
       <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">सीडीडीबी समर्थन अक्षम है! कृपया कॉन्फ़िगरेशन संवाद में स्थानीय या&#10;दूरस्थ सीडीडीबी समर्थन सक्षम करें।</entry>
-      <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">रिमोट सीडीडीबी समर्थन अक्षम है! कृपया कॉन्फ़िगरेशन संवाद में स्थानीय या&#10;दूरस्थ सीडीडीबी समर्थन सक्षम करें।</entry>
-      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">सीडी-रोम ड्राइव तक पहुँच से इनकार कर दिया गया था।&#10;&#10;कृपया अपने सिस्टम एडमिनिस्ट्रेटर से संपर्क करें&#10;ताकि सीडी-रोम ड्राइव को एक्सेस करने का अधिकार दिया जा सके।</entry>
+      <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">रिमोट सीडीडीबी समर्थन अक्षम है! कृपया कॉन्फ़िगरेशन संवाद में&#10;रिमोट सीडीडीबी समर्थन सक्षम करें।</entry>
+      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">Windows ने सीडी-रोम ड्राइव तक पहुँच से इनकार कर दिया।&#10;&#10;कृपया अपने सिस्टम एडमिनिस्ट्रेटर से संपर्क करें&#10;ताकि आपको सीडी-रोम ड्राइव तक पहुँचने का अधिकार दिया जा सके।</entry>
       <entry id="7122" string="No configuration dialog available for:&#10;&#10;%1">इसके लिए कोई कॉन्फ़िगरेशन संवाद उपलब्ध नहीं है:&#10;&#10;%1</entry>
       <entry id="7123" string="The selected folder does not exist anymore!">चयनित फ़ोल्डर अब मौजूद नहीं है!</entry>
+      <entry id="7124" string="Access denied">पहुँच अस्वीकृत</entry>
     </section>
 
     <section name="Dialogs">
@@ -647,20 +799,46 @@
 	<entry id="8002" string="Skip all">सभी को छोड़ें</entry>
 	<entry id="8003" string="The following %1 files already exist or have duplicate file names">निम्न %1 फ़ाइलें पहले से मौजूद हैं या फ़ाइल नाम डुप्लिकेट हैं</entry>
 	<entry id="8004" string="Action">कार्य</entry>
-	<entry id="8005" string="Overwrite">ओवरराइट</entry>
-	<entry id="8006" string="Skip">स्किप</entry>
+	<entry id="8005" string="Overwrite">ओवरराइट करें</entry>
+	<entry id="8006" string="Skip">छोड़ें</entry>
       </section>
 
       <section name="Format">
 	<entry id="8100" string="Select sample format">नमूना प्रारूप का चयन करें</entry>
-	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">चयनित पटरियों के अलग-अलग नमूने प्रारूप हैं। कृपया आउटपुट फ़ाइल&#10;का वांछित नमूना प्रारूप चुनें:</entry>
+	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">चयनित ट्रैक के नमूना प्रारूप अलग-अलग हैं। कृपया आउटपुट फ़ाइल&#10;का वांछित नमूना प्रारूप चुनें:</entry>
 	<entry id="8102" string="Select">चयन करें</entry>
       </section>
 
       <section name="Errors">
 	<entry id="8200" string="Errors">त्रुटियाँ</entry>
-	<entry id="8201" string="%1 errors while processing job">%1 कार्य संसाधित करते समय त्रुटियाँ</entry>
+	<entry id="8201" string="%1 errors while processing job">कार्य संसाधित करते समय %1 त्रुटियाँ</entry>
 	<entry id="8202" string="select an entry for details">विवरण के लिए एक प्रविष्टि का चयन करें</entry>
+      </section>
+
+      <section name="Splitter">
+	<entry id="8300" string="Output splitting tool">आउटपुट विभाजन टूल</entry>
+	<entry id="8301" string="%1 track(s) in joblist">कार्यसूची में %1 ट्रैक</entry>
+	<entry id="8302" string="Split mode">विभाजन मोड</entry>
+	<entry id="8303" string="Split by duration">अवधि के अनुसार विभाजित करें</entry>
+	<entry id="8304" string="Duration per part">प्रति भाग अवधि</entry>
+	<entry id="8305" string="at least">कम से कम</entry>
+	<entry id="8306" string="approximately">लगभग</entry>
+	<entry id="8307" string="at most">अधिक से अधिक</entry>
+	<entry id="8308" string="exactly">ठीक</entry>
+	<entry id="8309" string="second(s)">सेकंड</entry>
+	<entry id="8310" string="minute(s)">मिनट</entry>
+	<entry id="8311" string="hour(s)">घंटे</entry>
+	<entry id="8312" string="Fixed number of parts">भागों की निश्चित संख्या</entry>
+	<entry id="8313" string="Number of parts">भागों की संख्या</entry>
+	<entry id="8314" string="Split upon metadata change">मेटाडेटा बदलने पर विभाजित करें</entry>
+	<entry id="8315" string="Metadata pattern to compare">तुलना के लिए मेटाडेटा पैटर्न</entry>
+	<entry id="8316" string="Split at track boundaries">ट्रैक की सीमाओं पर विभाजित करें</entry>
+	<entry id="8317" string="Repeat end of previous part at beginning of each part">प्रत्येक भाग की शुरुआत में पिछले भाग का अंत दोहराएँ</entry>
+	<entry id="8318" string="Repeat duration">दोहराव की अवधि</entry>
+	<entry id="8319" string="Output filenames">आउटपुट फ़ाइल नाम</entry>
+	<entry id="8320" string="Filename pattern">फ़ाइल नाम पैटर्न</entry>
+	<entry id="8321" string="Convert">परिवर्तित करें</entry>
+	<entry id="8322" string="Save">सहेजें</entry>
       </section>
     </section>
 
@@ -668,51 +846,59 @@
       <entry id="9000" string="Active CD-ROM drive">सक्रिय सीडी-रोम ड्राइव</entry>
       <entry id="9001" string="Set drive speed limit">ड्राइव स्पीड लिमिट सेट करें</entry>
       <entry id="9002" string="CD information">सीडी की जानकारी</entry>
-      <entry id="9003" string="Read CD-Text">सीडी पाठ पढ़ें</entry>
-      <entry id="9004" string="Read cdplayer.ini">Cdplayer.ini पढ़ें</entry>
+      <entry id="9003" string="Read CD-Text">CD-Text पढ़ें</entry>
+      <entry id="9004" string="Read cdplayer.ini">cdplayer.ini पढ़ें</entry>
       <entry id="9005" string="Ripper settings">रिपर सेटिंग्स</entry>
       <entry id="9006" string="Activate cdparanoia mode">cdparanoia मोड सक्रिय करें</entry>
       <entry id="9007" string="Overlap only">केवल ओवरलैप करें</entry>
       <entry id="9008" string="No verify">कोई सत्यापन नहीं</entry>
-      <entry id="9009" string="No scratch repair">कोई खरोंच की मरम्मत</entry>
+      <entry id="9009" string="No scratch repair">खरोंच की मरम्मत नहीं</entry>
       <entry id="9010" string="Full cdparanoia mode">पूर्ण cdparanoia मोड</entry>
       <entry id="9011" string="Activate jitter correction">जिटर सुधार को सक्रिय करें</entry>
       <entry id="9012" string="Switch stereo channels">स्टीरियो चैनल स्विच करें</entry>
-      <entry id="9013" string="Automatization">ऑटोमाइज़ेशन</entry>
+      <entry id="9013" string="Automatization">स्वचालन</entry>
       <entry id="9014" string="Read CD contents on insert">डालने पर सीडी सामग्री पढ़ें</entry>
-      <entry id="9015" string="Start ripping automatically">स्वचालित रूप से तेजस्वी शुरू करें</entry>
-      <entry id="9016" string="Eject disc after ripping">तेजस्वी के बाद डिस्क निकालें</entry>
+      <entry id="9015" string="Start ripping automatically">स्वचालित रूप से रिपिंग शुरू करें</entry>
+      <entry id="9016" string="Eject disc after ripping">रिपिंग के बाद डिस्क बाहर निकालें</entry>
       <entry id="9017" string="CD options">सीडी विकल्प</entry>
       <entry id="9018" string="Use read offset">रीड ऑफ़सेट का उपयोग करें</entry>
       <entry id="9019" string="samples">नमूने</entry>
-      <entry id="9020" string="Read ISRC when adding tracks to joblist">जॉबलिस्ट में ट्रैक जोड़ते समय आईएसआरसी पढ़ें</entry>
-      <entry id="9021" string="Spin up before ripping">तेजस्वी से पहले स्पिन</entry>
+      <entry id="9020" string="Read ISRC when adding tracks to joblist">कार्यसूची में ट्रैक जोड़ते समय ISRC पढ़ें</entry>
+      <entry id="9021" string="Spin up before ripping">रिपिंग से पहले डिस्क को घुमाना शुरू करें</entry>
       <entry id="9022" string="%1 seconds">%1 सेकंड</entry>
     </section>
 
     <section name="Components">
 
       <section name="Decoders">
-	<entry id="10000" string="Cue Sheet Reader">क्यू सूची रीडर</entry>
+	<entry id="10000" string="Cue Sheet Reader">क्यू शीट रीडर</entry>
       </section>
 
       <section name="Encoders">
-	<entry id="11000" string="meh! - multi encoder hub">ऐमईऐच! - मल्टी एनकोडर हब</entry>
-	<entry id="11001" string="SndFile Output Component">एसऐनडी फ़ाइल आउटपुट घटक</entry>
+	<entry id="11000" string="meh! - multi encoder hub">meh! - multi encoder hub</entry>
+	<entry id="11001" string="SndFile Output Component">SndFile आउटपुट घटक</entry>
       </section>
 
       <section name="DSP">
 	<entry id="12000" string="Channel Converter">चैनल कन्वर्टर</entry>
 	<entry id="12001" string="Sample Format Converter">नमूना प्रारूप कनवर्टर</entry>
 	<entry id="12002" string="Sample Rate Converter">नमूना दर कनवर्टर</entry>
-	<entry id="12003" string="RNNoise Noise Reduction">आरएनएन नॉइज़ रिडक्शन</entry>
-	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">रबर बैंड टेम्पो / पिच परिवर्तक</entry>
+	<entry id="12003" string="RNNoise Noise Reduction">RNNoise शोर न्यूनीकरण</entry>
+	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">Rubber Band टेम्पो/पिच परिवर्तक</entry>
+	<entry id="12005" string="HDCD Decoder">HDCD डिकोडर</entry>
+	<entry id="12006" string="Matrix Surround Decoder">मैट्रिक्स सराउंड डिकोडर</entry>
+	<entry id="12007" string="Volume Adjustment">वॉल्यूम समायोजन</entry>
+      </section>
+
+      <section name="Verifiers">
+	<entry id="14000" string="AccurateRip Verifier">AccurateRip सत्यापनकर्ता</entry>
       </section>
 
       <section name="Extensions">
 	<entry id="15000" string="Notifications">सूचनाएं</entry>
 	<entry id="15001" string="Logging">लॉगिंग</entry>
 	<entry id="15002" string="Video Downloader">वीडियो डाउनलोडर</entry>
+	<entry id="15003" string="Tag Editor">टैग संपादक</entry>
       </section>
     </section>
 
@@ -725,7 +911,7 @@
 
       <section name="mpg123">
 	<entry id="21000" string="Decoder">डिकोडर</entry>
-	<entry id="21001" string="Active decoder">सक्रिय विकोडक</entry>
+	<entry id="21001" string="Active decoder">सक्रिय डिकोडर</entry>
 	<entry id="21002" string="auto select">स्वतः चयन</entry>
       </section>
 
@@ -734,14 +920,19 @@
 	<entry id="22001" string="Read tags from referenced files">संदर्भित फ़ाइलों से टैग पढ़ें</entry>
 	<entry id="22002" string="Prefer cue sheet metadata over referenced files' tags">संदर्भित फ़ाइलों के टैग पर क्यू शीट मेटाडेटा को प्राथमिकता दें</entry>
 	<entry id="22003" string="Alternative files">वैकल्पिक फाइलें</entry>
-	<entry id="22004" string="Look for compressed alternatives if referenced Wave files cannot be located">यदि संदर्भित वेव फाइलें स्थित नहीं हो सकती हैं, तो संकुचित विकल्पों की तलाश करें</entry>
-	<entry id="22005" string="Error handling">गलती संभालना</entry>
+	<entry id="22004" string="Look for compressed alternatives if referenced Wave files cannot be located">यदि संदर्भित Wave फ़ाइलें नहीं मिलतीं, तो संपीड़ित विकल्प खोजें</entry>
+	<entry id="22005" string="Error handling">त्रुटि प्रबंधन</entry>
 	<entry id="22006" string="Ignore errors during cue sheet processing">क्यू शीट प्रसंस्करण के दौरान त्रुटियों को अनदेखा करें</entry>
       </section>
 
       <section name="Opus">
 	<entry id="23000" string="Quality">गुणवत्ता</entry>
 	<entry id="23001" string="Complexity">जटिलता</entry>
+	<entry id="23002" string="Enable Speech Bandwidth Extension">स्पीच बैंडविड्थ एक्सटेंशन सक्षम करें</entry>
+	<entry id="23003" string="Format">प्रारूप</entry>
+	<entry id="23004" string="Sample format">नमूना प्रारूप</entry>
+	<entry id="23005" string="%1 bit integer">%1 बिट पूर्णांक</entry>
+	<entry id="23006" string="%1 bit float">%1 बिट फ्लोट</entry>
       </section>
     </section>
 
@@ -765,10 +956,10 @@
 	<entry id="31000" string="Encoder mode">एनकोडर मोड</entry>
 	<entry id="31001" string="Stereo mode">स्टीरियो मोड</entry>
 	<entry id="31002" string="Quantization">परिमाणीकरण</entry>
-	<entry id="31003" string="Downsampling ratio">डाउनसमलिंग अनुपात</entry>
+	<entry id="31003" string="Downsampling ratio">डाउनसैंपलिंग अनुपात</entry>
 	<entry id="31004" string="Predictor size">प्रिडिक्टर का आकार</entry>
 	<entry id="31005" string="Enable lossless encoding">दोषरहित एन्कोडिंग सक्षम करें</entry>
-	<entry id="31006" string="Enable Joint Stereo">संयुक्त स्टीरियो सक्षम करें</entry>
+	<entry id="31006" string="Enable Joint Stereo">जॉइंट स्टीरियो सक्षम करें</entry>
       </section>
 
       <section name="LAME">
@@ -783,25 +974,25 @@
 	  <entry id="32102" string="Custom settings">कस्टम सेटिंग्स</entry>
 	  <entry id="32103" string="Medium">मध्यम</entry>
 	  <entry id="32104" string="Standard">मानक</entry>
-	  <entry id="32105" string="Extreme">अति</entry>
+	  <entry id="32105" string="Extreme">एक्सट्रीम</entry>
 	  <entry id="32106" string="Bitrate">बिटरेट</entry>
 	  <entry id="32107" string="Quality">गुणवत्ता</entry>
 	  <entry id="32108" string="Set bitrate">बिटरेट सेट करें</entry>
 	  <entry id="32109" string="Set ratio">अनुपात सेट करें</entry>
 	  <entry id="32110" string="Set quality">गुणवत्ता निर्धारित करें</entry>
-	  <entry id="32111" string="worse">और भी बुरा</entry>
+	  <entry id="32111" string="worse">खराब</entry>
 	  <entry id="32112" string="better">बेहतर</entry>
 	  <entry id="32113" string="VBR mode">वीबीआर मोड</entry>
-	  <entry id="32114" string="no VBR">नो वीबीआर</entry>
+	  <entry id="32114" string="no VBR">वीबीआर नहीं</entry>
 	  <entry id="32115" string="VBR quality">वीबीआर गुणवत्ता</entry>
-	  <entry id="32116" string="ABR target bitrate">ऐबीआर टारगेट बिट्रेट</entry>
+	  <entry id="32116" string="ABR target bitrate">एबीआर लक्ष्य बिटरेट</entry>
 	</section>
 
 	<section name="Misc">
-	  <entry id="32200" string="Control bits">कन्ट्रोल बिट्स</entry>
-	  <entry id="32201" string="Set Copyright bit">सेट कॉपीराइट बिट</entry>
-	  <entry id="32202" string="Set Original bit">सेट ओरिजिनल बिट</entry>
-	  <entry id="32203" string="Set Private bit">सेट प्राइवेट बिट</entry>
+	  <entry id="32200" string="Control bits">कंट्रोल बिट्स</entry>
+	  <entry id="32201" string="Set Copyright bit">कॉपीराइट बिट सेट करें</entry>
+	  <entry id="32202" string="Set Original bit">मूल बिट सेट करें</entry>
+	  <entry id="32203" string="Set Private bit">निजी बिट सेट करें</entry>
 	  <entry id="32204" string="CRC">सीआरसी</entry>
 	  <entry id="32205" string="Enable CRC">सीआरसी सक्षम करें</entry>
 	  <entry id="32206" string="Stereo mode">स्टीरियो मोड</entry>
@@ -809,17 +1000,17 @@
 	  <entry id="32208" string="Mono">मोनो</entry>
 	  <entry id="32209" string="Stereo">स्टीरियो</entry>
 	  <entry id="32210" string="Joint Stereo">जॉइंट स्टीरियो</entry>
-	  <entry id="32211" string="Force Joint Stereo">फाॅर्स जॉइंट स्टीरियो</entry>
-	  <entry id="32212" string="VBR/ABR bitrate range">वीबीआर / ऐबीआर बिट्रेट रेंज</entry>
-	  <entry id="32213" string="Set minimum VBR/ABR bitrate">सेट मिनिमम वीबीआर / ऐबीआर बिट्रेट</entry>
-	  <entry id="32214" string="Set maximum VBR/ABR bitrate">सेट मैक्सिमम वीबीआर / ऐबीआर बिट्रेट</entry>
+	  <entry id="32211" string="Force Joint Stereo">जॉइंट स्टीरियो लागू करें</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">वीबीआर/एबीआर बिटरेट रेंज</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">न्यूनतम वीबीआर/एबीआर बिटरेट सेट करें</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">अधिकतम वीबीआर/एबीआर बिटरेट सेट करें</entry>
 	</section>
 
 	<section name="Expert">
 	  <entry id="32300" string="ATH">एटीएच</entry>
 	  <entry id="32301" string="Enable ATH">एटीएच सक्षम करें</entry>
 	  <entry id="32302" string="Use default setting">डिफ़ॉल्ट सेटिंग का उपयोग करें</entry>
-	  <entry id="32303" string="Psycho acoustic model">साइको ध्वनिक मॉडल</entry>
+	  <entry id="32303" string="Psycho acoustic model">मनो-ध्वनिक मॉडल</entry>
 	  <entry id="32304" string="Use Temporal Masking Effect">टेम्पोरल मास्किंग इफेक्ट का उपयोग करें</entry>
 	  <entry id="32305" string="Stream format">स्ट्रीम प्रारूप</entry>
 	  <entry id="32306" string="Enforce strict ISO compliance">सख्त आईएसओ अनुपालन लागू करें</entry>
@@ -828,13 +1019,13 @@
 	</section>
 
 	<section name="Audio processing">
-	  <entry id="32400" string="Highpass filter">उच्च पास फिल्टर</entry>
-	  <entry id="32401" string="Set Highpass frequency (Hz)">हाईपास आवृत्ति सेट करें</entry>
-	  <entry id="32402" string="Set Highpass width (Hz)">हाईपास चौड़ाई निर्धारित करें</entry>
-	  <entry id="32403" string="Lowpass filter">लो पास फिल्टर</entry>
-	  <entry id="32404" string="Set Lowpass frequency (Hz)">लोपास आवृत्ति सेट करें</entry>
-	  <entry id="32405" string="Set Lowpass width (Hz)">लोपास की चौड़ाई निर्धारित करें</entry>
-	  <entry id="32406" string="Misc settings">विविध समायोजन</entry>
+	  <entry id="32400" string="Highpass filter">हाईपास फ़िल्टर</entry>
+	  <entry id="32401" string="Set Highpass frequency (Hz)">हाईपास आवृत्ति सेट करें (Hz)</entry>
+	  <entry id="32402" string="Set Highpass width (Hz)">हाईपास चौड़ाई सेट करें (Hz)</entry>
+	  <entry id="32403" string="Lowpass filter">लोपास फ़िल्टर</entry>
+	  <entry id="32404" string="Set Lowpass frequency (Hz)">लोपास आवृत्ति सेट करें (Hz)</entry>
+	  <entry id="32405" string="Set Lowpass width (Hz)">लोपास चौड़ाई सेट करें (Hz)</entry>
+	  <entry id="32406" string="Misc settings">विविध सेटिंग्स</entry>
 	  <entry id="32407" string="Disable all filtering">सभी फ़िल्टरिंग अक्षम करें</entry>
 	</section>
       </section>
@@ -854,91 +1045,92 @@
 	  <entry id="33202" string="Bitrate per channel">प्रति चैनल बिटरेट</entry>
 	  <entry id="33203" string="Set quality">गुणवत्ता निर्धारित करें</entry>
 	  <entry id="33204" string="Stereo mode">स्टीरियो मोड</entry>
-	  <entry id="33205" string="Allow Joint Stereo">संयुक्त स्टीरियो की अनुमति दें</entry>
+	  <entry id="33205" string="Allow Joint Stereo">जॉइंट स्टीरियो की अनुमति दें</entry>
 	  <entry id="33206" string="Temporal Noise Shaping">टेम्पोरल शोर शेपिंग</entry>
 	  <entry id="33207" string="Use Temporal Noise Shaping">टेम्पोरल शोर शेपिंग का उपयोग करें</entry>
 	  <entry id="33208" string="Maximum bandwidth">अधिकतम बैंडविड्थ</entry>
-	  <entry id="33209" string="Maximum AAC frequency bandwidth to use (Hz)">अधिकतम ऐऐसी आवृत्ति बैंडविड्थ का उपयोग करने के लिए</entry>
-	  <entry id="33210" string="worse">और भी बुरा</entry>
+	  <entry id="33209" string="Maximum AAC frequency bandwidth to use (Hz)">उपयोग करने के लिए अधिकतम एएसी आवृत्ति बैंडविड्थ (Hz)</entry>
+	  <entry id="33210" string="worse">खराब</entry>
 	  <entry id="33211" string="better">बेहतर</entry>
 	  <entry id="33212" string="auto">ऑटो</entry>
+	  <entry id="33213" string="Enable Afterburner processing">Afterburner प्रसंस्करण सक्षम करें</entry>
 	</section>
 
 	<section name="Format">
 	  <entry id="33300" string="MPEG version">एमपीईजी संस्करण</entry>
-	  <entry id="33301" string="AAC object type">ऐऐसी वस्तु प्रकार</entry>
+	  <entry id="33301" string="AAC object type">एएसी ऑब्जेक्ट प्रकार</entry>
 	  <entry id="33302" string="File format">फाइल प्रारूप</entry>
-	  <entry id="33303" string="File extension">दस्तावेज़ विस्तारण</entry>
+	  <entry id="33303" string="File extension">फ़ाइल एक्सटेंशन</entry>
 	  <entry id="33304" string="Tags">टैग</entry>
-	  <entry id="33305" string="Allow ID3v2 tags in AAC files">ऐऐसी फ़ाइलों में आईडी 3 वी 2 टैग की अनुमति दें</entry>
+	  <entry id="33305" string="Allow ID3v2 tags in AAC files">एएसी फ़ाइलों में आईडी 3 वी 2 टैग की अनुमति दें</entry>
 	  <entry id="33306" string="Note">नोट</entry>
-	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">कुछ प्लेयर्स को आईडी3 टैग के साथ ऐऐसी फाइल चलाने में समस्या&#10;हो सकती है। कृपया इस विकल्प का उपयोग केवल तभी करें जब आप&#10;सुनिश्चित हों कि आपका खिलाड़ी इन टैग को संभाल सकता है।</entry>
+	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">कुछ प्लेयर्स को आईडी3 टैग वाली एएसी फ़ाइलें चलाने में समस्या हो सकती है। कृपया&#10;इस विकल्प का उपयोग केवल तभी करें जब आप सुनिश्चित हों कि आपका प्लेयर इन&#10;टैग को संभाल सकता है।</entry>
 	</section>
       </section>
 
       <section name="FLAC">
-	<entry id="34000" string="Basic">बेसिक</entry>
-	<entry id="34001" string="Format">फॉर्मेट</entry>
-	<entry id="34002" string="Expert">एक्सपर्ट</entry>
+	<entry id="34000" string="Basic">बुनियादी</entry>
+	<entry id="34001" string="Format">प्रारूप</entry>
+	<entry id="34002" string="Expert">विशेषज्ञ</entry>
 
 	<section name="Basic">
-	  <entry id="34100" string="Presets">प्रीसेट्स</entry>
+	  <entry id="34100" string="Presets">प्रीसेट</entry>
 	  <entry id="34101" string="Use preset">प्रीसेट का उपयोग करें</entry>
 	  <entry id="34102" string="Custom settings">कस्टम सेटिंग्स</entry>
 	  <entry id="34103" string="Fastest encoding">सबसे तेज एन्कोडिंग</entry>
 	  <entry id="34104" string="Best compression">सर्वश्रेष्ठ संपीड़न</entry>
 	  <entry id="34105" string="Stereo mode">स्टीरियो मोड</entry>
-	  <entry id="34106" string="Joint Stereo">जॉइन्ट स्टीरियो</entry>
-	  <entry id="34107" string="Adaptive Joint Stereo">अनुकूली संयुक्त स्टीरियो</entry>
+	  <entry id="34106" string="Joint Stereo">जॉइंट स्टीरियो</entry>
+	  <entry id="34107" string="Adaptive Joint Stereo">अनुकूली जॉइंट स्टीरियो</entry>
 	  <entry id="34108" string="File format">फाइल प्रारूप</entry>
 	  <entry id="34109" string="Default">डिफ़ॉल्ट</entry>
 	</section>
 
 	<section name="Format">
-	  <entry id="34200" string="Use streamable subset">सुव्यवस्थित उपसमुच्चय का उपयोग करें</entry>
-	  <entry id="34201" string="Blocksize">ब्लॉकसाइज</entry>
-	  <entry id="34202" string="%1 samples">%1 सैम्पल्स/</entry>
+	  <entry id="34200" string="Use streamable subset">स्ट्रीम करने योग्य उपसमुच्चय का उपयोग करें</entry>
+	  <entry id="34201" string="Blocksize">ब्लॉक आकार</entry>
+	  <entry id="34202" string="%1 samples">%1 नमूने</entry>
 	</section>
 
 	<section name="Expert">
-	  <entry id="34300" string="Signal processing">संकेत प्रसंस्करण</entry>
+	  <entry id="34300" string="Signal processing">सिग्नल प्रोसेसिंग</entry>
 	  <entry id="34301" string="Window function(s)">विंडो फ़ंक्शन</entry>
 	  <entry id="34302" string="Note">नोट</entry>
-	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">आप अर्धविराम द्वारा अलग किए गए कई कार्यों को निर्दिष्ट कर सकते हैं।</entry>
+	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">आप अर्धविराम से अलग करके कई फ़ंक्शन निर्दिष्ट कर सकते हैं।</entry>
 	  <entry id="34304" string="Linear predictor">रैखिक भविष्यवक्ता</entry>
-	  <entry id="34305" string="Maximum LPC order">अधिकतम एलपीसी आदेश</entry>
+	  <entry id="34305" string="Maximum LPC order">अधिकतम एलपीसी कोटि</entry>
 	  <entry id="34306" string="disabled">बंद</entry>
-	  <entry id="34307" string="Exhaustive model search">थकाऊ मॉडल खोज</entry>
+	  <entry id="34307" string="Exhaustive model search">संपूर्ण मॉडल खोज</entry>
 	  <entry id="34308" string="Quantized LPC precision">परिमाणित एलपीसी परिशुद्धता</entry>
 	  <entry id="34309" string="auto">ऑटो</entry>
 	  <entry id="34310" string="Optimize LPC quantization">एलपीसी परिमाणीकरण का अनुकूलन करें</entry>
 	  <entry id="34311" string="Residual coding">अवशिष्ट कोडिंग</entry>
-	  <entry id="34312" string="Minimum partition order">न्यूनतम विभाजन आदेश</entry>
-	  <entry id="34313" string="Maximum partition order">अधिकतम विभाजन आदेश</entry>
+	  <entry id="34312" string="Minimum partition order">न्यूनतम विभाजन कोटि</entry>
+	  <entry id="34313" string="Maximum partition order">अधिकतम विभाजन कोटि</entry>
 	</section>
       </section>
 
       <section name="Vorbis">
 	<entry id="35000" string="Encoding Mode">एन्कोडिंग मोड</entry>
-	<entry id="35001" string="Variable Bitrate">चर बिटरेट</entry>
+	<entry id="35001" string="Variable Bitrate">परिवर्तनशील बिटरेट</entry>
 	<entry id="35002" string="Average Bitrate">औसत बिटरेट</entry>
 	<entry id="35003" string="Quality">गुणवत्ता</entry>
 	<entry id="35004" string="Bitrate">बिटरेट</entry>
 	<entry id="35005" string="Minimum bitrate">न्यूनतम बिटरेट</entry>
 	<entry id="35006" string="Average bitrate">औसत बिटरेट</entry>
 	<entry id="35007" string="Maximum bitrate">अधिकतम बिटरेट</entry>
-	<entry id="35008" string="File extension">दस्तावेज़ विस्तारण</entry>
+	<entry id="35008" string="File extension">फ़ाइल एक्सटेंशन</entry>
       </section>
 
       <section name="WMA">
-	<entry id="36000" string="Select codec">Select codec</entry>
+	<entry id="36000" string="Select codec">कोडेक चुनें</entry>
 	<entry id="36001" string="Select codec format">कोडेक प्रारूप का चयन करें</entry>
 	<entry id="36002" string="Codec settings">कोडेक सेटिंग्स</entry>
 	<entry id="36003" string="Use codec">कोडेक का उपयोग करें</entry>
 	<entry id="36004" string="Use format">प्रारूप का उपयोग करें</entry>
-	<entry id="36005" string="Write uncompressed WMA files">असम्पीडित डब्लूएमऐ फ़ाइलें लिखें</entry>
+	<entry id="36005" string="Write uncompressed WMA files">असम्पीडित डब्ल्यूएमए फ़ाइलें लिखें</entry>
 	<entry id="36006" string="Automatically select format based on settings and input format">सेटिंग्स और इनपुट प्रारूप के आधार पर स्वचालित रूप से प्रारूप का चयन करें</entry>
-	<entry id="36007" string="Use VBR encoding">VBR एन्कोडिंग का प्रयोग करें</entry>
+	<entry id="36007" string="Use VBR encoding">वीबीआर एन्कोडिंग का उपयोग करें</entry>
 	<entry id="36008" string="Quality">गुणवत्ता</entry>
 	<entry id="36009" string="Target bitrate">लक्ष्य बिटरेट</entry>
 	<entry id="36010" string="Use 2-pass encoding">2-पास एन्कोडिंग का उपयोग करें</entry>
@@ -947,15 +1139,15 @@
       <section name="TwinVQ">
 	<entry id="37000" string="Bitrate">बिटरेट</entry>
 	<entry id="37001" string="Bitrate per channel">प्रति चैनल बिटरेट</entry>
-	<entry id="37002" string="Preselection">प्रारंभिक चुनाव</entry>
-	<entry id="37003" string="Number of preselection candidates">प्रत्याशियों की संख्या</entry>
+	<entry id="37002" string="Preselection">पूर्व-चयन</entry>
+	<entry id="37003" string="Number of preselection candidates">पूर्व-चयन उम्मीदवारों की संख्या</entry>
       </section>
 
       <section name="Monkey's Audio">
 	<entry id="38000" string="Compression">कम्प्रेशन</entry>
 	<entry id="38001" string="Compression mode">कम्प्रेशन मोड</entry>
-	<entry id="38002" string="Fast">फ़ास्ट</entry>
-	<entry id="38003" string="Normal">नार्मल</entry>
+	<entry id="38002" string="Fast">तेज़</entry>
+	<entry id="38003" string="Normal">सामान्य</entry>
 	<entry id="38004" string="High">उच्च</entry>
 	<entry id="38005" string="Extra high">अतिरिक्त उच्च</entry>
 	<entry id="38006" string="Insane">उन्मत्त</entry>
@@ -963,23 +1155,23 @@
 
       <section name="Speex">
 	<entry id="39000" string="Profile">प्रोफ़ाइल</entry>
-	<entry id="39001" string="Select encoding profile">एन्कोडिंग फ़ाइल का चयन करें</entry>
+	<entry id="39001" string="Select encoding profile">एन्कोडिंग प्रोफ़ाइल चुनें</entry>
 	<entry id="39002" string="auto">ऑटो</entry>
 	<entry id="39003" string="Narrowband (%1 kHz)">नैरोबैंड (%1 किलोहर्ट्‍ज)</entry>
 	<entry id="39004" string="Wideband (%1 kHz)">वाइडबैंड (%1 किलोहर्ट्‍ज)</entry>
 	<entry id="39005" string="Ultra-Wideband (%1 kHz)">अल्ट्रा वाइड बैंड (%1 किलोहर्ट्‍ज)</entry>
 	<entry id="39006" string="VBR mode">वीबीआर मोड</entry>
-	<entry id="39007" string="CBR (no VBR)">सीबीआर</entry>
+	<entry id="39007" string="CBR (no VBR)">सीबीआर (वीबीआर नहीं)</entry>
 	<entry id="39008" string="VBR">वीबीआर</entry>
-	<entry id="39009" string="ABR">ऐभीआर</entry>
+	<entry id="39009" string="ABR">एबीआर</entry>
 	<entry id="39010" string="Options">विकल्प</entry>
-	<entry id="39011" string="Voice Activity Detection">आवाज गतिविधि का पता लगाने</entry>
-	<entry id="39012" string="Discontinuous Transmission">असंतोषजनक संचरण</entry>
+	<entry id="39011" string="Voice Activity Detection">आवाज़ गतिविधि पहचान</entry>
+	<entry id="39012" string="Discontinuous Transmission">असतत संचरण</entry>
 	<entry id="39013" string="Algorithm complexity">एल्गोरिथ्म की जटिलता</entry>
 	<entry id="39014" string="Complexity">जटिलता</entry>
 	<entry id="39015" string="CBR quality">सीबीआर गुणवत्ता</entry>
 	<entry id="39016" string="VBR quality">वीबीआर गुणवत्ता</entry>
-	<entry id="39017" string="ABR target bitrate">ऐबीआर टारगेट बिट्रेट</entry>
+	<entry id="39017" string="ABR target bitrate">एबीआर लक्ष्य बिटरेट</entry>
 	<entry id="39018" string="Bitrate">बिटरेट</entry>
 	<entry id="39019" string="Quality">गुणवत्ता</entry>
 	<entry id="39020" string="Max. bitrate">अधिकतम बिटरेट</entry>
@@ -995,20 +1187,21 @@
 	<entry id="40006" string="Narrowband">नैरोबैंड</entry>
 	<entry id="40007" string="Mediumband">मीडियमबैंड</entry>
 	<entry id="40008" string="Wideband">वाइडबैंड</entry>
-	<entry id="40009" string="Superwideband">सूपरवाइडबैंड</entry>
+	<entry id="40009" string="Superwideband">सुपरवाइडबैंड</entry>
 	<entry id="40010" string="Fullband">फुलबैंड</entry>
-	<entry id="40011" string="File extension">दस्तावेज़ विस्तारण</entry>
-	<entry id="40012" string="Variable bitrate">चर बिटरेट</entry>
-	<entry id="40013" string="Enable variable bitrate encoding">चर बिटरेट एन्कोडिंग सक्षम करें</entry>
-	<entry id="40014" string="Constrain bitrate to target value">मूल्य लक्ष्य के लिए बिटरेट को विवश करें</entry>
+	<entry id="40011" string="File extension">फ़ाइल एक्सटेंशन</entry>
+	<entry id="40012" string="Variable bitrate">परिवर्तनशील बिटरेट</entry>
+	<entry id="40013" string="Enable variable bitrate encoding">परिवर्तनशील बिटरेट एन्कोडिंग सक्षम करें</entry>
+	<entry id="40014" string="Constrain bitrate to target value">बिटरेट को लक्ष्य मान तक सीमित करें</entry>
 	<entry id="40015" string="Quality">गुणवत्ता</entry>
 	<entry id="40016" string="Bitrate">बिटरेट</entry>
 	<entry id="40017" string="Complexity">जटिलता</entry>
 	<entry id="40018" string="Stream">स्ट्रीम</entry>
 	<entry id="40019" string="Frame length">फ्रेम की लंबाई</entry>
 	<entry id="40020" string="Options">विकल्प</entry>
-	<entry id="40021" string="Enable discontinuous transmission">बंद संचरण सक्षम करें</entry>
-	<entry id="40022" string="Expected packet loss">एक्सपेक्टेड पैकेट लोस्स</entry>
+	<entry id="40021" string="Enable discontinuous transmission">असतत संचरण सक्षम करें</entry>
+	<entry id="40022" string="Expected packet loss">अपेक्षित पैकेट हानि</entry>
+	<entry id="40023" string="Disable intensity stereo phase inversion">इंटेंसिटी स्टीरियो फ़ेज़ इनवर्ज़न अक्षम करें</entry>
       </section>
 
       <section name="SndFile">
@@ -1025,9 +1218,9 @@
       </section>
 
       <section name="meh!">
-	<entry id="42000" string="Encoders">इनकोडर्स</entry>
+	<entry id="42000" string="Encoders">एनकोडर</entry>
 	<entry id="42001" string="Available">उपलब्ध</entry>
-	<entry id="42002" string="Selected">चुन लिया</entry>
+	<entry id="42002" string="Selected">चयनित</entry>
 	<entry id="42003" string="Configure encoder">एनकोडर कॉन्फ़िगर करें</entry>
 	<entry id="42004" string="Options">विकल्प</entry>
 	<entry id="42005" string="Create a separate folder for each output format">प्रत्येक आउटपुट स्वरूप के लिए एक अलग फ़ोल्डर बनाएँ</entry>
@@ -1039,11 +1232,14 @@
       <section name="Format">
 	<entry id="50000" string="Sample format">नमूना प्रारूप</entry>
 	<entry id="50001" string="Number format">संख्या स्वरूप</entry>
-	<entry id="50002" string="Sample resolution">नमूना संकल्प</entry>
+	<entry id="50002" string="Sample resolution">नमूना रिज़ॉल्यूशन</entry>
 	<entry id="50003" string="bit">बिट</entry>
 	<entry id="50004" string="unsigned">अहस्ताक्षरित</entry>
 	<entry id="50005" string="Integer">पूर्णांक</entry>
 	<entry id="50006" string="Float">फ्लोट</entry>
+	<entry id="50007" string="Dithering">डिदरिंग</entry>
+	<entry id="50008" string="Apply dither when reducing sample resolution">नमूना रिज़ॉल्यूशन कम करते समय डिदर लागू करें</entry>
+	<entry id="50009" string="Dither type">डिदर प्रकार</entry>
       </section>
 
       <section name="Channels">
@@ -1064,27 +1260,27 @@
 	<entry id="50300" string="Basic controls">बुनियादी नियंत्रण</entry>
 	<entry id="50301" string="Tempo">गति</entry>
 	<entry id="50302" string="Pitch">पिच</entry>
-	<entry id="50303" string="Semitones">सेमीटोन्स</entry>
+	<entry id="50303" string="Semitones">सेमीटोन</entry>
 	<entry id="50304" string="Advanced options">उन्नत विकल्प</entry>
-	<entry id="50305" string="Transient detection">क्षणिक पहचान</entry>
+	<entry id="50305" string="Transient detection">ट्रांज़िएंट पहचान</entry>
 	<entry id="50306" string="Compound">यौगिक</entry>
-	<entry id="50307" string="Percussive">टकराता हुआ</entry>
+	<entry id="50307" string="Percussive">परकसिव</entry>
 	<entry id="50308" string="Soft">सॉफ्ट</entry>
-	<entry id="50309" string="Transient handling">क्षणिक संभाल</entry>
+	<entry id="50309" string="Transient handling">ट्रांज़िएंट प्रबंधन</entry>
 	<entry id="50310" string="Crisp">क्रिस्प</entry>
 	<entry id="50311" string="Mixed">मिश्रित</entry>
 	<entry id="50312" string="Smooth">स्मूथ</entry>
 	<entry id="50313" string="Transformation window">परिवर्तन विंडो</entry>
-	<entry id="50314" string="Standard">स्टैण्डर्ड</entry>
-	<entry id="50315" string="Short">शार्ट</entry>
+	<entry id="50314" string="Standard">मानक</entry>
+	<entry id="50315" string="Short">छोटा</entry>
 	<entry id="50316" string="Long">लंबा</entry>
 	<entry id="50317" string="Use time-domain smoothing">टाइम-डोमेन स्मूथिंग का उपयोग करें</entry>
-	<entry id="50318" string="Phase handling">चरण संभालना</entry>
+	<entry id="50318" string="Phase handling">फ़ेज़ प्रबंधन</entry>
 	<entry id="50319" string="Laminar">लैमीनार</entry>
 	<entry id="50320" string="Independent">स्वतंत्र</entry>
-	<entry id="50321" string="Formant handling">पूर्व हैंडलिंग</entry>
+	<entry id="50321" string="Formant handling">फ़ॉर्मेंट प्रबंधन</entry>
 	<entry id="50322" string="Shift">शिफ्ट</entry>
-	<entry id="50323" string="Preserve">रक्षित</entry>
+	<entry id="50323" string="Preserve">संरक्षित करें</entry>
 	<entry id="50324" string="Pitch processing">पिच प्रसंस्करण</entry>
 	<entry id="50325" string="High quality">उच्च गुणवत्ता</entry>
 	<entry id="50326" string="High speed">तीव्र गति</entry>
@@ -1092,21 +1288,33 @@
 	<entry id="50328" string="Stereo processing">स्टीरियो प्रसंस्करण</entry>
 	<entry id="50329" string="Separate">अलग</entry>
 	<entry id="50330" string="Combined">संयुक्त</entry>
+	<entry id="50331" string="Frequency ratio">आवृत्ति अनुपात</entry>
+	<entry id="50332" string="Hz">Hz</entry>
+	<entry id="50333" string=":">:</entry>
+	<entry id="50334" string="=">=</entry>
+	<entry id="50335" string="invalid">अमान्य</entry>
       </section>
 
       <section name="RNNoise">
-	<entry id="50400" string="Signal/noise type">संकेत / शोर प्रकार</entry>
+	<entry id="50400" string="Signal/noise type">संकेत/शोर प्रकार</entry>
 	<entry id="50401" string="Signal type">संकेत प्रकार</entry>
 	<entry id="50402" string="Noise type">शोर प्रकार</entry>
 	<entry id="50403" string="General">सामान्य</entry>
 	<entry id="50404" string="Recording">रिकॉर्डिंग</entry>
-	<entry id="50405" string="Voice (incl. laughter etc.)">आवाज</entry>
+	<entry id="50405" string="Voice (incl. laughter etc.)">आवाज़ (हँसी आदि सहित)</entry>
 	<entry id="50406" string="Speech">भाषण</entry>
       </section>
 
       <section name="Surround">
 	<entry id="50500" string="Output channels">आउटपुट चैनल</entry>
 	<entry id="50501" string="Channel configuration">चैनल कॉन्फ़िगरेशन</entry>
+	<entry id="50502" string="Redirect bass content to LFE channel">बास सामग्री को LFE चैनल पर भेजें</entry>
+      </section>
+
+      <section name="Volume">
+	<entry id="50600" string="Volume adjustment">वॉल्यूम समायोजन</entry>
+	<entry id="50601" string="Adjustment">समायोजन</entry>
+	<entry id="50602" string="%1 dB">%1 dB</entry>
       </section>
     </section>
 
@@ -1118,12 +1326,59 @@
       </section>
     </section>
 
+    <section name="Verifiers">
+
+      <section name="AccurateRip">
+	<entry id="70000" string="Configure AccurateRip">AccurateRip कॉन्फ़िगर करें</entry>
+	<entry id="70001" string="General settings">सामान्य सेटिंग्स</entry>
+	<entry id="70002" string="Enable AccurateRip">AccurateRip सक्षम करें</entry>
+	<entry id="70003" string="Database URL">डेटाबेस यूआरएल</entry>
+	<entry id="70004" string="Cache">कैश</entry>
+	<entry id="70005" string="Enable cache">कैश सक्षम करें</entry>
+	<entry id="70006" string="Expires after">समाप्ति अवधि</entry>
+	<entry id="70007" string="%1 day(s)">%1 दिन</entry>
+	<entry id="70008" string="%1 week(s)">%1 सप्ताह</entry>
+	<entry id="70009" string="%1 month(s)">%1 महीने</entry>
+	<entry id="70010" string="%1 year(s)">%1 वर्ष</entry>
+	<entry id="70011" string="never">कभी नहीं</entry>
+	<entry id="70012" string="Drives">ड्राइव</entry>
+	<entry id="70013" string="Drive">ड्राइव</entry>
+	<entry id="70014" string="Offset configuration">ऑफ़सेट कॉन्फ़िगरेशन</entry>
+	<entry id="70015" string="Offset in drive database">ड्राइव डेटाबेस में ऑफ़सेट</entry>
+	<entry id="70016" string="Detected offset">पता लगाया गया ऑफ़सेट</entry>
+	<entry id="70017" string="Configured offset">कॉन्फ़िगर किया गया ऑफ़सेट</entry>
+	<entry id="70018" string="Detect offset now">अभी ऑफ़सेट का पता लगाएँ</entry>
+	<entry id="70019" string="not configured">कॉन्फ़िगर नहीं किया गया</entry>
+	<entry id="70020" string="automatically configured">स्वचालित रूप से कॉन्फ़िगर किया गया</entry>
+	<entry id="70021" string="configured by offset detection">ऑफ़सेट पहचान द्वारा कॉन्फ़िगर किया गया</entry>
+	<entry id="70022" string="manually configured">मैन्युअल रूप से कॉन्फ़िगर किया गया</entry>
+	<entry id="70023" string="not present">मौजूद नहीं</entry>
+	<entry id="70024" string="not detected">पता नहीं चला</entry>
+	<entry id="70025" string="disabled">अक्षम</entry>
+	<entry id="70026" string="Options">विकल्प</entry>
+	<entry id="70027" string="Notify when a disc is not found in the database">डेटाबेस में डिस्क न मिलने पर सूचित करें</entry>
+	<entry id="70028" string="Notify when all tracks have been successfully verified">सभी ट्रैक सफलतापूर्वक सत्यापित होने पर सूचित करें</entry>
+
+	<section name="Messages">
+	  <entry id="70050" string="AccurateRip configuration">AccurateRip कॉन्फ़िगरेशन</entry>
+	  <entry id="70051" string="Your CD drive could not be found in the AccurateRip database.&#10;&#10;Drive name: %1&#10;&#10;Would you like to run an automatic drive offset detection now?">आपकी सीडी ड्राइव AccurateRip डेटाबेस में नहीं मिली।&#10;&#10;ड्राइव का नाम: %1&#10;&#10;क्या आप अभी स्वचालित ड्राइव ऑफ़सेट पहचान चलाना चाहेंगे?</entry>
+	  <entry id="70052" string="Do not ask again">फिर से न पूछें</entry>
+	  <entry id="70053" string="AccurateRip offset detection">AccurateRip ऑफ़सेट पहचान</entry>
+	  <entry id="70054" string="The inserted disc could not be found in the AccurateRip database.">डाली गई डिस्क AccurateRip डेटाबेस में नहीं मिली।</entry>
+	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">कृपया सीडी ड्राइव में दूसरी डिस्क डालें और ठीक पर क्लिक करें।&#10;&#10;डिस्क का AccurateRip डेटाबेस में मौजूद होना आवश्यक है। इसकी संभावना&#10;उन लोकप्रिय सीडी के लिए सबसे अधिक है जिन्हें संभवतः अन्य उपयोगकर्ता पहले रिप कर चुके हैं।</entry>
+	  <entry id="70056" string="Offset detection needs to check another disc.">ऑफ़सेट पहचान के लिए दूसरी डिस्क की जाँच करनी होगी।</entry>
+	  <entry id="70057" string="The drive offset has been successfully detected and configured to %1 samples.">ड्राइव ऑफ़सेट का सफलतापूर्वक पता लगाया गया और इसे %1 नमूनों पर कॉन्फ़िगर किया गया।</entry>
+	  <entry id="70058" string="All tracks successfully verified with AccurateRip.">सभी ट्रैक AccurateRip के साथ सफलतापूर्वक सत्यापित हुए।</entry>
+	</section>
+      </section>
+    </section>
+
     <section name="External">
-      <entry id="80000" string="Downmix multi-channel audio to stereo">डाउनमिक्स मल्टी-चैनल ऑडियो टू स्टीरियो</entry>
+      <entry id="80000" string="Downmix multi-channel audio to stereo">मल्टी-चैनल ऑडियो को स्टीरियो में डाउनमिक्स करें</entry>
 
       <section name="Musepack Audio Encoder">
 	<entry id="80100" string="Quality">गुणवत्ता</entry>
-	<entry id="80101" string="poor">पुअर</entry>
+	<entry id="80101" string="poor">खराब</entry>
 	<entry id="80102" string="excellent">अति उत्कृष्ट</entry>
 	<entry id="80103" string="Mid/Side stereo mode">मिड / साइड स्टीरियो मोड</entry>
 	<entry id="80104" string="off">बंद</entry>
@@ -1131,10 +1386,10 @@
 	<entry id="80106" string="on">चालू</entry>
 	<entry id="80107" string="decoupled">डीकपल्ड</entry>
 	<entry id="80108" string="enhanced %2/%3 dB">वर्धित %2/%3 डी.बी.</entry>
-	<entry id="80109" string="enhanced %2/inf dB">वर्धित %2 डी.बी.</entry>
-	<entry id="80110" string="Adaptive noise shaping order">अनुकूली शोर आकार देने का क्रम</entry>
+	<entry id="80109" string="enhanced %2/inf dB">वर्धित %2/inf डी.बी.</entry>
+	<entry id="80110" string="Adaptive noise shaping order">अनुकूली नॉइज़ शेपिंग कोटि</entry>
 	<entry id="80111" string="high">उच्च</entry>
-	<entry id="80112" string="Clear Voice Detection">स्पष्ट आवाज का पता लगाना</entry>
+	<entry id="80112" string="Clear Voice Detection">स्पष्ट आवाज़ पहचान</entry>
 	<entry id="80113" string="dual">दोहरी</entry>
       </section>
 
@@ -1149,7 +1404,7 @@
 	<entry id="80207" string="extra, new">अतिरिक्त, नया</entry>
 	<entry id="80208" string="best, new">सबसे अच्छा, नया</entry>
 	<entry id="80209" string="Add MD5 checksum">एमडी5 चेकसम जोड़ें</entry>
-	<entry id="80210" string="Seeking">तलाश</entry>
+	<entry id="80210" string="Seeking">सीकिंग</entry>
 	<entry id="80211" string="slow">धीमा</entry>
 	<entry id="80212" string="minimum">न्यूनतम</entry>
 	<entry id="80213" string="Optimization">अनुकूलन</entry>
@@ -1159,10 +1414,10 @@
 
       <section name="Tom's Audiokompressor">
 	<entry id="80300" string="Encoder preset">एनकोडर प्रीसेट</entry>
-	<entry id="80301" string="fastest">सबसे तेजी से</entry>
+	<entry id="80301" string="fastest">सबसे तेज़</entry>
 	<entry id="80302" string="strongest">सबसे मजबूत</entry>
 	<entry id="80303" string="Frame size limit">फ्रेम आकार की सीमा</entry>
-	<entry id="80304" string="Add MD5 checksum">ऐड एमडी5 चेकसम</entry>
+	<entry id="80304" string="Add MD5 checksum">एमडी5 चेकसम जोड़ें</entry>
       </section>
 
       <section name="WavPack Audio Encoder">
@@ -1171,17 +1426,18 @@
 	<entry id="80402" string="fast">तेज</entry>
 	<entry id="80403" string="high quality">उच्च गुणवत्ता</entry>
 	<entry id="80404" string="very high quality">बहुत उच्च गुणवत्ता</entry>
-	<entry id="80405" string="Extra encode processing">अतिरिक्त सांकेतिक प्रसंस्करण</entry>
+	<entry id="80405" string="Extra encode processing">अतिरिक्त एन्कोडिंग प्रसंस्करण</entry>
 	<entry id="80406" string="faster">और तेज</entry>
 	<entry id="80407" string="better">बेहतर</entry>
 	<entry id="80408" string="%1 kbps">%1 केबीपीएस</entry>
+	<entry id="80409" string="Create correction file">सुधार फ़ाइल बनाएँ</entry>
       </section>
 
       <section name="Nero AAC Encoder">
 	<entry id="80500" string="Encoding mode">एन्कोडिंग मोड</entry>
 	<entry id="80501" string="auto">ऑटो</entry>
 	<entry id="80502" string="Quality">गुणवत्ता</entry>
-	<entry id="80503" string="worse">और भी बुरा</entry>
+	<entry id="80503" string="worse">खराब</entry>
 	<entry id="80504" string="better">बेहतर</entry>
 	<entry id="80505" string="Bitrate">बिटरेट</entry>
 	<entry id="80506" string="Bitrate (Streaming)">बिटरेट (स्ट्रीमिंग)</entry>
@@ -1199,31 +1455,31 @@
       <section name="Donate">
 	<entry id="100000" string="Support this project">इस परियोजना का समर्थन करें</entry>
 	<entry id="100001" string="Please support this project!">कृपया इस परियोजना का समर्थन करें!</entry>
-	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">कृपया दान के साथ परियोजना का समर्थन करके %1 इस सॉफ़्टवेयर को मुक्त रखने में मदद करें।</entry>
-	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">कृपया %1 को लिखें यदि आप चेक भेजना चाहते हैं या मेल द्वारा पैसा भेजना चाहते हैं।</entry>
+	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">कृपया दान के माध्यम से %1 परियोजना का समर्थन करके इस सॉफ़्टवेयर को मुफ़्त बनाए&#10;रखने में मदद करें।</entry>
+	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">यदि आप डाक द्वारा चेक या पैसे भेजना चाहते हैं, तो कृपया %1 क लिखें।</entry>
 	<entry id="100004" string="Thank you very much!">आपका बहुत बहुत धन्यवाद!</entry>
-	<entry id="100005" string="Remind me later">मुझे बाद में याद दिलाना</entry>
+	<entry id="100005" string="Remind me later">मुझे बाद में याद दिलाएँ</entry>
 	<entry id="100006" string="paypal,donorbox,bitcoin,ethereum">paypal,donorbox,bitcoin,ethereum</entry>
 	<entry id="100007" string="Donate to the %1 project">%1 प्रोजेक्ट को दान करें</entry>
 
 	<section name="PayPal">
-	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">एक राशि चुनें और पेपाल के साथ दान करने के लिए बटन पर क्लिक करें:</entry>
+	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">एक राशि चुनें और PayPal के साथ दान करने के लिए बटन पर क्लिक करें:</entry>
 	  <entry id="100101" string="You can also send money directly to %1 with PayPal.">आप PayPal से सीधे %1 पर भी पैसे भेज सकते हैं।</entry>
-	  <entry id="100102" string="usd">inr</entry>
-	  <entry id="100103" string="$%1">₹%1</entry>
-	  <entry id="100104" string="10,15,20,other amount">500,750,1000,अन्य राशि</entry>
+	  <entry id="100102" string="usd">usd</entry>
+	  <entry id="100103" string="$%1">$%1</entry>
+	  <entry id="100104" string="10,15,20,other amount">10,15,20,अन्य राशि</entry>
 	  <entry id="100105" string="monthly recurring">मासिक आवर्ती</entry>
-	  <entry id="100106" string="Donate">दान करना</entry>
+	  <entry id="100106" string="Donate">दान करें</entry>
 	</section>
 
 	<section name="Donorbox">
-	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox क्रेडिट कार्ड द्वारा त्वरित और सरल दान को सक्षम बनाता है। इसे क्लिक करें। डोनरबॉक&#10;के साथ दान करने के लिए बटन:</entry>
-	  <entry id="100201" string="Donate">दान करना</entry>
+	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox क्रेडिट कार्ड द्वारा त्वरित और सरल दान की सुविधा देता है। Donorbox के साथ&#10;दान करने के लिए इस बटन पर क्लिक करें:</entry>
+	  <entry id="100201" string="Donate">दान करें</entry>
 	  <entry id="100202" string="usd">usd</entry>
 	</section>
 
 	<section name="Bitcoin">
-	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">कृपया बिटकॉइन दान करने के लिए क्यूआर कोड को स्कैन या क्लिक करें या&#10;निम्नलिखित पते की प्रतिलिपि बनाएँ:</entry>
+	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">कृपया बिटकॉइन दान करने के लिए क्यूआर कोड को स्कैन या क्लिक करें&#10;या निम्नलिखित पते की प्रतिलिपि बनाएँ:</entry>
 	</section>
 
 	<section name="Ethereum">
@@ -1232,15 +1488,15 @@
 	</section>
 
 	<section name="SEPA">
-	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">आप निम्नलिखित&#10;खाते में इलेक्ट्रॉनिक स्थानांतरण करके दान कर सकते हैं:</entry>
+	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">आप निम्नलिखित खाते में इलेक्ट्रॉनिक ट्रांसफ़र करके&#10;दान कर सकते हैं:</entry>
 	  <entry id="100501" string="Account holder:">खाता धारक:</entry>
-	  <entry id="100502" string="IBAN:">आईबीऐएन</entry>
-	  <entry id="100503" string="BIC:">बीआईसी:</entry>
+	  <entry id="100502" string="IBAN:">IBAN:</entry>
+	  <entry id="100503" string="BIC:">BIC:</entry>
 	</section>
       </section>
 
       <section name="Winamp Adapter">
-	<entry id="101000" string="Configure">कॉन्फ़िगर</entry>
+	<entry id="101000" string="Configure">कॉन्फ़िगर करें</entry>
 	<entry id="101001" string="About">के बारे में</entry>
       </section>
 
@@ -1254,19 +1510,19 @@
 	<entry id="102006" string="Downloaded tracks">डाउनलोड किए गए ट्रैक</entry>
 	<entry id="102007" string="Uploader">अपलोडर</entry>
 	<entry id="102008" string="Video URL">वीडियो यूआरएल</entry>
-	<entry id="102009" string="Video title">वीडियो शीषर्क</entry>
-	<entry id="102010" string="Video description">विडियो का विवरण</entry>
+	<entry id="102009" string="Video title">वीडियो शीर्षक</entry>
+	<entry id="102010" string="Video description">वीडियो का विवरण</entry>
 	<entry id="102011" string="Site name">साइट का नाम</entry>
-	<entry id="102012" string="Uploaded by">द्वारा डाली गई</entry>
-	<entry id="102013" string="Uploaded on">पर अपलोड किया गया</entry>
+	<entry id="102012" string="Uploaded by">अपलोडकर्ता</entry>
+	<entry id="102013" string="Uploaded on">अपलोड तिथि</entry>
 	<entry id="102014" string="Length">लंबाई</entry>
-	<entry id="102015" string="Size">साइज</entry>
+	<entry id="102015" string="Size">आकार</entry>
 	<entry id="102016" string="Cancel download">डाउनलोड रद्द करें</entry>
-	<entry id="102017" string="unknown">अनजान</entry>
+	<entry id="102017" string="unknown">अज्ञात</entry>
 	<entry id="102018" string="Note">नोट</entry>
 
 	<section name="Configuration">
-	  <entry id="102101" string="Automatization">ऑटोमाइज़ेशन</entry>
+	  <entry id="102101" string="Automatization">स्वचालन</entry>
 	  <entry id="102102" string="Video files">वीडियो फ़ाइलें</entry>
 	  <entry id="102103" string="Select">चयन करें</entry>
 	  <entry id="102104" string="Select the folder to save downloaded video files to">डाउनलोड की गई वीडियो फ़ाइलों को सहेजने के लिए फ़ोल्डर का चयन करें</entry>
@@ -1280,20 +1536,20 @@
 	  <entry id="102201" string="This URL is not supported or not a video page URL!">यह यूआरएल समर्थित नहीं है या वीडियो पृष्ठ यूआरएल नहीं है!</entry>
 	  <entry id="102202" string="Error downloading video!">वीडियो डाउनलोड करने में त्रुटि!</entry>
 	  <entry id="102203" string="You are already downloading this video!">आप पहले से ही इस वीडियो को डाउनलोड कर रहे हैं!</entry>
-	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">कुछ आवश्यक वीडियो&#10;डिकोडर नहीं मिल सके। ऑडियो फ़ाइलों में रूपांतरण के लिए वीडियो फ़ाइलों को जॉबलिस्ट में नहीं जोड़ा जा सकता है।&#10;&#10;कृपया इस समस्या को ठीक करने के लिए FFmpeg या avconv स्थापित करें!</entry>
+	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">कुछ आवश्यक वीडियो डिकोडर नहीं मिल सके। ऑडियो फ़ाइलों में रूपांतरण&#10;के लिए वीडियो फ़ाइलों को कार्यसूची में नहीं जोड़ा जा सकता।&#10;&#10;कृपया इस समस्या को ठीक करने के लिए FFmpeg या avconv स्थापित करें!</entry>
 	</section>
       </section>
 
       <section name="Tag Editor">
 	<entry id="103000" string="Tags">टैग</entry>
 	<entry id="103001" string="Length">लंबाई</entry>
-	<entry id="103002" string="Size">साइज</entry>
+	<entry id="103002" string="Size">आकार</entry>
 	<entry id="103003" string="Albums">एल्बम</entry>
-	<entry id="103004" string="Files">फ़ाइल</entry>
+	<entry id="103004" string="Files">फ़ाइलें</entry>
 	<entry id="103005" string="File">फ़ाइल</entry>
 	<entry id="103006" string="Tracks">ट्रैक</entry>
-	<entry id="103007" string="Save">सेव</entry>
-	<entry id="103008" string="Save all">सभी को सेव करें</entry>
+	<entry id="103007" string="Save">सहेजें</entry>
+	<entry id="103008" string="Save all">सभी सहेजें</entry>
 	<entry id="103009" string="no audio files found">कोई ऑडियो फ़ाइल नहीं मिली</entry>
 
 	<section name="Basic">
@@ -1304,8 +1560,8 @@
 	  <entry id="103104" string="Artwork">कवर</entry>
 	  <entry id="103105" string="Type">प्रकार</entry>
 	  <entry id="103106" string="Description">विवरण</entry>
-	  <entry id="103107" string="Add">जोड़ना</entry>
-	  <entry id="103108" string="Remove">हटाना</entry>
+	  <entry id="103107" string="Add">जोड़ें</entry>
+	  <entry id="103108" string="Remove">हटाएँ</entry>
 	</section>
 
 	<section name="Details">
@@ -1313,19 +1569,24 @@
 	  <entry id="103201" string="Detailed information">विस्तृत जानकारी</entry>
 	  <entry id="103202" string="Band / orchestra">बैंड / ऑर्केस्ट्रा</entry>
 	  <entry id="103205" string="Lyrics writer">गीत के लेखक</entry>
-	  <entry id="103206" string="Modified / remixed by">द्वारा संशोधित / रीमिक्स किया गया</entry>
+	  <entry id="103206" string="Modified / remixed by">संशोधक / रीमिक्सकर्ता</entry>
 	  <entry id="103207" string="Original information">मूल जानकारी</entry>
 	  <entry id="103208" string="Original artist">मूल कलाकार</entry>
 	  <entry id="103209" string="Original album">मूल एल्बम</entry>
 	  <entry id="103210" string="Original lyrics writer">मूल गीत लेखक</entry>
 	  <entry id="103211" string="Original release year">मूल रिलीज़ वर्ष</entry>
+	  <entry id="103212" string="Musical key/tempo">संगीत की कुंजी/गति</entry>
 	  <entry id="103213" string="BPM">बीपीएम</entry>
+	  <entry id="103214" string="Initial key">प्रारंभिक कुंजी</entry>
 	</section>
 
 	<section name="Publisher">
 	  <entry id="103300" string="Publisher">प्रकाशक</entry>
 	  <entry id="103301" string="Publisher information">प्रकाशक की जानकारी</entry>
 	  <entry id="103302" string="Publisher / label">प्रकाशक / लेबल</entry>
+	  <entry id="103303" string="Media type">मीडिया प्रकार</entry>
+	  <entry id="103304" string="Catalog number">कैटलॉग संख्या</entry>
+	  <entry id="103305" string="Barcode">बारकोड</entry>
 	  <entry id="103307" string="Webpage URLs">वेबपेज यूआरएल</entry>
 	  <entry id="103308" string="Artist webpage">कलाकार वेबपेज</entry>
 	  <entry id="103309" string="Publisher webpage">प्रकाशक का वेबपेज</entry>
@@ -1335,38 +1596,59 @@
 	  <entry id="103313" string="Commercial information">वाणिज्यिक जानकारी</entry>
 	</section>
 
+	<section name="Lyrics">
+	  <entry id="103350" string="Lyrics">गीत के बोल</entry>
+	</section>
+
 	<section name="Rating">
-	  <entry id="103360" string="Rating">दर्ज़ा</entry>
+	  <entry id="103360" string="Rating">रेटिंग</entry>
+	  <entry id="103361" string="none">कोई नहीं</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="103400" string="Behavior">व्यवहार</entry>
+	  <entry id="103401" string="Clear album artist field if it matches track artist">ट्रैक कलाकार से मेल खाने पर एल्बम कलाकार फ़ील्ड साफ़ करें</entry>
 	</section>
 
 	<section name="Errors">
 	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">फ़ाइल को खोलने में असमर्थ: %1&#10;&#10;त्रुटि: %2</entry>
 	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">टैग अपडेट करने में असमर्थ: %1&#10;&#10;त्रुटि: %2</entry>
 	</section>
+
+	<section name="Value list">
+	  <entry id="103600" string="Edit values">मान संपादित करें</entry>
+	  <entry id="103601" string="Double-click to edit values">मान संपादित करने के लिए डबल-क्लिक करें</entry>
+	  <entry id="103602" string="Add">जोड़ें</entry>
+	  <entry id="103603" string="Remove">हटाएँ</entry>
+	  <entry id="103604" string="Move up">ऊपर ले जाएँ</entry>
+	  <entry id="103605" string="Move down">नीचे ले जाएँ</entry>
+	  <entry id="103606" string="Close">बंद करें</entry>
+	</section>
       </section>
 
       <section name="Logging">
-	<entry id="104000" string="Logs">लॉग्स</entry>
+	<entry id="104000" string="Logs">लॉग</entry>
 	<entry id="104001" string="Log">लॉग</entry>
-	<entry id="104002" string="Save as">के रूप रक्षित करें</entry>
-	<entry id="104003" string="Log Files">लॉग फ़ाइल</entry>
+	<entry id="104002" string="Save as">इस रूप में सहेजें</entry>
+	<entry id="104003" string="Log Files">लॉग फ़ाइलें</entry>
 	<entry id="104004" string="Time">समय</entry>
 	<entry id="104005" string="Message">संदेश</entry>
 
 	<section name="Configuration">
 	  <entry id="104100" string="User interface">प्रयोक्ता इंटरफ़ेस</entry>
 	  <entry id="104101" string="Show Logs tab in main window">मुख्य विंडो में लॉग टैब दिखाएं</entry>
-	  <entry id="104102" string="Log files">लॉग फ़ाइल</entry>
-	  <entry id="104103" string="Archive log files">संग्रह लॉग फ़ाइलें</entry>
+	  <entry id="104102" string="Log files">लॉग फ़ाइलें</entry>
+	  <entry id="104103" string="Archive log files">लॉग फ़ाइलें संग्रहीत करें</entry>
 	  <entry id="104104" string="Log file folder">लॉग फ़ाइल फ़ोल्डर</entry>
-	  <entry id="104105" string="Select">चुनते हैं</entry>
+	  <entry id="104105" string="Select">चयन करें</entry>
 	  <entry id="104106" string="Select the folder for saving log files">लॉग फ़ाइलों को सहेजने के लिए फ़ोल्डर का चयन करें</entry>
-	  <entry id="104107" string="Delete old log files after">पुरानी लॉग फ़ाइलों को हटा दें</entry>
+	  <entry id="104107" string="Delete old log files after">इतने समय बाद पुरानी लॉग फ़ाइलें हटाएँ</entry>
 	  <entry id="104108" string="days">दिन</entry>
 	  <entry id="104109" string="Conversion logs">रूपांतरण लॉग</entry>
 	  <entry id="104110" string="Save conversion logs with audio files">ऑडियो फ़ाइलों के साथ रूपांतरण लॉग सहेजें</entry>
-	  <entry id="104111" string="Audio CD ripping logs only">ऑडियो सीडी तेजस्वी केवल लॉग करता है</entry>
+	  <entry id="104111" string="Audio CD ripping logs only">केवल ऑडियो सीडी रिपिंग लॉग</entry>
 	  <entry id="104112" string="Filename pattern">फ़ाइल नाम पैटर्न</entry>
+	  <entry id="104113" string="Log complete file paths">पूर्ण फ़ाइल पथ लॉग करें</entry>
 	</section>
       </section>
 
@@ -1375,11 +1657,11 @@
 
 	<section name="Configuration">
 	  <entry id="105100" string="Notifications">सूचनाएं</entry>
-	  <entry id="105101" string="Notify on finished conversion">तैयार रूपांतरण पर सूचित करें</entry>
-	  <entry id="105102" string="Play sound">ध्वनि खेलने</entry>
+	  <entry id="105101" string="Notify on finished conversion">रूपांतरण पूरा होने पर सूचित करें</entry>
+	  <entry id="105102" string="Play sound">ध्वनि चलाएँ</entry>
 	  <entry id="105103" string="Display message">संदेश प्रदर्शित करें</entry>
-	  <entry id="105104" string="Select">चुनते हैं</entry>
-	  <entry id="105105" string="Only for conversions running longer than">केवल लंबे समय से चल रहे रूपांतरणों के लिए</entry>
+	  <entry id="105104" string="Select">चयन करें</entry>
+	  <entry id="105105" string="Only for conversions running longer than">केवल उन रूपांतरणों के लिए जो इससे अधिक समय तक चलें</entry>
 	  <entry id="105106" string="second(s)">सेकंड</entry>
 	  <entry id="105107" string="minute(s)">मिनट</entry>
 	</section>
