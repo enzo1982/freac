@@ -180,7 +180,7 @@ Requirements
 History
 -------
 
-	Version 1.1.8 (November 2026)
+	Version 1.1.8 (December 2026)
 
 		- added support for the Wayland display server protocol
 		- added support for Direct2D rendering on Windows 8 and later
@@ -231,7 +231,7 @@ History
 			- updated FAAD2 to version 2.11.4
 			- updated MP4v2 to version 2.1.3
 			- updated LAME to version 4.0
-			- updated mpg123 to version 1.33.7
+			- updated mpg123 to version 1.34.1
 			- updated libfdk-aac to version 3.0.0
 			- updated libogg to version 1.3.6
 			- updated libsndfile to version 1.2.2
