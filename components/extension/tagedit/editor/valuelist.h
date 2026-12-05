@@ -40,6 +40,8 @@ namespace BoCA
 			Array<String>			 values;
 			Bool				 proposed;
 
+			static Point			 position;
+
 			Void				 UpdateList(Int);
 			Void				 Changed();
 		public:
