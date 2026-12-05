@@ -395,21 +395,6 @@ const String	 freac::Config::FreedbDirectoryDefault				= String("freedb").Append
 const String	 freac::Config::FreedbServerID					= "Server";
 const String	 freac::Config::FreedbServerDefault				= "gnudb.gnudb.org";
 
-const String	 freac::Config::FreedbProxyID					= BoCA::ProxyConfig::ServerID;
-const String	 freac::Config::FreedbProxyDefault				= BoCA::ProxyConfig::ServerDefault;
-
-const String	 freac::Config::FreedbProxyUserID				= BoCA::ProxyConfig::UserID;
-const String	 freac::Config::FreedbProxyUserDefault				= NIL;
-
-const String	 freac::Config::FreedbProxyPasswordID				= BoCA::ProxyConfig::PasswordID;
-const String	 freac::Config::FreedbProxyPasswordDefault			= NIL;
-
-const String	 freac::Config::FreedbProxyModeID				= BoCA::ProxyConfig::ModeID;
-const Int	 freac::Config::FreedbProxyModeDefault				= BoCA::ProxyConfig::ModeDefault;
-
-const String	 freac::Config::FreedbProxyPortID				= BoCA::ProxyConfig::PortID;
-const Int	 freac::Config::FreedbProxyPortDefault				= BoCA::ProxyConfig::PortDefault;
-
 const String	 freac::Config::FreedbEnableCacheID				= "EnableCDDBCache";
 const Bool	 freac::Config::FreedbEnableCacheDefault			= True;
 

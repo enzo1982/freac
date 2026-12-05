@@ -91,7 +91,7 @@ Error freac::JobAddFiles::Perform()
 	BoCA::JobList	*joblist = BoCA::JobList::Get();
 	BoCA::I18n	*i18n	 = BoCA::I18n::Get();
  
-	Array<DiscMetadata>	 records;
+	Array<RecordData>	 records;
 	Array<String>		 recordDiscs;
 
 	/* Get number of threads to use.
@@ -170,9 +170,9 @@ Error freac::JobAddFiles::Perform()
 
 					if (index < 0)
 					{
-						DiscMetadata	 record;
+						RecordData	 record;
 
-						if (MetadataQueryDlg::QueryDisc(track, True, record) != LOOKUP_FOUND) record = DiscMetadata();
+						if (MetadataQueryDlg::QueryDisc(track, True, record) != LOOKUP_FOUND) record = RecordData();
 
 						records.Add(record);
 						recordDiscs.Add(disc);
@@ -180,7 +180,7 @@ Error freac::JobAddFiles::Perform()
 						index = records.Length() - 1;
 					}
 
-					const DiscMetadata	&record = records.GetNth(index);
+					const RecordData	&record = records.GetNth(index);
 
 					if (record.provider != NIL) MetadataLookup::ApplyRecord(track, record);
 				}

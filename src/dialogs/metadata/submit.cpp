@@ -30,7 +30,7 @@ using namespace smooth::GUI::Dialogs;
 static const String	 DiscCommentKey	 = "EXTD";
 static const String	 TrackCommentKey = "EXTT";
 
-static String GetExtension(const DiscMetadata &record, const String &key)
+static String GetExtension(const RecordData &record, const String &key)
 {
 	foreach (const String &extension, record.extensions)
 	{
@@ -518,7 +518,7 @@ Void freac::MetadataSubmitDlg::ReadDisc()
 	disc	= Info();
 	disc.mcdi = info->GetNthDeviceMCDI(activedrive);
 
-	prefill		= DiscMetadata();
+	prefill		= RecordData();
 	prefillProvider	= NIL;
 
 	boca.DeleteComponent(info);
@@ -572,7 +572,7 @@ Void freac::MetadataSubmitDlg::ReadDisc()
 	 */
 	if (IsRecordEditable())
 	{
-		DiscMetadata	 known;
+		RecordData	 known;
 		Array<String>	 provider;
 
 		known.disc.mcdi = mcdi;
@@ -753,7 +753,7 @@ Void freac::MetadataSubmitDlg::OnEdit()
 /* Build the record to submit. A record of the same provider that the
  * dialog started from keeps its ID, revision and extra data.
  */
-DiscMetadata freac::MetadataSubmitDlg::BuildRecord() const
+RecordData freac::MetadataSubmitDlg::BuildRecord() const
 {
 	BoCA::I18n	*i18n = BoCA::I18n::Get();
 
@@ -761,7 +761,7 @@ DiscMetadata freac::MetadataSubmitDlg::BuildRecord() const
 
 	const String	&providerID = providerIDs.GetNth(combo_provider->GetSelectedEntryNumber());
 	Bool		 editable   = IsRecordEditable();
-	DiscMetadata	 record;
+	RecordData	 record;
 
 	if (prefill.provider == providerID)
 	{
@@ -849,7 +849,7 @@ Void freac::MetadataSubmitDlg::Submit()
 		return;
 	}
 
-	DiscMetadata	 record = BuildRecord();
+	RecordData	 record = BuildRecord();
 
 	/* Submit the record.
 	 */

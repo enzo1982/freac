@@ -23,7 +23,7 @@ namespace BoCA
 		private:
 			ConfigLayer		*configLayer;
 
-			DiscMetadata		 known;
+			RecordData		 known;
 
 			MusicBrainzTOC		 toc;
 			Bool			 haveTOC;
@@ -44,14 +44,14 @@ namespace BoCA
 
 			Int			 GetQueryKeys() const;
 
-			Int			 Query(const DiscMetadata &, Array<MetadataMatch> &);
-			Bool			 Read(const String &, DiscMetadata &);
+			Int			 Query(const RecordData &, Array<MetadataMatch> &);
+			Bool			 Read(const String &, RecordData &);
 
 			String			 NormalizeRecordID(const String &);
 
 			Int			 GetSubmitData() const;
 			Int			 GetSubmitMethod() const;
-			Bool			 Submit(const DiscMetadata &);
+			Bool			 Submit(const RecordData &);
 	};
 };
 

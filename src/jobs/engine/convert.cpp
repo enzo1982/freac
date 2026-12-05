@@ -2065,9 +2065,9 @@ Void freac::JobConvert::LogCDInfo() const
 		log->Write("    Disc info:");
 		log->Write(String("        freedb disc ID: ").Append(FreedbDiscID::ToString(FreedbDiscID::FromMCDI(mcdi))));
 
-		DiscMetadata	 known;
-		DiscMetadata	 record;
-		DiscMetadata	 cached;
+		RecordData	 known;
+		RecordData	 record;
+		RecordData	 cached;
 
 		known.disc.mcdi = mcdi;
 

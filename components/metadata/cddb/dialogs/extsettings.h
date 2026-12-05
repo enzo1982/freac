@@ -24,13 +24,30 @@ namespace BoCA
 	class cddbExtendedSettingsDlg : public Dialogs::Dialog
 	{
 		private:
-			GroupBox	*group_scripts;
-			Text		*text_query;
-			EditBox		*edit_query;
-			List		*list_query;
-			Text		*text_submit;
-			EditBox		*edit_submit;
-			List		*list_submit;
+			TabWidget	*reg_register;
+
+			Layer		*register_layer_http;
+			Layer		*register_layer_proxy;
+
+			GroupBox	*http_group_scripts;
+			Text		*http_text_query;
+			EditBox		*http_edit_query;
+			List		*http_list_query;
+			Text		*http_text_submit;
+			EditBox		*http_edit_submit;
+			List		*http_list_submit;
+
+			GroupBox	*proxy_group_proxy;
+			Text		*proxy_text_mode;
+			ComboBox	*proxy_combo_mode;
+			Text		*proxy_text_server;
+			EditBox		*proxy_edit_server;
+			Text		*proxy_text_port;
+			EditBox		*proxy_edit_port;
+			Text		*proxy_text_user;
+			EditBox		*proxy_edit_user;
+			Text		*proxy_text_password;
+			EditBox		*proxy_edit_password;
 
 			Divider		*divbar;
 
@@ -42,8 +59,15 @@ namespace BoCA
 		slots:
 			Void		 OK();
 			Void		 Cancel();
+
+			Void		 SetProxyMode();
 		public:
-					 cddbExtendedSettingsDlg();
+			/* The tab to show first.
+			 */
+			static const Int TabHTTP  = 0;
+			static const Int TabProxy = 1;
+
+					 cddbExtendedSettingsDlg(Int);
 					~cddbExtendedSettingsDlg();
 
 			const Error	&ShowDialog();

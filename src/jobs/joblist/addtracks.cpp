@@ -66,7 +66,7 @@ Error freac::JobAddTracks::Perform()
  
 	Array<Track>	 tracks;
 
-	DiscMetadata	 record;
+	RecordData	 record;
 	Bool		 metadataQueried = False;
 
 	for (Int i = 0; i < urls.Length(); i++)
@@ -154,7 +154,7 @@ Error freac::JobAddTracks::Perform()
 		{
 			if (!metadataQueried)
 			{
-				if (MetadataQueryDlg::QueryDisc(track, True, record) != LOOKUP_FOUND) record = DiscMetadata();
+				if (MetadataQueryDlg::QueryDisc(track, True, record) != LOOKUP_FOUND) record = RecordData();
 
 				metadataQueried = True;
 			}

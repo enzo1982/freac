@@ -38,20 +38,20 @@ const String	 BoCA::CDDBConfig::SubmitPathDefault		= "/~cddb/submit.cgi";
 const String	 BoCA::CDDBConfig::EmailID			= "eMail";
 const String	 BoCA::CDDBConfig::EmailDefault			= "cddb@freac.org";
 
-const String	 BoCA::CDDBConfig::ProxyID			= ProxyConfig::ServerID;
-const String	 BoCA::CDDBConfig::ProxyDefault			= ProxyConfig::ServerDefault;
+const String	 BoCA::CDDBConfig::ProxyID			= "Proxy";
+const String	 BoCA::CDDBConfig::ProxyDefault			= "localhost";
 
-const String	 BoCA::CDDBConfig::ProxyUserID			= ProxyConfig::UserID;
+const String	 BoCA::CDDBConfig::ProxyUserID			= "ProxyUserName";
 const String	 BoCA::CDDBConfig::ProxyUserDefault		= NIL;
 
-const String	 BoCA::CDDBConfig::ProxyPasswordID		= ProxyConfig::PasswordID;
+const String	 BoCA::CDDBConfig::ProxyPasswordID		= "ProxyPassword";
 const String	 BoCA::CDDBConfig::ProxyPasswordDefault		= NIL;
 
-const String	 BoCA::CDDBConfig::ProxyModeID			= ProxyConfig::ModeID;
-const Int	 BoCA::CDDBConfig::ProxyModeDefault		= ProxyConfig::ModeDefault;
+const String	 BoCA::CDDBConfig::ProxyModeID			= "ProxyMode";
+const Int	 BoCA::CDDBConfig::ProxyModeDefault		= 0;
 
-const String	 BoCA::CDDBConfig::ProxyPortID			= ProxyConfig::PortID;
-const Int	 BoCA::CDDBConfig::ProxyPortDefault		= ProxyConfig::PortDefault;
+const String	 BoCA::CDDBConfig::ProxyPortID			= "ProxyPort";
+const Int	 BoCA::CDDBConfig::ProxyPortDefault		= 1080;
 
 const String	 BoCA::CDDBConfig::EnableLocalID		= "EnableLocalCDDB";
 const Bool	 BoCA::CDDBConfig::EnableLocalDefault		= False;

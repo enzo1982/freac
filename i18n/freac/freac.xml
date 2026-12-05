@@ -639,7 +639,6 @@
 	<entry id="6206" string="Prefer online data over CD-Text"/>
 	<entry id="6207" string="Show a note when no record is found"/>
 	<entry id="6208" string="Update joblist after a submit"/>
-	<entry id="6209" string="Proxy settings"/>
       </section>
 
       <section name="MusicBrainz">

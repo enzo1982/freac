@@ -33,8 +33,6 @@ namespace freac
 			CheckBox	*check_notfound;
 			CheckBox	*check_updatejoblist;
 
-			Button		*button_proxy;
-
 			Bool		 autoQuery;
 			Bool		 autoSelect;
 			Bool		 overwriteCDText;
@@ -54,8 +52,6 @@ namespace freac
 
 			Void		 ProviderMoveUp();
 			Void		 ProviderMoveDown();
-
-			Void		 ProxySettings();
 	};
 };
 
