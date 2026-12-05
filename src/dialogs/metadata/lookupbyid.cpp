@@ -160,7 +160,7 @@ Void freac::MetadataLookupByIDDlg::OK()
 		return;
 	}
 
-	DiscMetadata	 known = MetadataLookup::GetKnownData(track);
+	RecordData	 known = MetadataLookup::GetKnownData(track);
 	Array<String>	 provider;
 
 	known.disc.SetOtherInfo(INFO_METADATA_RECORDID, id);

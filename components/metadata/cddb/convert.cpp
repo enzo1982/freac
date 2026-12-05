@@ -60,9 +60,9 @@ String BoCA::CDDBConvert::GetVariousArtists()
 /* Convert a CDDB record. knownDisc holds the TOC of the disc that
  * was looked up; the record gets one track for each TOC entry.
  */
-Bool BoCA::CDDBConvert::ToDiscMetadata(const CDDBInfo &cddbInfo, const Info &knownDisc, DiscMetadata &record)
+Bool BoCA::CDDBConvert::ToRecordData(const CDDBInfo &cddbInfo, const Info &knownDisc, RecordData &record)
 {
-	record = DiscMetadata();
+	record = RecordData();
 
 	record.provider = ProviderID;
 	record.recordID = GetRecordID(cddbInfo.category, cddbInfo.discID);
@@ -127,13 +127,13 @@ Bool BoCA::CDDBConvert::ToDiscMetadata(const CDDBInfo &cddbInfo, const Info &kno
 /* Convert a record back to a CDDB record for a submit. Returns
  * False if the record has no TOC.
  */
-Bool BoCA::CDDBConvert::FromDiscMetadata(const DiscMetadata &record, CDDBInfo &cddbInfo)
+Bool BoCA::CDDBConvert::FromRecordData(const RecordData &record, CDDBInfo &cddbInfo)
 {
 	cddbInfo.Reset();
 
 	/* TOC and disc ID, read like CDDB::QueryStringFromInfo does.
 	 *
-	 * Here and in ToDiscMetadata, data tracks are found only from an
+	 * Here and in ToRecordData, data tracks are found only from an
 	 * MCDI, as in the fre:ac CDDB code. An offsets string also gives the
 	 * number of audio tracks, which MusicBrainzTOC::GetEntries uses, so
 	 * for a disc with only offsets the two providers can disagree on

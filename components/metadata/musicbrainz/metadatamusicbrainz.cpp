@@ -82,7 +82,7 @@ static String GetDiscIDPath(const BoCA::MusicBrainzTOC &toc)
 /* Query by release ID if the known data has one, else by disc ID.
  * The response stays in memory for Read.
  */
-Int BoCA::MetadataMusicBrainz::Query(const DiscMetadata &nKnown, Array<MetadataMatch> &matches)
+Int BoCA::MetadataMusicBrainz::Query(const RecordData &nKnown, Array<MetadataMatch> &matches)
 {
 	I18n	*i18n	= I18n::Get();
 	String	 server = GetServer();
@@ -139,12 +139,16 @@ Int BoCA::MetadataMusicBrainz::Query(const DiscMetadata &nKnown, Array<MetadataM
 	 * and the server does not know the disc ID, try again with the data
 	 * tracks at the start.
 	 */
+	Callback0<Bool>		 cancel;
+
+	cancel.Connect(&MetadataMusicBrainz::IsCanceled, this);
+
 	Buffer<UnsignedByte>	 buffer;
-	Int			 status = MusicBrainzNetwork::Get(GetConfiguration(), String(server).Append(path), buffer, &canceled);
+	Int			 status = MusicBrainzNetwork::Get(String(server).Append(path), buffer, &cancel);
 
 	/* A canceled request is no error; it found nothing.
 	 */
-	if (canceled) return METADATA_QUERY_RESULT_NONE;
+	if (IsCanceled()) return METADATA_QUERY_RESULT_NONE;
 
 	if (status == 404 && !MusicBrainzParser::IsErrorDocument(buffer)) status = -1;
 
@@ -153,9 +157,9 @@ Int BoCA::MetadataMusicBrainz::Query(const DiscMetadata &nKnown, Array<MetadataM
 		toc.FromInfo(known.disc, True);
 
 		path   = GetDiscIDPath(toc);
-		status = MusicBrainzNetwork::Get(GetConfiguration(), String(server).Append(path), buffer, &canceled);
+		status = MusicBrainzNetwork::Get(String(server).Append(path), buffer, &cancel);
 
-		if (canceled) return METADATA_QUERY_RESULT_NONE;
+		if (IsCanceled()) return METADATA_QUERY_RESULT_NONE;
 
 		if (status == 404 && !MusicBrainzParser::IsErrorDocument(buffer)) status = -1;
 	}
@@ -198,7 +202,7 @@ Int BoCA::MetadataMusicBrainz::Query(const DiscMetadata &nKnown, Array<MetadataM
 
 /* Read a match from the response of the last query; no new request.
  */
-Bool BoCA::MetadataMusicBrainz::Read(const String &recordID, DiscMetadata &record)
+Bool BoCA::MetadataMusicBrainz::Read(const String &recordID, RecordData &record)
 {
 	I18n	*i18n = I18n::Get();
 
@@ -243,7 +247,7 @@ Int BoCA::MetadataMusicBrainz::GetSubmitMethod() const
 
 /* Open the page on which the user attaches the disc ID to a release.
  */
-Bool BoCA::MetadataMusicBrainz::Submit(const DiscMetadata &record)
+Bool BoCA::MetadataMusicBrainz::Submit(const RecordData &record)
 {
 	MusicBrainzTOC	 recordTOC;
 

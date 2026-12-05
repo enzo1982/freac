@@ -20,10 +20,10 @@
 
 using namespace BoCA;
 
-/* If the flag that cancel points to becomes True, a running HTTP
+/* If the cancel callback returns True, a running HTTP
  * request stops.
  */
-BoCA::CDDBRemote::CDDBRemote(const Config *iConfig, const Bool *iCancel)
+BoCA::CDDBRemote::CDDBRemote(const Config *iConfig, Callback0<Bool> *iCancel)
 {
 	config	  = iConfig;
 	cancel	  = iCancel;

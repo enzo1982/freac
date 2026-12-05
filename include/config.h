@@ -386,21 +386,6 @@ namespace freac
 			static const String	 FreedbServerID;
 			static const String	 FreedbServerDefault;
 
-			static const String	 FreedbProxyID;
-			static const String	 FreedbProxyDefault;
-
-			static const String	 FreedbProxyUserID;
-			static const String	 FreedbProxyUserDefault;
-
-			static const String	 FreedbProxyPasswordID;
-			static const String	 FreedbProxyPasswordDefault;
-
-			static const String	 FreedbProxyModeID;
-			static const Int	 FreedbProxyModeDefault;
-
-			static const String	 FreedbProxyPortID;
-			static const Int	 FreedbProxyPortDefault;
-
 			static const String	 FreedbEnableCacheID;
 			static const Bool	 FreedbEnableCacheDefault;
 

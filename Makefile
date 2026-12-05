@@ -9,7 +9,7 @@ SRC	  = src
 
 DLLOBJECTS  = $(OBJECTS)/dialog_config.o $(OBJECTS)/config_albumart.o $(OBJECTS)/config_cuesheets.o $(OBJECTS)/config_dsp.o $(OBJECTS)/config_encoders.o $(OBJECTS)/config_files.o $(OBJECTS)/config_interface.o $(OBJECTS)/config_language.o $(OBJECTS)/config_metadata.o $(OBJECTS)/config_playlists.o $(OBJECTS)/config_resources.o $(OBJECTS)/config_tagfields.o $(OBJECTS)/config_tagformats.o $(OBJECTS)/config_verification.o $(OBJECTS)/configcomponent.o $(OBJECTS)/configentry.o
 DLLOBJECTS += $(OBJECTS)/freedbdiscid.o $(OBJECTS)/metadatalookup.o $(OBJECTS)/metadataqueue.o
-DLLOBJECTS += $(OBJECTS)/metadata_multimatch.o $(OBJECTS)/metadata_query.o $(OBJECTS)/metadata_managequeries.o $(OBJECTS)/metadata_submit.o $(OBJECTS)/metadata_lookupbyid.o $(OBJECTS)/metadata_proxy.o
+DLLOBJECTS += $(OBJECTS)/metadata_multimatch.o $(OBJECTS)/metadata_query.o $(OBJECTS)/metadata_managequeries.o $(OBJECTS)/metadata_submit.o $(OBJECTS)/metadata_lookupbyid.o
 DLLOBJECTS += $(OBJECTS)/adddirectory.o $(OBJECTS)/addpattern.o $(OBJECTS)/charset.o $(OBJECTS)/error.o $(OBJECTS)/format.o $(OBJECTS)/overwrite.o $(OBJECTS)/splitter.o
 DLLOBJECTS += $(OBJECTS)/engine_component.o $(OBJECTS)/engine_converter.o $(OBJECTS)/engine_decoder.o $(OBJECTS)/engine_encoder.o $(OBJECTS)/engine_locking.o $(OBJECTS)/engine_processor.o $(OBJECTS)/engine_verifier.o $(OBJECTS)/engine_worker.o $(OBJECTS)/engine_worker_singlefile.o
 DLLOBJECTS += $(OBJECTS)/edit_folder.o $(OBJECTS)/layer_tooltip.o $(OBJECTS)/main_joblist.o $(OBJECTS)/main_threads.o $(OBJECTS)/playback.o

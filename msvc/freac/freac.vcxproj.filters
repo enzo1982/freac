@@ -126,9 +126,6 @@
     <ClCompile Include="..\..\src\dialogs\metadata\multimatch.cpp">
       <Filter>Quelldateien\dialogs\metadata</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\dialogs\metadata\proxy.cpp">
-      <Filter>Quelldateien\dialogs\metadata</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\dialogs\metadata\query.cpp">
       <Filter>Quelldateien\dialogs\metadata</Filter>
     </ClCompile>
@@ -324,9 +321,6 @@
       <Filter>Headerdateien\dialogs\metadata</Filter>
     </ClInclude>
     <ClInclude Include="..\..\include\dialogs\metadata\multimatch.h">
-      <Filter>Headerdateien\dialogs\metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\include\dialogs\metadata\proxy.h">
       <Filter>Headerdateien\dialogs\metadata</Filter>
     </ClInclude>
     <ClInclude Include="..\..\include\dialogs\metadata\query.h">

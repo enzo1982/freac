@@ -19,7 +19,7 @@
 
 namespace BoCA
 {
-	/* Conversion between CDDB records and DiscMetadata.
+	/* Conversion between CDDB records and RecordData.
 	 */
 	class CDDBConvert
 	{
@@ -29,8 +29,8 @@ namespace BoCA
 			static String		 GetRecordID(const String &, UnsignedInt32);
 			static Bool		 ParseRecordID(const String &, String &, UnsignedInt32 &);
 
-			static Bool		 ToDiscMetadata(const CDDBInfo &, const Info &, DiscMetadata &);
-			static Bool		 FromDiscMetadata(const DiscMetadata &, CDDBInfo &);
+			static Bool		 ToRecordData(const CDDBInfo &, const Info &, RecordData &);
+			static Bool		 FromRecordData(const RecordData &, CDDBInfo &);
 
 			static String		 GetCDDBGenre(const String &);
 			static String		 GetVariousArtists();

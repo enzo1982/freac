@@ -93,7 +93,7 @@ Bool freac::MetadataQueue::Load()
 
 		if (node->GetName() != "query") continue;
 
-		DiscMetadata	 known;
+		RecordData	 known;
 
 		for (Int j = 0; j < node->GetNOfNodes(); j++)
 		{
@@ -140,7 +140,7 @@ Bool freac::MetadataQueue::Save()
 
 	document->SetRootNode(root);
 
-	foreach (const DiscMetadata &known, queries)
+	foreach (const RecordData &known, queries)
 	{
 		XML::Node	*node = root->AddNode("query");
 
@@ -203,7 +203,7 @@ Bool freac::MetadataQueue::Save()
  * saved once. Returns the number of discs that were added, or -1 if the
  * queue file cannot be read or saved.
  */
-Int freac::MetadataQueue::AddQueries(const Array<DiscMetadata> &discs)
+Int freac::MetadataQueue::AddQueries(const Array<RecordData> &discs)
 {
 	Threads::Lock	 lock(queueFileMutex);
 	Int		 added = 0;
@@ -213,7 +213,7 @@ Int freac::MetadataQueue::AddQueries(const Array<DiscMetadata> &discs)
 	 */
 	if (!Load() && File(GetFileName("metadata")).Exists()) return -1;
 
-	foreach (const DiscMetadata &known, discs)
+	foreach (const RecordData &known, discs)
 	{
 		String	 key   = MetadataLookup::GetDiscKey(known.disc);
 		Bool	 found = (key == NIL);
@@ -245,7 +245,7 @@ Bool freac::MetadataQueue::RemoveNthQuery(Int n)
 	/* Keep the list as it was if the file cannot be read or saved,
 	 * so that the list shows what the file holds.
 	 */
-	Array<DiscMetadata>	 previous = queries;
+	Array<RecordData>	 previous = queries;
 
 	if (!Load() && File(GetFileName("metadata")).Exists()) { queries = previous; return False; }
 
@@ -265,14 +265,14 @@ Bool freac::MetadataQueue::RemoveNthQuery(Int n)
  * does not replace the record that was chosen for it. The file is only
  * saved if it holds the disc.
  */
-Bool freac::MetadataQueue::RemoveQuery(const DiscMetadata &disc)
+Bool freac::MetadataQueue::RemoveQuery(const RecordData &disc)
 {
 	Threads::Lock	 lock(queueFileMutex);
 	String		 key = MetadataLookup::GetDiscKey(disc.disc);
 
 	if (key == NIL) return True;
 
-	Array<DiscMetadata>	 previous = queries;
+	Array<RecordData>	 previous = queries;
 
 	if (!Load()) { queries = previous; return !File(GetFileName("metadata")).Exists(); }
 
@@ -297,7 +297,7 @@ Bool freac::MetadataQueue::RemoveQuery(const DiscMetadata &disc)
 /* A line for the queue list: artist and album if known,
  * and the number of tracks and the freedb disc ID.
  */
-String freac::MetadataQueue::GetDescription(const DiscMetadata &known)
+String freac::MetadataQueue::GetDescription(const RecordData &known)
 {
 	BoCA::I18n	*i18n = BoCA::I18n::Get();
 
@@ -344,7 +344,7 @@ Bool freac::MetadataQueue::MigrateCDDBQueries()
 
 	if (root == NIL) return False;
 
-	Array<DiscMetadata>	 discs;
+	Array<RecordData>	 discs;
 
 	for (Int i = 0; i < root->GetNOfNodes(); i++)
 	{
@@ -371,7 +371,7 @@ Bool freac::MetadataQueue::MigrateCDDBQueries()
 
 		offsets.Append("+").Append(Number((Int64) values.GetNth(firstOffsetToken + numEntries).ToInt() * FRAMES_PER_SECOND).ToHexString());
 
-		DiscMetadata	 known;
+		RecordData	 known;
 
 		known.disc.offsets = offsets.ToUpper();
 

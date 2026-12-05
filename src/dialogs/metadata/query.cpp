@@ -21,7 +21,7 @@ using namespace smooth::GUI::Dialogs;
 
 using namespace BoCA;
 
-freac::MetadataQueryDlg::MetadataQueryDlg(const DiscMetadata &iKnown, const Array<String> &iProviders)
+freac::MetadataQueryDlg::MetadataQueryDlg(const RecordData &iKnown, const Array<String> &iProviders)
 {
 	BoCA::Config	*config = BoCA::Config::Get();
 	BoCA::I18n	*i18n	= BoCA::I18n::Get();
@@ -250,14 +250,14 @@ Void freac::MetadataQueryDlg::OnQueryProvider(const String &providerName)
  * record was found for it in this session. Offers the queue after an
  * error and shows a note if no record was found.
  */
-Int freac::MetadataQueryDlg::QueryDisc(const Track &track, Bool autoQuery, DiscMetadata &record)
+Int freac::MetadataQueryDlg::QueryDisc(const Track &track, Bool autoQuery, RecordData &record)
 {
 	BoCA::Config	*config	 = BoCA::Config::Get();
 	BoCA::I18n	*i18n	 = BoCA::I18n::Get();
 
 	Bool		 console  = config->GetIntValue(Config::CategorySettingsID, Config::SettingsEnableConsoleID, Config::SettingsEnableConsoleDefault);
 
-	DiscMetadata	 known	   = MetadataLookup::GetKnownData(track);
+	RecordData	 known	   = MetadataLookup::GetKnownData(track);
 	Array<String>	 providers = MetadataLookup::GetProviders();
 
 	Int		 result;
@@ -333,16 +333,16 @@ Int freac::MetadataQueryDlg::QueryDisc(const Track &track, Bool autoQuery, DiscM
 	return result;
 }
 
-Void freac::MetadataQueryDlg::OfferQueryLater(const Array<String> &errors, const DiscMetadata &known)
+Void freac::MetadataQueryDlg::OfferQueryLater(const Array<String> &errors, const RecordData &known)
 {
-	Array<DiscMetadata>	 discs;
+	Array<RecordData>	 discs;
 
 	discs.Add(known);
 
 	OfferQueryLater(errors, discs);
 }
 
-Void freac::MetadataQueryDlg::OfferQueryLater(const Array<String> &errors, const Array<DiscMetadata> &discs)
+Void freac::MetadataQueryDlg::OfferQueryLater(const Array<String> &errors, const Array<RecordData> &discs)
 {
 	BoCA::I18n	*i18n = BoCA::I18n::Get();
 

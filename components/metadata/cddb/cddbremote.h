@@ -24,7 +24,7 @@ namespace BoCA
 	{
 		private:
 			const Config		*config;
-			const Bool		*cancel;
+			Callback0<Bool>		*cancel;
 
 			Int			 mode;
 
@@ -40,7 +40,7 @@ namespace BoCA
 
 			String			 SendCommand(const String &);
 		public:
-						 CDDBRemote(const Config *, const Bool * = NIL);
+						 CDDBRemote(const Config *, Callback0<Bool> * = NIL);
 			virtual			~CDDBRemote();
 
 			Bool			 ConnectToServer();
@@ -50,7 +50,7 @@ namespace BoCA
 			Bool			 Submit(CDDBInfo &);
 			Bool			 CloseConnection();
 		slots:
-			Bool			 IsCanceled()	{ return cancel != NIL && *cancel; }
+			Bool			 IsCanceled()	{ return cancel != NIL && cancel->Call(); }
 	};
 };
 

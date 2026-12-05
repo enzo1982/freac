@@ -200,7 +200,7 @@ Int freac::MetadataManageQueriesDlg::QueryEntry(Int n)
 
 		/* Look up with the exact TOC of the joblist tracks.
 		 */
-		DiscMetadata	 known = queue.GetNthQuery(n);
+		RecordData	 known = queue.GetNthQuery(n);
 
 		MetadataLookup::GetJoblistKnownData(queue.GetNthQuery(n), known);
 

@@ -64,6 +64,8 @@ BoCA::MetadataCDDB::MetadataCDDB()
 
 	local	    = NIL;
 	remote	    = NIL;
+
+	cancel.Connect(&MetadataCDDB::IsCanceled, this);
 }
 
 BoCA::MetadataCDDB::~MetadataCDDB()
@@ -89,7 +91,7 @@ Int BoCA::MetadataCDDB::GetQueryKeys() const
 /* Look in the cache, then in the local database, then on the server,
  * and stop at the first place that has a result.
  */
-Int BoCA::MetadataCDDB::Query(const DiscMetadata &nKnown, Array<MetadataMatch> &matches)
+Int BoCA::MetadataCDDB::Query(const RecordData &nKnown, Array<MetadataMatch> &matches)
 {
 	const Config	*config = GetConfiguration();
 	I18n		*i18n	= I18n::Get();
@@ -164,17 +166,17 @@ Int BoCA::MetadataCDDB::Query(const DiscMetadata &nKnown, Array<MetadataMatch> &
 	/* Query the server, unless the lookup was canceled during the
 	 * search in the local database.
 	 */
-	if (canceled) return METADATA_QUERY_RESULT_NONE;
+	if (IsCanceled()) return METADATA_QUERY_RESULT_NONE;
 
 	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableRemoteID, CDDBConfig::EnableRemoteDefault))
 	{
-		remote = new CDDBRemote(config, &canceled);
+		remote = new CDDBRemote(config, &cancel);
 
 		Int	 result = QueryDatabase(*remote, matches);
 
 		/* A canceled query ends without an error.
 		 */
-		if (canceled) return METADATA_QUERY_RESULT_NONE;
+		if (IsCanceled()) return METADATA_QUERY_RESULT_NONE;
 
 		if (result == METADATA_QUERY_RESULT_ERROR)
 		{
@@ -221,7 +223,7 @@ Int BoCA::MetadataCDDB::QueryDatabase(CDDB &cddb, Array<MetadataMatch> &matches)
 /* Read a match of the last query. The record goes into the cache,
  * as the fre:ac CDDB code did after each query.
  */
-Bool BoCA::MetadataCDDB::Read(const String &recordID, DiscMetadata &record)
+Bool BoCA::MetadataCDDB::Read(const String &recordID, RecordData &record)
 {
 	const Config	*config = GetConfiguration();
 	I18n		*i18n	= I18n::Get();
@@ -282,7 +284,7 @@ Bool BoCA::MetadataCDDB::Read(const String &recordID, DiscMetadata &record)
 
 	if (source != SourceCache) CDDBCache::Get()->AddCacheEntry(cddbInfo, config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableCacheID, CDDBConfig::EnableCacheDefault));
 
-	return CDDBConvert::ToDiscMetadata(cddbInfo, known.disc, record);
+	return CDDBConvert::ToRecordData(cddbInfo, known.disc, record);
 }
 
 Int BoCA::MetadataCDDB::GetSubmitData() const
@@ -298,7 +300,7 @@ Int BoCA::MetadataCDDB::GetSubmitMethod() const
 /* Write the record to the local database, then put it into the
  * submit queue or send it to the server, then update the cache.
  */
-Bool BoCA::MetadataCDDB::Submit(const DiscMetadata &record)
+Bool BoCA::MetadataCDDB::Submit(const RecordData &record)
 {
 	const Config	*config = GetConfiguration();
 	I18n		*i18n	= I18n::Get();
@@ -307,7 +309,7 @@ Bool BoCA::MetadataCDDB::Submit(const DiscMetadata &record)
 	errorState  = False;
 	errorString = NIL;
 
-	if (!CDDBConvert::FromDiscMetadata(record, cddbInfo))
+	if (!CDDBConvert::FromRecordData(record, cddbInfo))
 	{
 		errorState  = True;
 		errorString = i18n->TranslateString("The disc has no table of contents.", "CDDB::Submit::Errors");
@@ -358,7 +360,7 @@ Bool BoCA::MetadataCDDB::Submit(const DiscMetadata &record)
 	}
 	else
 	{
-		if (!CDDBRemote(config, &canceled).Submit(cddbInfo))
+		if (!CDDBRemote(config, &cancel).Submit(cddbInfo))
 		{
 			errorState  = True;
 			errorString = i18n->TranslateString("Some error occurred trying to connect to the freedb server.", "CDDB::Submit::Errors");

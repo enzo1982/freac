@@ -90,7 +90,7 @@ namespace freac
 			Array<Int>	 providerSubmitMethods;
 
 			BoCA::Info		 disc;
-			BoCA::DiscMetadata	 prefill;
+			BoCA::RecordData	 prefill;
 			String			 prefillProvider;
 
 			Void		 UpdateTrackList();
@@ -106,7 +106,7 @@ namespace freac
 
 			Void		 UpdateFieldState();
 
-			BoCA::DiscMetadata	 BuildRecord() const;
+			BoCA::RecordData	 BuildRecord() const;
 		slots:
 			Void		 OnChangeSize(const Size &);
 

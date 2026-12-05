@@ -17,15 +17,15 @@
 using namespace BoCA;
 using namespace BoCA::AS;
 
-static Array<DiscMetadata>	 recordCache;
+static Array<RecordData>	 recordCache;
 static Threads::Mutex		 recordCacheMutex;
 
-Bool freac::MetadataLookup::GetCachedRecord(const DiscMetadata &known, DiscMetadata &record)
+Bool freac::MetadataLookup::GetCachedRecord(const RecordData &known, RecordData &record)
 {
 	Threads::Lock	 lock(recordCacheMutex);
 	String		 key = GetDiscKey(known.disc);
 
-	foreach (const DiscMetadata &cached, recordCache)
+	foreach (const RecordData &cached, recordCache)
 	{
 		if (!IsSameDisc(GetDiscKey(cached.disc), key)) continue;
 
@@ -37,7 +37,7 @@ Bool freac::MetadataLookup::GetCachedRecord(const DiscMetadata &known, DiscMetad
 	return False;
 }
 
-Void freac::MetadataLookup::CacheRecord(const DiscMetadata &record)
+Void freac::MetadataLookup::CacheRecord(const RecordData &record)
 {
 	/* Hold the lock over both steps, so that two threads caching the
 	 * same disc do not leave two records. The mutex is recursive.
@@ -49,7 +49,7 @@ Void freac::MetadataLookup::CacheRecord(const DiscMetadata &record)
 	recordCache.Add(record);
 }
 
-Void freac::MetadataLookup::RemoveCachedRecord(const DiscMetadata &disc)
+Void freac::MetadataLookup::RemoveCachedRecord(const RecordData &disc)
 {
 	Threads::Lock	 lock(recordCacheMutex);
 	String		 key = GetDiscKey(disc.disc);
@@ -60,9 +60,9 @@ Void freac::MetadataLookup::RemoveCachedRecord(const DiscMetadata &disc)
 	}
 }
 
-Bool freac::MetadataLookup::IsInJoblist(const DiscMetadata &disc)
+Bool freac::MetadataLookup::IsInJoblist(const RecordData &disc)
 {
-	DiscMetadata	 known;
+	RecordData	 known;
 
 	return GetJoblistKnownData(disc, known);
 }
@@ -72,7 +72,7 @@ Bool freac::MetadataLookup::IsInJoblist(const DiscMetadata &disc)
  * converted from the old CDDB queue has its lead-out in whole seconds
  * only. A disc with the same key is preferred over one that is close.
  */
-Bool freac::MetadataLookup::GetJoblistKnownData(const DiscMetadata &disc, DiscMetadata &known)
+Bool freac::MetadataLookup::GetJoblistKnownData(const RecordData &disc, RecordData &known)
 {
 	String			 key	 = GetDiscKey(disc.disc);
 	const Array<Track>	*joblist = BoCA::JobList::Get()->getTrackList.Call();
@@ -145,10 +145,10 @@ MetadataComponent *freac::MetadataLookup::CreateProvider(const String &providerI
 /* What fre:ac knows about the disc of a track: the TOC and, if the
  * track has them, the album artist and album from CD-Text or tags.
  */
-DiscMetadata freac::MetadataLookup::GetKnownData(const Track &track)
+RecordData freac::MetadataLookup::GetKnownData(const Track &track)
 {
 	const Info	&info = track.GetInfo();
-	DiscMetadata	 known;
+	RecordData	 known;
 
 	known.disc.mcdi	   = info.mcdi;
 	known.disc.offsets = info.offsets;
@@ -179,7 +179,7 @@ Array<String> freac::MetadataLookup::GetProviders()
 	return providers;
 }
 
-Int freac::MetadataLookup::GetAvailableKeys(const DiscMetadata &known)
+Int freac::MetadataLookup::GetAvailableKeys(const RecordData &known)
 {
 	Int	 keys = 0;
 
@@ -476,7 +476,7 @@ static Void ApplyField(Info &info, const String &name, const String &value, Bool
  * The hidden track before track 1 (cdTrack == 0) has no TOC entry:
  * it gets the disc fields and keeps its title.
  */
-Bool freac::MetadataLookup::ApplyRecord(Track &track, const DiscMetadata &record, Bool merge)
+Bool freac::MetadataLookup::ApplyRecord(Track &track, const RecordData &record, Bool merge)
 {
 	if (!IsSameDisc(GetDiscKey(track.GetInfo()), GetDiscKey(record.disc))) return False;
 
@@ -584,7 +584,7 @@ Bool freac::MetadataLookup::ApplyRecord(Track &track, const DiscMetadata &record
 /* Apply a record to each joblist track of its disc.
  * Returns the number of tracks that changed.
  */
-Int freac::MetadataLookup::ApplyToJoblist(const DiscMetadata &record, Bool setOriginalInfo, Bool merge)
+Int freac::MetadataLookup::ApplyToJoblist(const RecordData &record, Bool setOriginalInfo, Bool merge)
 {
 	String			 key	 = GetDiscKey(record.disc);
 	const Array<Track>	*joblist = BoCA::JobList::Get()->getTrackList.Call();
@@ -647,7 +647,7 @@ Void freac::MetadataLookup::RecordProviderError(MetadataComponent *provider, con
  * no record was found, the result is LOOKUP_ERROR, so that the caller
  * can offer to repeat the query later.
  */
-Int freac::MetadataLookup::Lookup(const DiscMetadata &known, const Array<String> &providerIDs, DiscMetadata &record)
+Int freac::MetadataLookup::Lookup(const RecordData &known, const Array<String> &providerIDs, RecordData &record)
 {
 	Registry		&boca	  = Registry::Get();
 	BoCA::Protocol		*protocol = BoCA::Protocol::Get("Metadata lookup");
@@ -754,7 +754,7 @@ Int freac::MetadataLookup::Lookup(const DiscMetadata &known, const Array<String>
 /* Query one provider. Returns LOOKUP_FOUND with at least one match,
  * LOOKUP_NOT_FOUND or LOOKUP_ERROR.
  */
-Int freac::MetadataLookup::QueryProvider(MetadataComponent *provider, const String &providerID, const DiscMetadata &known, Array<MetadataMatch> &matches, Bool &fuzzy, BoCA::Protocol *protocol)
+Int freac::MetadataLookup::QueryProvider(MetadataComponent *provider, const String &providerID, const RecordData &known, Array<MetadataMatch> &matches, Bool &fuzzy, BoCA::Protocol *protocol)
 {
 	provider->SetConfiguration(BoCA::Config::Get());
 
@@ -783,7 +783,7 @@ Int freac::MetadataLookup::QueryProvider(MetadataComponent *provider, const Stri
 
 /* Read the record of a match. Returns LOOKUP_FOUND or LOOKUP_ERROR.
  */
-Int freac::MetadataLookup::ReadRecord(MetadataComponent *provider, const String &providerID, const String &recordID, DiscMetadata &record, BoCA::Protocol *protocol)
+Int freac::MetadataLookup::ReadRecord(MetadataComponent *provider, const String &providerID, const String &recordID, RecordData &record, BoCA::Protocol *protocol)
 {
 	provider->SetConfiguration(BoCA::Config::Get());
 

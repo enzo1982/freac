@@ -146,16 +146,23 @@ Bool BoCA::MusicBrainzNetwork::IsRateLimited(const String &host)
 	return host == "musicbrainz.org" || host.EndsWith(".musicbrainz.org");
 }
 
-/* Wait for a number of milliseconds in short steps. Returns False
- * as soon as the flag that cancel points to is True.
+/* Whether the cancel callback, if there is one, asks to stop.
  */
-Bool BoCA::MusicBrainzNetwork::Pause(Int milliseconds, const Bool *cancel)
+Bool BoCA::MusicBrainzNetwork::IsCanceled(Callback0<Bool> *cancel)
+{
+	return cancel != NIL && cancel->Call();
+}
+
+/* Wait for a number of milliseconds in short steps. Returns False
+ * as soon as the cancel callback returns True.
+ */
+Bool BoCA::MusicBrainzNetwork::Pause(Int milliseconds, Callback0<Bool> *cancel)
 {
 	UnsignedInt64	 end = MonotonicClock() + milliseconds;
 
 	while (True)
 	{
-		if (cancel != NIL && *cancel) return False;
+		if (IsCanceled(cancel)) return False;
 
 		UnsignedInt64	 now = MonotonicClock();
 
@@ -164,7 +171,7 @@ Bool BoCA::MusicBrainzNetwork::Pause(Int milliseconds, const Bool *cancel)
 		S::System::System::Sleep(Int(Math::Min(end - now, (UnsignedInt64) 10)));
 	}
 
-	return cancel == NIL || !*cancel;
+	return !IsCanceled(cancel);
 }
 
 /* Keep all requests to musicbrainz.org and its subdomains at least
@@ -177,7 +184,7 @@ Bool BoCA::MusicBrainzNetwork::Pause(Int milliseconds, const Bool *cancel)
  * wait at once and gives its slot back when it can. Returns False if
  * the request was canceled.
  */
-Bool BoCA::MusicBrainzNetwork::WaitForTurn(const String &url, const Bool *cancel)
+Bool BoCA::MusicBrainzNetwork::WaitForTurn(const String &url, Callback0<Bool> *cancel)
 {
 	if (!IsRateLimited(GetHost(url))) return True;
 
@@ -210,42 +217,20 @@ Bool BoCA::MusicBrainzNetwork::WaitForTurn(const String &url, const Bool *cancel
 	return False;
 }
 
-/* Use the proxy settings that fre:ac keeps in the freedb category.
- */
-Void BoCA::MusicBrainzNetwork::ApplyProxy(const Config *config, Net::Protocols::HTTP &http)
-{
-	Int	 mode = config->GetIntValue(ProxyConfig::ConfigID, ProxyConfig::ModeID, ProxyConfig::ModeDefault);
-
-	if (mode == 0) return;
-
-	http.SetProxy(config->GetStringValue(ProxyConfig::ConfigID, ProxyConfig::ServerID, ProxyConfig::ServerDefault), config->GetIntValue(ProxyConfig::ConfigID, ProxyConfig::PortID, ProxyConfig::PortDefault));
-	http.SetProxyAuth(config->GetStringValue(ProxyConfig::ConfigID, ProxyConfig::UserID, NIL), config->GetStringValue(ProxyConfig::ConfigID, ProxyConfig::PasswordID, NIL));
-
-	switch (mode)
-	{
-		case 1: http.SetProxyMode(Net::Protocols::HTTP_PROXY_HTTP);   break;
-		case 2: http.SetProxyMode(Net::Protocols::HTTP_PROXY_HTTPS);  break;
-		case 3: http.SetProxyMode(Net::Protocols::HTTP_PROXY_SOCKS4); break;
-		case 4: http.SetProxyMode(Net::Protocols::HTTP_PROXY_SOCKS5); break;
-	}
-}
-
 /* Send a GET request. On status 503, wait and send it once more.
  * Returns the HTTP status, or 0 if the server did not answer or the
- * request was canceled. If the flag that cancel points to becomes
- * True, a running request stops too.
+ * request was canceled. If the cancel callback returns True while a
+ * request runs, the request stops too.
  */
-Int BoCA::MusicBrainzNetwork::Get(const Config *config, const String &url, Buffer<UnsignedByte> &result, const Bool *cancel)
+Int BoCA::MusicBrainzNetwork::Get(const String &url, Buffer<UnsignedByte> &result, Callback0<Bool> *cancel)
 {
 	Protocol	*protocol = Protocol::Get("MusicBrainz communication");
 	String		 agent	  = GetUserAgent(Application::Get()->getClientName.Call(), Application::Get()->getClientVersion.Call());
 	Int		 status	  = 0;
 
-	MusicBrainzCancelFlag	 cancelFlag(cancel);
-
 	for (Int attempt = 1; attempt <= MaxAttempts; attempt++)
 	{
-		if (cancel != NIL && *cancel) return 0;
+		if (IsCanceled(cancel)) return 0;
 
 		if (attempt > 1 && !Pause(RequestInterval, cancel)) return 0;
 
@@ -259,15 +244,12 @@ Int BoCA::MusicBrainzNetwork::Get(const Config *config, const String &url, Buffe
 
 		/* The protocol connects a constant False; replace it.
 		 */
-		http.doCancelDownload.DisconnectAll();
-		http.doCancelDownload.Connect(&MusicBrainzCancelFlag::IsSet, &cancelFlag);
-
-		ApplyProxy(config, http);
+		if (cancel != NIL) http.doCancelDownload.Connect(cancel);
 
 		if (http.DownloadToBuffer(result) == Error())
 		{
-			if (cancel != NIL && *cancel) protocol->Write(String("MusicBrainz: Canceled ").Append(url));
-			else			      protocol->Write(String("MusicBrainz: Error connecting to ").Append(url), MessageTypeError);
+			if (IsCanceled(cancel)) protocol->Write(String("MusicBrainz: Canceled ").Append(url));
+			else			protocol->Write(String("MusicBrainz: Error connecting to ").Append(url), MessageTypeError);
 
 			return 0;
 		}

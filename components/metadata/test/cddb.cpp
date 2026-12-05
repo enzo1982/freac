@@ -36,7 +36,7 @@ using namespace smooth::IO;
 using namespace BoCA;
 
 /* This tests the CDDB record code, the conversion
- * to DiscMetadata, the cache and the CDDB component.
+ * to RecordData, the cache and the CDDB component.
  */
 
 /* Gives the tests access to the record parser and formatter.
@@ -192,9 +192,9 @@ static Void CheckConversion()
 	various.category = "data";
 	knownDisc.offsets = offsetsArIS;
 
-	DiscMetadata	 record;
+	RecordData	 record;
 
-	Check(CDDBConvert::ToDiscMetadata(various, knownDisc, record), "ToDiscMetadata returns True");
+	Check(CDDBConvert::ToRecordData(various, knownDisc, record), "ToRecordData returns True");
 
 	Check(record.provider == "cddb-metadata", "conversion: provider");
 	Check(record.recordID == "data/54123116", "conversion: record ID");
@@ -223,7 +223,7 @@ static Void CheckConversion()
 	 */
 	CDDBInfo	 back;
 
-	Check(CDDBConvert::FromDiscMetadata(record, back), "FromDiscMetadata returns True");
+	Check(CDDBConvert::FromRecordData(record, back), "FromRecordData returns True");
 	Check(back.category == "data", "conversion back: category");
 
 	CheckSameRecord(various, back, "conversion back various");
@@ -237,11 +237,11 @@ static Void CheckConversion()
 	single.category = "data";
 	knownDisc.offsets = offsets49HH;
 
-	DiscMetadata	 singleRecord;
+	RecordData	 singleRecord;
 	CDDBInfo	 singleBack;
 
-	CDDBConvert::ToDiscMetadata(single, knownDisc, singleRecord);
-	CDDBConvert::FromDiscMetadata(singleRecord, singleBack);
+	CDDBConvert::ToRecordData(single, knownDisc, singleRecord);
+	CDDBConvert::FromRecordData(singleRecord, singleBack);
 
 	Check(singleBack.dArtist == "Ettella Diamant", "conversion back: single artist");
 
@@ -253,16 +253,16 @@ static Void CheckConversion()
 
 	CDDBInfo	 edited;
 
-	CDDBConvert::FromDiscMetadata(record, edited);
+	CDDBConvert::FromRecordData(record, edited);
 
 	Check(edited.comment == "Edited", "conversion back: edited comment");
 
 	/* A record without TOC cannot be converted back.
 	 */
-	DiscMetadata	 empty;
+	RecordData	 empty;
 	CDDBInfo	 none;
 
-	Check(!CDDBConvert::FromDiscMetadata(empty, none), "conversion back without TOC fails");
+	Check(!CDDBConvert::FromRecordData(empty, none), "conversion back without TOC fails");
 
 	Check(CDDBConvert::GetCDDBGenre("Hard Rock") == "rock", "genre to category");
 	Check(CDDBConvert::GetCDDBGenre("Unknown genre") == "misc", "unknown genre to category");
@@ -281,7 +281,7 @@ static Void CheckConversionMCDI()
 
 	MCDI	 mcdi = BuildMCDI(lbas, 95312, lbas.Length());
 
-	DiscMetadata	 record;
+	RecordData	 record;
 
 	record.disc.mcdi = mcdi;
 
@@ -296,19 +296,19 @@ static Void CheckConversionMCDI()
 
 	CDDBInfo	 cddbInfo;
 
-	Check(CDDBConvert::FromDiscMetadata(record, cddbInfo), "FromDiscMetadata via MCDI returns True");
-	Check(cddbInfo.discID == 0x3404f606, "FromDiscMetadata via MCDI: disc ID");
-	Check(cddbInfo.discLength == 1272, "FromDiscMetadata via MCDI: disc length");
-	Check(cddbInfo.trackOffsets.Length() == 6, "FromDiscMetadata via MCDI: number of offsets");
+	Check(CDDBConvert::FromRecordData(record, cddbInfo), "FromRecordData via MCDI returns True");
+	Check(cddbInfo.discID == 0x3404f606, "FromRecordData via MCDI: disc ID");
+	Check(cddbInfo.discLength == 1272, "FromRecordData via MCDI: disc length");
+	Check(cddbInfo.trackOffsets.Length() == 6, "FromRecordData via MCDI: number of offsets");
 
 	if (cddbInfo.trackOffsets.Length() == 6)
 	{
-		Check(cddbInfo.trackOffsets.GetNth(0) == 150,	 "FromDiscMetadata via MCDI: offset 0");
-		Check(cddbInfo.trackOffsets.GetNth(1) == 15363, "FromDiscMetadata via MCDI: offset 1");
-		Check(cddbInfo.trackOffsets.GetNth(2) == 32314, "FromDiscMetadata via MCDI: offset 2");
-		Check(cddbInfo.trackOffsets.GetNth(3) == 46592, "FromDiscMetadata via MCDI: offset 3");
-		Check(cddbInfo.trackOffsets.GetNth(4) == 63414, "FromDiscMetadata via MCDI: offset 4");
-		Check(cddbInfo.trackOffsets.GetNth(5) == 80489, "FromDiscMetadata via MCDI: offset 5");
+		Check(cddbInfo.trackOffsets.GetNth(0) == 150,	 "FromRecordData via MCDI: offset 0");
+		Check(cddbInfo.trackOffsets.GetNth(1) == 15363, "FromRecordData via MCDI: offset 1");
+		Check(cddbInfo.trackOffsets.GetNth(2) == 32314, "FromRecordData via MCDI: offset 2");
+		Check(cddbInfo.trackOffsets.GetNth(3) == 46592, "FromRecordData via MCDI: offset 3");
+		Check(cddbInfo.trackOffsets.GetNth(4) == 63414, "FromRecordData via MCDI: offset 4");
+		Check(cddbInfo.trackOffsets.GetNth(5) == 80489, "FromRecordData via MCDI: offset 5");
 	}
 
 	/* A variant with a trailing data entry (an Enhanced CD): the
@@ -320,7 +320,7 @@ static Void CheckConversionMCDI()
 
 	MCDI	 mcdiWithData = BuildMCDI(lbasWithData, 106712, lbas.Length());
 
-	DiscMetadata	 dataRecord;
+	RecordData	 dataRecord;
 
 	dataRecord.disc.mcdi = mcdiWithData;
 
@@ -335,15 +335,15 @@ static Void CheckConversionMCDI()
 
 	CDDBInfo	 fromMCDIData;
 
-	Check(CDDBConvert::FromDiscMetadata(dataRecord, fromMCDIData), "FromDiscMetadata via MCDI with a data track returns True");
-	Check(fromMCDIData.trackTitles.Length() == 7, "FromDiscMetadata via MCDI with a data track: number of titles");
+	Check(CDDBConvert::FromRecordData(dataRecord, fromMCDIData), "FromRecordData via MCDI with a data track returns True");
+	Check(fromMCDIData.trackTitles.Length() == 7, "FromRecordData via MCDI with a data track: number of titles");
 
-	if (fromMCDIData.trackTitles.Length() == 7) Check(fromMCDIData.trackTitles.GetNth(6) == CDDBInfo::DataTrackID, "FromDiscMetadata via MCDI with a data track: data track title");
+	if (fromMCDIData.trackTitles.Length() == 7) Check(fromMCDIData.trackTitles.GetNth(6) == CDDBInfo::DataTrackID, "FromRecordData via MCDI with a data track: data track title");
 }
 
 static Void CheckEXTTRoundTrip()
 {
-	DiscMetadata	 record;
+	RecordData	 record;
 
 	record.disc.offsets = offsets49HH;
 
@@ -361,7 +361,7 @@ static Void CheckEXTTRoundTrip()
 
 	CDDBInfo	 cddbInfo;
 
-	Check(CDDBConvert::FromDiscMetadata(record, cddbInfo), "EXTT round trip: FromDiscMetadata returns True");
+	Check(CDDBConvert::FromRecordData(record, cddbInfo), "EXTT round trip: FromRecordData returns True");
 	Check(cddbInfo.trackComments.Length() == 3, "EXTT round trip: number of comments");
 
 	if (cddbInfo.trackComments.Length() == 3)
@@ -377,7 +377,7 @@ static Void CheckEXTTRoundTrip()
 
 	CDDBInfo	 edited;
 
-	Check(CDDBConvert::FromDiscMetadata(record, edited), "EXTT round trip: FromDiscMetadata with an edited comment returns True");
+	Check(CDDBConvert::FromRecordData(record, edited), "EXTT round trip: FromRecordData with an edited comment returns True");
 	Check(edited.trackComments.GetNth(0) == "Edited comment", "EXTT round trip: track comment wins over EXTT0");
 }
 
@@ -651,7 +651,7 @@ static Void CheckCacheRewrite()
  * remote database is off. With the remote database on, the record still
  * goes to the submit queue (or the server).
  */
-static Void CheckSubmitWithLocalError(AS::MetadataComponent *component, const DiscMetadata &record)
+static Void CheckSubmitWithLocalError(AS::MetadataComponent *component, const RecordData &record)
 {
 	Config	*config	 = Config::Get();
 	String	 blocker = GUI::Application::GetApplicationDirectory().Append("cddb-local-blocked");
@@ -715,7 +715,7 @@ static Void CheckSubmitWithLocalError(AS::MetadataComponent *component, const Di
 /* The revision and category that the local database writes apply to
  * that database only. The queue gets the record with its own revision.
  */
-static Void CheckSubmitRevisions(AS::MetadataComponent *component, const DiscMetadata &record)
+static Void CheckSubmitRevisions(AS::MetadataComponent *component, const RecordData &record)
 {
 	Config	*config	   = Config::Get();
 	String	 delimiter = Directory::GetDirectoryDelimiter();
@@ -794,7 +794,7 @@ static Void CheckCachedFuzzyRecord(AS::MetadataComponent *component)
 
 	config->cacheDir = String(scratch).Append(delimiter);
 
-	DiscMetadata		 known;
+	RecordData		 known;
 	Array<MetadataMatch>	 matches;
 
 	known.disc.offsets = offsetsArIS;
@@ -802,7 +802,7 @@ static Void CheckCachedFuzzyRecord(AS::MetadataComponent *component)
 	Check(component->Query(known, matches) == METADATA_QUERY_RESULT_FUZZY, "CDDB query gives a cached inexact record as inexact");
 	Check(matches.Length() == 1 && matches.GetFirst().fuzzy, "cached inexact record: match is inexact");
 
-	DiscMetadata	 record;
+	RecordData	 record;
 
 	Check(component->Read("data/54123116", record) && record.tracks.Length() == 22, "cached inexact record: read");
 
@@ -840,7 +840,7 @@ static Void CheckComponent()
 
 	/* A disc in the cache.
 	 */
-	DiscMetadata		 known;
+	RecordData		 known;
 	Array<MetadataMatch>	 matches;
 
 	known.disc.offsets = offsets49HH;
@@ -854,7 +854,7 @@ static Void CheckComponent()
 		Check(matches.GetFirst().title == "(data) Ettella Diamant / Ettella Diamant", "CDDB match title");
 	}
 
-	DiscMetadata	 record;
+	RecordData	 record;
 
 	Check(component->Read("data/3404f606", record), "CDDB read");
 	Check(record.provider == "cddb-metadata" && record.recordID == "data/3404f606", "CDDB record identity");
@@ -865,7 +865,7 @@ static Void CheckComponent()
 
 	/* A disc that is nowhere.
 	 */
-	DiscMetadata	 unknown;
+	RecordData	 unknown;
 
 	unknown.disc.offsets = offsetsLwHl;
 

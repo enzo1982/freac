@@ -30,7 +30,7 @@ namespace freac
 	class MetadataQueue
 	{
 		private:
-			Array<BoCA::DiscMetadata>	 queries;
+			Array<BoCA::RecordData>	 queries;
 
 			Bool				 Load();
 			Bool				 Save();
@@ -41,13 +41,13 @@ namespace freac
 							~MetadataQueue();
 
 			Int				 GetNOfQueries() const		{ return queries.Length(); }
-			const BoCA::DiscMetadata	&GetNthQuery(Int n) const	{ return queries.GetNth(n); }
+			const BoCA::RecordData		&GetNthQuery(Int n) const	{ return queries.GetNth(n); }
 
-			Int				 AddQueries(const Array<BoCA::DiscMetadata> &);
+			Int				 AddQueries(const Array<BoCA::RecordData> &);
 			Bool				 RemoveNthQuery(Int);
-			Bool				 RemoveQuery(const BoCA::DiscMetadata &);
+			Bool				 RemoveQuery(const BoCA::RecordData &);
 
-			static String			 GetDescription(const BoCA::DiscMetadata &);
+			static String			 GetDescription(const BoCA::RecordData &);
 
 			static Bool			 MigrateCDDBQueries();
 	};

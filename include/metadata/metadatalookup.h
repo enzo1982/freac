@@ -59,17 +59,17 @@ namespace freac
 			Bool				 IsFailedProvider(const String &) const;
 			Void				 RecordProviderError(BoCA::AS::MetadataComponent *, const String &, BoCA::Protocol *);
 
-			Int				 QueryProvider(BoCA::AS::MetadataComponent *, const String &, const BoCA::DiscMetadata &, Array<BoCA::MetadataMatch> &, Bool &, BoCA::Protocol *);
-			Int				 ReadRecord(BoCA::AS::MetadataComponent *, const String &, const String &, BoCA::DiscMetadata &, BoCA::Protocol *);
+			Int				 QueryProvider(BoCA::AS::MetadataComponent *, const String &, const BoCA::RecordData &, Array<BoCA::MetadataMatch> &, Bool &, BoCA::Protocol *);
+			Int				 ReadRecord(BoCA::AS::MetadataComponent *, const String &, const String &, BoCA::RecordData &, BoCA::Protocol *);
 		public:
 			/* Creates a metadata provider; NIL if the component is missing
 			 * or no metadata provider. Free it with DeleteComponent.
 			 */
 			static BoCA::AS::MetadataComponent *CreateProvider(const String &);
 
-			static BoCA::DiscMetadata	 GetKnownData(const BoCA::Track &);
+			static BoCA::RecordData		 GetKnownData(const BoCA::Track &);
 			static Array<String>		 GetProviders();
-			static Int			 GetAvailableKeys(const BoCA::DiscMetadata &);
+			static Int			 GetAvailableKeys(const BoCA::RecordData &);
 
 			static String			 GetDiscKey(const BoCA::Info &);
 			static Bool			 IsSameDisc(const String &, const String &);
@@ -80,21 +80,21 @@ namespace freac
 			 * With merge, the track keeps its provider fields and record ID;
 			 * use this for records that the user edited from the track data.
 			 */
-			static Bool			 ApplyRecord(BoCA::Track &, const BoCA::DiscMetadata &, Bool merge = False);
-			static Int			 ApplyToJoblist(const BoCA::DiscMetadata &, Bool, Bool merge = False);
+			static Bool			 ApplyRecord(BoCA::Track &, const BoCA::RecordData &, Bool merge = False);
+			static Int			 ApplyToJoblist(const BoCA::RecordData &, Bool, Bool merge = False);
 
 			/* Records that were found or chosen in this session, so that
 			 * adding a disc again does not repeat its lookup.
 			 */
-			static Bool			 GetCachedRecord(const BoCA::DiscMetadata &, BoCA::DiscMetadata &);
-			static Void			 CacheRecord(const BoCA::DiscMetadata &);
-			static Void			 RemoveCachedRecord(const BoCA::DiscMetadata &);
+			static Bool			 GetCachedRecord(const BoCA::RecordData &, BoCA::RecordData &);
+			static Void			 CacheRecord(const BoCA::RecordData &);
+			static Void			 RemoveCachedRecord(const BoCA::RecordData &);
 
 			/* True if a joblist track belongs to the disc, and the known
 			 * data of the disc from that track.
 			 */
-			static Bool			 IsInJoblist(const BoCA::DiscMetadata &);
-			static Bool			 GetJoblistKnownData(const BoCA::DiscMetadata &, BoCA::DiscMetadata &);
+			static Bool			 IsInJoblist(const BoCA::RecordData &);
+			static Bool			 GetJoblistKnownData(const BoCA::RecordData &, BoCA::RecordData &);
 
 							 MetadataLookup();
 							~MetadataLookup();
@@ -103,7 +103,7 @@ namespace freac
 			 * record and returns LOOKUP_FOUND; record is valid only in that
 			 * case. Call Lookup only once for each MetadataLookup object.
 			 */
-			Int				 Lookup(const BoCA::DiscMetadata &, const Array<String> &, BoCA::DiscMetadata &);
+			Int				 Lookup(const BoCA::RecordData &, const Array<String> &, BoCA::RecordData &);
 
 			/* Stops Lookup from another thread, also the running request of a
 			 * provider. A Cancel before Lookup starts makes Lookup return

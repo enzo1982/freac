@@ -27,7 +27,7 @@ namespace BoCA
 
 			ConfigLayer		*configLayer;
 
-			DiscMetadata		 known;
+			RecordData		 known;
 			String			 queryString;
 
 			Source			 source;
@@ -37,6 +37,8 @@ namespace BoCA
 
 			CDDBLocal		*local;
 			CDDBRemote		*remote;
+
+			Callback0<Bool>		 cancel;	// Calls IsCanceled, for CDDBRemote.
 
 			Int			 QueryDatabase(CDDB &, Array<MetadataMatch> &);
 		public:
@@ -49,12 +51,12 @@ namespace BoCA
 
 			Int			 GetQueryKeys() const;
 
-			Int			 Query(const DiscMetadata &, Array<MetadataMatch> &);
-			Bool			 Read(const String &, DiscMetadata &);
+			Int			 Query(const RecordData &, Array<MetadataMatch> &);
+			Bool			 Read(const String &, RecordData &);
 
 			Int			 GetSubmitData() const;
 			Int			 GetSubmitMethod() const;
-			Bool			 Submit(const DiscMetadata &);
+			Bool			 Submit(const RecordData &);
 	};
 };
 
