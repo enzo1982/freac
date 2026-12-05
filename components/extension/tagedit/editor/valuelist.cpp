@@ -12,12 +12,15 @@
 
 #include "valuelist.h"
 
+Point	 BoCA::ValueListDialog::position;
+
 /* A proposed value, for example a drop-down selection, is added to the
  * values unless they have it already. ShowDialog applies it.
  */
 BoCA::ValueListDialog::ValueListDialog(const String &title, const Array<String> &nValues, const String &proposedValue)
 {
-	I18n	*i18n = I18n::Get();
+	BoCA::Config	*config = BoCA::Config::Get();
+	I18n		*i18n	= I18n::Get();
 
 	i18n->SetContext("Extensions::Tag Editor::Value list");
 
@@ -33,28 +36,38 @@ BoCA::ValueListDialog::ValueListDialog(const String &title, const Array<String> 
 		if (proposed) values.Add(proposedValue.Trim());
 	}
 
-	Rect	 monitor = S::System::Screen::GetActiveScreenWorkArea();
-	Size	 size	 = Size(420, 300);
+	Size	 size = Size(420, 275);
 
-	window		= new GUI::Window(title, Point(monitor.left, monitor.top) + Point((monitor.GetSize().cx - size.cx) / 2, (monitor.GetSize().cy - size.cy) / 2), size);
+	if (position == Point()) position = Point(config->GetIntValue("Settings", "WindowPosX", 100), config->GetIntValue("Settings", "WindowPosY", 100)) + Point((config->GetIntValue("Settings", "WindowSizeX", 740) - size.cx) / 2, (config->GetIntValue("Settings", "WindowSizeY", 550) - size.cy) / 2);
+
+	window		= new GUI::Window(title, position, size);
 	titlebar	= new Titlebar(TB_CLOSEBUTTON);
 
-	list_values	= new ListBox(Point(7, 7), Size(300, 200));
+	list_values	= new ListBox(Point(7, 7), Size(301, 200));
 	list_values->onSelectEntry.Connect(&ValueListDialog::OnSelectValue, this);
 
-	edit_value	= new EditBox(Point(7, 214), Size(300, 0));
+	edit_value	= new EditBox(Point(7, 27), Size(301, 0));
+	edit_value->SetOrientation(OR_LOWERLEFT);
 	edit_value->onInput.Connect(&ValueListDialog::OnEditValue, this);
 
-	button_add	= new Button(i18n->TranslateString("Add"),	Point(314, 7),	 Size(90, 0));
-	button_remove	= new Button(i18n->TranslateString("Remove"),	Point(314, 36),	 Size(90, 0));
-	button_up	= new Button(i18n->TranslateString("Move up"),	Point(314, 72),	 Size(90, 0));
-	button_down	= new Button(i18n->TranslateString("Move down"), Point(314, 101), Size(90, 0));
-	button_close	= new Button(i18n->TranslateString("Close"),	Point(314, 214), Size(90, 0));
-
+	button_add	= new Button(i18n->TranslateString("Add"), Point(96, 6), Size(90, 0));
+	button_add->SetOrientation(OR_UPPERRIGHT);
 	button_add->onAction.Connect(&ValueListDialog::OnAdd, this);
+
+	button_remove	= new Button(i18n->TranslateString("Remove"), Point(96, 36), Size(90, 0));
+	button_remove->SetOrientation(OR_UPPERRIGHT);
 	button_remove->onAction.Connect(&ValueListDialog::OnRemove, this);
+
+	button_up	= new Button(i18n->TranslateString("Move up"), Point(96, 66), Size(90, 0));
+	button_up->SetOrientation(OR_UPPERRIGHT);
 	button_up->onAction.Connect(&ValueListDialog::OnUp, this);
+
+	button_down	= new Button(i18n->TranslateString("Move down"), Point(96, 96), Size(90, 0));
+	button_down->SetOrientation(OR_UPPERRIGHT);
 	button_down->onAction.Connect(&ValueListDialog::OnDown, this);
+
+	button_close	= new Button(i18n->TranslateString("Close"), Point(96, 28), Size(90, 0));
+	button_close->SetOrientation(OR_LOWERRIGHT);
 	button_close->onAction.Connect(&ValueListDialog::OnClose, this);
 
 	Add(window);
@@ -93,6 +106,8 @@ const Error &BoCA::ValueListDialog::ShowDialog()
 	if (proposed) Changed();
 
 	window->WaitUntilClosed();
+
+	position = window->GetPosition();
 
 	return error;
 }

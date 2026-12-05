@@ -1500,6 +1500,16 @@
 	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">Kann Datei nicht öffnen: %1&#10;&#10;Fehler: %2</entry>
 	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">Kann Tag nicht aktualisieren: %1&#10;&#10;Fehler: %2</entry>
 	</section>
+
+	<section name="Value list">
+	  <entry id="103600" string="Edit values">Werte bearbeiten</entry>
+	  <entry id="103601" string="Double-click to edit values">Doppelklicken zum Bearbeiten</entry>
+	  <entry id="103602" string="Add">Hinzufügen</entry>
+	  <entry id="103603" string="Remove">Entfernen</entry>
+	  <entry id="103604" string="Move up">Nach oben</entry>
+	  <entry id="103605" string="Move down">Nach unten</entry>
+	  <entry id="103606" string="Close">Schließen</entry>
+	</section>
       </section>
 
       <section name="Logging">
