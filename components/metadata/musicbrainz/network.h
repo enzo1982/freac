@@ -18,19 +18,10 @@
 
 namespace BoCA
 {
-	/* A flag that stops a request when it becomes True.
-	 */
-	class MusicBrainzCancelFlag
-	{
-		private:
-			const Bool		*flag;
-		public:
-						 MusicBrainzCancelFlag(const Bool *iFlag) : flag(iFlag) { }
-		slots:
-			Bool			 IsSet()	{ return flag != NIL && *flag; }
-	};
-
 	/* HTTP requests to a MusicBrainz server.
+	 *
+	 * A request stops when the cancel callback, if one is given,
+	 * returns True.
 	 */
 	class MusicBrainzNetwork
 	{
@@ -38,7 +29,7 @@ namespace BoCA
 			static Threads::Mutex	 mutex;
 			static UnsignedInt64	 lastRequestTime;
 
-			static Void		 ApplyProxy(const Config *, Net::Protocols::HTTP &);
+			static Bool		 IsCanceled(Callback0<Bool> *);
 		public:
 			static String		 NormalizeServerURL(const String &);
 
@@ -47,12 +38,12 @@ namespace BoCA
 
 			static Bool		 IsRateLimited(const String &);
 
-			static Bool		 Pause(Int, const Bool *);
+			static Bool		 Pause(Int, Callback0<Bool> *);
 
 			static UnsignedInt64	 TicksToMilliseconds(UnsignedInt64, UnsignedInt, UnsignedInt);
-			static Bool		 WaitForTurn(const String &, const Bool * = NIL);
+			static Bool		 WaitForTurn(const String &, Callback0<Bool> * = NIL);
 
-			static Int		 Get(const Config *, const String &, Buffer<UnsignedByte> &, const Bool * = NIL);
+			static Int		 Get(const String &, Buffer<UnsignedByte> &, Callback0<Bool> * = NIL);
 	};
 };
 

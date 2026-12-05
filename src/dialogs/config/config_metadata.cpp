@@ -11,7 +11,6 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <dialogs/config/config_metadata.h>
-#include <dialogs/metadata/proxy.h>
 
 #include <metadata/metadatalookup.h>
 
@@ -71,16 +70,12 @@ freac::ConfigureMetadata::ConfigureMetadata()
 	group_options->Add(check_notfound);
 	group_options->Add(check_updatejoblist);
 
-	button_proxy	= new Button(i18n->TranslateString("Proxy settings"), Point(7, 284), Size(163, 0));
-	button_proxy->onAction.Connect(&ConfigureMetadata::ProxySettings, this);
-
 	FillProviderList();
 
 	Add(group_providers);
 	Add(group_options);
-	Add(button_proxy);
 
-	SetSize(Size(566, 313));
+	SetSize(Size(566, 279));
 }
 
 freac::ConfigureMetadata::~ConfigureMetadata()
@@ -96,8 +91,6 @@ freac::ConfigureMetadata::~ConfigureMetadata()
 	DeleteObject(check_cdtext);
 	DeleteObject(check_notfound);
 	DeleteObject(check_updatejoblist);
-
-	DeleteObject(button_proxy);
 }
 
 /* Enabled providers first, in their order, then the others. The
@@ -156,11 +149,6 @@ Void freac::ConfigureMetadata::ProviderMoveDown()
 	list_providers->Paint(SP_UPDATE);
 
 	OnSelectProvider();
-}
-
-Void freac::ConfigureMetadata::ProxySettings()
-{
-	MetadataProxyDlg().ShowDialog();
 }
 
 Int freac::ConfigureMetadata::SaveSettings()

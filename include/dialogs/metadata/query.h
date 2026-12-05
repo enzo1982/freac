@@ -37,10 +37,10 @@ namespace freac
 
 			MetadataLookup		 lookup;
 
-			BoCA::DiscMetadata	 known;
+			BoCA::RecordData	 known;
 			Array<String>		 providers;
 
-			BoCA::DiscMetadata	 record;
+			BoCA::RecordData	 record;
 			Int			 result;
 			Bool			 canceled;
 			Bool			 finished;
@@ -52,24 +52,24 @@ namespace freac
 
 			Int			 QueryThread();
 		public:
-			static Int		 QueryDisc(const BoCA::Track &, Bool, BoCA::DiscMetadata &);
+			static Int		 QueryDisc(const BoCA::Track &, Bool, BoCA::RecordData &);
 
 			/* Show the errors of a lookup and offer to queue the discs. With more
 			 * than one disc, the question is about the remaining queries.
 			 */
-			static Void		 OfferQueryLater(const Array<String> &, const BoCA::DiscMetadata &);
-			static Void		 OfferQueryLater(const Array<String> &, const Array<BoCA::DiscMetadata> &);
+			static Void		 OfferQueryLater(const Array<String> &, const BoCA::RecordData &);
+			static Void		 OfferQueryLater(const Array<String> &, const Array<BoCA::RecordData> &);
 
 			static Void		 ShowNoProviderError();
 			static Void		 ShowQueueError();
 
-						 MetadataQueryDlg(const BoCA::DiscMetadata &, const Array<String> &);
+						 MetadataQueryDlg(const BoCA::RecordData &, const Array<String> &);
 						~MetadataQueryDlg();
 
 			const Error		&ShowDialog();
 		accessors:
 			Int				 GetResult() const	{ return result; }
-			const BoCA::DiscMetadata	&GetRecord() const	{ return record; }
+			const BoCA::RecordData		&GetRecord() const	{ return record; }
 
 			Bool				 IsCanceled() const	{ return canceled; }
 

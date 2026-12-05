@@ -536,7 +536,7 @@ Int BoCA::MusicBrainzParser::GetReleaseMatches(XML::Node *metadata, const Info &
  * audio entry without a medium track at that position, gets only its
  * track number.
  */
-Bool BoCA::MusicBrainzParser::GetRecord(XML::Node *metadata, const String &recordID, const MusicBrainzTOC *toc, const Info &knownDisc, DiscMetadata &record)
+Bool BoCA::MusicBrainzParser::GetRecord(XML::Node *metadata, const String &recordID, const MusicBrainzTOC *toc, const Info &knownDisc, RecordData &record)
 {
 	if (metadata == NIL) return False;
 
@@ -548,7 +548,7 @@ Bool BoCA::MusicBrainzParser::GetRecord(XML::Node *metadata, const String &recor
 	if (!ParseRecordID(recordID, releaseID, position))		 return False;
 	if (!FindMedium(metadata, releaseID, position, release, medium)) return False;
 
-	record = DiscMetadata();
+	record = RecordData();
 
 	record.provider = ProviderID;
 	record.recordID = recordID;

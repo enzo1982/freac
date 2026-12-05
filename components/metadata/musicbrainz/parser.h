@@ -35,7 +35,7 @@ namespace BoCA
 
 			static Int		 GetMatches(XML::Node *, const MusicBrainzTOC *, Bool, Array<MetadataMatch> &, Bool * = NIL);
 			static Int		 GetReleaseMatches(XML::Node *, const Info &, const MusicBrainzTOC *, Array<MetadataMatch> &, MusicBrainzTOC &, Array<String> &);
-			static Bool		 GetRecord(XML::Node *, const String &, const MusicBrainzTOC *, const Info &, DiscMetadata &);
+			static Bool		 GetRecord(XML::Node *, const String &, const MusicBrainzTOC *, const Info &, RecordData &);
 	};
 };
 

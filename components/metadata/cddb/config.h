@@ -47,6 +47,7 @@ namespace BoCA
 			EditBox		*edit_email;
 			List		*list_email;
 			Button		*button_http;
+			Button		*button_proxy;
 
 			GroupBox	*group_cache;
 			CheckBox	*check_cache;
@@ -70,6 +71,7 @@ namespace BoCA
 			Void		 SelectDir();
 
 			Void		 HTTPSettings();
+			Void		 ProxySettings();
 			Void		 ManageCache();
 			Void		 ManageSubmits();
 		public:

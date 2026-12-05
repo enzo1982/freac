@@ -98,6 +98,9 @@ BoCA::ConfigureCDDB::ConfigureCDDB()
 	button_http	= new Button(i18n->TranslateString("HTTP settings"), Point(17, 159), Size(163, 0));
 	button_http->onAction.Connect(&ConfigureCDDB::HTTPSettings, this);
 
+	button_proxy	= new Button(i18n->TranslateString("Proxy settings"), Point(188, 159), Size(163, 0));
+	button_proxy->onAction.Connect(&ConfigureCDDB::ProxySettings, this);
+
 	group_cache	= new GroupBox(i18n->TranslateString("Cache"), Point(369, 11), Size(190, 68));
 
 	check_cache	= new CheckBox(i18n->TranslateString("Enable CDDB cache"), Point(10, 14), Size(170, 0), &cddb_cache);
@@ -156,6 +159,7 @@ BoCA::ConfigureCDDB::ConfigureCDDB()
 	Add(text_email);
 	Add(edit_email);
 	Add(button_http);
+	Add(button_proxy);
 	Add(group_cache);
 	Add(group_submits);
 	Add(layer_local_background);
@@ -182,6 +186,7 @@ BoCA::ConfigureCDDB::~ConfigureCDDB()
 	DeleteObject(edit_email);
 	DeleteObject(list_email);
 	DeleteObject(button_http);
+	DeleteObject(button_proxy);
 
 	DeleteObject(group_cache);
 	DeleteObject(check_cache);
@@ -255,6 +260,7 @@ Void BoCA::ConfigureCDDB::ToggleRemoteCDDB()
 		edit_port->Activate();
 		edit_email->Activate();
 		button_http->Activate();
+		button_proxy->Activate();
 
 		SetCDDBMode();
 	}
@@ -265,12 +271,18 @@ Void BoCA::ConfigureCDDB::ToggleRemoteCDDB()
 		edit_port->Deactivate();
 		edit_email->Deactivate();
 		button_http->Deactivate();
+		button_proxy->Deactivate();
 	}
 }
 
 Void BoCA::ConfigureCDDB::HTTPSettings()
 {
-	cddbExtendedSettingsDlg().ShowDialog();
+	cddbExtendedSettingsDlg(cddbExtendedSettingsDlg::TabHTTP).ShowDialog();
+}
+
+Void BoCA::ConfigureCDDB::ProxySettings()
+{
+	cddbExtendedSettingsDlg(cddbExtendedSettingsDlg::TabProxy).ShowDialog();
 }
 
 Void BoCA::ConfigureCDDB::ManageCache()

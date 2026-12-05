@@ -154,7 +154,7 @@ static Int QueryResponse(const String &name, const String &offsets, Bool discIDQ
 	return MusicBrainzParser::GetMatches(MusicBrainzParser::GetMetadataNode(document), haveTOC ? &toc : NIL, discIDQuery, matches);
 }
 
-static Bool ReadRecord(XML::Document &document, const String &recordID, const String &offsets, DiscMetadata &record)
+static Bool ReadRecord(XML::Document &document, const String &recordID, const String &offsets, RecordData &record)
 {
 	Info		 info;
 	MusicBrainzTOC	 toc;
@@ -197,7 +197,7 @@ static Void CheckDiscQueryTwoMedia()
 	Check(match.title.EndsWith(" (GB, 2007-07-23, CD, disc 2/2)"), "arIS: match title details");
 	Check(!match.fuzzy, "arIS: match is exact");
 
-	DiscMetadata	 record;
+	RecordData	 record;
 
 	Check(ReadRecord(document, match.recordID, offsetsArIS, record), "arIS: record");
 
@@ -257,7 +257,7 @@ static Void CheckJoinedCredit()
 
 	Check(QueryResponse("disc-lwHl8fGzJyLXQR33ug60E8jhf4k-.xml", offsetsLwHl, True, matches, document) == METADATA_QUERY_RESULT_MULTIPLE, "joined credit: several matches");
 
-	DiscMetadata	 record;
+	RecordData	 record;
 
 	Check(ReadRecord(document, "62d472eb-f875-478e-8ee0-4715813357aa/1", offsetsLwHl, record), "joined credit: record");
 	Check(record.tracks.Length() == 2, "joined credit: tracks");
@@ -310,7 +310,7 @@ static Void CheckEnhancedCDRecord()
 
 	if (matches.Length() == 0) return;
 
-	DiscMetadata	 record;
+	RecordData	 record;
 
 	Check(ReadRecord(document, matches.GetFirst().recordID, offsetsXUp, record), "xUp record: record");
 	Check(record.tracks.Length() == 23, "xUp record: 23 tracks");
@@ -367,7 +367,7 @@ static Void CheckReleaseQuery()
 
 	/* Medium 1 of the release query, read with a disc of 22 tracks.
 	 */
-	DiscMetadata	 record;
+	RecordData	 record;
 
 	Check(ReadRecord(unknown, String(releaseArIS).Append("/1"), offsetsArISPlus, record), "release query record");
 	Check(record.disc.disc == 1 && record.tracks.Length() == 22, "release query record is medium 1");
@@ -412,7 +412,7 @@ static Void CheckEnhancedCDMediumWithDataTrack()
 
 	Check(MusicBrainzParser::GetMatches(MusicBrainzParser::GetMetadataNode(document), &toc, False, matches) == METADATA_QUERY_RESULT_FUZZY && matches.Length() == 2, "medium with data track: both media match");
 
-	DiscMetadata	 record;
+	RecordData	 record;
 
 	Check(MusicBrainzParser::GetRecord(MusicBrainzParser::GetMetadataNode(document), String(releaseArIS).Append("/1"), &toc, info, record), "medium with data track: record");
 	Check(record.tracks.Length() == 22, "medium with data track: 22 tracks");
@@ -458,7 +458,7 @@ static Void CheckMixedModeRecord()
 	Check(MusicBrainzParser::GetMatches(MusicBrainzParser::GetMetadataNode(document), &toc, False, matches) == METADATA_QUERY_RESULT_FUZZY, "mixed mode: both media match");
 	Check(matches.Length() == 2, "mixed mode: two matches");
 
-	DiscMetadata	 record;
+	RecordData	 record;
 
 	Check(MusicBrainzParser::GetRecord(MusicBrainzParser::GetMetadataNode(document), String(releaseArIS).Append("/1"), &toc, info, record), "mixed mode: record");
 	Check(record.tracks.Length() == 22, "mixed mode: 22 tracks");
@@ -485,7 +485,7 @@ static Void CheckMixedModeRecord()
 	Check(mixedTOC.FromInfo(offsetsInfo, True) && mixedTOC.dataFirst && mixedTOC.GetDiscID() == toc.GetDiscID(), "mixed mode: disc ID from offsets with the data track at the start");
 	Check(mixedTOC.firstTrack == 1 && mixedTOC.lastTrack == 22 && mixedTOC.audioTracks == 21, "mixed mode: TOC shape from offsets");
 
-	DiscMetadata	 offsetsRecord;
+	RecordData	 offsetsRecord;
 
 	Check(MusicBrainzParser::GetRecord(MusicBrainzParser::GetMetadataNode(document), String(releaseArIS).Append("/1"), &mixedTOC, offsetsInfo, offsetsRecord), "mixed mode: record from offsets");
 	Check(offsetsRecord.tracks.Length() == 22 && offsetsRecord.tracks.GetNth(0).title == NIL && offsetsRecord.tracks.GetNth(1).title.StartsWith("Everybody"), "mixed mode: tracks from offsets");
@@ -586,7 +586,7 @@ static Void CheckBadResponses()
 
 	Array<MetadataMatch>	 matches;
 	MusicBrainzTOC		 toc;
-	DiscMetadata		 record;
+	RecordData		 record;
 
 	Check(MusicBrainzParser::GetMatches(NIL, &toc, True, matches) == METADATA_QUERY_RESULT_ERROR, "no matches without metadata node");
 	Check(!MusicBrainzParser::GetRecord(NIL, "a/1", &toc, Info(), record), "no record without metadata node");
@@ -638,11 +638,13 @@ static Void CheckNetworkHelpers()
 	/* A canceled wait gives its slot back, so the next request does
 	 * not wait one second more.
 	 */
-	Bool	 canceled = True;
+	Callback0<Bool>	 cancel;
+
+	cancel.Connect(True);
 
 	start = S::System::System::Clock();
 
-	Check(!MusicBrainzNetwork::WaitForTurn("https://musicbrainz.org/ws/2/discid/c", &canceled), "a canceled wait for musicbrainz.org returns False");
+	Check(!MusicBrainzNetwork::WaitForTurn("https://musicbrainz.org/ws/2/discid/c", &cancel),"a canceled wait for musicbrainz.org returns False");
 
 	MusicBrainzNetwork::WaitForTurn("https://musicbrainz.org/ws/2/discid/d");
 
@@ -662,7 +664,7 @@ class QueryRunner
 {
 	public:
 		AS::MetadataComponent	*component;
-		DiscMetadata		 known;
+		RecordData		 known;
 		Array<MetadataMatch>	 matches;
 		Int			 result;
 
@@ -778,14 +780,14 @@ static Void CheckComponent()
 
 	/* Nothing to query with.
 	 */
-	DiscMetadata		 nothing;
+	RecordData		 nothing;
 	Array<MetadataMatch>	 matches;
 
 	Check(component->Query(nothing, matches) == METADATA_QUERY_RESULT_NONE, "MusicBrainz query without TOC and ID");
 
 	/* An ID that is not a release MBID.
 	 */
-	DiscMetadata		 badID;
+	RecordData		 badID;
 
 	badID.disc.SetOtherInfo(INFO_METADATA_RECORDID, "hello");
 
@@ -794,7 +796,7 @@ static Void CheckComponent()
 	/* A server that does not answer.
 	 */
 	String		 oldServer = config->GetStringValue(ConfigureMusicBrainz::ConfigID, ConfigureMusicBrainz::ServerID, ConfigureMusicBrainz::ServerDefault);
-	DiscMetadata	 known;
+	RecordData	 known;
 
 	known.disc.offsets = offsets49HH;
 
@@ -803,7 +805,7 @@ static Void CheckComponent()
 	Check(component->Query(known, matches) == METADATA_QUERY_RESULT_ERROR, "MusicBrainz query without server");
 	Check(component->GetErrorString() != NIL, "MusicBrainz error text");
 
-	DiscMetadata	 noRecord;
+	RecordData	 noRecord;
 
 	Check(!component->Read(String(releaseArIS).Append("/1"), noRecord) && component->GetErrorString() != NIL, "MusicBrainz read without an answer");
 
@@ -817,18 +819,18 @@ static Void CheckComponent()
 
 		Check(component->Query(known, matches) == METADATA_QUERY_RESULT_SINGLE, "live MusicBrainz query");
 
-		DiscMetadata	 record;
+		RecordData	 record;
 
 		if (matches.Length() == 1) Check(component->Read(matches.GetFirst().recordID, record) && record.disc.album == "Ettella Diamant" && record.tracks.Length() == 6, "live MusicBrainz read");
 
-		DiscMetadata	 byID;
+		RecordData	 byID;
 
 		byID.disc.offsets = offsets49HH;
 		byID.disc.SetOtherInfo(INFO_METADATA_RECORDID, "d3dc4be9-9749-4959-99e5-133d0cb467fe");
 
 		Check(component->Query(byID, matches) == METADATA_QUERY_RESULT_SINGLE, "live MusicBrainz query by release ID");
 
-		DiscMetadata	 unknown;
+		RecordData	 unknown;
 
 		unknown.disc.offsets = offsetsArISPlus;
 

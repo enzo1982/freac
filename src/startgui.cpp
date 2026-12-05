@@ -785,7 +785,7 @@ Void freac::freacGUI::QueryMetadata()
 
 	/* Collect the known data of each disc.
 	 */
-	Array<DiscMetadata>	 discs;
+	Array<RecordData>	 discs;
 	Array<String>		 keys;
 
 	for (Int i = 0; i < joblist->GetNOfTracks(); i++)
@@ -823,12 +823,12 @@ Void freac::freacGUI::QueryMetadata()
 	Array<String>	 failedProviders;
 	Array<String>	 notes;
 
-	Array<DiscMetadata>	 failedDiscs;
+	Array<RecordData>	 failedDiscs;
 	Array<String>		 errors;
 
 	for (Int i = 0; i < discs.Length(); i++)
 	{
-		const DiscMetadata	&known = discs.GetNth(i);
+		const RecordData	&known = discs.GetNth(i);
 		MetadataQueryDlg	 dlg(known, providers);
 
 		dlg.GetLookup().SetFailedProviders(failedProviders);
@@ -903,7 +903,7 @@ Void freac::freacGUI::QueryMetadata()
 
 Void freac::freacGUI::QueryMetadataLater()
 {
-	Array<DiscMetadata>	 discs;
+	Array<RecordData>	 discs;
 
 	for (Int i = 0; i < joblist->GetNOfTracks(); i++) discs.Add(MetadataLookup::GetKnownData(joblist->GetNthTrack(i)));
 
