@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LangFile>
+  <info>
+    <property name="program">fre:ac Setup</property>
+    <property name="version">1.1</property>
+    <property name="language">English (United Kingdom)</property>
+    <property name="righttoleft">false</property>
+    <property name="encoding">UTF-8</property>
+    <property name="template">setup.xml</property>
+    <property name="author">Robert Kausch &lt;robert.kausch@freac.org&gt;</property>
+    <property name="url">https://www.freac.org/</property>
+  </info>
+  <data>
+    <entry id="3" string="Setup - License Agreement">Setup - Licence Agreement</entry>
+    <entry id="4" string="Please read the following license agreement. Click Yes to accept&#10;the agreement, or No to cancel the Setup.">Please read the following licence agreement. Click Yes to accept&#10;the agreement, or No to cancel the Setup.</entry>
+    <entry id="204" string="The Setup will be canceled now!">The Setup will be cancelled now!</entry>
+  </data>
+</LangFile>
