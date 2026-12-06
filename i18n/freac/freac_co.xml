@@ -7,7 +7,7 @@ Information about Corsican localization:
 
 2. History of Corsican translation for fre:ac:
 
-	- Updated in 2026 by Patriccollu di Santa Maria è Sichè: Aug. 13th (1.1.8)
+	- Updated in 2026 by Patriccollu di Santa Maria è Sichè: Aug. 13th (1.1.8), Dec. 6th (1.1.8)
 	- Updated in 2024 by Patriccollu di Santa Maria è Sichè: Mar. 30th (1.1.8)
 	- Updated in 2023 by Patriccollu di Santa Maria è Sichè: Jan. 6th (1.1.7), Jan. 28th (1.1.7), Aug. 1st (1.1.8)
 	- Updated in 2022 by Patriccollu di Santa Maria è Sichè: July 19th (1.1.7), Aug. 9th (1.1.7), Dec. 27th (1.1.7)
@@ -1521,6 +1521,16 @@ Information about Corsican localization:
 	<section name="Errors">
 	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">Impussibule d’apre u schedariu : %1&#10;&#10;Sbagliu : %2</entry>
 	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">Impussibule di mudificà l’etichetta : %1&#10;&#10;Sbagliu : %2</entry>
+	</section>
+
+	<section name="Value list">
+	  <entry id="103600" string="Edit values">Mudificà i valori</entry>
+	  <entry id="103601" string="Double-click to edit values">Doppiu cliccu per mudificà i valori</entry>
+	  <entry id="103602" string="Add">Aghjunghje</entry>
+	  <entry id="103603" string="Remove">Caccià</entry>
+	  <entry id="103604" string="Move up">Dispiazzà capinsù</entry>
+	  <entry id="103605" string="Move down">Dispiazzà capughjò</entry>
+	  <entry id="103606" string="Close">Chjode</entry>
 	</section>
       </section>
 
