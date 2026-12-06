@@ -127,8 +127,15 @@ BoCA::cddbManageDlg::cddbManageDlg()
 	mainWnd->Add(btn_delete);
 	mainWnd->Add(btn_save);
 
+	String	 resourcesPath = S::GUI::Application::GetApplicationDirectory();
+
+#ifndef __WIN32__
+	if (Directory(S::System::System::GetResourcesDirectory().Append("freac")).Exists()) resourcesPath = S::System::System::GetResourcesDirectory().Append("freac").Append(Directory::GetDirectoryDelimiter());
+#endif
+
 	mainWnd->SetFlags(WF_NOTASKBUTTON | WF_MODAL);
 	mainWnd->SetMinimumSize(Size(Math::Max(374, check_updateJoblist->GetWidth() + 206), 210));
+	mainWnd->SetIcon(ImageLoader::Load(String(resourcesPath).Append("icons/freac.png")));
 }
 
 BoCA::cddbManageDlg::~cddbManageDlg()
