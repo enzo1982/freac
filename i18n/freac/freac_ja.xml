@@ -303,7 +303,7 @@
 	<entry id="3702" string="Checking output file names">出力ファイル名の確認</entry>
 	<entry id="3703" string="Converting %1">変換中 %1</entry>
 	<entry id="3704" string="Verifying %1">ベリファイ中 %1</entry>
-	<entry id="3705" string="Conversion cancelled">変換を中止しました</entry>
+	<entry id="3705" string="Conversion canceled">変換を中止しました</entry>
 	<entry id="3706" string="Conversion finished">変換が完了しました</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">%1 個の警告で変換が完了しました</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">%1 個のエラーで変換が完了しました</entry>

@@ -326,7 +326,7 @@ Information about Corsican localization:
 	<entry id="3702" string="Checking output file names">Cuntrollu di i nomi di schedarii d’esciuta</entry>
 	<entry id="3703" string="Converting %1">Cunversione di %1</entry>
 	<entry id="3704" string="Verifying %1">Verificazione di %1</entry>
-	<entry id="3705" string="Conversion cancelled">Cunversione abbandunata</entry>
+	<entry id="3705" string="Conversion canceled">Cunversione abbandunata</entry>
 	<entry id="3706" string="Conversion finished">Cunversione compia</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Cunversione compia cù %1 avertimentu(i)</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Cunversione compia cù %1 sbagliu(i)</entry>

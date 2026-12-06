@@ -625,7 +625,7 @@ Int64 freac::ConvertWorker::Loop(Decoder *decoder, Verifier *verifier, FormatCon
 		if (encoder->Write(buffer) == -1) Threads::Access::Set(cancel, True);
 	}
 
-	/* Inform components about finished/cancelled conversion.
+	/* Inform components about finished/canceled conversion.
 	 */
 	if (Threads::Access::Value(cancel)) engine->onCancelTrackConversion.Emit(conversionID, trackToConvert);
 	else				    engine->onFinishTrackConversion.Emit(conversionID, trackToConvert);

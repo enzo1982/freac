@@ -22,7 +22,7 @@
     <entry id="201" string="Total installation progress:">Общий прогресс установки:</entry>
     <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Вы действительно хотите прервать установку?&#10;&#10;Если вы сейчас выйдете из Программы установки, то программа не будет установлена на ваш компьютер.&#10;Чтобы завершить установку Вы можете запустить Программу установки позже.</entry>
     <entry id="203" string="Exit Setup">Прервать установку</entry>
-    <entry id="204" string="The Setup will be cancelled now!">Сейчас Программа установки будет прервана!</entry>
+    <entry id="204" string="The Setup will be canceled now!">Сейчас Программа установки будет прервана!</entry>
     <entry id="205" string="Info">Инфо</entry>
 
     <entry id="300" string="Destination directory">Папка назначения</entry>

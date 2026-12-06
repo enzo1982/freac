@@ -304,7 +304,7 @@
 	<entry id="3702" string="Checking output file names">Проверка целевых имён файлов</entry>
 	<entry id="3703" string="Converting %1">Преобразование %1</entry>
 	<entry id="3704" string="Verifying %1">Проверка %1</entry>
-	<entry id="3705" string="Conversion cancelled">Преобразование отменено</entry>
+	<entry id="3705" string="Conversion canceled">Преобразование отменено</entry>
 	<entry id="3706" string="Conversion finished">Преобразование завершено</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Преобразование завершено, предупреждений: %1</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Преобразование завершено, ошибок: %1</entry>

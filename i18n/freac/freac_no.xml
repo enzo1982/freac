@@ -252,7 +252,7 @@
       <section name="Convert">
 	<entry id="3703" string="Converting %1">Konverterer %1</entry>
 	<entry id="3704" string="Verifying %1">Verifiserer %1</entry>
-	<entry id="3705" string="Conversion cancelled">Avbrutt konvertering</entry>
+	<entry id="3705" string="Conversion canceled">Avbrutt konvertering</entry>
 	<entry id="3706" string="Conversion finished">Fullført konvertering</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Konvertering fullført med %1 advarsler</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Konvertering fullført med %1 feil</entry>

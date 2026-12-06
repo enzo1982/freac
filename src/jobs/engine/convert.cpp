@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2025 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -1431,8 +1431,8 @@ Error freac::JobConvert::Perform()
 
 	/* Finish log writing and notify components.
 	 */
-	if (abort) { log->Write("Conversion process cancelled.", MessageTypeWarning); engine->onCancelConversion.Emit(conversionID); }
-	else	   { log->Write("Conversion process finished.");		      engine->onFinishConversion.Emit(conversionID); }
+	if (abort) { log->Write("Conversion process canceled.", MessageTypeWarning); engine->onCancelConversion.Emit(conversionID); }
+	else	   { log->Write("Conversion process finished.");		     engine->onFinishConversion.Emit(conversionID); }
 
 	/* Set progress to 100%.
 	 */
@@ -1440,7 +1440,7 @@ Error freac::JobConvert::Perform()
 
 	i18n->SetContext("Jobs::Convert");
 
-	if	(abort		      )	SetText(i18n->TranslateString("Conversion cancelled"));
+	if	(abort		      )	SetText(i18n->TranslateString("Conversion canceled"));
 	else if (errors.Length()   > 0)	SetText(i18n->TranslateString("Conversion finished with %1 errors").Replace("%1", String::FromInt(errors.Length())));
 	else if (warnings.Length() > 0)	SetText(i18n->TranslateString("Conversion finished with %1 warnings").Replace("%1", String::FromInt(warnings.Length())));
 	else				SetText(i18n->TranslateString("Conversion finished"));

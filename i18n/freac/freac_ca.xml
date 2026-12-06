@@ -304,7 +304,7 @@
 	<entry id="3702" string="Checking output file names">Comprovant els noms dels fitxers de sortida</entry>
 	<entry id="3703" string="Converting %1">Convertint %1</entry>
 	<entry id="3704" string="Verifying %1">Verificant %1</entry>
-	<entry id="3705" string="Conversion cancelled">Conversió cancel·lada</entry>
+	<entry id="3705" string="Conversion canceled">Conversió cancel·lada</entry>
 	<entry id="3706" string="Conversion finished">Conversió finalitzada</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Conversió finalitzada amb %1 avisos</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Conversió finalitzada amb %1 errors</entry>

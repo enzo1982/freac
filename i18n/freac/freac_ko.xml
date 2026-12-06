@@ -281,7 +281,7 @@
 	<entry id="3702" string="Checking output file names">내보낼 파일 이름을 확인하는 중</entry>
 	<entry id="3703" string="Converting %1">변환 중 %1</entry>
 	<entry id="3704" string="Verifying %1">검증하는 중 %1</entry>
-	<entry id="3705" string="Conversion cancelled">변환이 취소되었습니다</entry>
+	<entry id="3705" string="Conversion canceled">변환이 취소되었습니다</entry>
 	<entry id="3706" string="Conversion finished">변환이 완료되었습니다</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">변환이 완료되었습니다. %1 개의 경고 발생</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">변환이 완료되었습니다. %1 개의 오류 발생</entry>

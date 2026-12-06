@@ -285,7 +285,7 @@
 	<entry id="3702" string="Checking output file names">आउटपुट फ़ाइल नामों की जाँच करना</entry>
 	<entry id="3703" string="Converting %1">परिवर्तित %1</entry>
 	<entry id="3704" string="Verifying %1">जांचना</entry>
-	<entry id="3705" string="Conversion cancelled">रूपांतरण रद्द किया गया</entry>
+	<entry id="3705" string="Conversion canceled">रूपांतरण रद्द किया गया</entry>
 	<entry id="3706" string="Conversion finished">रूपांतरण समाप्त हुआ</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">रूपांतरण %1 चेतावनी के साथ समाप्त हुआ</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">रूपांतरण %1 त्रुटियों के साथ समाप्त हुआ</entry>

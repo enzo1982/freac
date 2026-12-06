@@ -305,7 +305,7 @@
 	<entry id="3702" string="Checking output file names">正在检查输出文件名</entry>
 	<entry id="3703" string="Converting %1">正在转换 %1</entry>
 	<entry id="3704" string="Verifying %1">正在校验 %1</entry>
-	<entry id="3705" string="Conversion cancelled">已取消转换</entry>
+	<entry id="3705" string="Conversion canceled">已取消转换</entry>
 	<entry id="3706" string="Conversion finished">转换完成</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">转换结束，有 %1 条警告</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">转换结束，有 %1 条错误</entry>

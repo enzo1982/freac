@@ -284,7 +284,7 @@
 	<entry id="3702" string="Checking output file names">Provjera naziva izlaznih datoteka</entry>
 	<entry id="3703" string="Converting %1">Konverzija %1</entry>
 	<entry id="3704" string="Verifying %1">Provjera %1</entry>
-	<entry id="3705" string="Conversion cancelled">Konverzija otkazana</entry>
+	<entry id="3705" string="Conversion canceled">Konverzija otkazana</entry>
 	<entry id="3706" string="Conversion finished">Konverzija završena</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Konverzija završena sa %1 upozorenja</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Konverzija završena sa %1 grešaka</entry>

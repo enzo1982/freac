@@ -303,7 +303,7 @@
 	<entry id="3702" string="Checking output file names">Tikrinami išvesties failų vardai</entry>
 	<entry id="3703" string="Converting %1">Perkoduojama %1</entry>
 	<entry id="3704" string="Verifying %1">Tikrinamas %1</entry>
-	<entry id="3705" string="Conversion cancelled">Perkodavimas atšauktas</entry>
+	<entry id="3705" string="Conversion canceled">Perkodavimas atšauktas</entry>
 	<entry id="3706" string="Conversion finished">Perkodavimas baigtas</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Perkodavimas baigtas su %1 įspėjimais</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Perkodavimas baigtas su %1 klaidomis</entry>

@@ -303,7 +303,7 @@
 	<entry id="3702" string="Checking output file names">Uitvoerbestandsnamen controleren</entry>
 	<entry id="3703" string="Converting %1">%1 converteren</entry>
 	<entry id="3704" string="Verifying %1">%1 verifiëren</entry>
-	<entry id="3705" string="Conversion cancelled">Conversie geannuleerd</entry>
+	<entry id="3705" string="Conversion canceled">Conversie geannuleerd</entry>
 	<entry id="3706" string="Conversion finished">Conversie voltooid</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Conversie voltooid met %1 waarschuwingen</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Conversie voltooid met %1 fouten</entry>

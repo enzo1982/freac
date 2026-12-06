@@ -22,7 +22,7 @@
     <entry id="201" string="Total installation progress:">Укупнo напредовање инсталације:</entry>
     <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Да ли заиста желите сада да откажате инсталацију?&#10;&#10;Уколико исту откажете сада, програм неће бити инсталиран на Вашем рачунару.&#10;Можете касније поново покренути ову инсталацију и исту у потпуности завршити.</entry>
     <entry id="203" string="Exit Setup">Излаз из инсталације</entry>
-    <entry id="204" string="The Setup will be cancelled now!">Инсталација ће сада бити отказана!</entry>
+    <entry id="204" string="The Setup will be canceled now!">Инсталација ће сада бити отказана!</entry>
     <entry id="205" string="Info">Инфо</entry>
 
     <entry id="300" string="Destination directory">Инсталациони фолдер</entry>

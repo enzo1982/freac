@@ -305,7 +305,7 @@
 	<entry id="3702" string="Checking output file names">Comprobando nombres de archivo de salida</entry>
 	<entry id="3703" string="Converting %1">Convirtiendo %1</entry>
 	<entry id="3704" string="Verifying %1">Verificando %1</entry>
-	<entry id="3705" string="Conversion cancelled">Conversión cancelada</entry>
+	<entry id="3705" string="Conversion canceled">Conversión cancelada</entry>
 	<entry id="3706" string="Conversion finished">Conversión finalizada</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Conversión finalizada con %1 advertencias</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Conversión finalizada con %1 errores</entry>

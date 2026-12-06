@@ -300,7 +300,7 @@
 	<entry id="3702" string="Checking output file names">正在檢查輸出檔案名稱</entry>
 	<entry id="3703" string="Converting %1">正在轉換 %1</entry>
 	<entry id="3704" string="Verifying %1">正在驗證 %1</entry>
-	<entry id="3705" string="Conversion cancelled">已取消轉換</entry>
+	<entry id="3705" string="Conversion canceled">已取消轉換</entry>
 	<entry id="3706" string="Conversion finished">轉換已完成</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">轉換已完成，有 %1 項警告</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">轉換已完成，有 %1 個錯誤</entry>

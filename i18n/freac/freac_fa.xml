@@ -285,7 +285,7 @@
 	<entry id="3702" string="Checking output file names">در حال بررسي نام فايل‌هاي خروجي</entry>
 	<entry id="3703" string="Converting %1">درحال تبديل %1</entry>
 	<entry id="3704" string="Verifying %1">در حال بازبيني و بررسي %1</entry>
-	<entry id="3705" string="Conversion cancelled">عمليات تبديل لغو شد</entry>
+	<entry id="3705" string="Conversion canceled">عمليات تبديل لغو شد</entry>
 	<entry id="3706" string="Conversion finished">تبديل به اتمام رسيد</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">عمليات تبديل با %1 اخطار به اتمام رسيد</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">عمليات تبديل با %1 خطا به اتمام رسيد</entry>

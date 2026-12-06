@@ -300,7 +300,7 @@
 	<entry id="3702" string="Checking output file names">Kontroluje sa názvy výstupných súborov</entry>
 	<entry id="3703" string="Converting %1">Konvertuje sa %1</entry>
 	<entry id="3704" string="Verifying %1">Overuje sa %1</entry>
-	<entry id="3705" string="Conversion cancelled">Konverzia zrušená</entry>
+	<entry id="3705" string="Conversion canceled">Konverzia zrušená</entry>
 	<entry id="3706" string="Conversion finished">Konverzia ukončená</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Konverzia ukončená s %1 varovaním/niami</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Konverzia ukončená s %1 chybou/ami</entry>

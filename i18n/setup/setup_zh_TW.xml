@@ -22,7 +22,7 @@
     <entry id="201" string="Total installation progress:">整體安裝進度：</entry>
     <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">您確定要離開嗎？&#10;&#10;如果您現在離開，程式將不會安裝在您的電腦上。&#10;您可以稍後再執行本程式來完成安裝。</entry>
     <entry id="203" string="Exit Setup">離開安裝程式</entry>
-    <entry id="204" string="The Setup will be cancelled now!">安裝程式現在將結束！</entry>
+    <entry id="204" string="The Setup will be canceled now!">安裝程式現在將結束！</entry>
     <entry id="205" string="Info">資訊</entry>
 
     <entry id="300" string="Destination directory">目標資料夾</entry>

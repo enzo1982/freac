@@ -297,7 +297,7 @@
 	<entry id="3702" string="Checking output file names">Tarkistetaan kohdetiedostojen nimiä.</entry>
 	<entry id="3703" string="Converting %1">Muunnetaan %1</entry>
 	<entry id="3704" string="Verifying %1">Vahvistetaan %1</entry>
-	<entry id="3705" string="Conversion cancelled">Muunnos peruutettu</entry>
+	<entry id="3705" string="Conversion canceled">Muunnos peruutettu</entry>
 	<entry id="3706" string="Conversion finished">Muunnos valmis</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Muunnos päättyi %1 varoituksella</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Muunnos päättyi %1 virheellä</entry>
