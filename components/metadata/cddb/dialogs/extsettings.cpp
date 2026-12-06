@@ -152,7 +152,14 @@ BoCA::cddbExtendedSettingsDlg::cddbExtendedSettingsDlg(Int tab)
 	if (tab == TabProxy) reg_register->SelectTab(register_layer_proxy);
 	else		     reg_register->SelectTab(register_layer_http);
 
+	String	 resourcesPath = S::GUI::Application::GetApplicationDirectory();
+
+#ifndef __WIN32__
+	if (Directory(S::System::System::GetResourcesDirectory().Append("freac")).Exists()) resourcesPath = S::System::System::GetResourcesDirectory().Append("freac").Append(Directory::GetDirectoryDelimiter());
+#endif
+
 	mainWnd->SetFlags(mainWnd->GetFlags() | WF_NOTASKBUTTON | WF_MODAL);
+	mainWnd->SetIcon(ImageLoader::Load(String(resourcesPath).Append("icons/freac.png")));
 }
 
 BoCA::cddbExtendedSettingsDlg::~cddbExtendedSettingsDlg()

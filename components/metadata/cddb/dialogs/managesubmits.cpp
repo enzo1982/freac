@@ -88,7 +88,14 @@ BoCA::cddbManageSubmitsDlg::cddbManageSubmitsDlg() : cddbBatch(BoCA::Config::Get
 	mainWnd->Add(btn_send_all);
 	mainWnd->Add(text_status);
 
+	String	 resourcesPath = S::GUI::Application::GetApplicationDirectory();
+
+#ifndef __WIN32__
+	if (Directory(S::System::System::GetResourcesDirectory().Append("freac")).Exists()) resourcesPath = S::System::System::GetResourcesDirectory().Append("freac").Append(Directory::GetDirectoryDelimiter());
+#endif
+
 	mainWnd->SetFlags(WF_NOTASKBUTTON | WF_MODAL);
+	mainWnd->SetIcon(ImageLoader::Load(String(resourcesPath).Append("icons/freac.png")));
 }
 
 BoCA::cddbManageSubmitsDlg::~cddbManageSubmitsDlg()
