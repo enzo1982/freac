@@ -19,7 +19,7 @@
 using namespace smooth;
 using namespace smooth::GUI;
 
-#include "../cddbinfo.h"
+#include "../cddb/cddbinfo.h"
 
 namespace BoCA
 {

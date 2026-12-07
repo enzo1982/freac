@@ -1,6 +1,6 @@
 ########## fre:ac metadata component tests ##########
 
-FREAC_PATH = ../../..
+FREAC_PATH = ../..
 
 include $(dir $(firstword $(MAKEFILE_LIST)))/$(FREAC_PATH)/Makefile-options
 
@@ -24,24 +24,33 @@ ifneq ("$(CDK_INSTALL_PATH)","")
 	LDOPTS += -L"$(CDK_INSTALL_PATH)"/$(LIBDIR)
 endif
 
-CDDB_PATH	= ../cddb
-CDDB_OBJECTS	= cddb_cddb.o cddb_cddbbatch.o cddb_cddbcache.o cddb_cddbconfig.o cddb_cddbinfo.o cddb_cddblocal.o cddb_cddbremote.o cddb_convert.o
+CDDB_PATH	= $(FREAC_PATH)/components/metadata/cddb
+CDDB_OBJECTS	= cddb_cddb.o cddb_cddbbatch.o cddb_cddbcache.o cddb_cddbinfo.o cddb_cddblocal.o cddb_cddbremote.o
+CDDB_OBJECTS	+= cddb_cddbconfig.o cddb_convert.o
 
-MUSICBRAINZ_PATH	= ../musicbrainz
-MUSICBRAINZ_OBJECTS	= musicbrainz_config.o musicbrainz_discid.o musicbrainz_network.o musicbrainz_parser.o
+MUSICBRAINZ_PATH	= $(FREAC_PATH)/components/metadata/musicbrainz
+MUSICBRAINZ_OBJECTS	= musicbrainz_discid.o musicbrainz_network.o musicbrainz_parser.o
+MUSICBRAINZ_OBJECTS	+= musicbrainz_config.o
 
 all: $(TARGETS)
 
 cddb$(EXECUTABLE): cddb.o $(CDDB_OBJECTS)
 	$(LD) -o $@ cddb.o $(CDDB_OBJECTS) $(LDOPTS) $(LDFLAGS)
 
-cddb_%.o: $(CDDB_PATH)/%.cpp
+# The CDDB classes are in a subfolder of the component.
+cddb_cddb.o cddb_cddbbatch.o cddb_cddbcache.o cddb_cddbinfo.o cddb_cddblocal.o cddb_cddbremote.o: cddb_%.o: $(CDDB_PATH)/cddb/%.cpp
+	$(CXX) $(CCOPTS) $(CXXFLAGS) -c $< -o $@
+
+cddb_cddbconfig.o cddb_convert.o: cddb_%.o: $(CDDB_PATH)/%.cpp
 	$(CXX) $(CCOPTS) $(CXXFLAGS) -c $< -o $@
 
 musicbrainz$(EXECUTABLE): musicbrainz.o $(MUSICBRAINZ_OBJECTS)
 	$(LD) -o $@ musicbrainz.o $(MUSICBRAINZ_OBJECTS) $(LDOPTS) $(LDFLAGS)
 
-musicbrainz_%.o: $(MUSICBRAINZ_PATH)/%.cpp
+musicbrainz_discid.o musicbrainz_network.o musicbrainz_parser.o: musicbrainz_%.o: $(MUSICBRAINZ_PATH)/musicbrainz/%.cpp
+	$(CXX) $(CCOPTS) $(CXXFLAGS) -c $< -o $@
+
+musicbrainz_config.o: musicbrainz_%.o: $(MUSICBRAINZ_PATH)/%.cpp
 	$(CXX) $(CCOPTS) $(CXXFLAGS) -c $< -o $@
 
 # BoCA loads the components from the boca folder next to the program,

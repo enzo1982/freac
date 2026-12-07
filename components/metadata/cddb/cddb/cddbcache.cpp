@@ -13,7 +13,8 @@
 #include "cddbcache.h"
 #include "cddblocal.h"
 
-#include "cddbconfig.h"
+#include "../cddbconfig.h"
+
 #include <boca.h>
 
 BoCA::CDDBCache		*BoCA::CDDBCache::instance = NIL;
