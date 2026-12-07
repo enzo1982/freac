@@ -32,7 +32,7 @@ BoCA::cddbExtendedSettingsDlg::cddbExtendedSettingsDlg(Int tab)
 	Config	*config = Config::Get();
 	I18n	*i18n	= I18n::Get();
 
-	i18n->SetContext("Configuration::CDDB::Extended");
+	i18n->SetContext("Metadata::CDDB::Configuration::Extended");
 
 	mainWnd			= new Window(i18n->TranslateString("Extended CDDB settings"), Point(config->GetIntValue(CDDBConfig::SettingsID, CDDBConfig::WindowPosXID, CDDBConfig::WindowPosXDefault), config->GetIntValue(CDDBConfig::SettingsID, CDDBConfig::WindowPosYID, CDDBConfig::WindowPosYDefault)) + Point(80, 80), Size(352, 221));
 	mainWnd->SetRightToLeft(i18n->IsActiveLanguageRightToLeft());

@@ -15,7 +15,7 @@
 
 #include <boca.h>
 
-#include "cddbinfo.h"
+#include "cddb/cddbinfo.h"
 
 namespace BoCA
 {

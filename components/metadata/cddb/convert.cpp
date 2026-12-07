@@ -11,7 +11,8 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include "convert.h"
-#include "cddb.h"
+
+#include "cddb/cddb.h"
 
 const String	 BoCA::CDDBConvert::ProviderID	= "cddb-metadata";
 
@@ -54,7 +55,7 @@ Bool BoCA::CDDBConvert::ParseRecordID(const String &recordID, String &category, 
  */
 String BoCA::CDDBConvert::GetVariousArtists()
 {
-	return I18n::Get()->TranslateString("Various artists", "CDDB::Submit");
+	return I18n::Get()->TranslateString("Various artists", "Metadata::CDDB::Submit");
 }
 
 /* Convert a CDDB record. knownDisc holds the TOC of the disc that

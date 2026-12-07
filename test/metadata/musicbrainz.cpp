@@ -16,9 +16,9 @@
 #include <boca.h>
 
 #include "../components/metadata/musicbrainz/config.h"
-#include "../components/metadata/musicbrainz/discid.h"
-#include "../components/metadata/musicbrainz/parser.h"
-#include "../components/metadata/musicbrainz/network.h"
+#include "../components/metadata/musicbrainz/musicbrainz/discid.h"
+#include "../components/metadata/musicbrainz/musicbrainz/parser.h"
+#include "../components/metadata/musicbrainz/musicbrainz/network.h"
 
 #include "testcheck.h"
 #include "testmcdi.h"

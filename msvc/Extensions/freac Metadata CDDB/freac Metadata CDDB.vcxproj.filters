@@ -18,22 +18,25 @@
     <ClInclude Include="..\..\..\components\metadata\cddb\cddb.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\components\metadata\cddb\cddbbatch.h">
+    <ClInclude Include="..\..\..\components\metadata\cddb\cddb\cddb.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\components\metadata\cddb\cddbcache.h">
+    <ClInclude Include="..\..\..\components\metadata\cddb\cddb\cddbbatch.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\metadata\cddb\cddb\cddbcache.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\metadata\cddb\cddb\cddbinfo.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\metadata\cddb\cddb\cddblocal.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\metadata\cddb\cddb\cddbremote.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\components\metadata\cddb\cddbconfig.h">
-      <Filter>Headerdateien</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\components\metadata\cddb\cddbinfo.h">
-      <Filter>Headerdateien</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\components\metadata\cddb\cddblocal.h">
-      <Filter>Headerdateien</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\components\metadata\cddb\cddbremote.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\components\metadata\cddb\config.h">
@@ -51,30 +54,30 @@
     <ClInclude Include="..\..\..\components\metadata\cddb\dialogs\managesubmits.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\components\metadata\cddb\metadatacddb.h">
-      <Filter>Headerdateien</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\..\components\metadata\cddb\cddb.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\components\metadata\cddb\cddbbatch.cpp">
+    <ClCompile Include="..\..\..\components\metadata\cddb\cddb\cddb.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\components\metadata\cddb\cddbcache.cpp">
+    <ClCompile Include="..\..\..\components\metadata\cddb\cddb\cddbbatch.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\metadata\cddb\cddb\cddbcache.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\metadata\cddb\cddb\cddbinfo.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\metadata\cddb\cddb\cddblocal.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\metadata\cddb\cddb\cddbremote.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\components\metadata\cddb\cddbconfig.cpp">
-      <Filter>Quelldateien</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\components\metadata\cddb\cddbinfo.cpp">
-      <Filter>Quelldateien</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\components\metadata\cddb\cddblocal.cpp">
-      <Filter>Quelldateien</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\components\metadata\cddb\cddbremote.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\components\metadata\cddb\config.cpp">
@@ -90,9 +93,6 @@
       <Filter>Quelldateien</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\components\metadata\cddb\dialogs\managesubmits.cpp">
-      <Filter>Quelldateien</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\components\metadata\cddb\metadatacddb.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
   </ItemGroup>

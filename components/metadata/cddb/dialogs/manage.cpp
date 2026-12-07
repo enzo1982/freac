@@ -13,10 +13,10 @@
 #include "manage.h"
 
 #include "../cddbconfig.h"
-
-#include "../cddb.h"
-#include "../cddbcache.h"
 #include "../convert.h"
+
+#include "../cddb/cddb.h"
+#include "../cddb/cddbcache.h"
 
 using namespace BoCA;
 
@@ -25,7 +25,7 @@ BoCA::cddbManageDlg::cddbManageDlg()
 	BoCA::Config	*config = BoCA::Config::Get();
 	BoCA::I18n	*i18n	= BoCA::I18n::Get();
 
-	i18n->SetContext("CDDB::Manage cache");
+	i18n->SetContext("Metadata::CDDB::Manage cache");
 
 	updateJoblist	= config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::UpdateJoblistID, CDDBConfig::UpdateJoblistDefault);
 
