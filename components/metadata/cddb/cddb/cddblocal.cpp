@@ -11,7 +11,8 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include "cddblocal.h"
-#include "cddbconfig.h"
+
+#include "../cddbconfig.h"
 
 using namespace smooth::IO;
 

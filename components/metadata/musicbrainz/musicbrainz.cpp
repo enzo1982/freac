@@ -12,12 +12,13 @@
 
 #include <smooth.h>
 
-#include "metadatamusicbrainz.h"
+#include "musicbrainz.h"
 #include "config.h"
-#include "network.h"
-#include "parser.h"
 
-const String &BoCA::MetadataMusicBrainz::GetComponentSpecs()
+#include "musicbrainz/network.h"
+#include "musicbrainz/parser.h"
+
+const String &BoCA::MusicBrainz::GetComponentSpecs()
 {
 	static String	 componentSpecs = "			\
 								\
@@ -34,7 +35,7 @@ const String &BoCA::MetadataMusicBrainz::GetComponentSpecs()
 	return componentSpecs;
 }
 
-BoCA::MetadataMusicBrainz::MetadataMusicBrainz()
+BoCA::MusicBrainz::MusicBrainz()
 {
 	configLayer = NIL;
 
@@ -42,14 +43,14 @@ BoCA::MetadataMusicBrainz::MetadataMusicBrainz()
 	response    = NIL;
 }
 
-BoCA::MetadataMusicBrainz::~MetadataMusicBrainz()
+BoCA::MusicBrainz::~MusicBrainz()
 {
 	if (configLayer != NIL) Object::DeleteObject(configLayer);
 
 	if (response != NIL) delete response;
 }
 
-BoCA::ConfigLayer *BoCA::MetadataMusicBrainz::GetConfigurationLayer()
+BoCA::ConfigLayer *BoCA::MusicBrainz::GetConfigurationLayer()
 {
 	if (configLayer == NIL) configLayer = new ConfigureMusicBrainz();
 
@@ -58,7 +59,7 @@ BoCA::ConfigLayer *BoCA::MetadataMusicBrainz::GetConfigurationLayer()
 
 /* The server URL without a slash at the end.
  */
-String BoCA::MetadataMusicBrainz::GetServer() const
+String BoCA::MusicBrainz::GetServer() const
 {
 	String	 server = MusicBrainzNetwork::NormalizeServerURL(GetConfiguration()->GetStringValue(ConfigureMusicBrainz::ConfigID, ConfigureMusicBrainz::ServerID, ConfigureMusicBrainz::ServerDefault));
 
@@ -67,7 +68,7 @@ String BoCA::MetadataMusicBrainz::GetServer() const
 	return server;
 }
 
-Int BoCA::MetadataMusicBrainz::GetQueryKeys() const
+Int BoCA::MusicBrainz::GetQueryKeys() const
 {
 	return METADATA_QUERY_KEY_TOC | METADATA_QUERY_KEY_ID;
 }
@@ -82,7 +83,7 @@ static String GetDiscIDPath(const BoCA::MusicBrainzTOC &toc)
 /* Query by release ID if the known data has one, else by disc ID.
  * The response stays in memory for Read.
  */
-Int BoCA::MetadataMusicBrainz::Query(const RecordData &nKnown, Array<MetadataMatch> &matches)
+Int BoCA::MusicBrainz::Query(const RecordData &nKnown, Array<MetadataMatch> &matches)
 {
 	I18n	*i18n	= I18n::Get();
 	String	 server = GetServer();
@@ -141,7 +142,7 @@ Int BoCA::MetadataMusicBrainz::Query(const RecordData &nKnown, Array<MetadataMat
 	 */
 	Callback0<Bool>		 cancel;
 
-	cancel.Connect(&MetadataMusicBrainz::IsCanceled, this);
+	cancel.Connect(&MusicBrainz::IsCanceled, this);
 
 	Buffer<UnsignedByte>	 buffer;
 	Int			 status = MusicBrainzNetwork::Get(String(server).Append(path), buffer, &cancel);
@@ -202,7 +203,7 @@ Int BoCA::MetadataMusicBrainz::Query(const RecordData &nKnown, Array<MetadataMat
 
 /* Read a match from the response of the last query; no new request.
  */
-Bool BoCA::MetadataMusicBrainz::Read(const String &recordID, RecordData &record)
+Bool BoCA::MusicBrainz::Read(const String &recordID, RecordData &record)
 {
 	I18n	*i18n = I18n::Get();
 
@@ -230,24 +231,24 @@ Bool BoCA::MetadataMusicBrainz::Read(const String &recordID, RecordData &record)
 	return True;
 }
 
-String BoCA::MetadataMusicBrainz::NormalizeRecordID(const String &input)
+String BoCA::MusicBrainz::NormalizeRecordID(const String &input)
 {
 	return MusicBrainzTOC::NormalizeReleaseID(input);
 }
 
-Int BoCA::MetadataMusicBrainz::GetSubmitData() const
+Int BoCA::MusicBrainz::GetSubmitData() const
 {
 	return METADATA_SUBMIT_DATA_TOC;
 }
 
-Int BoCA::MetadataMusicBrainz::GetSubmitMethod() const
+Int BoCA::MusicBrainz::GetSubmitMethod() const
 {
 	return METADATA_SUBMIT_BY_USER;
 }
 
 /* Open the page on which the user attaches the disc ID to a release.
  */
-Bool BoCA::MetadataMusicBrainz::Submit(const RecordData &record)
+Bool BoCA::MusicBrainz::Submit(const RecordData &record)
 {
 	MusicBrainzTOC	 recordTOC;
 

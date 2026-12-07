@@ -30,7 +30,7 @@ freac::MetadataLookupByIDDlg::MetadataLookupByIDDlg(const Track &iTrack)
 
 	track = iTrack;
 
-	mainWnd			= new Window(i18n->TranslateString("Look up by ID"), Point(config->GetIntValue(Config::CategorySettingsID, Config::SettingsWindowPosXID, Config::SettingsWindowPosXDefault), config->GetIntValue(Config::CategorySettingsID, Config::SettingsWindowPosYID, Config::SettingsWindowPosYDefault)) + Point(40, 40), Size(460, 176));
+	mainWnd			= new Window(i18n->TranslateString("Look up by ID"), Point(config->GetIntValue(Config::CategorySettingsID, Config::SettingsWindowPosXID, Config::SettingsWindowPosXDefault), config->GetIntValue(Config::CategorySettingsID, Config::SettingsWindowPosYID, Config::SettingsWindowPosYDefault)) + Point(40, 40), Size(460, 159));
 	mainWnd->SetRightToLeft(i18n->IsActiveLanguageRightToLeft());
 
 	mainWnd_titlebar	= new Titlebar(TB_CLOSEBUTTON);
@@ -44,16 +44,16 @@ freac::MetadataLookupByIDDlg::MetadataLookupByIDDlg(const Track &iTrack)
 	btn_ok->onAction.Connect(&MetadataLookupByIDDlg::OK, this);
 	btn_ok->SetOrientation(OR_LOWERRIGHT);
 
-	text_disc		= new Text(i18n->AddColon(i18n->TranslateString("Disc")), Point(7, 13));
-	text_provider		= new Text(i18n->AddColon(i18n->TranslateString("Online database")), Point(7, 40));
-	text_id			= new Text(i18n->AddColon(i18n->TranslateString("ID or URL")), Point(7, 67));
+	text_disc		= new Text(i18n->AddColon(i18n->TranslateString("Disc")), Point(7, 9));
+	text_provider		= new Text(i18n->AddColon(i18n->TranslateString("Online database")), Point(7, 36));
+	text_id			= new Text(i18n->AddColon(i18n->TranslateString("ID or URL")), Point(7, 63));
 
 	Int	 maxTextSize = Math::Max(Math::Max(text_disc->GetUnscaledTextWidth(), text_provider->GetUnscaledTextWidth()), text_id->GetUnscaledTextWidth());
 
-	text_disc_value		= new Text(MetadataQueue::GetDescription(MetadataLookup::GetKnownData(track)), Point(maxTextSize + 15, 13));
+	text_disc_value		= new Text(MetadataQueue::GetDescription(MetadataLookup::GetKnownData(track)), Point(maxTextSize + 15, 9));
 
-	combo_provider		= new ComboBox(Point(maxTextSize + 15, 37), Size(430 - maxTextSize, 0));
-	edit_id			= new EditBox(Point(maxTextSize + 15, 64), Size(430 - maxTextSize, 0), 0);
+	combo_provider		= new ComboBox(Point(maxTextSize + 15, 33), Size(430 - maxTextSize, 0));
+	edit_id			= new EditBox(Point(maxTextSize + 15, 60), Size(430 - maxTextSize, 0), 0);
 	edit_id->onEnter.Connect(&MetadataLookupByIDDlg::OK, this);
 
 	/* Offer the enabled providers that can look up an ID.

@@ -15,11 +15,11 @@
 
 #include <boca.h>
 
-#include "../components/metadata/cddb/cddb.h"
-#include "../components/metadata/cddb/cddbinfo.h"
-#include "../components/metadata/cddb/cddbbatch.h"
-#include "../components/metadata/cddb/cddbcache.h"
-#include "../components/metadata/cddb/cddblocal.h"
+#include "../components/metadata/cddb/cddb/cddb.h"
+#include "../components/metadata/cddb/cddb/cddbinfo.h"
+#include "../components/metadata/cddb/cddb/cddbbatch.h"
+#include "../components/metadata/cddb/cddb/cddbcache.h"
+#include "../components/metadata/cddb/cddb/cddblocal.h"
 #include "../components/metadata/cddb/convert.h"
 
 #include "testcheck.h"

@@ -225,17 +225,17 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\components\metadata\musicbrainz\config.h" />
-    <ClInclude Include="..\..\..\components\metadata\musicbrainz\discid.h" />
-    <ClInclude Include="..\..\..\components\metadata\musicbrainz\metadatamusicbrainz.h" />
-    <ClInclude Include="..\..\..\components\metadata\musicbrainz\network.h" />
-    <ClInclude Include="..\..\..\components\metadata\musicbrainz\parser.h" />
+    <ClInclude Include="..\..\..\components\metadata\musicbrainz\musicbrainz.h" />
+    <ClInclude Include="..\..\..\components\metadata\musicbrainz\musicbrainz\discid.h" />
+    <ClInclude Include="..\..\..\components\metadata\musicbrainz\musicbrainz\network.h" />
+    <ClInclude Include="..\..\..\components\metadata\musicbrainz\musicbrainz\parser.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\..\components\metadata\musicbrainz\config.cpp" />
-    <ClCompile Include="..\..\..\components\metadata\musicbrainz\discid.cpp" />
-    <ClCompile Include="..\..\..\components\metadata\musicbrainz\metadatamusicbrainz.cpp" />
-    <ClCompile Include="..\..\..\components\metadata\musicbrainz\network.cpp" />
-    <ClCompile Include="..\..\..\components\metadata\musicbrainz\parser.cpp" />
+    <ClCompile Include="..\..\..\components\metadata\musicbrainz\musicbrainz.cpp" />
+    <ClCompile Include="..\..\..\components\metadata\musicbrainz\musicbrainz\discid.cpp" />
+    <ClCompile Include="..\..\..\components\metadata\musicbrainz\musicbrainz\network.cpp" />
+    <ClCompile Include="..\..\..\components\metadata\musicbrainz\musicbrainz\parser.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

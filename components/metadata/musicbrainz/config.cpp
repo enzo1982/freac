@@ -11,7 +11,8 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include "config.h"
-#include "network.h"
+
+#include "musicbrainz/network.h"
 
 const String	 BoCA::ConfigureMusicBrainz::ConfigID		= "MusicBrainz";
 
@@ -23,27 +24,30 @@ BoCA::ConfigureMusicBrainz::ConfigureMusicBrainz()
 	const Config	*config = Config::Get();
 	I18n		*i18n	= I18n::Get();
 
-	i18n->SetContext("Configuration::MusicBrainz");
+	i18n->SetContext("Metadata::MusicBrainz::Configuration");
 
-	group_server	= new GroupBox(i18n->TranslateString("Server"), Point(7, 11), Size(400, 70));
+	group_server	= new GroupBox(i18n->TranslateString("Server"), Point(7, 11), Size(400, 65));
 
 	text_server	= new Text(i18n->AddColon(i18n->TranslateString("Server URL")), Point(16, 26));
 
-	edit_server	= new EditBox(config->GetStringValue(ConfigID, ServerID, ServerDefault), Point(text_server->GetUnscaledTextWidth() + 24, 23), Size(376 - text_server->GetUnscaledTextWidth(), 0), 0);
+	edit_server	= new EditBox(config->GetStringValue(ConfigID, ServerID, ServerDefault), Point(text_server->GetUnscaledTextWidth() + 24, 23), Size(373 - text_server->GetUnscaledTextWidth(), 0), 0);
 
 	list_server	= new List();
 	list_server->AddEntry(ServerDefault);
 
 	edit_server->SetDropDownList(list_server);
 
-	text_note	= new Text(i18n->TranslateString("Enter the address of a mirror to use it instead of musicbrainz.org."), Point(16, 53));
+	text_note	= new Text(i18n->TranslateString("Enter the address of a mirror to use it instead of musicbrainz.org."), Point(text_server->GetUnscaledTextWidth() + 24, 51));
+
+	group_server->SetSize(Size(Math::Max(400, text_note->GetX() + text_note->GetUnscaledTextWidth() + 3), text_note->GetUnscaledTextHeight() + 53));
+	edit_server->SetWidth(group_server->GetWidth() - edit_server->GetX() - 3);
 
 	Add(group_server);
 	Add(text_server);
 	Add(edit_server);
 	Add(text_note);
 
-	SetSize(Size(414, 88));
+	SetSize(group_server->GetSize() + Size(14, 18));
 }
 
 BoCA::ConfigureMusicBrainz::~ConfigureMusicBrainz()
@@ -64,7 +68,7 @@ Int BoCA::ConfigureMusicBrainz::SaveSettings()
 
 	if (!server.StartsWith("http://") && !server.StartsWith("https://"))
 	{
-		i18n->SetContext("Configuration::MusicBrainz::Errors");
+		i18n->SetContext("Metadata::MusicBrainz::Configuration::Errors");
 
 		Utilities::ErrorMessage(i18n->TranslateString("Please enter a server URL that starts with http:// or https://."));
 

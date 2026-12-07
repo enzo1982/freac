@@ -35,7 +35,7 @@ freac::ConfigureMetadata::ConfigureMetadata()
 	 */
 	group_providers	= new GroupBox(i18n->TranslateString("Metadata providers"), Point(7, 11), Size(552, 104));
 
-	list_providers	= new ListBox(Point(10, 12), Size(432, 82));
+	list_providers	= new ListBox(Point(10, 12), Size(444, 82));
 	list_providers->SetFlags(LF_ALLOWREORDER | LF_MULTICHECKBOX);
 	list_providers->onSelectEntry.Connect(&ConfigureMetadata::OnSelectProvider, this);
 	list_providers->onChangeEntryOrder.Connect(&ConfigureMetadata::OnSelectProvider, this);
@@ -56,13 +56,13 @@ freac::ConfigureMetadata::ConfigureMetadata()
 
 	/* Options.
 	 */
-	group_options	= new GroupBox(i18n->TranslateString("Options"), Point(7, 127), Size(552, 145));
+	group_options	= new GroupBox(i18n->TranslateString("Options"), Point(7, 127), Size(552, 142));
 
-	check_autoquery	    = new CheckBox(i18n->TranslateString("Query online databases automatically"), Point(10, 14), Size(532, 0), &autoQuery);
-	check_autoselect    = new CheckBox(i18n->TranslateString("Always select first entry"), Point(10, 40), Size(532, 0), &autoSelect);
-	check_cdtext	    = new CheckBox(i18n->TranslateString("Prefer online data over CD-Text"), Point(10, 66), Size(532, 0), &overwriteCDText);
-	check_notfound	    = new CheckBox(i18n->TranslateString("Show a note when no record is found"), Point(10, 92), Size(532, 0), &displayNotFound);
-	check_updatejoblist = new CheckBox(i18n->TranslateString("Update joblist after a submit"), Point(10, 118), Size(532, 0), &updateJoblist);
+	check_autoquery	    = new CheckBox(i18n->TranslateString("Query online databases automatically"), Point(10, 14), Size(group_options->GetWidth() - 20, 0), &autoQuery);
+	check_autoselect    = new CheckBox(i18n->TranslateString("Always select first entry"), Point(10, 39), Size(group_options->GetWidth() - 20, 0), &autoSelect);
+	check_cdtext	    = new CheckBox(i18n->TranslateString("Prefer online data over CD-Text"), Point(10, 64), Size(group_options->GetWidth() - 20, 0), &overwriteCDText);
+	check_notfound	    = new CheckBox(i18n->TranslateString("Show a note when no record is found"), Point(10, 89), Size(group_options->GetWidth() - 20, 0), &displayNotFound);
+	check_updatejoblist = new CheckBox(i18n->TranslateString("Update joblist after a submit"), Point(10, 114), Size(group_options->GetWidth() - 20, 0), &updateJoblist);
 
 	group_options->Add(check_autoquery);
 	group_options->Add(check_autoselect);
@@ -75,7 +75,7 @@ freac::ConfigureMetadata::ConfigureMetadata()
 	Add(group_providers);
 	Add(group_options);
 
-	SetSize(Size(566, 279));
+	SetSize(Size(566, 276));
 }
 
 freac::ConfigureMetadata::~ConfigureMetadata()

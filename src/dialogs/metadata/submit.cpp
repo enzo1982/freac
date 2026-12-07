@@ -146,7 +146,7 @@ freac::MetadataSubmitDlg::MetadataSubmitDlg()
 	edit_artist	= new EditBox(Point(14 + maxTextSize, 113), Size(200 - maxTextSize, 0), 0);
 
 	list_artist	= new List();
-	list_artist->AddEntry(i18n->TranslateString("Various artists", "CDDB::Submit"));
+	list_artist->AddEntry(i18n->TranslateString("Various artists", "Metadata::CDDB::Submit"));
 
 	edit_artist->SetDropDownList(list_artist);
 	edit_artist->onInput.Connect(&MetadataSubmitDlg::SetArtist, this);
@@ -715,7 +715,7 @@ Void freac::MetadataSubmitDlg::ReadDisc()
 
 		if (artists.GetNth(i) != artists.GetNth(i - 1))
 		{
-			edit_artist->SetText(i18n->TranslateString("Various artists", "CDDB::Submit"));
+			edit_artist->SetText(i18n->TranslateString("Various artists", "Metadata::CDDB::Submit"));
 			edit_trackartist->Activate();
 		}
 
@@ -866,15 +866,6 @@ Void freac::MetadataSubmitDlg::Submit()
 	}
 
 	provider->SetConfiguration(config);
-
-	if (IsSubmitByUser())
-	{
-		BoCA::Utilities::InfoMessage(i18n->TranslateString("Your web browser opens a page of %1. Please finish the submit on that page.").Replace("%1", provider->GetName()));
-
-		/* InfoMessage sets its own translation context.
-		 */
-		i18n->SetContext("Metadata::Submit");
-	}
 
 	check_updateJoblist->Hide();
 	text_status->SetText(i18n->AddEllipsis(i18n->TranslateString("Submitting CD information")));
@@ -1068,7 +1059,7 @@ Bool freac::MetadataSubmitDlg::IsVariousArtists() const
 {
 	BoCA::I18n	*i18n = BoCA::I18n::Get();
 
-	return edit_artist->GetText() == i18n->TranslateString("Various artists", "CDDB::Submit") ||
+	return edit_artist->GetText() == i18n->TranslateString("Various artists", "Metadata::CDDB::Submit") ||
 	       edit_artist->GetText() == FreedbVariousArtistsID;
 }
 

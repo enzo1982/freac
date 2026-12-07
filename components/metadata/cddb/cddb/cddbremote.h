@@ -14,6 +14,7 @@
 #define H_BOCA_CDDB_REMOTE
 
 #include "cddb.h"
+
 #include <boca/common/protocol.h>
 
 using namespace smooth::IO;

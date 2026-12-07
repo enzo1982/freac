@@ -7,7 +7,8 @@ TYPE	  = metadata
 FREAC_PATH = ../../..
 
 # Enter object files here:
-OBJECTS	  = config.o discid.o metadatamusicbrainz.o network.o parser.o
+OBJECTS	  = musicbrainz/discid.o musicbrainz/network.o musicbrainz/parser.o
+OBJECTS	 += config.o musicbrainz.o
 
 # Enter additional defines here:
 DEFINE	  =

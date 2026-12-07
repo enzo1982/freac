@@ -225,33 +225,35 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\components\metadata\cddb\cddb.h" />
-    <ClInclude Include="..\..\..\components\metadata\cddb\cddbbatch.h" />
-    <ClInclude Include="..\..\..\components\metadata\cddb\cddbcache.h" />
+    <ClInclude Include="..\..\..\components\metadata\cddb\cddb\cddb.h" />
+    <ClInclude Include="..\..\..\components\metadata\cddb\cddb\cddbbatch.h" />
+    <ClInclude Include="..\..\..\components\metadata\cddb\cddb\cddbcache.h" />
+    <ClInclude Include="..\..\..\components\metadata\cddb\cddb\cddbinfo.h" />
+    <ClInclude Include="..\..\..\components\metadata\cddb\cddb\cddblocal.h" />
+    <ClInclude Include="..\..\..\components\metadata\cddb\cddb\cddbremote.h" />
     <ClInclude Include="..\..\..\components\metadata\cddb\cddbconfig.h" />
-    <ClInclude Include="..\..\..\components\metadata\cddb\cddbinfo.h" />
-    <ClInclude Include="..\..\..\components\metadata\cddb\cddblocal.h" />
-    <ClInclude Include="..\..\..\components\metadata\cddb\cddbremote.h" />
     <ClInclude Include="..\..\..\components\metadata\cddb\config.h" />
     <ClInclude Include="..\..\..\components\metadata\cddb\convert.h" />
     <ClInclude Include="..\..\..\components\metadata\cddb\dialogs\extsettings.h" />
     <ClInclude Include="..\..\..\components\metadata\cddb\dialogs\manage.h" />
     <ClInclude Include="..\..\..\components\metadata\cddb\dialogs\managesubmits.h" />
-    <ClInclude Include="..\..\..\components\metadata\cddb\metadatacddb.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\..\components\metadata\cddb\cddb.cpp" />
-    <ClCompile Include="..\..\..\components\metadata\cddb\cddbbatch.cpp" />
-    <ClCompile Include="..\..\..\components\metadata\cddb\cddbcache.cpp" />
+    <ClCompile Include="..\..\..\components\metadata\cddb\cddb\cddb.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)1.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\metadata\cddb\cddb\cddbbatch.cpp" />
+    <ClCompile Include="..\..\..\components\metadata\cddb\cddb\cddbcache.cpp" />
+    <ClCompile Include="..\..\..\components\metadata\cddb\cddb\cddbinfo.cpp" />
+    <ClCompile Include="..\..\..\components\metadata\cddb\cddb\cddblocal.cpp" />
+    <ClCompile Include="..\..\..\components\metadata\cddb\cddb\cddbremote.cpp" />
     <ClCompile Include="..\..\..\components\metadata\cddb\cddbconfig.cpp" />
-    <ClCompile Include="..\..\..\components\metadata\cddb\cddbinfo.cpp" />
-    <ClCompile Include="..\..\..\components\metadata\cddb\cddblocal.cpp" />
-    <ClCompile Include="..\..\..\components\metadata\cddb\cddbremote.cpp" />
     <ClCompile Include="..\..\..\components\metadata\cddb\config.cpp" />
     <ClCompile Include="..\..\..\components\metadata\cddb\convert.cpp" />
     <ClCompile Include="..\..\..\components\metadata\cddb\dialogs\extsettings.cpp" />
     <ClCompile Include="..\..\..\components\metadata\cddb\dialogs\manage.cpp" />
     <ClCompile Include="..\..\..\components\metadata\cddb\dialogs\managesubmits.cpp" />
-    <ClCompile Include="..\..\..\components\metadata\cddb\metadatacddb.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

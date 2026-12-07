@@ -19,7 +19,7 @@ BoCA::cddbManageSubmitsDlg::cddbManageSubmitsDlg() : cddbBatch(BoCA::Config::Get
 	BoCA::Config	*config	= BoCA::Config::Get();
 	BoCA::I18n	*i18n	= BoCA::I18n::Get();
 
-	i18n->SetContext("CDDB::Manage submits");
+	i18n->SetContext("Metadata::CDDB::Manage submits");
 
 	Point	 wndPos	 = Point(config->GetIntValue(CDDBConfig::SettingsID, CDDBConfig::WindowPosXID, CDDBConfig::WindowPosXDefault), config->GetIntValue(CDDBConfig::SettingsID, CDDBConfig::WindowPosYID, CDDBConfig::WindowPosYDefault)) + Point(40, 40);
 	Size	 wndSize = Size(config->GetIntValue(CDDBConfig::DialogsID, CDDBConfig::ManageSubmitsSizeXID, CDDBConfig::ManageSubmitsSizeXDefault), config->GetIntValue(CDDBConfig::DialogsID, CDDBConfig::ManageSubmitsSizeYID, CDDBConfig::ManageSubmitsSizeYDefault));
@@ -194,7 +194,7 @@ Void BoCA::cddbManageSubmitsDlg::SendEntry()
 {
 	BoCA::I18n	*i18n	= BoCA::I18n::Get();
 
-	i18n->SetContext("CDDB::Manage submits");
+	i18n->SetContext("Metadata::CDDB::Manage submits");
 
 	/* Submit selected entry to online CDDB.
 	 */
@@ -211,7 +211,7 @@ Void BoCA::cddbManageSubmitsDlg::SendEntry()
 	}
 	else
 	{
-		BoCA::Utilities::ErrorMessage(i18n->TranslateString("Some error occurred trying to connect to the freedb server.", "CDDB::Submit::Errors"));
+		BoCA::Utilities::ErrorMessage(i18n->TranslateString("Some error occurred trying to connect to the freedb server.", "Metadata::CDDB::Submit::Errors"));
 	}
 
 	text_status->SetText(NIL);
@@ -221,7 +221,7 @@ Void BoCA::cddbManageSubmitsDlg::SendAllEntries()
 {
 	BoCA::I18n	*i18n	= BoCA::I18n::Get();
 
-	i18n->SetContext("CDDB::Manage submits");
+	i18n->SetContext("Metadata::CDDB::Manage submits");
 
 	/* Submit all entries to online CDDB.
 	 */
@@ -245,7 +245,7 @@ Void BoCA::cddbManageSubmitsDlg::SendAllEntries()
 		btn_delete->Deactivate();
 		btn_send->Deactivate();
 
-		BoCA::Utilities::ErrorMessage(i18n->TranslateString("Some error occurred trying to connect to the freedb server.", "CDDB::Submit::Errors"));
+		BoCA::Utilities::ErrorMessage(i18n->TranslateString("Some error occurred trying to connect to the freedb server.", "Metadata::CDDB::Submit::Errors"));
 	}
 
 	text_status->SetText(NIL);

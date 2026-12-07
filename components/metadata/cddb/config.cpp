@@ -11,8 +11,9 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include "config.h"
-#include "cddb.h"
 #include "cddbconfig.h"
+
+#include "cddb/cddb.h"
 
 #include "dialogs/extsettings.h"
 #include "dialogs/manage.h"
@@ -27,7 +28,7 @@ BoCA::ConfigureCDDB::ConfigureCDDB()
 	Config	*config	= Config::Get();
 	I18n	*i18n	= I18n::Get();
 
-	i18n->SetContext("Configuration::CDDB");
+	i18n->SetContext("Metadata::CDDB::Configuration");
 
 	cddb_cache	= config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableCacheID, CDDBConfig::EnableCacheDefault);
 	cddb_queue	= config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::QueueSubmitsID, CDDBConfig::QueueSubmitsDefault);
@@ -101,7 +102,7 @@ BoCA::ConfigureCDDB::ConfigureCDDB()
 	button_proxy	= new Button(i18n->TranslateString("Proxy settings"), Point(188, 159), Size(163, 0));
 	button_proxy->onAction.Connect(&ConfigureCDDB::ProxySettings, this);
 
-	group_cache	= new GroupBox(i18n->TranslateString("Cache"), Point(369, 11), Size(190, 68));
+	group_cache	= new GroupBox(i18n->TranslateString("Cache"), Point(369, 11), Size(190, 71));
 
 	check_cache	= new CheckBox(i18n->TranslateString("Enable CDDB cache"), Point(10, 14), Size(170, 0), &cddb_cache);
 
@@ -111,7 +112,7 @@ BoCA::ConfigureCDDB::ConfigureCDDB()
 	group_cache->Add(check_cache);
 	group_cache->Add(button_cache);
 
-	group_submits	= new GroupBox(i18n->TranslateString("Submits"), Point(369, 91), Size(190, 68));
+	group_submits	= new GroupBox(i18n->TranslateString("Submits"), Point(369, 94), Size(190, 71));
 
 	check_queue	= new CheckBox(i18n->TranslateString("Queue submits and send them later"), Point(10, 14), Size(170, 0), &cddb_queue);
 
@@ -206,7 +207,7 @@ Void BoCA::ConfigureCDDB::SelectDir()
 {
 	I18n	*i18n = I18n::Get();
 
-	i18n->SetContext("Configuration::CDDB");
+	i18n->SetContext("Metadata::CDDB::Configuration");
 
 	DirSelection	 dialog;
 
@@ -300,7 +301,7 @@ Int BoCA::ConfigureCDDB::SaveSettings()
 	Config	*config	= Config::Get();
 	I18n	*i18n	= I18n::Get();
 
-	i18n->SetContext("Configuration::CDDB::Errors");
+	i18n->SetContext("Metadata::CDDB::Configuration::Errors");
 
 	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyModeID, CDDBConfig::ProxyModeDefault) == 1 && combo_mode->GetSelectedEntryNumber() == FREEDB_MODE_CDDBP)
 	{

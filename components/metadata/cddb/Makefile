@@ -9,8 +9,9 @@ FREAC_PATH = ../../..
 include $(dir $(firstword $(MAKEFILE_LIST)))/$(FREAC_PATH)/Makefile-options
 
 # Enter object files here:
-OBJECTS	  = cddb.o cddbbatch.o cddbcache.o cddbconfig.o cddbinfo.o cddblocal.o cddbremote.o config.o convert.o metadatacddb.o
+OBJECTS	  = cddb/cddb.o cddb/cddbbatch.o cddb/cddbcache.o cddb/cddbinfo.o cddb/cddblocal.o cddb/cddbremote.o
 OBJECTS	 += dialogs/extsettings.o dialogs/manage.o dialogs/managesubmits.o
+OBJECTS	 += cddb.o cddbconfig.o config.o convert.o
 
 # Enter additional defines here:
 DEFINE	  =

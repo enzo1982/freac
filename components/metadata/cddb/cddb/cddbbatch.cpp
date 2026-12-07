@@ -13,7 +13,8 @@
 #include "cddbbatch.h"
 #include "cddblocal.h"
 #include "cddbremote.h"
-#include "cddbconfig.h"
+
+#include "../cddbconfig.h"
 
 Threads::Mutex	 BoCA::CDDBBatch::submitsFileMutex;
 

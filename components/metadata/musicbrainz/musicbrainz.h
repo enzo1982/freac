@@ -12,13 +12,13 @@
 
 #include <boca.h>
 
-#include "discid.h"
+#include "musicbrainz/discid.h"
 
-BoCA_BEGIN_COMPONENT(MetadataMusicBrainz)
+BoCA_BEGIN_COMPONENT(MusicBrainz)
 
 namespace BoCA
 {
-	class MetadataMusicBrainz : public CS::MetadataComponent
+	class MusicBrainz : public CS::MetadataComponent
 	{
 		private:
 			ConfigLayer		*configLayer;
@@ -37,8 +37,8 @@ namespace BoCA
 		public:
 			static const String	&GetComponentSpecs();
 
-						 MetadataMusicBrainz();
-						~MetadataMusicBrainz();
+						 MusicBrainz();
+						~MusicBrainz();
 
 			ConfigLayer		*GetConfigurationLayer();
 
@@ -55,6 +55,6 @@ namespace BoCA
 	};
 };
 
-BoCA_DEFINE_METADATA_COMPONENT(MetadataMusicBrainz)
+BoCA_DEFINE_METADATA_COMPONENT(MusicBrainz)
 
-BoCA_END_COMPONENT(MetadataMusicBrainz)
+BoCA_END_COMPONENT(MusicBrainz)

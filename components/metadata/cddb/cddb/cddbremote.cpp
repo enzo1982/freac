@@ -16,7 +16,8 @@
 #include <smooth/io/drivers/driver_socks5.h>
 
 #include "cddbremote.h"
-#include "cddbconfig.h"
+
+#include "../cddbconfig.h"
 
 using namespace BoCA;
 

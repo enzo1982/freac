@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2026 Shen-Ta Hsieh
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -10,577 +10,367 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include <smooth.h>
+#include <smooth/dll.h>
+
 #include "cddb.h"
+#include "config.h"
 #include "cddbconfig.h"
+#include "convert.h"
 
-#include <boca.h>
+#include "cddb/cddbcache.h"
+#include "cddb/cddbbatch.h"
 
-using namespace BoCA;
+const String &BoCA::MetadataCDDB::GetComponentSpecs()
+{
+	static String	 componentSpecs = "		\
+							\
+	  <?xml version=\"1.0\" encoding=\"UTF-8\"?>	\
+	  <component>					\
+	    <name>CDDB</name>				\
+	    <version>1.0</version>			\
+	    <id>cddb-metadata</id>			\
+	    <type>metadata</type>			\
+	  </component>					\
+							\
+	";
 
-BoCA::CDDB::CDDB()
+	return componentSpecs;
+}
+
+Void smooth::AttachDLL(Void *instance)
 {
 }
 
-BoCA::CDDB::~CDDB()
-{
-	ids.RemoveAll();
-	titles.RemoveAll();
-	categories.RemoveAll();
-}
-
-String BoCA::CDDB::DiscIDToString(UnsignedInt32 discID)
-{
-	return Number((Int64) discID).ToHexString(8);
-}
-
-UnsignedInt32 BoCA::CDDB::StringToDiscID(const String &string)
-{
-	return (Int64) Number::FromHexString(string);
-}
-
-/* The freedb disc ID: the sum of the digits of each track start in
- * seconds, the disc length in seconds and the number of tracks. Track
- * starts count the two seconds of lead-in that offsets strings include.
+/* The cache lives as long as the component library is loaded.
  */
-static Int SumOfDigits(Int n)
+Void smooth::DetachDLL()
 {
-	Int	 sum = 0;
+	BoCA::CDDBCache::Free();
+}
 
-	while (n > 0)
+/* Whether a query result has matches.
+ */
+static Bool IsMatch(Int result)
+{
+	return result == BoCA::METADATA_QUERY_RESULT_SINGLE || result == BoCA::METADATA_QUERY_RESULT_MULTIPLE || result == BoCA::METADATA_QUERY_RESULT_FUZZY;
+}
+
+BoCA::MetadataCDDB::MetadataCDDB()
+{
+	configLayer = NIL;
+
+	source	    = SourceNone;
+	fuzzy	    = False;
+
+	local	    = NIL;
+	remote	    = NIL;
+
+	cancel.Connect(&MetadataCDDB::IsCanceled, this);
+}
+
+BoCA::MetadataCDDB::~MetadataCDDB()
+{
+	if (configLayer != NIL) Object::DeleteObject(configLayer);
+
+	if (local  != NIL) delete local;
+	if (remote != NIL) delete remote;
+}
+
+BoCA::ConfigLayer *BoCA::MetadataCDDB::GetConfigurationLayer()
+{
+	if (configLayer == NIL) configLayer = new ConfigureCDDB();
+
+	return configLayer;
+}
+
+Int BoCA::MetadataCDDB::GetQueryKeys() const
+{
+	return METADATA_QUERY_KEY_TOC;
+}
+
+/* Look in the cache, then in the local database, then on the server,
+ * and stop at the first place that has a result.
+ */
+Int BoCA::MetadataCDDB::Query(const RecordData &nKnown, Array<MetadataMatch> &matches)
+{
+	const Config	*config = GetConfiguration();
+	I18n		*i18n	= I18n::Get();
+
+	known	    = nKnown;
+	queryString = CDDB::QueryStringFromInfo(known.disc);
+
+	source	    = SourceNone;
+	fuzzy	    = False;
+	cached	    = NIL;
+
+	errorState  = False;
+	errorString = NIL;
+
+	matches.RemoveAll();
+
+	if (local  != NIL) { delete local;  local  = NIL; }
+	if (remote != NIL) { delete remote; remote = NIL; }
+
+	if (queryString == NIL) return METADATA_QUERY_RESULT_NONE;
+
+	/* Look in the cache.
+	 */
+	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableCacheID, CDDBConfig::EnableCacheDefault))
 	{
-		sum += n % 10;
-		n   /= 10;
+		cached = CDDBCache::Get()->GetCacheEntry(queryString);
+
+		if (cached != NIL)
+		{
+			MetadataMatch	 match;
+
+			match.recordID = CDDBConvert::GetRecordID(cached.category, cached.discID);
+			match.title    = String("(").Append(cached.category).Append(") ").Append(cached.dArtist == CDDBInfo::VariousArtistsID ? CDDBConvert::GetVariousArtists() : cached.dArtist).Append(" / ").Append(cached.dTitle);
+
+			/* A record of an inexact match has the revision -1, see
+			 * Read. It stays an inexact match, so that an exact match
+			 * of another provider comes first.
+			 */
+			match.fuzzy    = (cached.revision == -1);
+
+			matches.Add(match);
+
+			source = SourceCache;
+
+			return match.fuzzy ? METADATA_QUERY_RESULT_FUZZY : METADATA_QUERY_RESULT_SINGLE;
+		}
 	}
 
-	return sum;
-}
-
-static const Int	 FramesPerSecond = 75;
-static const Int	 LeadInFrames	 = 150;
-
-UnsignedInt32 BoCA::CDDB::DiscIDFromMCDI(const MCDI &mcdi)
-{
-	Int	 numTocEntries = mcdi.GetNumberOfEntries();
-	Int	 n	       = 0;
-
-	for (Int i = 0; i < numTocEntries; i++) n += SumOfDigits((mcdi.GetNthEntryOffset(i) + LeadInFrames) / FramesPerSecond);
-
-	Int	 t = mcdi.GetNthEntryOffset(numTocEntries) / FramesPerSecond - mcdi.GetNthEntryOffset(0) / FramesPerSecond;
-
-	return ((n % 0xff) << 24 | t << 8 | numTocEntries);
-}
-
-UnsignedInt32 BoCA::CDDB::DiscIDFromOffsets(const String &offsets)
-{
-	const Array<String>	&values = offsets.Explode("+");
-
-	if (values.Length() < 3) return 0;
-
-	Int	 n = 0;
-
-	for (Int i = 1; i < values.Length() - 1; i++) n += SumOfDigits((Int64) Number::FromHexString(values.GetNth(i)) / FramesPerSecond);
-
-	Int	 t = (Int64) Number::FromHexString(values.GetLast()) / FramesPerSecond - (Int64) Number::FromHexString(values.GetNth(1)) / FramesPerSecond;
-
-	return ((n % 0xff) << 24 | t << 8 | (values.Length() - 2));
-}
-
-String BoCA::CDDB::QueryStringFromMCDI(const MCDI &mcdi)
-{
-	Int	 numTocEntries = mcdi.GetNumberOfEntries();
-	String	 str = String("cddb query ").Append(CDDB::DiscIDToString(CDDB::DiscIDFromMCDI(mcdi)));
-
-	str.Append(" ").Append(String::FromInt(numTocEntries));
-
-	for (Int i = 0; i < numTocEntries; i++)
+	/* Look in the local database.
+	 */
+	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableLocalID, CDDBConfig::EnableLocalDefault))
 	{
-		str.Append(" ").Append(String::FromInt(mcdi.GetNthEntryOffset(i) + 150));
+		local = new CDDBLocal(CDDBConfig::GetLocalDirectory(config));
+
+		Int	 result = QueryDatabase(*local, matches);
+
+		if (IsMatch(result))
+		{
+			source = SourceLocal;
+
+			return result;
+		}
+		else if (result == METADATA_QUERY_RESULT_ERROR && !config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableRemoteID, CDDBConfig::EnableRemoteDefault))
+		{
+			errorState  = True;
+			errorString = i18n->TranslateString("Unable to read the local CDDB database.", "Metadata::CDDB::Query::Errors");
+
+			return METADATA_QUERY_RESULT_ERROR;
+		}
 	}
 
-	str.Append(" ").Append(String::FromInt(mcdi.GetNthEntryOffset(numTocEntries) / 75 + 2));
+	/* Query the server, unless the lookup was canceled during the
+	 * search in the local database.
+	 */
+	if (IsCanceled()) return METADATA_QUERY_RESULT_NONE;
 
-	return str;
-}
-
-String BoCA::CDDB::QueryStringFromOffsets(const String &offsets)
-{
-	const Array<String>	&values = offsets.Explode("+");
-
-	String	 str = String("cddb query ").Append(CDDB::DiscIDToString(CDDB::DiscIDFromOffsets(offsets)));
-
-	str.Append(" ").Append(String::FromInt(values.Length() - 2));
-
-	for (Int i = 1; i < values.Length() - 1; i++)
+	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableRemoteID, CDDBConfig::EnableRemoteDefault))
 	{
-		str.Append(" ").Append(String::FromInt((Int64) Number::FromHexString(values.GetNth(i))));
+		remote = new CDDBRemote(config, &cancel);
+
+		Int	 result = QueryDatabase(*remote, matches);
+
+		/* A canceled query ends without an error.
+		 */
+		if (IsCanceled()) return METADATA_QUERY_RESULT_NONE;
+
+		if (result == METADATA_QUERY_RESULT_ERROR)
+		{
+			errorState  = True;
+			errorString = i18n->TranslateString("Some error occurred trying to connect to the freedb server.", "Metadata::CDDB::Query::Errors");
+		}
+		else if (result != METADATA_QUERY_RESULT_NONE)
+		{
+			source = SourceRemote;
+		}
+
+		return result;
 	}
 
-	str.Append(" ").Append(String::FromInt((Int64) Number::FromHexString(values.GetLast()) / 75));
-
-	return str;
+	return METADATA_QUERY_RESULT_NONE;
 }
 
-Bool BoCA::CDDB::UpdateEntry(CDDBInfo &cddbInfo)
+Int BoCA::MetadataCDDB::QueryDatabase(CDDB &cddb, Array<MetadataMatch> &matches)
 {
-	if (ConnectToServer() == False) return False;
+	cddb.ConnectToServer();
 
-	Int	 query = Query(cddbInfo.GetQueryString());
+	Int	 result = cddb.Query(queryString);
 
-	if (query == METADATA_QUERY_RESULT_ERROR)
+	cddb.CloseConnection();
+
+	if (!IsMatch(result)) return result;
+
+	fuzzy = (result == METADATA_QUERY_RESULT_FUZZY);
+
+	for (Int i = 0; i < cddb.GetNumberOfMatches(); i++)
 	{
-		CloseConnection();
+		MetadataMatch	 match;
+
+		match.recordID = CDDBConvert::GetRecordID(cddb.GetNthCategory(i), cddb.GetNthDiscID(i));
+		match.title    = String("(").Append(cddb.GetNthCategory(i)).Append(") ").Append(cddb.GetNthTitle(i));
+		match.fuzzy    = fuzzy;
+
+		matches.Add(match);
+	}
+
+	return result;
+}
+
+/* Read a match of the last query. The record goes into the cache,
+ * as the fre:ac CDDB code did after each query.
+ */
+Bool BoCA::MetadataCDDB::Read(const String &recordID, RecordData &record)
+{
+	const Config	*config = GetConfiguration();
+	I18n		*i18n	= I18n::Get();
+
+	errorState  = False;
+	errorString = NIL;
+
+	String		 category;
+	UnsignedInt32	 discID	  = 0;
+	CDDBInfo	 cddbInfo;
+	Bool		 result	  = False;
+
+	if (!CDDBConvert::ParseRecordID(recordID, category, discID))
+	{
+		errorState  = True;
+		errorString = i18n->TranslateString("The record ID %1 is not valid.", "Metadata::CDDB::Query::Errors").Replace("%1", recordID);
 
 		return False;
 	}
 
-	if (cddbInfo.revision == 0)
+	if (source == SourceCache && cached.category == category && cached.discID == discID)
 	{
-		/* This is a new entry; see if it already exists in another category.
-		 */
-		if (query == METADATA_QUERY_RESULT_SINGLE || query == METADATA_QUERY_RESULT_MULTIPLE)
+		cddbInfo = cached;
+		result	 = True;
+	}
+	else if (source == SourceLocal && local != NIL)
+	{
+		result = local->Read(category, discID, cddbInfo);
+	}
+	else if (source == SourceRemote && remote != NIL)
+	{
+		remote->ConnectToServer();
+
+		result = remote->Read(category, discID, cddbInfo);
+
+		remote->CloseConnection();
+	}
+
+	if (!result)
+	{
+		errorState = True;
+
+		if	(source == SourceLocal)	 errorString = i18n->TranslateString("Unable to read the local CDDB database.", "Metadata::CDDB::Query::Errors");
+		else if (source == SourceRemote) errorString = i18n->TranslateString("Some error occurred trying to connect to the freedb server.", "Metadata::CDDB::Query::Errors");
+		else				 errorString = i18n->TranslateString("The record %1 is not in the result of the last query.", "Metadata::CDDB::Query::Errors").Replace("%1", recordID);
+
+		return False;
+	}
+
+	/* Use the TOC of this disc after a fuzzy match.
+	 */
+	if (fuzzy)
+	{
+		cddbInfo.revision = -1;
+
+		cddbInfo.UpdateFromQueryString(queryString);
+	}
+
+	if (source != SourceCache) CDDBCache::Get()->AddCacheEntry(cddbInfo, config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableCacheID, CDDBConfig::EnableCacheDefault));
+
+	return CDDBConvert::ToRecordData(cddbInfo, known.disc, record);
+}
+
+Int BoCA::MetadataCDDB::GetSubmitData() const
+{
+	return METADATA_SUBMIT_DATA_RECORD;
+}
+
+Int BoCA::MetadataCDDB::GetSubmitMethod() const
+{
+	return METADATA_SUBMIT_BY_PROVIDER;
+}
+
+/* Write the record to the local database, then put it into the
+ * submit queue or send it to the server, then update the cache.
+ */
+Bool BoCA::MetadataCDDB::Submit(const RecordData &record)
+{
+	const Config	*config = GetConfiguration();
+	I18n		*i18n	= I18n::Get();
+	CDDBInfo	 cddbInfo;
+
+	errorState  = False;
+	errorString = NIL;
+
+	if (!CDDBConvert::FromRecordData(record, cddbInfo))
+	{
+		errorState  = True;
+		errorString = i18n->TranslateString("The disc has no table of contents.", "Metadata::CDDB::Submit::Errors");
+
+		return False;
+	}
+
+	if (cddbInfo.category == NIL) cddbInfo.category = CDDBConvert::GetCDDBGenre(record.disc.genre);
+
+	cddbInfo.revision++;
+
+	/* A local write error stops the submit only if the record goes
+	 * nowhere else. With the remote database on, the record still goes
+	 * to the server or the queue, as a local database can be a read-only
+	 * copy that serves only lookups.
+	 */
+	Bool	 remote = config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableRemoteID, CDDBConfig::EnableRemoteDefault);
+
+	/* The local database gets a copy of the record, because the
+	 * category and revision that it writes apply to that database only.
+	 * The queue and the server give back the category and revision that
+	 * they used, and the cache keeps those.
+	 */
+	const CDDBInfo	&localInfo = cddbInfo;
+
+	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableLocalID, CDDBConfig::EnableLocalDefault) && !CDDBLocal(CDDBConfig::GetLocalDirectory(config)).Submit(localInfo))
+	{
+		if (!remote)
 		{
-			cddbInfo.category = GetNthCategory(0);
+			errorState  = True;
+			errorString = i18n->TranslateString("Unable to write to the local CDDB database.", "Metadata::CDDB::Submit::Errors");
+
+			return False;
+		}
+
+		Protocol::Get("CDDB communication")->Write("CDDB: Unable to write to the local CDDB database; the record is submitted anyway.", MessageTypeWarning);
+	}
+
+	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::QueueSubmitsID, CDDBConfig::QueueSubmitsDefault) || !remote)
+	{
+		if (!CDDBBatch(config).AddSubmit(cddbInfo))
+		{
+			errorState  = True;
+			errorString = i18n->TranslateString("Unable to add the record to the submit queue.", "Metadata::CDDB::Submit::Errors");
+
+			return False;
+		}
+	}
+	else
+	{
+		if (!CDDBRemote(config, &cancel).Submit(cddbInfo))
+		{
+			errorState  = True;
+			errorString = i18n->TranslateString("Some error occurred trying to connect to the freedb server.", "Metadata::CDDB::Submit::Errors");
+
+			return False;
 		}
 	}
 
-	if (query != METADATA_QUERY_RESULT_FUZZY)
-	{
-		/* Reset the CDDBInfo before each read, so that the offsets
-		 * of an earlier category do not stay in it.
-		 */
-		CDDBInfo	 revisionInfo;
-
-		while (Read(cddbInfo.category, cddbInfo.discID, revisionInfo))
-		{
-			Bool	 foundCollision = False;
-			Bool	 noCategoryLeft = False;
-
-			for (Int i = 0; i < cddbInfo.trackOffsets.Length(); i++)
-			{
-				if (cddbInfo.trackOffsets.GetNth(i) != revisionInfo.trackOffsets.GetNth(i))
-				{
-					/* Found disc ID collision. Try next category.
-					 */
-					if	(cddbInfo.category == "rock")	    cddbInfo.category = "misc";
-					else if (cddbInfo.category == "misc")	    cddbInfo.category = "newage";
-					else if (cddbInfo.category == "newage")	    cddbInfo.category = "soundtrack";
-					else if (cddbInfo.category == "soundtrack") cddbInfo.category = "blues";
-					else if (cddbInfo.category == "blues")	    cddbInfo.category = "jazz";
-					else if (cddbInfo.category == "jazz")	    cddbInfo.category = "folk";
-					else if (cddbInfo.category == "folk")	    cddbInfo.category = "country";
-					else if (cddbInfo.category == "country")    cddbInfo.category = "reggae";
-					else if (cddbInfo.category == "reggae")	    cddbInfo.category = "classical";
-					else if (cddbInfo.category == "classical")  cddbInfo.category = "data";
-					else if (cddbInfo.category == "data")	    cddbInfo.category = "unknown";
-					else					    noCategoryLeft = True;
-
-					foundCollision = True;
-
-					break;
-				}
-			}
-
-			/* Stop if every category holds another disc.
-			 */
-			if (noCategoryLeft)
-			{
-				CloseConnection();
-
-				return False;
-			}
-
-			if (!foundCollision)
-			{
-				/* Increment revision of old entry.
-				 */
-				cddbInfo.revision = revisionInfo.revision + 1;
-
-				break;
-			}
-
-			revisionInfo.Reset();
-		}
-	}
-
-	CloseConnection();
+	CDDBCache::Get()->AddCacheEntry(cddbInfo, config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableCacheID, CDDBConfig::EnableCacheDefault));
 
 	return True;
-}
-
-/* Format a complete CDDB record according
- * to the rules from the freedb how-to.
- */
-String BoCA::CDDB::FormatCDDBRecord(const CDDBInfo &cddbInfo)
-{
-	String	 content;
-
-	content.Append("# xmcd").Append("\n");
-	content.Append("# ").Append("\n");
-	content.Append("# Track frame offsets:").Append("\n");
-
-	foreach (Int trackOffset, cddbInfo.trackOffsets)
-	{
-		content.Append("#     ").Append(String::FromInt(trackOffset)).Append("\n");
-	}
-
-	content.Append("# ").Append("\n");
-	content.Append("# Disc length: ").Append(String::FromInt(cddbInfo.discLength)).Append("\n");
-	content.Append("# ").Append("\n");
-	content.Append("# Revision: ").Append(String::FromInt(cddbInfo.revision)).Append("\n");
-	content.Append("# Submitted via: ").Append(GetClientName()).Append(" ").Append(GetClientVersion()).Append("\n");
-	content.Append("# ").Append("\n");
-
-	content.Append(FormatCDDBEntry("DISCID", CDDB::DiscIDToString(cddbInfo.discID)));
-	content.Append(FormatCDDBEntry("DTITLE", String(cddbInfo.dArtist.Replace("\n", " ").Trim()).Append(" / ").Append(cddbInfo.dTitle.Replace("\n", " ").Trim())));
-	content.Append(FormatCDDBEntry("DYEAR", String::FromInt(cddbInfo.dYear)));
-	content.Append(FormatCDDBEntry("DGENRE", cddbInfo.dGenre.Replace("\n", " ").Trim()));
-
-	for (Int i = 0; i < cddbInfo.trackTitles.Length(); i++)
-	{
-		if (cddbInfo.dArtist == CDDBInfo::VariousArtistsID) content.Append(FormatCDDBEntry(String("TTITLE").Append(String::FromInt(i)), cddbInfo.trackArtists.GetNth(i).Replace("\n", " ").Trim().Append(" / ").Append(cddbInfo.trackTitles.GetNth(i).Replace("\n", " ").Trim())));
-		else						    content.Append(FormatCDDBEntry(String("TTITLE").Append(String::FromInt(i)), cddbInfo.trackTitles.GetNth(i).Replace("\n", " ").Trim()));
-	}
-
-	content.Append(FormatCDDBEntry("EXTD", cddbInfo.comment));
-
-	for (Int i = 0; i < cddbInfo.trackComments.Length(); i++)
-	{
-		content.Append(FormatCDDBEntry(String("EXTT").Append(String::FromInt(i)), cddbInfo.trackComments.GetNth(i)));
-	}
-
-	content.Append(FormatCDDBEntry("PLAYORDER", cddbInfo.playOrder.Replace("\n", " ").Trim()));
-
-	return content;
-}
-
-/* Parse a complete CDDB record and fill the
- * given CDDBInfo structure.
- */
-Bool BoCA::CDDB::ParseCDDBRecord(const String &record, CDDBInfo &cddbInfo)
-{
-	Bool	 sampler = True;
-	Int	 index	 = 0;
-
-	while (index < record.Length())
-	{
-		String	 line = ParseCDDBEntry(record, index);
-
-		if (line.StartsWith("DISCID"))
-		{
-			String	 discIDString;
-
-			for (Int l = 7; l < line.Length(); l++) discIDString[l - 7] = line[l];
-
-			cddbInfo.discID = StringToDiscID(discIDString);
-		}
-		else if (line.StartsWith("DTITLE"))
-		{
-			Int	 k;
-
-			for (k = 7; k < line.Length(); k++)
-			{
-				if (line[k] == ' ' && line[k + 1] == '/' && line[k + 2] == ' ') break;
-
-				cddbInfo.dArtist[k - 7] = line[k];
-			}
-
-			for (Int l = k + 3; l < line.Length(); l++) cddbInfo.dTitle[l - k - 3] = line[l];
-
-			if (cddbInfo.dTitle == NIL) cddbInfo.dTitle = cddbInfo.dArtist;
-
-			cddbInfo.dArtist  = cddbInfo.dArtist.Replace("\n", " ").Trim();
-			cddbInfo.dTitle	  = cddbInfo.dTitle.Replace("\n", " ").Trim();
-
-			if (cddbInfo.dArtist.ToLower().Contains("various")) cddbInfo.dArtist = CDDBInfo::VariousArtistsID;
-
-			cddbInfo.oDArtist = cddbInfo.dArtist;
-			cddbInfo.oDTitle  = cddbInfo.dTitle;
-		}
-		else if (line.StartsWith("DGENRE"))
-		{
-			for (Int l = 7; l < line.Length(); l++) cddbInfo.dGenre[l - 7] = line[l];
-
-			cddbInfo.dGenre  = cddbInfo.dGenre.Replace("\n", " ").Trim();
-
-			cddbInfo.oDGenre = cddbInfo.dGenre;
-		}
-		else if (line.StartsWith("DYEAR"))
-		{
-			String	 year;
-
-			for (Int l = 6; l < line.Length(); l++) year[l - 6] = line[l];
-
-			cddbInfo.dYear = year.ToInt();
-		}
-		else if (line.StartsWith("TTITLE"))
-		{
-			Int	 k     = line.Find("=");
-			Int	 track = line.SubString(6, k - 6).ToInt();
-
-			String	 artist;
-			String	 title;
-
-			if (line.Contains(" / "))
-			{
-				Int	 l;
-
-				for (l = k + 1; l < line.Length(); l++)
-				{
-					if (line[l] == ' ' && line[l + 1] == '/' && line[l + 2] == ' ') break;
-
-					artist[l - k - 1] = line[l];
-				}
-
-				for (Int m = l + 3; m < line.Length(); m++) title[m - l - 3] = line[m];
-
-				if (title == NIL) { title = artist; artist = NIL; }
-			}
-			else
-			{
-				for (Int l = k + 1; l < line.Length(); l++) title[l - k - 1] = line[l];
-
-				if (!title.ToLower().Contains("data")) sampler = False;
-			}
-
-			artist = artist.Replace("\n", " ").Trim();
-			title  = title.Replace("\n", " ").Trim();
-
-			cddbInfo.trackArtists.Add(artist, track);
-			cddbInfo.trackTitles.Add(title, track);
-
-			cddbInfo.oTrackArtists.Add(artist, track);
-			cddbInfo.oTrackTitles.Add(title, track);
-		}
-		else if (line.StartsWith("EXTD"))
-		{
-			for (Int k = 5; k < line.Length(); k++) cddbInfo.comment[k - 5] = line[k];
-
-			cddbInfo.oComment = cddbInfo.comment;
-		}
-		else if (line.StartsWith("EXTT"))
-		{
-			Int	 k     = line.Find("=");
-			Int	 track = line.SubString(4, k - 4).ToInt();
-
-			String	 comment;
-
-			for (Int l = k + 1; l < line.Length(); l++) comment[l - k - 1] = line[l];
-
-			cddbInfo.trackComments.Add(comment, track);
-
-			cddbInfo.oTrackComments.Add(comment, track);
-		}
-		else if (line.StartsWith("PLAYORDER"))
-		{
-			for (Int k = 10; k < line.Length(); k++) cddbInfo.playOrder[k - 10] = line[k];
-
-			cddbInfo.playOrder = cddbInfo.playOrder.Replace("\n", " ").Trim();
-		}
-		else if (line.StartsWith("# Revision: "))
-		{
-			String	 revision;
-
-			for (Int l = 12; l < line.Length(); l++) revision[l - 12] = line[l];
-
-			cddbInfo.revision = revision.ToInt();
-		}
-		else if (line.StartsWith("# Track frame offsets:"))
-		{
-			Int	 track = 0;
-
-			do
-			{
-				Int	 oldIndex = index;
-
-				line = ParseCDDBEntry(record, index);
-
-				if (line[0] == '#' && line.Length() <= 2) break;
-
-				Int	 firstDigit = 0;
-				String	 offset;
-
-				for (Int n = 2; n < line.Length(); n++)
-				{
-					if (line[n] != ' ' && line[n] != '\t')
-					{
-						firstDigit = n;
-
-						break;
-					}
-				}
-
-				for (Int l = firstDigit; l < line.Length(); l++) offset[l - firstDigit] = line[l];
-
-				if (offset.ToInt() == 0)
-				{
-					index = oldIndex;
-
-					break;
-				}
-
-				cddbInfo.trackOffsets.Add(offset.ToInt(), track++);
-			}
-			while (True);
-		}
-		else if (line.StartsWith("# Disc length: "))
-		{
-			String	 discLength;
-
-			for (Int l = 15; l < line.Length(); l++) discLength[l - 15] = line[l];
-
-			cddbInfo.discLength = discLength.ToInt();
-		}
-		else if (line.StartsWith("210 "))
-		{
-			String	 category;
-
-			for (Int l = 4; l < line.Length(); l++)
-			{
-				if (line[l] == ' ') break;
-
-				category[l - 4] = line[l];
-			}
-
-			cddbInfo.category = category;
-		}
-	}
-
-	/* Set disc artist to "Various" for sampler CDs.
-	 */
-	if (sampler) cddbInfo.dArtist = CDDBInfo::VariousArtistsID;
-
-	return True;
-}
-
-/* Format a CDDB entry according to the rules
- * from the freedb how-to. Replace special
- * characters and split lines at 256 chars
- * minus two to account for line breaks.
- */
-String BoCA::CDDB::FormatCDDBEntry(const String &entry, const String &value)
-{
-	if (value == NIL) return String(entry).Append("=\n");
-
-	String	 result;
-	Int	 totalChars = value.Length();
-	Int	 lineChars  = 256 - entry.Length() - 1 - 2;
-
-	for (Int i = 0; i < totalChars; )
-	{
-		String	 line = String(entry).Append("=");
-
-		for (Int c = 0; c < lineChars && i < totalChars; c++, i++)
-		{
-			if (value[i] == '\n' || value[i] == '\t' || value[i] == '\\')
-			{
-				if (c >= lineChars - 1) break;
-
-				if (value[i] == '\n') line.Append("\\n");
-				if (value[i] == '\t') line.Append("\\t");
-				if (value[i] == '\\') line.Append("\\\\");
-
-				c++;
-
-				continue;
-			}
-
-			line[line.Length()] = value[i];
-		}
-
-		result.Append(line).Append("\n");
-	}
-
-	return result;
-}
-
-/* Parse the next CDDB entry according to the
- * rules from the freedb how-to. Substitute
- * special character sequences and concatenate
- * multiline entries.
- */
-String BoCA::CDDB::ParseCDDBEntry(const String &cddb, Int &index)
-{
-	String	 result;
-	String	 entry;
-
-	while (index < cddb.Length())
-	{
-		if (cddb[index] == '=')		break;
-		if (cddb[index] == '\n')	{ index++; return entry; }
-
-		entry[entry.Length()] = cddb[index++];
-	}
-
-	/* A last line without "=" is returned as it is.
-	 */
-	if (index >= cddb.Length()) return entry;
-
-	String	 key = String(entry).Append("=");
-
-	result.Append(key);
-
-	index -= entry.Length();
-
-	/* Join the lines that start with the same key. The key is compared
-	 * as it is in the record, so that each line moves the index on.
-	 */
-	while (index + key.Length() <= cddb.Length() && cddb.SubString(index, key.Length()) == key)
-	{
-		index += key.Length();
-
-		while (index < cddb.Length() && cddb[index] != '\n')
-		{
-			if (cddb[index] == '\\' && index + 1 < cddb.Length())
-			{
-				if (cddb[index + 1] == 'n') result[result.Length()] = '\n';
-				if (cddb[index + 1] == 't') result[result.Length()] = '\t';
-				if (cddb[index + 1] == '\\') result[result.Length()] = '\\';
-
-				index += 2;
-			}
-			else
-			{
-				result[result.Length()] = cddb[index++];
-			}
-		}
-
-		index++;
-	}
-
-	return result;
-}
-
-/* The query string for the TOC in an Info object, or NIL if it has none.
- */
-String BoCA::CDDB::QueryStringFromInfo(const Info &info)
-{
-	if	(info.mcdi.IsValid()) return QueryStringFromMCDI(info.mcdi);
-	else if (info.offsets != NIL) return QueryStringFromOffsets(info.offsets);
-
-	return NIL;
-}
-
-/* The client name and version that the freedb server gets.
- */
-String BoCA::CDDB::GetClientName()
-{
-	String	 name = Application::Get()->getClientName.Call();
-
-	if (name == NIL) name = "fre:ac";
-
-	return name;
-}
-
-/* The client version without the build date that can follow
- * it, e.g. "v1.1.7" of "v1.1.7 (20260926)". The freedb protocol
- * does not allow spaces in the version.
- */
-String BoCA::CDDB::GetClientVersion()
-{
-	String	 version = Application::Get()->getClientVersion.Call();
-
-	if (version.Contains(" ")) version = version.Head(version.Find(" "));
-	if (version == NIL)	   version = "unknown";
-
-	return version;
 }
