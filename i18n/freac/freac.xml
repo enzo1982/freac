@@ -116,7 +116,6 @@
 	<entry id="1205" string="Enable CDDB cache"/>
 	<entry id="1206" string="Manage CDDB cache entries"/>
 	<entry id="1207" string="Automatic online database queries"/>
-	<entry id="1208" string="Look up by ID"/>
       </section>
 
       <section name="Options">
@@ -339,6 +338,20 @@
 	<entry id="4514" string="Error"/>
 	<entry id="4515" string="Cancel"/>
 	<entry id="4516" string="OK"/>
+	<entry id="4517" string="No matches found"/>
+	<entry id="4518" string="No record was found for %1."/>
+	<entry id="4519" string="Preview"/>
+	<entry id="4520" string="loading preview"/>
+	<entry id="4521" string="Unable to load preview."/>
+	<entry id="4522" string="Release ID or URL"/>
+	<entry id="4523" string="Look up"/>
+	<entry id="4524" string="Looking up"/>
+	<entry id="4525" string="No provider accepts this ID or URL."/>
+	<entry id="4526" string="No release with a disc like this one was found for this ID."/>
+	<entry id="4527" string="Unable to look up this ID: %1"/>
+	<entry id="4528" string="Look up a release"/>
+	<entry id="4529" string="The online databases could not be queried for %1."/>
+	<entry id="4530" string="No provider can look up %1 automatically."/>
       </section>
 
       <section name="Queue">
@@ -386,19 +399,6 @@
 	  <entry id="4751" string="The web browser could not be opened."/>
 	  <entry id="4752" string="Unable to submit CD information."/>
 	</section>
-      </section>
-
-      <section name="Lookup by ID">
-	<entry id="4800" string="Look up by ID"/>
-	<entry id="4801" string="Disc"/>
-	<entry id="4802" string="Online database"/>
-	<entry id="4803" string="ID or URL"/>
-	<entry id="4804" string="Look up"/>
-	<entry id="4805" string="This is not a valid ID or URL for %1."/>
-	<entry id="4806" string="No record was found for this ID."/>
-	<entry id="4807" string="Please select a track of a disc in the joblist."/>
-	<entry id="4808" string="No enabled online database can look up an ID."/>
-	<entry id="4809" string="Cancel"/>
       </section>
 
       <section name="CDDB">

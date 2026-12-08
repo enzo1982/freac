@@ -37,7 +37,6 @@
 
 #include <dialogs/metadata/query.h>
 #include <dialogs/metadata/submit.h>
-#include <dialogs/metadata/lookupbyid.h>
 #include <dialogs/metadata/managequeries.h>
 
 #include <metadata/metadatalookup.h>
@@ -913,24 +912,6 @@ Void freac::freacGUI::QueryMetadataLater()
 	if (MetadataQueue().AddQueries(discs) < 0) MetadataQueryDlg::ShowQueueError();
 }
 
-Void freac::freacGUI::LookupMetadataByID()
-{
-	BoCA::I18n	*i18n  = BoCA::I18n::Get();
-	const Track	&track = joblist->GetSelectedTrack();
-
-	if (track == NIL || MetadataLookup::GetDiscKey(track.GetInfo()) == NIL)
-	{
-		BoCA::Utilities::ErrorMessage(i18n->TranslateString("Please select a track of a disc in the joblist.", "Metadata::Lookup by ID"));
-
-		return;
-	}
-
-	MetadataLookupByIDDlg	 dlg(track);
-
-	dlg.SetParentWindow(mainWnd);
-	dlg.ShowDialog();
-}
-
 Void freac::freacGUI::SubmitMetadata()
 {
 	MetadataSubmitDlg().ShowDialog();
@@ -1097,8 +1078,6 @@ Void freac::freacGUI::FillMenus()
 	entry = menu_database->AddEntry(i18n->TranslateString("Query online databases"), ImageLoader::Load(String(currentConfig->resourcesPath).Append("icons/freedb/freedb-query.png")));
 	entry->onAction.Connect(&freacGUI::QueryMetadata, this);
 	entry->SetShortcut(SC_CONTROL | SC_SHIFT, Keyboard::KeyQ, mainWnd);
-
-	menu_database->AddEntry(i18n->AddEllipsis(i18n->TranslateString("Look up by ID")))->onAction.Connect(&freacGUI::LookupMetadataByID, this);
 
 	if (menu_drives->Length() >= 1)
 	{
