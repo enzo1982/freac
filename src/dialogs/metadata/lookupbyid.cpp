@@ -167,7 +167,7 @@ Void freac::MetadataLookupByIDDlg::OK()
 
 	provider.Add(providerID);
 
-	MetadataQueryDlg	 dlg(known, provider);
+	MetadataQueryDlg	 dlg(known, provider, False, NIL);
 
 	dlg.ShowDialog();
 
@@ -184,7 +184,7 @@ Void freac::MetadataLookupByIDDlg::OK()
 	}
 	else if (result == LOOKUP_ERROR)
 	{
-		BoCA::Utilities::ErrorMessage(String::Implode(dlg.GetLookup().GetErrors(), "\n"));
+		BoCA::Utilities::ErrorMessage(String::Implode(dlg.GetErrors(), "\n"));
 	}
 	else if (result == LOOKUP_NOT_FOUND)
 	{

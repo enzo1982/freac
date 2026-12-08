@@ -24,6 +24,8 @@ using namespace smooth::GUI;
 namespace freac
 {
 	/* Runs a metadata lookup on a worker thread behind a progress window.
+	 * ShowDialog waits for the thread, also after a cancel, because a
+	 * stopped thread could still hold a mutex or use a provider.
 	 */
 	class MetadataQueryDlg : public Dialogs::Dialog
 	{
@@ -42,15 +44,26 @@ namespace freac
 
 			BoCA::RecordData	 record;
 			Int			 result;
+
+			Array<String>		 errors;
+			Array<String>		 failedProviders;
+
 			Bool			 canceled;
 			Bool			 finished;
 			Bool			 selecting;
+			Bool			 notFoundShown;
+
+			Bool			*doNotDisplayAgain;
 
 			Threads::Mutex		 stateMutex;
 
 			Threads::Thread		*queryThread;
 
+			Void			 StartLookup();
 			Int			 QueryThread();
+
+			Bool			 BeginSelect(Bool, Bool *&);
+			Void			 EndSelect();
 		public:
 			static Int		 QueryDisc(const BoCA::Track &, Bool, BoCA::RecordData &);
 
@@ -63,7 +76,10 @@ namespace freac
 			static Void		 ShowNoProviderError();
 			static Void		 ShowQueueError();
 
-						 MetadataQueryDlg(const BoCA::RecordData &, const Array<String> &);
+			/* With offerNotFound, the match dialog opens if no record is
+			 * found. A non-NIL doNotDisplayAgain adds a checkbox to it.
+			 */
+						 MetadataQueryDlg(const BoCA::RecordData &, const Array<String> &, Bool, Bool *);
 						~MetadataQueryDlg();
 
 			const Error		&ShowDialog();
@@ -72,11 +88,17 @@ namespace freac
 			const BoCA::RecordData		&GetRecord() const	{ return record; }
 
 			Bool				 IsCanceled() const	{ return canceled; }
+			Bool				 IsNotFoundShown() const	{ return notFoundShown; }
 
-			MetadataLookup			&GetLookup()		{ return lookup; }
+			/* The errors and failed providers of the lookup, valid after
+			 * ShowDialog. Set the failed providers before ShowDialog.
+			 */
+			const Array<String>		&GetErrors() const		{ return errors; }
+			const Array<String>		&GetFailedProviders() const	{ return failedProviders; }
+			Void				 SetFailedProviders(const Array<String> &);
 		slots:
-			Int			 SelectMatch(const String &, const Array<BoCA::MetadataMatch> &, Bool);
-			Void			 OnQueryProvider(const String &);
+			Int			 SelectMatch(BoCA::AS::MetadataComponent *, const String &, const Array<BoCA::MetadataMatch> &, Bool, BoCA::RecordData &, String &);
+			Void			 ShowProvider(const String &);
 
 			Bool			 CloseWindow();
 

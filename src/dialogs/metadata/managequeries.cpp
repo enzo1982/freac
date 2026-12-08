@@ -26,6 +26,8 @@ freac::MetadataManageQueriesDlg::MetadataManageQueriesDlg()
 
 	i18n->SetContext("Metadata::Queue");
 
+	notFoundShown = False;
+
 	Point	 wndPos	 = Point(config->GetIntValue(Config::CategorySettingsID, Config::SettingsWindowPosXID, Config::SettingsWindowPosXDefault), config->GetIntValue(Config::CategorySettingsID, Config::SettingsWindowPosYID, Config::SettingsWindowPosYDefault)) + Point(40, 40);
 	Size	 wndSize = Size(config->GetIntValue(Config::CategoryDialogsID, Config::DialogsMetadataManageQueriesSizeXID, Config::DialogsMetadataManageQueriesSizeXDefault), config->GetIntValue(Config::CategoryDialogsID, Config::DialogsMetadataManageQueriesSizeYID, Config::DialogsMetadataManageQueriesSizeYDefault));
 
@@ -178,7 +180,7 @@ Void freac::MetadataManageQueriesDlg::ReadEntries()
  * apply the record to the joblist and remove the entry. Returns a
  * LOOKUP_* value.
  */
-Int freac::MetadataManageQueriesDlg::QueryEntry(Int n)
+Int freac::MetadataManageQueriesDlg::QueryEntry(Int n, Bool offerNotFound)
 {
 	BoCA::I18n	*i18n = BoCA::I18n::Get();
 
@@ -186,6 +188,8 @@ Int freac::MetadataManageQueriesDlg::QueryEntry(Int n)
 
 	Array<String>	 providers = MetadataLookup::GetProviders();
 	Int		 result;
+
+	notFoundShown = False;
 
 	if (providers.Length() == 0)
 	{
@@ -204,11 +208,12 @@ Int freac::MetadataManageQueriesDlg::QueryEntry(Int n)
 
 		MetadataLookup::GetJoblistKnownData(queue.GetNthQuery(n), known);
 
-		MetadataQueryDlg	 dlg(known, providers);
+		MetadataQueryDlg	 dlg(known, providers, offerNotFound, NIL);
 
 		dlg.ShowDialog();
 
-		result = dlg.GetResult();
+		result	      = dlg.GetResult();
+		notFoundShown = dlg.IsNotFoundShown();
 
 		text_status->SetText(NIL);
 
@@ -225,11 +230,14 @@ Int freac::MetadataManageQueriesDlg::QueryEntry(Int n)
 		}
 		else if (result == LOOKUP_ERROR)
 		{
-			BoCA::Utilities::ErrorMessage(String::Implode(dlg.GetLookup().GetErrors(), "\n"));
+			BoCA::Utilities::ErrorMessage(String::Implode(dlg.GetErrors(), "\n"));
 		}
 	}
 
-	if (result == LOOKUP_NO_PROVIDER) MetadataQueryDlg::ShowNoProviderError();
+	/* After the dialog without matches, the user saw that no provider
+	 * found the disc.
+	 */
+	if (result == LOOKUP_NO_PROVIDER && !notFoundShown) MetadataQueryDlg::ShowNoProviderError();
 
 	return result;
 }
@@ -249,9 +257,9 @@ Void freac::MetadataManageQueriesDlg::QuerySelectedEntry()
 		return;
 	}
 
-	Int	 result = QueryEntry(n);
+	Int	 result = QueryEntry(n, True);
 
-	if (result == LOOKUP_NOT_FOUND) BoCA::Utilities::InfoMessage(BoCA::I18n::Get()->TranslateString("No record for this disc was found in the online databases.", "Metadata::Query"));
+	if (result == LOOKUP_NOT_FOUND && !notFoundShown) BoCA::Utilities::InfoMessage(BoCA::I18n::Get()->TranslateString("No record for this disc was found in the online databases.", "Metadata::Query"));
 
 	UpdateButtons();
 }
@@ -285,7 +293,7 @@ Void freac::MetadataManageQueriesDlg::QueryAllEntries()
 
 		if (!MetadataLookup::IsInJoblist(queue.GetNthQuery(n))) { notInJoblist++; continue; }
 
-		Int	 result = QueryEntry(n);
+		Int	 result = QueryEntry(n, False);
 
 		if (result == LOOKUP_NOT_FOUND) notFound++;
 

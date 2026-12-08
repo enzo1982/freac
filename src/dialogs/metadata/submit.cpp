@@ -579,14 +579,14 @@ Void freac::MetadataSubmitDlg::ReadDisc()
 
 		provider.Add(providerIDs.GetNth(combo_provider->GetSelectedEntryNumber()));
 
-		MetadataQueryDlg	 dlg(known, provider);
+		MetadataQueryDlg	 dlg(known, provider, False, NIL);
 
 		dlg.ShowDialog();
 
 		Int	 result = dlg.GetResult();
 
 		if	(result == LOOKUP_FOUND) prefill = dlg.GetRecord();
-		else if (result == LOOKUP_ERROR) MetadataQueryDlg::OfferQueryLater(dlg.GetLookup().GetErrors(), known);
+		else if (result == LOOKUP_ERROR) MetadataQueryDlg::OfferQueryLater(dlg.GetErrors(), known);
 
 		/* Remember the provider also if the lookup finds nothing, so
 		 * that a switch back to it does not repeat the lookup. After

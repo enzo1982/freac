@@ -45,7 +45,12 @@ namespace freac
 			MetadataQueue	 queue;
 
 			Void		 ReadEntries();
-			Int		 QueryEntry(Int);
+			Bool		 notFoundShown;
+
+			/* With offerNotFound, the match dialog opens if no record is
+			 * found, and notFoundShown tells if it did.
+			 */
+			Int		 QueryEntry(Int, Bool);
 			Void		 UpdateButtons();
 		public:
 					 MetadataManageQueriesDlg();

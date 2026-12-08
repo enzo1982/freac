@@ -32,10 +32,13 @@ namespace freac
 	 */
 	const Int	 FRAMES_PER_SECOND	= 75;
 
-	/* Results of the selectMatch callback besides a match index.
+	/* Results of the selectMatch callback.
 	 */
+	const Int	 MATCH_SELECTED		=  0;
 	const Int	 MATCH_NONE		= -1;
 	const Int	 MATCH_CANCELED		= -2;
+	const Int	 MATCH_FIRST		= -3;
+	const Int	 MATCH_ERROR		= -4;
 
 	/* Looks up the metadata of one disc with the enabled metadata providers,
 	 * in the order that the user set. This part has no user interface; call
@@ -48,19 +51,29 @@ namespace freac
 			Array<String>			 failedProviders;
 
 			Bool				 autoSelect;
+			Bool				 offerNotFound;
 
+			Int				 fallbackReason;
+
+			/* Cancel sets cancel on another thread; read it with IsCanceled.
+			 * activeProviderMutex also protects errors and failedProviders.
+			 */
 			Bool				 cancel;
 
 			Threads::Mutex			 activeProviderMutex;
 			BoCA::AS::MetadataComponent	*activeProvider;
 
 			Void				 SetActiveProvider(BoCA::AS::MetadataComponent *);
+			Bool				 IsCanceled();
+			static String			 GetProviderName(const String &);
 
-			Bool				 IsFailedProvider(const String &) const;
+			Bool				 IsFailedProvider(const String &);
 			Void				 RecordProviderError(BoCA::AS::MetadataComponent *, const String &, BoCA::Protocol *);
+			Void				 RecordError(const String &, const String &, BoCA::Protocol *);
 
 			Int				 QueryProvider(BoCA::AS::MetadataComponent *, const String &, const BoCA::RecordData &, Array<BoCA::MetadataMatch> &, Bool &, BoCA::Protocol *);
 			Int				 ReadRecord(BoCA::AS::MetadataComponent *, const String &, const String &, BoCA::RecordData &, BoCA::Protocol *);
+			Int				 AcceptRecord(const String &, BoCA::RecordData &, BoCA::Protocol *);
 		public:
 			/* Creates a metadata provider; NIL if the component is missing
 			 * or no metadata provider. Free it with DeleteComponent.
@@ -70,6 +83,7 @@ namespace freac
 			static BoCA::RecordData		 GetKnownData(const BoCA::Track &);
 			static Array<String>		 GetProviders();
 			static Int			 GetAvailableKeys(const BoCA::RecordData &);
+			static Array<String>		 GetIDProviders(const Array<String> &);
 
 			static String			 GetDiscKey(const BoCA::Info &);
 			static Bool			 IsSameDisc(const String &, const String &);
@@ -111,19 +125,39 @@ namespace freac
 			 */
 			Void				 Cancel();
 
-			/* Holds the errors of the latest Lookup call.
+			/* The errors of the latest Lookup call. These copy under a lock,
+			 * because a canceled Lookup can still run on its thread.
 			 */
-			const Array<String>		&GetErrors() const			{ return errors; }
+			Array<String>			 GetErrors();
 
-			const Array<String>		&GetFailedProviders() const		{ return failedProviders; }
+			Array<String>			 GetFailedProviders();
 			Void				 SetFailedProviders(const Array<String> &);
-		callbacks:
-			/* Asks the user to choose a match for a query result. Returns the
-			 * chosen index, MATCH_NONE if no match fits, which makes Lookup
-			 * go on with the next provider, or MATCH_CANCELED, which makes
-			 * Lookup return LOOKUP_CANCELED.
+
+			/* Makes Lookup open the match dialog without matches when no
+			 * provider found a record, so that the user can look up a
+			 * record by its ID. Off by default.
 			 */
-			Callback3<Int, const String &, const Array<BoCA::MetadataMatch> &, Bool>	 selectMatch;
+			Void				 SetOfferNotFound(Bool offer)		{ offerNotFound = offer; }
+
+			/* Why Lookup opens the match dialog without matches: the
+			 * providers found nothing (LOOKUP_NOT_FOUND), failed
+			 * (LOOKUP_ERROR) or could not query the disc
+			 * (LOOKUP_NO_PROVIDER). Valid in selectMatch.
+			 */
+			Int				 GetFallbackReason() const		{ return fallbackReason; }
+		callbacks:
+			/* Asks the user to choose a match for a query result of a provider.
+			 * With MATCH_SELECTED, the record argument holds the record of the
+			 * chosen match. MATCH_NONE makes Lookup go on with the next provider,
+			 * MATCH_CANCELED makes Lookup return LOOKUP_CANCELED. MATCH_FIRST, for
+			 * console mode, makes Lookup read the first match. MATCH_ERROR
+			 * means that the record of the chosen match could not be read;
+			 * then record.provider names the provider and the last argument
+			 * holds the error. With NIL as the
+			 * provider and no matches, no provider found a record, and the user
+			 * can still look up a record by its ID.
+			 */
+			Callback6<Int, BoCA::AS::MetadataComponent *, const String &, const Array<BoCA::MetadataMatch> &, Bool, BoCA::RecordData &, String &>	 selectMatch;
 		signals:
 			Signal1<Void, const String &>							 onQueryProvider;
 	};
