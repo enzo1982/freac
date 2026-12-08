@@ -21,7 +21,7 @@ using namespace smooth::GUI::Dialogs;
 
 using namespace BoCA;
 
-freac::MetadataQueryDlg::MetadataQueryDlg(const RecordData &iKnown, const Array<String> &iProviders)
+freac::MetadataQueryDlg::MetadataQueryDlg(const RecordData &iKnown, const Array<String> &iProviders, Bool offerNotFound, Bool *iDoNotDisplayAgain)
 {
 	BoCA::Config	*config = BoCA::Config::Get();
 	BoCA::I18n	*i18n	= BoCA::I18n::Get();
@@ -29,29 +29,37 @@ freac::MetadataQueryDlg::MetadataQueryDlg(const RecordData &iKnown, const Array<
 	i18n->SetContext("Metadata::Query");
 
 	known	    = iKnown;
+	providers   = iProviders;
+
 	result	    = LOOKUP_NOT_FOUND;
 	canceled    = False;
 	finished    = False;
 	selecting   = False;
 	queryThread = NIL;
 
-	providers   = iProviders;
+	notFoundShown	  = False;
+	doNotDisplayAgain = iDoNotDisplayAgain;
 
 	lookup.selectMatch.Connect(&MetadataQueryDlg::SelectMatch, this);
-	lookup.onQueryProvider.Connect(&MetadataQueryDlg::OnQueryProvider, this);
+	lookup.onQueryProvider.Connect(&MetadataQueryDlg::ShowProvider, this);
 
-	if (!config->GetIntValue(Config::CategorySettingsID, Config::SettingsEnableConsoleID, Config::SettingsEnableConsoleDefault))
-	{
-		mainWnd		 = new Window(i18n->TranslateString("Online database query"), Point(config->GetIntValue(Config::CategorySettingsID, Config::SettingsWindowPosXID, Config::SettingsWindowPosXDefault), config->GetIntValue(Config::CategorySettingsID, Config::SettingsWindowPosYID, Config::SettingsWindowPosYDefault)) + Point(40, 40), Size(310, 84));
-		mainWnd->SetRightToLeft(i18n->IsActiveLanguageRightToLeft());
+	lookup.SetOfferNotFound(offerNotFound);
 
-		mainWnd_titlebar = new Titlebar(TB_CLOSEBUTTON);
-	}
-	else
-	{
-		mainWnd		 = NIL;
-		mainWnd_titlebar = NIL;
-	}
+	/* Console mode has no progress window.
+	 */
+	mainWnd		 = NIL;
+	mainWnd_titlebar = NIL;
+
+	text_status	 = NIL;
+	prog_status	 = NIL;
+	btn_cancel	 = NIL;
+
+	if (config->GetIntValue(Config::CategorySettingsID, Config::SettingsEnableConsoleID, Config::SettingsEnableConsoleDefault)) return;
+
+	mainWnd		 = new Window(i18n->TranslateString("Online database query"), Point(config->GetIntValue(Config::CategorySettingsID, Config::SettingsWindowPosXID, Config::SettingsWindowPosXDefault), config->GetIntValue(Config::CategorySettingsID, Config::SettingsWindowPosYID, Config::SettingsWindowPosYDefault)) + Point(40, 40), Size(310, 84));
+	mainWnd->SetRightToLeft(i18n->IsActiveLanguageRightToLeft());
+
+	mainWnd_titlebar = new Titlebar(TB_CLOSEBUTTON);
 
 	text_status	 = new Text(NIL, Point(7, 5));
 	prog_status	 = new Progressbar(Point(7, 24), Size(200, 0), OR_HORZ, PB_NOTEXT, 0, 100, 0);
@@ -59,62 +67,72 @@ freac::MetadataQueryDlg::MetadataQueryDlg(const RecordData &iKnown, const Array<
 	btn_cancel	 = new Button(i18n->TranslateString("Cancel"), Point(215, 23), Size());
 	btn_cancel->onAction.Connect(&MetadataQueryDlg::Cancel, this);
 
-	if (mainWnd != NIL)
-	{
-		Add(mainWnd);
+	Add(mainWnd);
 
-		mainWnd->Add(btn_cancel);
-		mainWnd->Add(text_status);
-		mainWnd->Add(prog_status);
-		mainWnd->Add(mainWnd_titlebar);
+	mainWnd->Add(btn_cancel);
+	mainWnd->Add(text_status);
+	mainWnd->Add(prog_status);
+	mainWnd->Add(mainWnd_titlebar);
 
-		mainWnd->doClose.Connect(&MetadataQueryDlg::CloseWindow, this);
+	mainWnd->doClose.Connect(&MetadataQueryDlg::CloseWindow, this);
+	mainWnd->onShow.Connect(&MetadataQueryDlg::StartLookup, this);
 
-		mainWnd->SetFlags(mainWnd->GetFlags() | WF_NOTASKBUTTON | WF_MODAL);
-		mainWnd->SetIcon(ImageLoader::Load(String(Config::Get()->resourcesPath).Append("icons/freac.png")));
-	}
+	mainWnd->SetFlags(mainWnd->GetFlags() | WF_NOTASKBUTTON | WF_MODAL);
+	mainWnd->SetIcon(ImageLoader::Load(String(Config::Get()->resourcesPath).Append("icons/freac.png")));
 }
 
 freac::MetadataQueryDlg::~MetadataQueryDlg()
 {
+	if (mainWnd == NIL) return;
+
 	DeleteObject(text_status);
 	DeleteObject(prog_status);
 	DeleteObject(btn_cancel);
-
-	if (mainWnd == NIL) return;
 
 	DeleteObject(mainWnd_titlebar);
 	DeleteObject(mainWnd);
 }
 
+Void freac::MetadataQueryDlg::SetFailedProviders(const Array<String> &providers)
+{
+	lookup.SetFailedProviders(providers);
+}
+
 const Error &freac::MetadataQueryDlg::ShowDialog()
 {
-	/* Show the window only in GUI mode.
+	/* In GUI mode, WaitUntilClosed shows the window, and showing it
+	 * starts the lookup thread. Console mode starts it here.
 	 */
-	if (mainWnd != NIL) mainWnd->Show();
-
-	/* Start the lookup thread and wait for it to finish.
-	 */
-	queryThread = NonBlocking0<>(&MetadataQueryDlg::QueryThread, this).Call();
-
 	if (mainWnd != NIL) mainWnd->WaitUntilClosed();
+	else		    StartLookup();
 
-	/* After a cancel, the provider stops its request once the server
-	 * accepted the connection. Wait up to two seconds for the thread
-	 * to finish, and stop it only if it is still running then, for
-	 * example while it waits for a connection or in a CDDBP session,
-	 * which cannot be canceled. No provider holds a lock while it
-	 * waits. The wait runs here, after the window is gone, so that
-	 * neither Cancel nor CloseWindow keeps the window open.
+	/* After a cancel, this waits until the provider stops its request.
+	 * That is not immediate while the request waits for a connection or
+	 * in a CDDBP session. The wait runs after the window is gone, so that
+	 * neither Cancel nor CloseWindow keeps the window open, and without
+	 * the application lock, which the thread can need meanwhile.
 	 */
-	if (canceled)
-	{
-		for (Int i = 0; i < 200 && queryThread->GetStatus() == Threads::THREAD_RUNNING; i++) S::System::System::Sleep(10);
+	Threads::Thread	*thread;
 
-		if (queryThread->GetStatus() == Threads::THREAD_RUNNING) queryThread->Stop();
+	{
+		Threads::Lock	 lock(stateMutex);
+
+		thread = queryThread;
+
+		/* A window that closed before it was shown started no
+		 * lookup.
+		 */
+		if (thread == NIL) canceled = True;
 	}
 
-	queryThread->Wait();
+	Int	 suspendCount = GUI::Application::Lock::SuspendLock();
+
+	if (thread != NIL) thread->Wait();
+
+	GUI::Application::Lock::ResumeLock(suspendCount);
+
+	errors		= lookup.GetErrors();
+	failedProviders = lookup.GetFailedProviders();
 
 	/* A Cancel that arrived after the thread already had a result
 	 * must still win, or Lookup's outcome would override it.
@@ -127,16 +145,32 @@ const Error &freac::MetadataQueryDlg::ShowDialog()
 	return error;
 }
 
+/* Start the lookup thread once, when the window appears. Before that,
+ * the window cannot close behind the back of the thread, and a fast
+ * thread cannot close the window before it is shown. Under stateMutex,
+ * so that StopLookup and CloseWindow see either no thread or one that
+ * they can stop.
+ */
+Void freac::MetadataQueryDlg::StartLookup()
+{
+	Threads::Lock	 lock(stateMutex);
+
+	if (queryThread != NIL || canceled) return;
+
+	queryThread = NonBlocking0<>(&MetadataQueryDlg::QueryThread, this).Call();
+}
+
+/* The lookup thread. It closes the window only if the user did not
+ * cancel. After a cancel, the window is closed already, and ShowDialog
+ * waits for this thread on the main thread. Window::Close waits for the
+ * main thread on some backends, for example Cocoa, so a call here would
+ * deadlock. The mutex makes sure that either this thread or StopLookup
+ * wins.
+ */
 Int freac::MetadataQueryDlg::QueryThread()
 {
 	result = lookup.Lookup(known, providers, record);
 
-	/* Close the window only if the user did not cancel. After a cancel,
-	 * the window is closed already, and ShowDialog waits for this thread
-	 * on the main thread. Window::Close waits for the main thread on
-	 * some backends, for example Cocoa, so a call here would deadlock.
-	 * The mutex makes sure that either this thread or StopLookup wins.
-	 */
 	stateMutex.Lock();
 
 	Bool	 closeWindow = !canceled;
@@ -148,6 +182,63 @@ Int freac::MetadataQueryDlg::QueryThread()
 	if (closeWindow && mainWnd != NIL) mainWnd->Close();
 
 	return Success();
+}
+
+/* Called on the lookup thread when the user must choose a match. The
+ * progress window stays, and Cancel and CloseWindow refuse, while the
+ * match window is open. The match dialog waits for its threads only
+ * after that, so that the progress window can be canceled meanwhile.
+ */
+Int freac::MetadataQueryDlg::SelectMatch(BoCA::AS::MetadataComponent *provider, const String &providerID, const Array<MetadataMatch> &matches, Bool fuzzy, RecordData &selected, String &error)
+{
+	if (mainWnd == NIL) return MATCH_FIRST;
+
+	Bool	*notFoundDisplay = NIL;
+
+	if (!BeginSelect(matches.Length() == 0, notFoundDisplay)) return MATCH_CANCELED;
+
+	MetadataMatchDlg	 dlg(known, providers, provider, providerID, matches, fuzzy, matches.Length() == 0 ? lookup.GetFallbackReason() : LOOKUP_FOUND, notFoundDisplay);
+
+	dlg.ShowDialog();
+
+	Int	 choice = dlg.GetResult();
+
+	if (choice == MATCH_SELECTED || choice == MATCH_ERROR) selected = dlg.GetRecord();
+	if (choice == MATCH_ERROR)			       error	= dlg.GetErrorString();
+
+	EndSelect();
+
+	dlg.WaitForThreads();
+
+	return choice;
+}
+
+/* Called before the match dialog opens. While the match dialog is
+ * open, StopLookup and CloseWindow refuse, so that the window stays and
+ * the main thread keeps processing events for the dialog.
+ */
+Bool freac::MetadataQueryDlg::BeginSelect(Bool noMatches, Bool *&notFoundDisplay)
+{
+	Threads::Lock	 lock(stateMutex);
+
+	if (canceled) return False;
+
+	selecting = True;
+
+	/* Without matches, no provider found a record.
+	 */
+	if (noMatches) notFoundShown = True;
+
+	notFoundDisplay = noMatches ? doNotDisplayAgain : NIL;
+
+	return True;
+}
+
+Void freac::MetadataQueryDlg::EndSelect()
+{
+	Threads::Lock	 lock(stateMutex);
+
+	selecting = False;
 }
 
 Void freac::MetadataQueryDlg::Cancel()
@@ -176,73 +267,52 @@ Bool freac::MetadataQueryDlg::StopLookup()
 }
 
 /* Called when the titlebar close button (or the window manager's
- * close action) is used, and when QueryThread closes the window after
- * Lookup finished. Depending on the GUI backend, it runs on the thread
- * that requested the close or on the thread that owns the window, so
- * StopLookup uses the finished flag, not the current thread, to tell
- * the two apart. The window closes at once; ShowDialog waits for the
+ * close action) is used, and when the lookup thread closes the window
+ * after Lookup finished. Depending on the GUI backend, it runs on the
+ * thread that requested the close or on the thread that owns the
+ * window, so StopLookup uses the finished flag, not the current thread,
+ * to tell the two apart. The window closes at once; ShowDialog waits for the
  * lookup thread after that.
  */
 Bool freac::MetadataQueryDlg::CloseWindow()
 {
-	if (queryThread == NIL) return True;
-
-	/* Keep the window while the match dialog is open.
+	/* Keep the window while the match dialog is open. Decide and stop
+	 * under one lock, so that the match dialog cannot open in between.
+	 * The mutex is recursive, so StopLookup can take it again.
 	 */
-	{
-		Threads::Lock	 lock(stateMutex);
+	Threads::Lock	 lock(stateMutex);
 
-		if (selecting) return False;
-	}
+	/* Without a thread, the window closes before it was shown, and
+	 * no lookup starts after that.
+	 */
+	if (queryThread == NIL) { canceled = True; return True; }
+
+	if (selecting) return False;
 
 	StopLookup();
 
 	return True;
 }
 
-/* Called on the lookup thread when the user must choose a match.
+/* Called on the lookup thread before a provider is queried. Translate
+ * and change the widgets under the application lock, which the window
+ * needs to close, and not after a cancel.
  */
-Int freac::MetadataQueryDlg::SelectMatch(const String &providerName, const Array<MetadataMatch> &matches, Bool fuzzy)
+Void freac::MetadataQueryDlg::ShowProvider(const String &providerName)
 {
-	if (mainWnd == NIL) return 0;
+	if (mainWnd == NIL) return;
 
-	/* After a cancel, the window is gone and the main thread waits for
-	 * this thread, so no dialog may open. While the match dialog is
-	 * open, StopLookup and CloseWindow refuse, so that the window stays
-	 * and the main thread keeps processing events for the dialog.
-	 */
+	GUI::Application::Lock	 appLock;
+
 	{
 		Threads::Lock	 lock(stateMutex);
 
-		if (canceled) return MATCH_CANCELED;
-
-		selecting = True;
+		if (canceled) return;
 	}
-
-	MetadataMatchDlg	 dlg(providerName, matches, fuzzy);
-
-	Int	 index = dlg.ShowDialog() == Success() ? dlg.GetSelectedEntryNumber() : MATCH_CANCELED;
-
-	stateMutex.Lock();
-
-	selecting = False;
-
-	stateMutex.Release();
-
-	if (index == MATCH_CANCELED) return MATCH_CANCELED;
-
-	return index >= 0 ? index : MATCH_NONE;
-}
-
-Void freac::MetadataQueryDlg::OnQueryProvider(const String &providerName)
-{
-	if (canceled) return;
 
 	BoCA::I18n	*i18n = BoCA::I18n::Get();
 
-	i18n->SetContext("Metadata::Query");
-
-	text_status->SetText(i18n->AddEllipsis(i18n->TranslateString("Querying %1").Replace("%1", providerName)));
+	text_status->SetText(i18n->AddEllipsis(i18n->TranslateString("Querying %1", "Metadata::Query").Replace("%1", providerName)));
 	prog_status->SetValue(50);
 }
 
@@ -263,6 +333,9 @@ Int freac::MetadataQueryDlg::QueryDisc(const Track &track, Bool autoQuery, Recor
 	Int		 result;
 	Array<String>	 errors;
 
+	Bool		 notFoundShown	   = False;
+	Bool		 doNotDisplayAgain = !config->GetIntValue(Config::CategoryMetadataID, Config::MetadataDisplayNotFoundID, Config::MetadataDisplayNotFoundDefault);
+
 	/* Take a record that was found for this disc before.
 	 */
 	if (MetadataLookup::GetCachedRecord(known, record)) return LOOKUP_FOUND;
@@ -276,14 +349,22 @@ Int freac::MetadataQueryDlg::QueryDisc(const Track &track, Bool autoQuery, Recor
 	}
 	else
 	{
-		MetadataQueryDlg dlg(known, providers);
+		/* An automatic query opens the dialog for a disc without a
+		 * record only if the user did not turn the note off.
+		 */
+		Bool	 offerNotFound = !console && (!autoQuery || !doNotDisplayAgain);
+
+		MetadataQueryDlg dlg(known, providers, offerNotFound, autoQuery ? &doNotDisplayAgain : NIL);
 
 		dlg.ShowDialog();
 
-		result = dlg.GetResult();
+		result	      = dlg.GetResult();
+		notFoundShown = dlg.IsNotFoundShown();
+
+		if (notFoundShown && autoQuery) config->SetIntValue(Config::CategoryMetadataID, Config::MetadataDisplayNotFoundID, !doNotDisplayAgain);
 
 		if (result == LOOKUP_FOUND) record = dlg.GetRecord();
-		if (result == LOOKUP_ERROR) errors = dlg.GetLookup().GetErrors();
+		if (result == LOOKUP_ERROR) errors = dlg.GetErrors();
 
 		if (result == LOOKUP_FOUND) MetadataLookup::CacheRecord(record);
 		if (result == LOOKUP_FOUND) MetadataQueue().RemoveQuery(known);
@@ -301,7 +382,7 @@ Int freac::MetadataQueryDlg::QueryDisc(const Track &track, Bool autoQuery, Recor
 	{
 		OfferQueryLater(errors, known);
 	}
-	else if (result == LOOKUP_NOT_FOUND)
+	else if (result == LOOKUP_NOT_FOUND && !notFoundShown)
 	{
 		String	 note = MetadataQueue::GetDescription(known);
 
@@ -309,8 +390,6 @@ Int freac::MetadataQueryDlg::QueryDisc(const Track &track, Bool autoQuery, Recor
 
 		if (autoQuery)
 		{
-			Bool	 doNotDisplayAgain = !config->GetIntValue(Config::CategoryMetadataID, Config::MetadataDisplayNotFoundID, Config::MetadataDisplayNotFoundDefault);
-
 			if (!doNotDisplayAgain)
 			{
 				MessageDlg	 messageBox(note, i18n->TranslateString("Info", "Messages"), Message::Buttons::Ok, Message::Icon::Information, i18n->TranslateString("Do not display this note again"), &doNotDisplayAgain);
@@ -325,7 +404,7 @@ Int freac::MetadataQueryDlg::QueryDisc(const Track &track, Bool autoQuery, Recor
 			BoCA::Utilities::InfoMessage(note);
 		}
 	}
-	else if (result == LOOKUP_NO_PROVIDER && !autoQuery)
+	else if (result == LOOKUP_NO_PROVIDER && !autoQuery && !notFoundShown)
 	{
 		ShowNoProviderError();
 	}

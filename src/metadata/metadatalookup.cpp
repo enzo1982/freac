@@ -99,9 +99,33 @@ freac::MetadataLookup::MetadataLookup()
 {
 	autoSelect	= BoCA::Config::Get()->GetIntValue(Config::CategoryMetadataID, Config::MetadataAutoSelectID, Config::MetadataAutoSelectDefault);
 
+	offerNotFound	= False;
+
+	fallbackReason	= LOOKUP_NOT_FOUND;
+
 	cancel		= False;
 
 	activeProvider	= NIL;
+}
+
+/* The providers that can look up a record by its ID, in order.
+ */
+Array<String> freac::MetadataLookup::GetIDProviders(const Array<String> &providerIDs)
+{
+	Array<String>	 result;
+
+	foreach (const String &providerID, providerIDs)
+	{
+		MetadataComponent	*provider = CreateProvider(providerID);
+
+		if (provider == NIL) continue;
+
+		if (provider->GetQueryKeys() & METADATA_QUERY_KEY_ID) result.Add(providerID);
+
+		Registry::Get().DeleteComponent(provider);
+	}
+
+	return result;
 }
 
 freac::MetadataLookup::~MetadataLookup()
@@ -119,6 +143,27 @@ Void freac::MetadataLookup::SetActiveProvider(MetadataComponent *provider)
 	activeProvider = provider;
 
 	if (cancel && activeProvider != NIL) activeProvider->Cancel();
+}
+
+Bool freac::MetadataLookup::IsCanceled()
+{
+	Threads::Lock	 lock(activeProviderMutex);
+
+	return cancel;
+}
+
+/* The display name of a provider, from the component registry.
+ */
+String freac::MetadataLookup::GetProviderName(const String &providerID)
+{
+	Registry	&boca = Registry::Get();
+
+	for (Int i = 0; i < boca.GetNumberOfComponents(); i++)
+	{
+		if (boca.GetComponentID(i) == providerID) return boca.GetComponentName(i);
+	}
+
+	return providerID;
 }
 
 Void freac::MetadataLookup::Cancel()
@@ -610,13 +655,31 @@ Int freac::MetadataLookup::ApplyToJoblist(const RecordData &record, Bool setOrig
 	return changed;
 }
 
+Array<String> freac::MetadataLookup::GetErrors()
+{
+	Threads::Lock	 lock(activeProviderMutex);
+
+	return errors;
+}
+
+Array<String> freac::MetadataLookup::GetFailedProviders()
+{
+	Threads::Lock	 lock(activeProviderMutex);
+
+	return failedProviders;
+}
+
 Void freac::MetadataLookup::SetFailedProviders(const Array<String> &providers)
 {
+	Threads::Lock	 lock(activeProviderMutex);
+
 	failedProviders = providers;
 }
 
-Bool freac::MetadataLookup::IsFailedProvider(const String &providerID) const
+Bool freac::MetadataLookup::IsFailedProvider(const String &providerID)
 {
+	Threads::Lock	 lock(activeProviderMutex);
+
 	foreach (const String &failedProvider, failedProviders) if (failedProvider == providerID) return True;
 
 	return False;
@@ -629,14 +692,31 @@ Void freac::MetadataLookup::RecordProviderError(MetadataComponent *provider, con
 {
 	/* A canceled request fails, but that is no error of the provider.
 	 */
-	if (cancel) return;
+	if (IsCanceled()) return;
 
-	String	 error = String(provider->GetName()).Append(": ").Append(provider->GetErrorString());
+	RecordError(String(provider->GetName()).Append(": ").Append(provider->GetErrorString()), providerID, protocol);
+}
+
+/* Record an error text of a provider, for example one that the match
+ * dialog got when it read a record.
+ */
+Void freac::MetadataLookup::RecordError(const String &error, const String &providerID, BoCA::Protocol *protocol)
+{
+	/* Check and record under one lock, so that no error comes in after
+	 * a Cancel. Write the protocol after releasing it, because the
+	 * protocol notifies its listeners, which can paint.
+	 */
+	{
+		Threads::Lock	 lock(activeProviderMutex);
+
+		if (cancel) return;
+
+		errors.Add(error);
+
+		if (!IsFailedProvider(providerID)) failedProviders.Add(providerID);
+	}
 
 	protocol->Write(error, MessageTypeError);
-
-	errors.Add(error);
-	failedProviders.Add(providerID);
 }
 
 /* Query the providers in order and stop at the first one with a match.
@@ -666,9 +746,20 @@ Int freac::MetadataLookup::Lookup(const RecordData &known, const Array<String> &
 
 	Int			 result	   = LOOKUP_NOT_FOUND;
 
+	/* Remember if the match dialog was shown, for the dialog without
+	 * matches below.
+	 */
+	Bool			 showedMatchDialog = False;
+
+	String			 error;
+
+	activeProviderMutex.Lock();
+
 	errors.RemoveAll();
 
-	for (Int i = 0; i < providerIDs.Length() && !cancel; i++)
+	activeProviderMutex.Release();
+
+	for (Int i = 0; i < providerIDs.Length() && !IsCanceled(); i++)
 	{
 		const String	&providerID = providerIDs.GetNth(i);
 
@@ -705,13 +796,24 @@ Int freac::MetadataLookup::Lookup(const RecordData &known, const Array<String> &
 		}
 		else if (result == LOOKUP_FOUND)
 		{
-			Int	 index = 0;
+			if ((matches.Length() > 1 || fuzzy) && !autoSelect && !IsCanceled())
+			{
+				/* The match dialog reads the record for its preview.
+				 */
+				Int	 choice = selectMatch.Call(provider, providerID, matches, fuzzy, record, error);
 
-			if ((matches.Length() > 1 || fuzzy) && !autoSelect && !cancel) index = selectMatch.Call(provider->GetName(), matches, fuzzy);
+				showedMatchDialog = (choice != MATCH_FIRST);
 
-			if	(cancel || index == MATCH_CANCELED)    result = LOOKUP_CANCELED;
-			else if (index < 0 || index >= matches.Length()) result = LOOKUP_NOT_FOUND;
-			else						 result = ReadRecord(provider, providerID, matches.GetNth(index).recordID, record, protocol);
+				if	(IsCanceled() || choice == MATCH_CANCELED) result = LOOKUP_CANCELED;
+				else if (choice == MATCH_SELECTED)	      result = AcceptRecord(providerID, record, protocol);
+				else if (choice == MATCH_FIRST)		      result = ReadRecord(provider, providerID, matches.GetFirst().recordID, record, protocol);
+				else if (choice == MATCH_ERROR)		    { RecordError(error, record.provider, protocol); result = LOOKUP_ERROR; }
+				else					      result = LOOKUP_NOT_FOUND;
+			}
+			else if (!IsCanceled())
+			{
+				result = ReadRecord(provider, providerID, matches.GetFirst().recordID, record, protocol);
+			}
 		}
 
 		SetActiveProvider(NIL);
@@ -727,7 +829,7 @@ Int freac::MetadataLookup::Lookup(const RecordData &known, const Array<String> &
 	 */
 	if (fuzzyProvider != NIL)
 	{
-		if (result != LOOKUP_FOUND && result != LOOKUP_CANCELED && !cancel)
+		if (result != LOOKUP_FOUND && result != LOOKUP_CANCELED && !IsCanceled())
 		{
 			SetActiveProvider(fuzzyProvider);
 
@@ -741,7 +843,26 @@ Int freac::MetadataLookup::Lookup(const RecordData &known, const Array<String> &
 		boca.DeleteComponent(fuzzyProvider);
 	}
 
-	if (cancel || result == LOOKUP_CANCELED) return LOOKUP_CANCELED;
+	/* If no record was found, because the providers found nothing,
+	 * failed or could not query this disc, let the user look one up by
+	 * its ID, unless the match dialog was shown already. The caller
+	 * decides with offerNotFound if the dialog may open; automatic
+	 * selection of a match does not matter here.
+	 */
+	if (result != LOOKUP_FOUND && result != LOOKUP_CANCELED && !IsCanceled() && offerNotFound && !showedMatchDialog && GetIDProviders(providerIDs).Length() > 0)
+	{
+		if	(failed  > 0) fallbackReason = LOOKUP_ERROR;
+		else if (queried == 0) fallbackReason = LOOKUP_NO_PROVIDER;
+		else		       fallbackReason = LOOKUP_NOT_FOUND;
+
+		Int	 choice = selectMatch.Call(NIL, String(), Array<MetadataMatch>(), False, record, error);
+
+		if	(choice == MATCH_CANCELED) result = LOOKUP_CANCELED;
+		else if (choice == MATCH_SELECTED) result = AcceptRecord(record.provider, record, protocol);
+		else if (choice == MATCH_ERROR)	 { RecordError(error, record.provider, protocol); failed++; }
+	}
+
+	if (IsCanceled() || result == LOOKUP_CANCELED) return LOOKUP_CANCELED;
 
 	if (result == LOOKUP_FOUND)	return LOOKUP_FOUND;
 
@@ -797,6 +918,19 @@ Int freac::MetadataLookup::ReadRecord(MetadataComponent *provider, const String 
 	if (record.provider == NIL) record.provider = providerID;
 
 	protocol->Write(String(provider->GetName()).Append(": Record ").Append(record.recordID));
+
+	return LOOKUP_FOUND;
+}
+
+/* Take a record that the match dialog read. A record found by its ID
+ * can come from another provider, so the protocol names the provider
+ * of the record, as ReadRecord does. Returns LOOKUP_FOUND.
+ */
+Int freac::MetadataLookup::AcceptRecord(const String &providerID, RecordData &record, BoCA::Protocol *protocol)
+{
+	if (record.provider == NIL) record.provider = providerID;
+
+	protocol->Write(String(GetProviderName(record.provider)).Append(": Record ").Append(record.recordID).Append(" (selected)"));
 
 	return LOOKUP_FOUND;
 }
