@@ -117,9 +117,6 @@
     <ClCompile Include="..\..\src\dialogs\addpattern.cpp">
       <Filter>Quelldateien\dialogs</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\dialogs\metadata\lookupbyid.cpp">
-      <Filter>Quelldateien\dialogs\metadata</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\dialogs\metadata\managequeries.cpp">
       <Filter>Quelldateien\dialogs\metadata</Filter>
     </ClCompile>
@@ -313,9 +310,6 @@
     </ClInclude>
     <ClInclude Include="..\..\include\dialogs\addpattern.h">
       <Filter>Headerdateien\dialogs</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\include\dialogs\metadata\lookupbyid.h">
-      <Filter>Headerdateien\dialogs\metadata</Filter>
     </ClInclude>
     <ClInclude Include="..\..\include\dialogs\metadata\managequeries.h">
       <Filter>Headerdateien\dialogs\metadata</Filter>

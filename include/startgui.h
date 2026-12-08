@@ -155,7 +155,6 @@ namespace freac
 
 			Void						 QueryMetadata();
 			Void						 QueryMetadataLater();
-			Void						 LookupMetadataByID();
 			Void						 SubmitMetadata();
 
 			Void						 ConfigureCDDB();

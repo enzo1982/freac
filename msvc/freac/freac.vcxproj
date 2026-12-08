@@ -328,7 +328,6 @@
     <ClCompile Include="..\..\src\metadata\metadataqueue.cpp" />
     <ClCompile Include="..\..\src\dialogs\adddirectory.cpp" />
     <ClCompile Include="..\..\src\dialogs\addpattern.cpp" />
-    <ClCompile Include="..\..\src\dialogs\metadata\lookupbyid.cpp" />
     <ClCompile Include="..\..\src\dialogs\metadata\managequeries.cpp" />
     <ClCompile Include="..\..\src\dialogs\metadata\multimatch.cpp" />
     <ClCompile Include="..\..\src\dialogs\metadata\query.cpp" />
@@ -410,7 +409,6 @@
     <ClInclude Include="..\..\include\utilities.h" />
     <ClInclude Include="..\..\include\dialogs\adddirectory.h" />
     <ClInclude Include="..\..\include\dialogs\addpattern.h" />
-    <ClInclude Include="..\..\include\dialogs\metadata\lookupbyid.h" />
     <ClInclude Include="..\..\include\dialogs\metadata\managequeries.h" />
     <ClInclude Include="..\..\include\dialogs\metadata\multimatch.h" />
     <ClInclude Include="..\..\include\dialogs\metadata\query.h" />
