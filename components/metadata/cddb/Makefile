@@ -21,9 +21,9 @@ LIBS	  =
 
 # Enter addition commands for targets all and clean here:
 ifneq ("$(SRCDIR)","$(CURDIR)")
-	ALLCMD1   = mkdir -p dialogs
+	ALLCMD1   = mkdir -p cddb dialogs
 	ALLCMD2   =
-	CLEANCMD1 = rmdir dialogs || true
+	CLEANCMD1 = rmdir cddb dialogs || true
 	CLEANCMD2 =
 	INSTCMD1  =
 	INSTCMD2  = 
