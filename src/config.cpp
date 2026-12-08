@@ -187,7 +187,7 @@ const String	 freac::Config::DialogsMetadataMatchSizeXID			= "MetadataMatchSizeX
 const Int	 freac::Config::DialogsMetadataMatchSizeXDefault		= 480;
 
 const String	 freac::Config::DialogsMetadataMatchSizeYID			= "MetadataMatchSizeY";
-const Int	 freac::Config::DialogsMetadataMatchSizeYDefault		= 300;
+const Int	 freac::Config::DialogsMetadataMatchSizeYDefault		= 440;
 
 const String	 freac::Config::DialogsMetadataSubmitSizeXID			= "CDDBSubmitSizeX";
 const Int	 freac::Config::DialogsMetadataSubmitSizeXDefault		= 510;

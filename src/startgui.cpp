@@ -828,15 +828,18 @@ Void freac::freacGUI::QueryMetadata()
 
 	for (Int i = 0; i < discs.Length(); i++)
 	{
+		/* With only one disc, the match dialog opens if no record is
+		 * found, so that the user can look one up by its ID.
+		 */
 		const RecordData	&known = discs.GetNth(i);
-		MetadataQueryDlg	 dlg(known, providers);
+		MetadataQueryDlg	 dlg(known, providers, discs.Length() == 1, NIL);
 
-		dlg.GetLookup().SetFailedProviders(failedProviders);
+		dlg.SetFailedProviders(failedProviders);
 		dlg.ShowDialog();
 
 		Int	 result = dlg.GetResult();
 
-		failedProviders = dlg.GetLookup().GetFailedProviders();
+		failedProviders = dlg.GetFailedProviders();
 
 		/* A cancel stops the whole run.
 		 */
@@ -846,7 +849,7 @@ Void freac::freacGUI::QueryMetadata()
 		 * provider answered: a provider that failed is skipped for the
 		 * later discs, so their lookups have no error text of it.
 		 */
-		const Array<String>	&lookupErrors = dlg.GetLookup().GetErrors();
+		const Array<String>	&lookupErrors = dlg.GetErrors();
 
 		foreach (const String &error, lookupErrors)
 		{
@@ -880,7 +883,7 @@ Void freac::freacGUI::QueryMetadata()
 				break;
 			}
 		}
-		else if (result == LOOKUP_NOT_FOUND)
+		else if (result == LOOKUP_NOT_FOUND && !dlg.IsNotFoundShown())
 		{
 			String	 note = MetadataQueue::GetDescription(known);
 
