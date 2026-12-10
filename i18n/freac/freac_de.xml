@@ -108,14 +108,9 @@
       </section>
 
       <section name="Database">
-	<entry id="1200" string="Query CDDB database">CDDB-Datenbank abfragen</entry>
-	<entry id="1201" string="Submit CDDB data">CDDB-Daten senden</entry>
-	<entry id="1202" string="Query CDDB database later">CDDB-Datenbank später abfragen</entry>
 	<entry id="1203" string="Show queued CDDB entries">Gespeicherte CDDB-Einträge anzeigen</entry>
-	<entry id="1204" string="Show queued CDDB queries">Gespeicherte CDDB-Abfragen anzeigen</entry>
 	<entry id="1205" string="Enable CDDB cache">CDDB-Cache aktivieren</entry>
 	<entry id="1206" string="Manage CDDB cache entries">CDDB-Cache-Einträge verwalten</entry>
-	<entry id="1207" string="Automatic CDDB queries">Automatische CDDB-Abfrage</entry>
       </section>
 
       <section name="Options">
@@ -164,8 +159,6 @@
       <entry id="2001" string="Add audio CD contents to the joblist">Audio-CD-Inhalt zur Liste hinzufügen</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">Den ausgewählten Eintrag aus der Liste entfernen</entry>
       <entry id="2003" string="Clear the entire joblist">Alle Einträge aus der Liste entfernen</entry>
-      <entry id="2004" string="Query CDDB database">CDDB-Datenbank abfragen</entry>
-      <entry id="2005" string="Submit CDDB data">CDDB-Daten senden</entry>
       <entry id="2006" string="Configure general settings">Allgemeine Einstellungen konfigurieren</entry>
       <entry id="2007" string="Configure signal processing">Signalverarbeitung konfigurieren</entry>
       <entry id="2008" string="Configure the selected audio encoder">Den ausgewählten Kodierer konfigurieren</entry>
@@ -318,79 +311,110 @@
       </section>
     </section>
 
-    <section name="CDDB">
-
-      <section name="Submit">
-	<entry id="4000" string="CDDB data">CDDB-Daten</entry>
-	<entry id="4001" string="Submit">Senden</entry>
-	<entry id="4002" string="No audio CD in drive!">Keine Audio-CD im Laufwerk!</entry>
-	<entry id="4003" string="Submitting CD information">Sende CD-Informationen</entry>
-	<entry id="4004" string="Update joblist with this information">Jobliste mit diesen Informationen aktualisieren</entry>
-	<entry id="4005" string="Status">Status</entry>
-	<entry id="4006" string="Successfully read CD!">CD erfolgreich eingelesen!</entry>
-	<entry id="4007" string="Save entry">Speichern</entry>
-	<entry id="4008" string="Various artists">Verschiedene Künstler</entry>
-	<entry id="4009" string="Data track">Datentrack</entry>
-	<entry id="4010" string="Submit to online database later">Später an Online-Datenbank senden</entry>
-	<entry id="4011" string="Active CD-ROM drive">Aktives CD-ROM-Laufwerk</entry>
-
-	<section name="Errors">
-	  <entry id="4050" string="Some error occurred trying to connect to the freedb server.">Fehler beim Verbinden mit dem freedb-Server.</entry>
-	  <entry id="4051" string="Please fill all fields and track titles before submitting.">Bitte fülle alle Felder und Titelnamen vor dem Senden aus.</entry>
-	</section>
-      </section>
+    <section name="Metadata">
 
       <section name="Query">
-	<entry id="4100" string="CDDB query">CDDB-Abfrage</entry>
-	<entry id="4101" string="No freedb entry for this disc.">Kein freedb-Eintrag für diese CD.</entry>
-	<entry id="4102" string="Connecting to freedb server at">Verbinde mit freedb-Server an</entry>
-	<entry id="4103" string="Requesting CD information">Abfrage der CD-Informationen</entry>
-	<entry id="4104" string="No exact matches found">Keine genauen Übereinstimmungen gefunden</entry>
-	<entry id="4105" string="Multiple matches found">Mehrere Übereinstimmungen gefunden</entry>
-	<entry id="4106" string="Matches">Übereinstimmungen</entry>
-	<entry id="4107" string="Select the entry that best fits your CD">Wähle den Eintrag, der am besten zu deiner CD passt</entry>
-	<entry id="4108" string="Would you like to perform this query again later?">Möchtest du diese Abfrage später erneut durchführen?</entry>
-	<entry id="4109" string="Would you like to perform the remaining queries again later?">Möchtest du die verbleibenden Abfragen später erneut durchführen?</entry>
-	<entry id="4110" string="none">keine</entry>
-	<entry id="4111" string="Preview">Vorschau</entry>
-	<entry id="4112" string="loading preview">lade Vorschau</entry>
+	<entry id="4503" string="Would you like to perform this query again later?">Möchtest du diese Abfrage später erneut durchführen?</entry>
+	<entry id="4504" string="Would you like to perform the remaining queries again later?">Möchtest du die verbleibenden Abfragen später erneut durchführen?</entry>
+	<entry id="4507" string="Multiple matches found">Mehrere Übereinstimmungen gefunden</entry>
+	<entry id="4508" string="No exact matches found">Keine genauen Übereinstimmungen gefunden</entry>
+	<entry id="4509" string="Matches">Übereinstimmungen</entry>
+	<entry id="4510" string="Select the entry that best fits your CD">Wähle den Eintrag, der am besten zu deiner CD passt</entry>
+	<entry id="4513" string="none">keine</entry>
+      </section>
+
+      <section name="Queue">
+	<entry id="4604" string="Remove entry">Löschen</entry>
+	<entry id="4605" string="Query">Abfragen</entry>
+	<entry id="4606" string="Query all">Alle abfragen</entry>
+	<entry id="4607" string="Querying CD information">Rufe CD-Informationen ab</entry>
+      </section>
+
+      <section name="Submit">
+	<entry id="4705" string="Submit">Senden</entry>
+	<entry id="4706" string="Submitting CD information">Sende CD-Informationen</entry>
+	<entry id="4707" string="Update joblist with this information">Jobliste mit diesen Informationen aktualisieren</entry>
+	<entry id="4708" string="Status">Status</entry>
+	<entry id="4709" string="No audio CD in drive!">Keine Audio-CD im Laufwerk!</entry>
+	<entry id="4710" string="Successfully read CD!">CD erfolgreich eingelesen!</entry>
+	<entry id="4712" string="Data track">Datentrack</entry>
+	<entry id="4713" string="Active CD-ROM drive">Aktives CD-ROM-Laufwerk</entry>
 
 	<section name="Errors">
-	  <entry id="4150" string="Some error occurred trying to connect to the freedb server.">Fehler beim Verbinden mit dem freedb-Server.</entry>
+	  <entry id="4750" string="Please fill all fields and track titles before submitting.">Bitte fülle alle Felder und Titelnamen vor dem Senden aus.</entry>
 	</section>
       </section>
 
-      <section name="Manage queries">
-	<entry id="4200" string="Remove entry">Löschen</entry>
-	<entry id="4201" string="CDDB queries">CDDB-Abfragen</entry>
-	<entry id="4202" string="Query">Abfragen</entry>
-	<entry id="4203" string="Query all">Alle abfragen</entry>
-	<entry id="4204" string="Query string">Abfrage-String</entry>
-	<entry id="4205" string="CDDB queries to perform">Geplante CDDB-Abfragen</entry>
-	<entry id="4206" string="Querying CD information">Rufe CD-Informationen ab</entry>
-      </section>
+      <section name="CDDB">
 
-      <section name="Manage submits">
-	<entry id="4300" string="Remove entry">Löschen</entry>
-	<entry id="4301" string="CDDB entries to submit">Zu sendende CDDB-Einträge</entry>
-	<entry id="4302" string="Submit all">Alle senden</entry>
-	<entry id="4303" string="CDDB data">CDDB-Daten</entry>
-	<entry id="4304" string="Submit">Senden</entry>
-	<entry id="4305" string="Disc name">CD-Titel</entry>
-	<entry id="4306" string="Preview">Vorschau</entry>
-	<entry id="4307" string="Category">Kategorie</entry>
-	<entry id="4308" string="Submitting CD information">Sende CD-Informationen</entry>
-      </section>
+	<section name="Submit">
+	  <entry id="4000" string="Various artists">Verschiedene Künstler</entry>
 
-      <section name="Manage cache">
-	<entry id="4400" string="CDDB data">CDDB-Daten</entry>
-	<entry id="4401" string="Update joblist with this information">Jobliste mit diesen Informationen aktualisieren</entry>
-	<entry id="4402" string="Charset">Zeichensatz</entry>
-	<entry id="4403" string="Downloaded CDDB entries">Heruntergeladene CDDB-Einträge</entry>
-	<entry id="4404" string="Disc name">CD-Titel</entry>
-	<entry id="4405" string="Preview">Vorschau</entry>
-	<entry id="4406" string="Remove entry">Löschen</entry>
-	<entry id="4407" string="Save entry">Speichern</entry>
+	  <section name="Errors">
+	    <entry id="4050" string="Some error occurred trying to connect to the freedb server.">Fehler beim Verbinden mit dem freedb-Server.</entry>
+	  </section>
+	</section>
+
+	<section name="Query">
+	  <section name="Errors">
+	    <entry id="4150" string="Some error occurred trying to connect to the freedb server.">Fehler beim Verbinden mit dem freedb-Server.</entry>
+	  </section>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4200" string="Enable local CDDB database">Lokale CDDB-Datenbank verwenden</entry>
+	  <entry id="4201" string="Enable remote CDDB database">Entfernte CDDB-Datenbank verwenden</entry>
+	  <entry id="4202" string="CDDB path">CDDB-Pfad</entry>
+	  <entry id="4203" string="Select">Wählen</entry>
+	  <entry id="4204" string="Select the folder of the CDDB database">Wähle den Ordner mit der CDDB-Datenbank</entry>
+	  <entry id="4205" string="CDDB access mode">CDDB-Zugriffsmodus</entry>
+	  <entry id="4206" string="CDDB server">CDDB-Server</entry>
+	  <entry id="4207" string="Port">Port</entry>
+	  <entry id="4208" string="eMail address">eMail-Adresse</entry>
+	  <entry id="4209" string="HTTP settings">HTTP-Einstellungen</entry>
+	  <entry id="4210" string="Proxy settings">Proxy-Einstellungen</entry>
+	  <entry id="4212" string="Enable CDDB cache">CDDB-Cache aktivieren</entry>
+
+	  <section name="Extended">
+	    <entry id="4230" string="Extended CDDB settings">Erweiterte CDDB-Einstellungen</entry>
+	    <entry id="4231" string="CGI scripts">CGI-Scripte</entry>
+	    <entry id="4232" string="CDDB query script">CDDB-Anfragescript</entry>
+	    <entry id="4233" string="CDDB submit script">CDDB-Sendescript</entry>
+	    <entry id="4234" string="no proxy">kein Proxy</entry>
+	    <entry id="4235" string="Proxy type">Proxytyp</entry>
+	    <entry id="4236" string="Proxy server">Proxyserver</entry>
+	    <entry id="4237" string="User name">Benutzername</entry>
+	    <entry id="4238" string="Password">Passwort</entry>
+	  </section>
+
+	  <section name="Errors">
+	    <entry id="4250" string="Please enter a valid eMail address.">Bitte gib eine gültige eMail-Adresse an.</entry>
+	    <entry id="4251" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">Das freedb CDDBP-Protokol kann nicht über HTTP&#10;Forward-Proxies verwendet werden!&#10;&#10;Möchtest du das Protokol auf HTTP ändern?</entry>
+	  </section>
+	</section>
+
+	<section name="Manage submits">
+	  <entry id="4300" string="Remove entry">Löschen</entry>
+	  <entry id="4301" string="CDDB entries to submit">Zu sendende CDDB-Einträge</entry>
+	  <entry id="4302" string="Submit all">Alle senden</entry>
+	  <entry id="4303" string="CDDB data">CDDB-Daten</entry>
+	  <entry id="4304" string="Submit">Senden</entry>
+	  <entry id="4305" string="Disc name">CD-Titel</entry>
+	  <entry id="4306" string="Preview">Vorschau</entry>
+	  <entry id="4307" string="Category">Kategorie</entry>
+	  <entry id="4308" string="Submitting CD information">Sende CD-Informationen</entry>
+	</section>
+
+	<section name="Manage cache">
+	  <entry id="4400" string="CDDB data">CDDB-Daten</entry>
+	  <entry id="4401" string="Update joblist with this information">Jobliste mit diesen Informationen aktualisieren</entry>
+	  <entry id="4402" string="Charset">Zeichensatz</entry>
+	  <entry id="4403" string="Downloaded CDDB entries">Heruntergeladene CDDB-Einträge</entry>
+	  <entry id="4404" string="Disc name">CD-Titel</entry>
+	  <entry id="4405" string="Preview">Vorschau</entry>
+	  <entry id="4406" string="Remove entry">Löschen</entry>
+	  <entry id="4407" string="Save entry">Speichern</entry>
+	</section>
       </section>
     </section>
 
@@ -399,7 +423,6 @@
       <entry id="5001" string="Encoders">Kodierer</entry>
       <entry id="5002" string="Playlists">Playlisten</entry>
       <entry id="5003" string="Language">Sprache</entry>
-      <entry id="5004" string="CDDB">CDDB</entry>
       <entry id="5005" string="Interface">Oberfläche</entry>
       <entry id="5006" string="Metadata">Metadaten</entry>
       <entry id="5007" string="Components">Komponenten</entry>
@@ -477,41 +500,9 @@
 	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Einstellungen für Ausgabeordner und -dateinamen von Cuesheets werden im Bereich&#10;Playlisten konfiguriert.</entry>
       </section>
 
-      <section name="CDDB">
-	<entry id="5300" string="Enable local CDDB database">Lokale CDDB-Datenbank verwenden</entry>
-	<entry id="5301" string="Enable remote CDDB database">Entfernte CDDB-Datenbank verwenden</entry>
-	<entry id="5302" string="CDDB path">CDDB-Pfad</entry>
-	<entry id="5303" string="Select">Wählen</entry>
-	<entry id="5304" string="Select the folder of the CDDB database">Wähle den Ordner mit der CDDB-Datenbank</entry>
-	<entry id="5305" string="CDDB access mode">CDDB-Zugriffsmodus</entry>
-	<entry id="5306" string="CDDB server">CDDB-Server</entry>
-	<entry id="5307" string="Port">Port</entry>
-	<entry id="5308" string="eMail address">eMail-Adresse</entry>
-	<entry id="5309" string="HTTP settings">HTTP-Einstellungen</entry>
-	<entry id="5310" string="Proxy settings">Proxy-Einstellungen</entry>
-	<entry id="5311" string="Options">Optionen</entry>
-	<entry id="5312" string="Automatic CDDB queries">Automatische CDDB-Abfrage</entry>
-	<entry id="5313" string="Prefer CDDB over CD-Text">CD-Text-Infos überschreiben</entry>
-	<entry id="5314" string="Enable CDDB cache">CDDB-Cache aktivieren</entry>
-	<entry id="5315" string="Automatization">Automatisierung</entry>
-	<entry id="5316" string="Always select first entry">Immer ersten Treffer wählen</entry>
-
-	<section name="Extended">
-	  <entry id="5330" string="Extended CDDB settings">Erweiterte CDDB-Einstellungen</entry>
-	  <entry id="5331" string="CGI scripts">CGI-Scripte</entry>
-	  <entry id="5332" string="CDDB query script">CDDB-Anfragescript</entry>
-	  <entry id="5333" string="CDDB submit script">CDDB-Sendescript</entry>
-	  <entry id="5334" string="no proxy">kein Proxy</entry>
-	  <entry id="5335" string="Proxy type">Proxytyp</entry>
-	  <entry id="5336" string="Proxy server">Proxyserver</entry>
-	  <entry id="5337" string="User name">Benutzername</entry>
-	  <entry id="5338" string="Password">Passwort</entry>
-	</section>
-
-	<section name="Errors">
-	  <entry id="5350" string="Please enter a valid eMail address.">Bitte gib eine gültige eMail-Adresse an.</entry>
-	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">Das freedb CDDBP-Protokol kann nicht über HTTP&#10;Forward-Proxies verwendet werden!&#10;&#10;Möchtest du das Protokol auf HTTP ändern?</entry>
-	</section>
+      <section name="Metadata">
+	<entry id="6203" string="Options">Optionen</entry>
+	<entry id="6205" string="Always select first entry">Immer ersten Treffer wählen</entry>
       </section>
 
       <section name="Language">
