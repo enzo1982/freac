@@ -98,7 +98,7 @@ namespace freac
 			static Int			 ApplyToJoblist(const BoCA::RecordData &, Bool, Bool merge = False);
 
 			/* Records that were found or chosen in this session, so that
-			 * adding a disc again does not repeat its lookup.
+			 * the conversion log can name the record of a disc.
 			 */
 			static Bool			 GetCachedRecord(const BoCA::RecordData &, BoCA::RecordData &);
 			static Void			 CacheRecord(const BoCA::RecordData &);
