@@ -316,9 +316,8 @@ Void freac::MetadataQueryDlg::ShowProvider(const String &providerName)
 	prog_status->SetValue(50);
 }
 
-/* Look up the disc of a track with all enabled providers, unless a
- * record was found for it in this session. Offers the queue after an
- * error and shows a note if no record was found.
+/* Look up the disc of a track with all enabled providers. Offers the
+ * queue after an error and shows a note if no record was found.
  */
 Int freac::MetadataQueryDlg::QueryDisc(const Track &track, Bool autoQuery, RecordData &record)
 {
@@ -336,10 +335,10 @@ Int freac::MetadataQueryDlg::QueryDisc(const Track &track, Bool autoQuery, Recor
 	Bool		 notFoundShown	   = False;
 	Bool		 doNotDisplayAgain = !config->GetIntValue(Config::CategoryMetadataID, Config::MetadataDisplayNotFoundID, Config::MetadataDisplayNotFoundDefault);
 
-	/* Take a record that was found for this disc before.
+	/* Each lookup asks the providers. A record found earlier in this
+	 * session is not reused, so that changes to the provider settings
+	 * and to the CDDB cache apply. The CDDB provider has its own cache.
 	 */
-	if (MetadataLookup::GetCachedRecord(known, record)) return LOOKUP_FOUND;
-
 	if (providers.Length() == 0)
 	{
 		/* Do not create the dialog at all, or the progress window
