@@ -713,7 +713,8 @@ static Void CheckSubmitWithLocalError(AS::MetadataComponent *component, const Re
 }
 
 /* The revision and category that the local database writes apply to
- * that database only. The queue gets the record with its own revision.
+ * that database only. The queue gets the record with its own revision,
+ * but only while the remote database is on.
  */
 static Void CheckSubmitRevisions(AS::MetadataComponent *component, const RecordData &record)
 {
@@ -750,8 +751,15 @@ static Void CheckSubmitRevisions(AS::MetadataComponent *component, const RecordD
 		while (batch.GetSubmits().Length() > 0) batch.DeleteSubmit(batch.GetSubmits().GetFirst());
 	}
 
-	config->SetIntValue("freedb", "EnableLocalCDDB", False);
+	/* Without the remote database, a submit writes the local database
+	 * only and leaves the queue alone.
+	 */
 	config->SetIntValue("freedb", "EnableRemoteCDDB", False);
+
+	Check(component->Submit(record), "CDDB submit to the local database only");
+	Check(CDDBBatch(config).GetSubmits().Length() == 0, "CDDB submit without the remote database is not queued");
+
+	config->SetIntValue("freedb", "EnableLocalCDDB", False);
 	config->SetIntValue("freedb", "QueueSubmits", False);
 
 	config->cacheDir = cacheDir;

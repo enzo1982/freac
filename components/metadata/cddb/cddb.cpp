@@ -349,7 +349,11 @@ Bool BoCA::MetadataCDDB::Submit(const RecordData &record)
 		Protocol::Get("CDDB communication")->Write("CDDB: Unable to write to the local CDDB database; the record is submitted anyway.", MessageTypeWarning);
 	}
 
-	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::QueueSubmitsID, CDDBConfig::QueueSubmitsDefault) || !remote)
+	/* Without the remote database, the record goes to the local
+	 * database only, and not to the queue, so a later send does not
+	 * take records that the user did not want to send.
+	 */
+	if (remote && config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::QueueSubmitsID, CDDBConfig::QueueSubmitsDefault))
 	{
 		if (!CDDBBatch(config).AddSubmit(cddbInfo))
 		{
@@ -359,7 +363,7 @@ Bool BoCA::MetadataCDDB::Submit(const RecordData &record)
 			return False;
 		}
 	}
-	else
+	else if (remote)
 	{
 		if (!CDDBRemote(config, &cancel).Submit(cddbInfo))
 		{
