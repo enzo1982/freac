@@ -89,7 +89,7 @@ Void freac::JobAddFolders::RemoveReferencedFiles()
 	{
 		const String	&file = files.GetNth(i);
 
-		if (!file.EndsWith(".cue")) continue;
+		if (!file.ToLower().EndsWith(".cue")) continue;
 
 		/* Get decoder for file.
 		 */

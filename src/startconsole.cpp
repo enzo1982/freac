@@ -531,7 +531,7 @@ freac::freacCommandline::freacCommandline(const Array<String> &arguments) : args
 
 			/* Handle splitting chapters and cue sheets.
 			 */
-			Bool	 splitFile = splitChapters || currentFile.EndsWith(".cue");
+			Bool	 splitFile = splitChapters || currentFile.ToLower().EndsWith(".cue");
 			String	 pattern   = config->GetStringValue(Config::CategorySettingsID, Config::SettingsEncoderFilenamePatternID, "<filename>");
 
 			config->SetIntValue(Config::CategorySettingsID, Config::SettingsEncodeToSingleFileID, !splitFile);
