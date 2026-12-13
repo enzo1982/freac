@@ -51,11 +51,9 @@ namespace BoCA
 
 			GroupBox	*group_cache;
 			CheckBox	*check_cache;
-			Button		*button_cache;
 
 			GroupBox	*group_submits;
 			CheckBox	*check_queue;
-			Button		*button_queue;
 
 			Bool		 cddb_cache;
 			Bool		 cddb_queue;
@@ -72,8 +70,6 @@ namespace BoCA
 
 			Void		 HTTPSettings();
 			Void		 ProxySettings();
-			Void		 ManageCache();
-			Void		 ManageSubmits();
 		public:
 					 ConfigureCDDB();
 					~ConfigureCDDB();

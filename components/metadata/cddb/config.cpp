@@ -16,8 +16,6 @@
 #include "cddb/cddb.h"
 
 #include "dialogs/extsettings.h"
-#include "dialogs/manage.h"
-#include "dialogs/managesubmits.h"
 
 using namespace smooth::GUI::Dialogs;
 
@@ -102,32 +100,22 @@ BoCA::ConfigureCDDB::ConfigureCDDB()
 	button_proxy	= new Button(i18n->TranslateString("Proxy settings"), Point(188, 159), Size(163, 0));
 	button_proxy->onAction.Connect(&ConfigureCDDB::ProxySettings, this);
 
-	group_cache	= new GroupBox(i18n->TranslateString("Cache"), Point(369, 11), Size(190, 71));
+	group_cache	= new GroupBox(i18n->TranslateString("Cache"), Point(369, 11), Size(190, 43));
 
 	check_cache	= new CheckBox(i18n->TranslateString("Enable CDDB cache"), Point(10, 14), Size(170, 0), &cddb_cache);
 
-	button_cache	= new Button(i18n->TranslateString("Manage cache entries"), Point(10, 39), Size(170, 0));
-	button_cache->onAction.Connect(&ConfigureCDDB::ManageCache, this);
-
 	group_cache->Add(check_cache);
-	group_cache->Add(button_cache);
 
-	group_submits	= new GroupBox(i18n->TranslateString("Submits"), Point(369, 94), Size(190, 71));
+	group_submits	= new GroupBox(i18n->TranslateString("Submits"), Point(369, 66), Size(190, 43));
 
 	check_queue	= new CheckBox(i18n->TranslateString("Queue submits and send them later"), Point(10, 14), Size(170, 0), &cddb_queue);
 
-	button_queue	= new Button(i18n->TranslateString("Show queued submits"), Point(10, 39), Size(170, 0));
-	button_queue->onAction.Connect(&ConfigureCDDB::ManageSubmits, this);
-
 	group_submits->Add(check_queue);
-	group_submits->Add(button_queue);
 
 	Int	 maxTextSize = Math::Max(check_cache->GetUnscaledTextWidth(), check_queue->GetUnscaledTextWidth());
 
 	check_cache->SetWidth(Math::Max(149, maxTextSize + 21));
 	check_queue->SetWidth(check_cache->GetWidth());
-	button_cache->SetWidth(check_cache->GetWidth());
-	button_queue->SetWidth(check_cache->GetWidth());
 
 	group_cache->SetWidth(check_cache->GetWidth() + 20);
 	group_submits->SetWidth(check_cache->GetWidth() + 20);
@@ -191,11 +179,9 @@ BoCA::ConfigureCDDB::~ConfigureCDDB()
 
 	DeleteObject(group_cache);
 	DeleteObject(check_cache);
-	DeleteObject(button_cache);
 
 	DeleteObject(group_submits);
 	DeleteObject(check_queue);
-	DeleteObject(button_queue);
 
 	DeleteObject(layer_local_background);
 	DeleteObject(layer_remote_background);
@@ -284,16 +270,6 @@ Void BoCA::ConfigureCDDB::HTTPSettings()
 Void BoCA::ConfigureCDDB::ProxySettings()
 {
 	cddbExtendedSettingsDlg(cddbExtendedSettingsDlg::TabProxy).ShowDialog();
-}
-
-Void BoCA::ConfigureCDDB::ManageCache()
-{
-	cddbManageDlg().ShowDialog();
-}
-
-Void BoCA::ConfigureCDDB::ManageSubmits()
-{
-	cddbManageSubmitsDlg().ShowDialog();
 }
 
 Int BoCA::ConfigureCDDB::SaveSettings()

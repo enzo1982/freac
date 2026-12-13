@@ -917,13 +917,6 @@ Void freac::freacGUI::SubmitMetadata()
 	MetadataSubmitDlg().ShowDialog();
 }
 
-/* The CDDB cache and the queued CDDB submits are in the CDDB component.
- */
-Void freac::freacGUI::ConfigureCDDB()
-{
-	ConfigureComponent(Config::MetadataCDDBProviderID);
-}
-
 Void freac::freacGUI::ManageMetadataQueries()
 {
 	MetadataManageQueriesDlg().ShowDialog();
@@ -1091,24 +1084,7 @@ Void freac::freacGUI::FillMenus()
 	 */
 	menu_database->AddEntry();
 	menu_database->AddEntry(i18n->TranslateString("Query online databases later"))->onAction.Connect(&freacGUI::QueryMetadataLater, this);
-
-	menu_database->AddEntry();
-
-	/* The CDDB entries need the CDDB component.
-	 */
-	Bool	 haveCDDB = boca.ComponentExists(Config::MetadataCDDBProviderID);
-
-	if (haveCDDB && menu_drives->Length() >= 1) menu_database->AddEntry(i18n->AddEllipsis(i18n->TranslateString("Show queued CDDB entries")))->onAction.Connect(&freacGUI::ConfigureCDDB, this);
-
-	menu_database->AddEntry(i18n->AddEllipsis(i18n->TranslateString("Show queued queries")))->onAction.Connect(&freacGUI::ManageMetadataQueries, this);
-
-	if (haveCDDB)
-	{
-		menu_database->AddEntry();
-
-		menu_database->AddEntry(i18n->TranslateString("Enable CDDB cache"), (Bool *) &config->GetPersistentIntValue(Config::CategoryFreedbID, Config::FreedbEnableCacheID, Config::FreedbEnableCacheDefault));
-		menu_database->AddEntry(i18n->AddEllipsis(i18n->TranslateString("Manage CDDB cache entries")))->onAction.Connect(&freacGUI::ConfigureCDDB, this);
-	}
+	menu_database->AddEntry(i18n->AddEllipsis(i18n->TranslateString("Show queued database queries")))->onAction.Connect(&freacGUI::ManageMetadataQueries, this);
 
 	if (menu_drives->Length() >= 1)
 	{
