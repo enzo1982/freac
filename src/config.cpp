@@ -154,7 +154,7 @@ const String	 freac::Config::SettingsWarnLossyToLosslessID			= "WarnLossyToLossl
 const Bool	 freac::Config::SettingsWarnLossyToLosslessDefault		= True;
 
 const String	 freac::Config::SettingsExcludeExtensionsID			= "ExcludeExtensions";
-const String	 freac::Config::SettingsExcludeExtensionsDefault		= String(".jpg|.jpeg|.gif|.png|.bmp|")		  // pictures
+const String	 freac::Config::SettingsExcludeExtensionsDefault		= String(".jpg|.jpeg|.gif|.png|.bmp|.avif|")		  // pictures
 										 .Append(".txt|.asc|.log|.nfo|.url|")		  // plain text
 										 .Append(".crc|.md5|.sha1|.sha256|.sha512|.sfv|") // checksums
 										 .Append(".m3u|.m3u8|.pls|.vclt|.wpl|.xspf|")	  // playlists
