@@ -57,6 +57,9 @@ namespace BoCA
 			Int			 GetSubmitData() const;
 			Int			 GetSubmitMethod() const;
 			Bool			 Submit(const RecordData &);
+		slots:
+			Bool			 OnManageCache();
+			Bool			 OnManageSubmits();
 	};
 };
 

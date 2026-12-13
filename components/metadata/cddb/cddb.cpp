@@ -21,6 +21,9 @@
 #include "cddb/cddbcache.h"
 #include "cddb/cddbbatch.h"
 
+#include "dialogs/manage.h"
+#include "dialogs/managesubmits.h"
+
 const String &BoCA::MetadataCDDB::GetComponentSpecs()
 {
 	static String	 componentSpecs = "		\
@@ -94,9 +97,15 @@ Int BoCA::MetadataCDDB::GetQueryKeys() const
  */
 Int BoCA::MetadataCDDB::Query(const RecordData &nKnown, Array<MetadataMatch> &matches)
 {
+	/* Check if we are invoked to show a dialog.
+	 */
 	const Config	*config = GetConfiguration();
-	I18n		*i18n	= I18n::Get();
 
+	if (config->GetIntValue(CDDBConfig::ConfigID, "ManageCache",   -1) != -1) return OnManageCache();
+	if (config->GetIntValue(CDDBConfig::ConfigID, "ManageSubmits", -1) != -1) return OnManageSubmits();
+
+	/* Get query string.
+	 */
 	known	    = nKnown;
 	queryString = CDDB::QueryStringFromInfo(known.disc);
 
@@ -143,6 +152,8 @@ Int BoCA::MetadataCDDB::Query(const RecordData &nKnown, Array<MetadataMatch> &ma
 
 	/* Look in the local database.
 	 */
+	I18n	*i18n = I18n::Get();
+
 	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableLocalID, CDDBConfig::EnableLocalDefault))
 	{
 		local = new CDDBLocal(CDDBConfig::GetLocalDirectory(config));
@@ -376,5 +387,17 @@ Bool BoCA::MetadataCDDB::Submit(const RecordData &record)
 
 	CDDBCache::Get()->AddCacheEntry(cddbInfo, config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableCacheID, CDDBConfig::EnableCacheDefault));
 
+	return True;
+}
+
+Bool BoCA::MetadataCDDB::OnManageCache()
+{
+	cddbManageDlg().ShowDialog();
+	return True;
+}
+
+Bool BoCA::MetadataCDDB::OnManageSubmits()
+{
+	cddbManageSubmitsDlg().ShowDialog();
 	return True;
 }
