@@ -156,9 +156,9 @@ Error freac::JobAddFolders::Perform()
 		SetText(i18n->AddEllipsis(i18n->TranslateString("Filtering duplicates")));
 
 		RemoveReferencedFiles();
-
-		if (!abort) return JobAddFiles::Perform();
 	}
 
-	return Success();
+	/* The base job also releases the joblist lock when aborted.
+	 */
+	return JobAddFiles::Perform();
 }
