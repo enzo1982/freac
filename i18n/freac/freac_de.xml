@@ -108,9 +108,11 @@
       </section>
 
       <section name="Database">
-	<entry id="1203" string="Show queued CDDB entries">Gespeicherte CDDB-Einträge anzeigen</entry>
-	<entry id="1205" string="Enable CDDB cache">CDDB-Cache aktivieren</entry>
-	<entry id="1206" string="Manage CDDB cache entries">CDDB-Cache-Einträge verwalten</entry>
+	<entry id="1200" string="Query online databases">Online-Datenbanken abfragen</entry>
+	<entry id="1201" string="Submit disc data">CD-Daten senden</entry>
+	<entry id="1202" string="Query online databases later">Online-Datenbanken später abfragen</entry>
+	<entry id="1204" string="Show queued database queries">Gespeicherte Datenbankabfragen anzeigen</entry>
+	<entry id="1207" string="Automatic online database queries">Automatische Online-Datenbankabfrage</entry>
       </section>
 
       <section name="Options">
@@ -159,6 +161,8 @@
       <entry id="2001" string="Add audio CD contents to the joblist">Audio-CD-Inhalt zur Liste hinzufügen</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">Den ausgewählten Eintrag aus der Liste entfernen</entry>
       <entry id="2003" string="Clear the entire joblist">Alle Einträge aus der Liste entfernen</entry>
+      <entry id="2004" string="Query online databases">Online-Datenbanken abfragen</entry>
+      <entry id="2005" string="Submit disc data">CD-Daten senden</entry>
       <entry id="2006" string="Configure general settings">Allgemeine Einstellungen konfigurieren</entry>
       <entry id="2007" string="Configure signal processing">Signalverarbeitung konfigurieren</entry>
       <entry id="2008" string="Configure the selected audio encoder">Den ausgewählten Kodierer konfigurieren</entry>
@@ -314,106 +318,174 @@
     <section name="Metadata">
 
       <section name="Query">
-	<entry id="4503" string="Would you like to perform this query again later?">Möchtest du diese Abfrage später erneut durchführen?</entry>
-	<entry id="4504" string="Would you like to perform the remaining queries again later?">Möchtest du die verbleibenden Abfragen später erneut durchführen?</entry>
-	<entry id="4507" string="Multiple matches found">Mehrere Übereinstimmungen gefunden</entry>
-	<entry id="4508" string="No exact matches found">Keine genauen Übereinstimmungen gefunden</entry>
-	<entry id="4509" string="Matches">Übereinstimmungen</entry>
-	<entry id="4510" string="Select the entry that best fits your CD">Wähle den Eintrag, der am besten zu deiner CD passt</entry>
-	<entry id="4513" string="none">keine</entry>
+	<entry id="4000" string="Online database query">Online-Datenbankabfrage</entry>
+	<entry id="4001" string="Querying %1">Frage %1 ab</entry>
+	<entry id="4002" string="No record for this disc was found in the online databases.">Für diese CD wurde in den Online-Datenbanken kein Eintrag gefunden.</entry>
+	<entry id="4003" string="Would you like to perform this query again later?">Möchtest du diese Abfrage später erneut durchführen?</entry>
+	<entry id="4004" string="Would you like to perform the remaining queries again later?">Möchtest du die verbleibenden Abfragen später erneut durchführen?</entry>
+	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">Es ist kein Metadaten-Anbieter aktiviert. Bitte aktiviere einen auf der Seite Metadatenabfrage des Konfigurationsdialogs.</entry>
+	<entry id="4007" string="Multiple matches found">Mehrere Übereinstimmungen gefunden</entry>
+	<entry id="4008" string="No exact matches found">Keine genauen Übereinstimmungen gefunden</entry>
+	<entry id="4009" string="Matches">Übereinstimmungen</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">Wähle den Eintrag, der am besten zu deiner CD passt</entry>
+	<entry id="4011" string="Provider">Anbieter</entry>
+	<entry id="4012" string="Match">Übereinstimmung</entry>
+	<entry id="4013" string="none">keine</entry>
+	<entry id="4017" string="No matches found">Keine Übereinstimmungen gefunden</entry>
+	<entry id="4018" string="No record was found for %1.">Für %1 wurde kein Eintrag gefunden.</entry>
+	<entry id="4019" string="Preview">Vorschau</entry>
+	<entry id="4020" string="loading preview">lade Vorschau</entry>
+	<entry id="4021" string="Unable to load preview.">Die Vorschau konnte nicht geladen werden.</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">Oder suche einen Eintrag anhand seiner Release-ID oder URL</entry>
+	<entry id="4023" string="ID or URL">ID oder URL</entry>
+	<entry id="4024" string="Look up">Suchen</entry>
+	<entry id="4025" string="Looking up">Suche</entry>
+	<entry id="4026" string="No provider accepts this ID or URL.">Kein Anbieter akzeptiert diese ID oder URL.</entry>
+	<entry id="4027" string="No release with a disc like this one was found for this ID.">Für diese ID wurde kein Release mit einer passenden CD gefunden.</entry>
+	<entry id="4028" string="Unable to look up this ID: %1">Fehler beim Suchen dieser ID: %1</entry>
+	<entry id="4029" string="Look up a release">Release suchen</entry>
+	<entry id="4030" string="The online databases could not be queried for %1.">Die Online-Datenbanken konnten für %1 nicht abgefragt werden.</entry>
+	<entry id="4031" string="No provider can look up %1 automatically.">Kein Anbieter kann %1 automatisch abfragen.</entry>
       </section>
 
       <section name="Queue">
-	<entry id="4604" string="Remove entry">Löschen</entry>
-	<entry id="4605" string="Query">Abfragen</entry>
-	<entry id="4606" string="Query all">Alle abfragen</entry>
-	<entry id="4607" string="Querying CD information">Rufe CD-Informationen ab</entry>
+	<entry id="4100" string="%1 tracks, disc ID %2">%1 Tracks, Disk-ID %2</entry>
+	<entry id="4101" string="Queued queries">Gespeicherte Abfragen</entry>
+	<entry id="4102" string="Discs to look up">Abzufragende CDs</entry>
+	<entry id="4104" string="Remove entry">Löschen</entry>
+	<entry id="4105" string="Query">Abfragen</entry>
+	<entry id="4106" string="Query all">Alle abfragen</entry>
+	<entry id="4107" string="Querying CD information">Rufe CD-Informationen ab</entry>
+	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">Kein Track dieser CD ist in der Jobliste. Füge die CD oder ihre Dateien hinzu und frage erneut ab.</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">Kein Track von %1 gespeicherten CDs ist in der Jobliste. Füge die CDs oder ihre Dateien hinzu und frage erneut ab.</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">Für %1 gespeicherte CDs wurde in den Online-Datenbanken kein Eintrag gefunden.</entry>
+	<entry id="4112" string="Unable to save the queue of metadata queries.">Die gespeicherten Metadaten-Abfragen konnten nicht gesichert werden.</entry>
       </section>
 
       <section name="Submit">
-	<entry id="4705" string="Submit">Senden</entry>
-	<entry id="4706" string="Submitting CD information">Sende CD-Informationen</entry>
-	<entry id="4707" string="Update joblist with this information">Jobliste mit diesen Informationen aktualisieren</entry>
-	<entry id="4708" string="Status">Status</entry>
-	<entry id="4709" string="No audio CD in drive!">Keine Audio-CD im Laufwerk!</entry>
-	<entry id="4710" string="Successfully read CD!">CD erfolgreich eingelesen!</entry>
-	<entry id="4712" string="Data track">Datentrack</entry>
-	<entry id="4713" string="Active CD-ROM drive">Aktives CD-ROM-Laufwerk</entry>
+	<entry id="4200" string="Disc data">CD-Daten</entry>
+	<entry id="4201" string="Online database">Online-Datenbank</entry>
+	<entry id="4202" string="No enabled online database takes submits.">Keine aktivierte Online-Datenbank nimmt Einsendungen an.</entry>
+	<entry id="4203" string="You finish the submit on the web site.">Du schließt das Senden auf der Webseite ab.</entry>
+	<entry id="4205" string="Submit">Senden</entry>
+	<entry id="4206" string="Submitting CD information">Sende CD-Informationen</entry>
+	<entry id="4207" string="Update joblist with this information">Jobliste mit diesen Informationen aktualisieren</entry>
+	<entry id="4208" string="Status">Status</entry>
+	<entry id="4209" string="No audio CD in drive!">Keine Audio-CD im Laufwerk!</entry>
+	<entry id="4210" string="Successfully read CD!">CD erfolgreich eingelesen!</entry>
+	<entry id="4212" string="Data track">Datentrack</entry>
+	<entry id="4213" string="Active CD-ROM drive">Aktives CD-ROM-Laufwerk</entry>
 
 	<section name="Errors">
-	  <entry id="4750" string="Please fill all fields and track titles before submitting.">Bitte fülle alle Felder und Titelnamen vor dem Senden aus.</entry>
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">Bitte fülle alle Felder und Titelnamen vor dem Senden aus.</entry>
+	  <entry id="4221" string="The web browser could not be opened.">Der Webbrowser konnte nicht geöffnet werden.</entry>
+	  <entry id="4222" string="Unable to submit CD information.">Die CD-Informationen konnten nicht gesendet werden.</entry>
 	</section>
       </section>
 
       <section name="CDDB">
+	<entry id="4500" string="Enable CDDB cache">CDDB-Cache aktivieren</entry>
+	<entry id="4501" string="Manage CDDB cache entries">CDDB-Cache-Einträge verwalten</entry>
+	<entry id="4502" string="Show queued CDDB entries">Gespeicherte CDDB-Einträge anzeigen</entry>
 
 	<section name="Submit">
-	  <entry id="4000" string="Various artists">Verschiedene Künstler</entry>
+	  <entry id="4520" string="Various artists">Verschiedene Künstler</entry>
 
 	  <section name="Errors">
-	    <entry id="4050" string="Some error occurred trying to connect to the freedb server.">Fehler beim Verbinden mit dem freedb-Server.</entry>
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">Fehler beim Verbinden mit dem freedb-Server.</entry>
+	    <entry id="4531" string="The disc has no table of contents.">Die CD hat kein Inhaltsverzeichnis.</entry>
+	    <entry id="4532" string="Unable to write to the local CDDB database.">Fehler beim Schreiben in die lokale CDDB-Datenbank.</entry>
+	    <entry id="4533" string="Unable to add the record to the submit queue.">Der Eintrag konnte nicht zu den zu sendenden Einträgen hinzugefügt werden.</entry>
 	  </section>
 	</section>
 
 	<section name="Query">
 	  <section name="Errors">
-	    <entry id="4150" string="Some error occurred trying to connect to the freedb server.">Fehler beim Verbinden mit dem freedb-Server.</entry>
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Fehler beim Verbinden mit dem freedb-Server.</entry>
+	    <entry id="4541" string="Unable to read the local CDDB database.">Fehler beim Lesen der lokalen CDDB-Datenbank.</entry>
+	    <entry id="4542" string="The record ID %1 is not valid.">Die Eintrags-ID %1 ist ungültig.</entry>
+	    <entry id="4543" string="The record %1 is not in the result of the last query.">Der Eintrag %1 ist nicht im Ergebnis der letzten Abfrage enthalten.</entry>
 	  </section>
 	</section>
 
 	<section name="Configuration">
-	  <entry id="4200" string="Enable local CDDB database">Lokale CDDB-Datenbank verwenden</entry>
-	  <entry id="4201" string="Enable remote CDDB database">Entfernte CDDB-Datenbank verwenden</entry>
-	  <entry id="4202" string="CDDB path">CDDB-Pfad</entry>
-	  <entry id="4203" string="Select">Wählen</entry>
-	  <entry id="4204" string="Select the folder of the CDDB database">Wähle den Ordner mit der CDDB-Datenbank</entry>
-	  <entry id="4205" string="CDDB access mode">CDDB-Zugriffsmodus</entry>
-	  <entry id="4206" string="CDDB server">CDDB-Server</entry>
-	  <entry id="4207" string="Port">Port</entry>
-	  <entry id="4208" string="eMail address">eMail-Adresse</entry>
-	  <entry id="4209" string="HTTP settings">HTTP-Einstellungen</entry>
-	  <entry id="4210" string="Proxy settings">Proxy-Einstellungen</entry>
-	  <entry id="4212" string="Enable CDDB cache">CDDB-Cache aktivieren</entry>
+	  <entry id="4550" string="Enable local CDDB database">Lokale CDDB-Datenbank verwenden</entry>
+	  <entry id="4551" string="Enable remote CDDB database">Entfernte CDDB-Datenbank verwenden</entry>
+	  <entry id="4552" string="CDDB path">CDDB-Pfad</entry>
+	  <entry id="4553" string="Select">Wählen</entry>
+	  <entry id="4554" string="Select the folder of the CDDB database">Wähle den Ordner mit der CDDB-Datenbank</entry>
+	  <entry id="4555" string="CDDB access mode">CDDB-Zugriffsmodus</entry>
+	  <entry id="4556" string="CDDB server">CDDB-Server</entry>
+	  <entry id="4557" string="Port">Port</entry>
+	  <entry id="4558" string="eMail address">eMail-Adresse</entry>
+	  <entry id="4559" string="HTTP settings">HTTP-Einstellungen</entry>
+	  <entry id="4560" string="Proxy settings">Proxy-Einstellungen</entry>
+	  <entry id="4561" string="Cache">Cache</entry>
+	  <entry id="4562" string="Enable CDDB cache">CDDB-Cache aktivieren</entry>
+	  <entry id="4564" string="Submits">Einsendungen</entry>
+	  <entry id="4565" string="Queue submits and send them later">Einsendungen speichern und später senden</entry>
 
 	  <section name="Extended">
-	    <entry id="4230" string="Extended CDDB settings">Erweiterte CDDB-Einstellungen</entry>
-	    <entry id="4231" string="CGI scripts">CGI-Scripte</entry>
-	    <entry id="4232" string="CDDB query script">CDDB-Anfragescript</entry>
-	    <entry id="4233" string="CDDB submit script">CDDB-Sendescript</entry>
-	    <entry id="4234" string="no proxy">kein Proxy</entry>
-	    <entry id="4235" string="Proxy type">Proxytyp</entry>
-	    <entry id="4236" string="Proxy server">Proxyserver</entry>
-	    <entry id="4237" string="User name">Benutzername</entry>
-	    <entry id="4238" string="Password">Passwort</entry>
+	    <entry id="4570" string="Extended CDDB settings">Erweiterte CDDB-Einstellungen</entry>
+	    <entry id="4571" string="CGI scripts">CGI-Scripte</entry>
+	    <entry id="4572" string="CDDB query script">CDDB-Anfragescript</entry>
+	    <entry id="4573" string="CDDB submit script">CDDB-Sendescript</entry>
+	    <entry id="4574" string="no proxy">kein Proxy</entry>
+	    <entry id="4575" string="Proxy type">Proxytyp</entry>
+	    <entry id="4576" string="Proxy server">Proxyserver</entry>
+	    <entry id="4577" string="User name">Benutzername</entry>
+	    <entry id="4578" string="Password">Passwort</entry>
 	  </section>
 
 	  <section name="Errors">
-	    <entry id="4250" string="Please enter a valid eMail address.">Bitte gib eine gültige eMail-Adresse an.</entry>
-	    <entry id="4251" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">Das freedb CDDBP-Protokol kann nicht über HTTP&#10;Forward-Proxies verwendet werden!&#10;&#10;Möchtest du das Protokol auf HTTP ändern?</entry>
+	    <entry id="4580" string="Please enter a valid eMail address.">Bitte gib eine gültige eMail-Adresse an.</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">Das freedb CDDBP-Protokol kann nicht über HTTP&#10;Forward-Proxies verwendet werden!&#10;&#10;Möchtest du das Protokol auf HTTP ändern?</entry>
 	  </section>
 	</section>
 
 	<section name="Manage submits">
-	  <entry id="4300" string="Remove entry">Löschen</entry>
-	  <entry id="4301" string="CDDB entries to submit">Zu sendende CDDB-Einträge</entry>
-	  <entry id="4302" string="Submit all">Alle senden</entry>
-	  <entry id="4303" string="CDDB data">CDDB-Daten</entry>
-	  <entry id="4304" string="Submit">Senden</entry>
-	  <entry id="4305" string="Disc name">CD-Titel</entry>
-	  <entry id="4306" string="Preview">Vorschau</entry>
-	  <entry id="4307" string="Category">Kategorie</entry>
-	  <entry id="4308" string="Submitting CD information">Sende CD-Informationen</entry>
+	  <entry id="4600" string="Remove entry">Löschen</entry>
+	  <entry id="4601" string="CDDB entries to submit">Zu sendende CDDB-Einträge</entry>
+	  <entry id="4602" string="Submit all">Alle senden</entry>
+	  <entry id="4603" string="CDDB data">CDDB-Daten</entry>
+	  <entry id="4604" string="Submit">Senden</entry>
+	  <entry id="4605" string="Disc name">CD-Titel</entry>
+	  <entry id="4606" string="Preview">Vorschau</entry>
+	  <entry id="4607" string="Category">Kategorie</entry>
+	  <entry id="4608" string="Submitting CD information">Sende CD-Informationen</entry>
 	</section>
 
 	<section name="Manage cache">
-	  <entry id="4400" string="CDDB data">CDDB-Daten</entry>
-	  <entry id="4401" string="Update joblist with this information">Jobliste mit diesen Informationen aktualisieren</entry>
-	  <entry id="4402" string="Charset">Zeichensatz</entry>
-	  <entry id="4403" string="Downloaded CDDB entries">Heruntergeladene CDDB-Einträge</entry>
-	  <entry id="4404" string="Disc name">CD-Titel</entry>
-	  <entry id="4405" string="Preview">Vorschau</entry>
-	  <entry id="4406" string="Remove entry">Löschen</entry>
-	  <entry id="4407" string="Save entry">Speichern</entry>
+	  <entry id="4650" string="CDDB data">CDDB-Daten</entry>
+	  <entry id="4651" string="Update joblist with this information">Jobliste mit diesen Informationen aktualisieren</entry>
+	  <entry id="4652" string="Charset">Zeichensatz</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">Heruntergeladene CDDB-Einträge</entry>
+	  <entry id="4654" string="Disc name">CD-Titel</entry>
+	  <entry id="4655" string="Preview">Vorschau</entry>
+	  <entry id="4656" string="Remove entry">Löschen</entry>
+	  <entry id="4657" string="Save entry">Speichern</entry>
+	</section>
+      </section>
+
+      <section name="MusicBrainz">
+
+	<section name="Errors">
+	  <entry id="4700" string="Unable to connect to %1.">Fehler beim Verbinden mit %1.</entry>
+	  <entry id="4701" string="The server %1 returned the HTTP status %2.">Der Server %1 hat den HTTP-Status %2 zurückgegeben.</entry>
+	  <entry id="4702" string="The answer of %1 could not be read.">Die Antwort von %1 konnte nicht gelesen werden.</entry>
+	  <entry id="4703" string="The record %1 is not in the answer of the server.">Der Eintrag %1 ist nicht in der Antwort des Servers enthalten.</entry>
+	  <entry id="4704" string="The disc has no table of contents.">Die CD hat kein Inhaltsverzeichnis.</entry>
+	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 ist keine gültige MusicBrainz-Release-ID.</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4750" string="Server">Server</entry>
+	  <entry id="4751" string="Server URL">Server-URL</entry>
+	  <entry id="4752" string="Enter the address of a mirror to use it instead of musicbrainz.org.">Gib die Adresse eines Mirrors ein, um ihn anstelle von musicbrainz.org zu verwenden.</entry>
+
+	  <section name="Errors">
+	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">Bitte gib eine Server-URL ein, die mit http:// oder https:// beginnt.</entry>
+	  </section>
 	</section>
       </section>
     </section>
@@ -426,11 +498,6 @@
       <entry id="5005" string="Interface">Oberfläche</entry>
       <entry id="5006" string="Metadata">Metadaten</entry>
       <entry id="5007" string="Components">Komponenten</entry>
-      <entry id="5008" string="Decoders">Dekodierer</entry>
-      <entry id="5009" string="Output">Ausgabe</entry>
-      <entry id="5010" string="DSP">DSP</entry>
-      <entry id="5011" string="Extensions">Erweiterungen</entry>
-      <entry id="5012" string="Other">Andere</entry>
       <entry id="5013" string="Active configuration">Aktive Konfiguration</entry>
       <entry id="5014" string="New">Neu</entry>
       <entry id="5015" string="Delete">Löschen</entry>
@@ -441,11 +508,23 @@
       <entry id="5020" string="Ripper">Ripper</entry>
       <entry id="5021" string="Settings">Einstellungen</entry>
       <entry id="5022" string="Resources">Ressourcen</entry>
-      <entry id="5023" string="Verifiers">Verifizierer</entry>
-      <entry id="5024" string="Taggers">Tagger</entry>
       <entry id="5025" string="Processing">Verarbeitung</entry>
       <entry id="5026" string="Additional arguments">Zusätzliche Parameter</entry>
       <entry id="5027" string="Output files">Ausgabedateien</entry>
+      <entry id="5028" string="Metadata lookup">Metadatenabfrage</entry>
+
+      <section name="Components">
+	<entry id="5050" string="Extensions">Erweiterungen</entry>
+	<entry id="5051" string="Encoders">Kodierer</entry>
+	<entry id="5052" string="Decoders">Dekodierer</entry>
+	<entry id="5053" string="Verifiers">Verifizierer</entry>
+	<entry id="5054" string="Metadata">Metadaten</entry>
+	<entry id="5055" string="Taggers">Tagger</entry>
+	<entry id="5056" string="Playlists">Playlisten</entry>
+	<entry id="5057" string="DSP">DSP</entry>
+	<entry id="5058" string="Output">Ausgabe</entry>
+	<entry id="5059" string="Other">Andere</entry>
+      </section>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">Kodierer konfigurieren</entry>
@@ -501,8 +580,15 @@
       </section>
 
       <section name="Metadata">
-	<entry id="6203" string="Options">Optionen</entry>
-	<entry id="6205" string="Always select first entry">Immer ersten Treffer wählen</entry>
+	<entry id="5300" string="Metadata providers">Metadaten-Anbieter</entry>
+	<entry id="5301" string="Up">Hoch</entry>
+	<entry id="5302" string="Down">Runter</entry>
+	<entry id="5303" string="Options">Optionen</entry>
+	<entry id="5304" string="Query online databases automatically">Online-Datenbanken automatisch abfragen</entry>
+	<entry id="5305" string="Always select first entry">Immer ersten Treffer wählen</entry>
+	<entry id="5306" string="Prefer online data over CD-Text">Online-Daten gegenüber CD-Text bevorzugen</entry>
+	<entry id="5307" string="Show a note when no record is found">Hinweis anzeigen, wenn kein Eintrag gefunden wurde</entry>
+	<entry id="5309" string="Configure provider">Anbieter konfigurieren</entry>
       </section>
 
       <section name="Language">
@@ -713,7 +799,7 @@
 	<entry id="8319" string="Output filenames">Ausgabedateinamen</entry>
 	<entry id="8320" string="Filename pattern">Dateinamensvorlage</entry>
 	<entry id="8321" string="Convert">Konvertieren</entry>
- 	<entry id="8322" string="Save">Speichern</entry>
+	<entry id="8322" string="Save">Speichern</entry>
       </section>
     </section>
 

@@ -62,14 +62,15 @@ namespace freac
 			Text				*text_match;
 			ListBox				*list_match;
 
-			Text				*text_preview;
-			MultiEdit			*edit_preview;
-			Text				*text_loading_preview;
-
+			Text				*text_lookup;
 			Text				*text_id;
 			EditBox				*edit_id;
 			Button				*btn_lookup;
 			Text				*text_id_status;
+
+			Text				*text_preview;
+			MultiEdit			*edit_preview;
+			Text				*text_loading_preview;
 
 			CheckBox			*check_display;
 

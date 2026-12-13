@@ -25,23 +25,24 @@ namespace freac
 			ListBox		*list_providers;
 			Button		*button_up;
 			Button		*button_down;
+			Button		*button_config;
 
 			GroupBox	*group_options;
 			CheckBox	*check_autoquery;
 			CheckBox	*check_autoselect;
 			CheckBox	*check_cdtext;
 			CheckBox	*check_notfound;
-			CheckBox	*check_updatejoblist;
 
 			Bool		 autoQuery;
 			Bool		 autoSelect;
 			Bool		 overwriteCDText;
 			Bool		 displayNotFound;
-			Bool		 updateJoblist;
 
 			Array<String>	 providerIDs;
 
 			Void		 FillProviderList();
+
+			String		 GetSelectedProvider() const;
 		public:
 					 ConfigureMetadata();
 					~ConfigureMetadata();
@@ -49,6 +50,7 @@ namespace freac
 			Int		 SaveSettings();
 		slots:
 			Void		 OnSelectProvider();
+			Void		 ConfigureProvider();
 
 			Void		 ProviderMoveUp();
 			Void		 ProviderMoveDown();

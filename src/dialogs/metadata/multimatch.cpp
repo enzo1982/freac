@@ -23,7 +23,7 @@ using namespace BoCA::AS;
  */
 static const Int	 groupMargin   = 10;	// Space between the group frame and its widgets.
 static const Int	 windowMargin  = 14;	// Space between the window and the group.
-static const Int	 rowSpacing    = 7;	// Space between the label, the field and the button.
+static const Int	 rowSpacing    = 8;	// Space between the label, the field and the button.
 static const Int	 minIDWidth    = 150;	// Smallest width of the ID field.
 
 freac::MetadataMatchDlg::MetadataMatchDlg(const RecordData &iKnown, const Array<String> &providerIDs, MetadataComponent *provider, const String &providerID, const Array<MetadataMatch> &matches, Bool fuzzy, Int fallbackReason, Bool *doNotDisplayAgain)
@@ -73,17 +73,14 @@ freac::MetadataMatchDlg::MetadataMatchDlg(const RecordData &iKnown, const Array<
 
 	group_match		= new GroupBox(i18n->TranslateString("Matches"), Point(7, 11), Size(370, 300));
 
-	/* Without matches, name the disc, because the joblist can hold
-	 * several discs.
+	/* Without matches, name the disc, as the joblist can hold several.
 	 */
 	String	 description = MetadataQueue::GetDescription(known);
 
-	if	(!notFound)			    text_match = new Text(i18n->AddColon(i18n->TranslateString("Select the entry that best fits your CD")), Point(11, 11));
-	else if (fallbackReason == LOOKUP_ERROR)	    text_match = new Text(i18n->TranslateString("The online databases could not be queried for %1.").Replace("%1", description), Point(11, 11));
+	if	(!notFound)			       text_match = new Text(i18n->AddColon(i18n->TranslateString("Select the entry that best fits your CD")), Point(11, 11));
+	else if (fallbackReason == LOOKUP_ERROR)       text_match = new Text(i18n->TranslateString("The online databases could not be queried for %1.").Replace("%1", description), Point(11, 11));
 	else if (fallbackReason == LOOKUP_NO_PROVIDER) text_match = new Text(i18n->TranslateString("No provider can look up %1 automatically.").Replace("%1", description), Point(11, 11));
-	else					    text_match = new Text(i18n->TranslateString("No record was found for %1.").Replace("%1", description), Point(11, 11));
-
-	text_match->SetTooltipText(text_match->GetText());
+	else					       text_match = new Text(i18n->TranslateString("No record was found for %1.").Replace("%1", description), Point(11, 11));
 
 	list_match		= new ListBox(Point(10, 30), Size(350, 100));
 	list_match->AddTab(i18n->TranslateString("Provider"), 110);
@@ -91,34 +88,39 @@ freac::MetadataMatchDlg::MetadataMatchDlg(const RecordData &iKnown, const Array<
 	list_match->SetFlags(list_match->GetFlags() | LF_ALLOWRESELECT);
 	list_match->onSelectEntry.Connect(&MetadataMatchDlg::SelectEntry, this);
 
-	text_preview		= new Text(i18n->AddColon(i18n->TranslateString("Preview")), Point(11, 140));
+	/* Lookup by ID.
+	 */
+	text_lookup		= new Text(i18n->AddColon(i18n->TranslateString("Or look up an entry by its release ID or URL")), Point(11, 140));
 
-	edit_preview		= new MultiEdit(Point(10, 159), Size(350, 100), 0);
+	text_id			= new Text(i18n->AddColon(i18n->TranslateString("ID or URL")), Point(11, 162));
+
+	edit_id			= new EditBox(Point(10, 159), Size(250, 0));
+	edit_id->onEnter.Connect(&MetadataMatchDlg::StartLookUpID, this);
+
+	btn_lookup		= new Button(i18n->TranslateString("Look up"), Point(280, 158), Size());
+	btn_lookup->SetWidth(Math::Max(btn_lookup->GetWidth(), btn_lookup->GetUnscaledTextWidth() + 20));
+	btn_lookup->onAction.Connect(&MetadataMatchDlg::StartLookUpID, this);
+
+	text_id_status		= new Text(NIL, Point(text_id->GetUnscaledTextWidth() + 18, 183));
+
+	if (idProviderIDs.Length() == 0)
+	{
+		text_lookup->Deactivate();
+		text_id->Deactivate();
+		edit_id->Deactivate();
+		btn_lookup->Deactivate();
+	}
+
+	/* Preview.
+	 */
+	text_preview		= new Text(i18n->AddColon(i18n->TranslateString("Preview")), Point(11, 211));
+
+	edit_preview		= new MultiEdit(Point(10, 230), Size(350, 100), 0);
 	edit_preview->Deactivate();
 
 	text_loading_preview	= new Text(i18n->AddEllipsis(i18n->TranslateString("loading preview")), Point());
 	text_loading_preview->SetFont(GUI::Font(GUI::Font::Default, 10, GUI::Font::Bold, 0, Setup::InactiveTextColor));
 	text_loading_preview->Hide();
-
-	text_id			= new Text(i18n->AddColon(i18n->TranslateString("Release ID or URL")), Point(11, 273));
-
-	edit_id			= new EditBox(Point(10, 270), Size(250, 0));
-	edit_id->onEnter.Connect(&MetadataMatchDlg::StartLookUpID, this);
-
-	/* Size the button to its label.
-	 */
-	btn_lookup		= new Button(i18n->TranslateString("Look up"), Point(280, 269), Size());
-	btn_lookup->SetWidth(Math::Max(btn_lookup->GetWidth(), btn_lookup->GetUnscaledTextWidth() + 20));
-	btn_lookup->onAction.Connect(&MetadataMatchDlg::StartLookUpID, this);
-
-	text_id_status		= new Text(NIL, Point(11, 297));
-
-	if (idProviderIDs.Length() == 0)
-	{
-		text_id->Deactivate();
-		edit_id->Deactivate();
-		btn_lookup->Deactivate();
-	}
 
 	/* Automatic queries can turn off the dialog for discs without a record.
 	 */
@@ -151,13 +153,14 @@ freac::MetadataMatchDlg::MetadataMatchDlg(const RecordData &iKnown, const Array<
 
 	group_match->Add(text_match);
 	group_match->Add(list_match);
-	group_match->Add(text_preview);
-	group_match->Add(edit_preview);
-	group_match->Add(text_loading_preview);
+	group_match->Add(text_lookup);
 	group_match->Add(text_id);
 	group_match->Add(edit_id);
 	group_match->Add(btn_lookup);
 	group_match->Add(text_id_status);
+	group_match->Add(text_preview);
+	group_match->Add(edit_preview);
+	group_match->Add(text_loading_preview);
 
 	Add(mainWnd);
 
@@ -193,14 +196,16 @@ freac::MetadataMatchDlg::~MetadataMatchDlg()
 	DeleteObject(group_match);
 	DeleteObject(text_match);
 	DeleteObject(list_match);
-	DeleteObject(text_preview);
-	DeleteObject(edit_preview);
-	DeleteObject(text_loading_preview);
 
+	DeleteObject(text_lookup);
 	DeleteObject(text_id);
 	DeleteObject(edit_id);
 	DeleteObject(btn_lookup);
 	DeleteObject(text_id_status);
+
+	DeleteObject(text_preview);
+	DeleteObject(edit_preview);
+	DeleteObject(text_loading_preview);
 
 	if (check_display != NIL) DeleteObject(check_display);
 
@@ -302,26 +307,26 @@ Void freac::MetadataMatchDlg::Layout()
 
 	Int	 width	 = group_match->GetWidth() - 2 * groupMargin;
 	Int	 rowY	 = group_match->GetHeight() - 56;
-	Int	 bottom	 = rowY - 10;
-	Int	 space	 = bottom - 30 - 27;
+	Int	 space	 = rowY - 40 - 27;
 	Int	 editX	 = groupMargin + text_id->GetUnscaledTextWidth() + rowSpacing;
 	Int	 buttonX = group_match->GetWidth() - groupMargin - btn_lookup->GetWidth();
 
-	text_id->SetY(rowY + 3);
-
-	edit_id->SetPosition(Point(editX, rowY));
-	edit_id->SetWidth(buttonX - rowSpacing - editX);
-
-	btn_lookup->SetPosition(Point(buttonX, rowY - 1));
-
-	text_id_status->SetY(rowY + 30);
-
 	list_match->SetSize(Size(width, space / 2));
 
-	text_preview->SetY(30 + space / 2 + 8);
+	text_lookup->SetY(27 + space / 2 + 8);
+	text_id->SetY(text_lookup->GetY() + 22);
 
-	edit_preview->SetPosition(Point(10, 30 + space / 2 + 27));
-	edit_preview->SetSize(Size(width, bottom - edit_preview->GetY()));
+	edit_id->SetPosition(Point(editX, text_id->GetY() - 3));
+	edit_id->SetWidth(buttonX - rowSpacing - editX);
+
+	btn_lookup->SetPosition(Point(buttonX, edit_id->GetY() - 1));
+
+	text_id_status->SetY(btn_lookup->GetY() + 25);
+
+	text_preview->SetY(text_id_status->GetY() + 16);
+
+	edit_preview->SetPosition(Point(10, text_preview->GetY() + 19));
+	edit_preview->SetSize(Size(width, group_match->GetHeight() - edit_preview->GetY() - 10));
 
 	text_loading_preview->SetPosition(edit_preview->GetPosition() + Point((edit_preview->GetWidth() - text_loading_preview->GetUnscaledTextWidth()) / 2, (edit_preview->GetHeight() - text_loading_preview->GetUnscaledTextHeight()) / 2));
 }
@@ -599,7 +604,6 @@ Void freac::MetadataMatchDlg::StartLookUpID()
 	edit_id->Deactivate();
 
 	text_id_status->SetText(BoCA::I18n::Get()->AddEllipsis(BoCA::I18n::Get()->TranslateString("Looking up", "Metadata::Query")));
-	text_id_status->SetTooltipText(NIL);
 
 	Threads::Thread	*thread = NonBlocking1<String>(&MetadataMatchDlg::LookUpID, this).Call(text);
 
@@ -770,7 +774,6 @@ Void freac::MetadataMatchDlg::LookUpID(String text)
 	else if (outcome == IDError)	   status = i18n->TranslateString("Unable to look up this ID: %1", "Metadata::Query").Replace("%1", error);
 
 	text_id_status->SetText(status);
-	text_id_status->SetTooltipText(status);
 
 	edit_id->Activate();
 	btn_lookup->Activate();

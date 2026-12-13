@@ -70,17 +70,6 @@
 	<entry id="1109" string="From folder">El dosierujo</entry>
       </section>
 
-      <section name="Database">
-	<entry id="1200" string="Query CDDB database">Demandi CDDB-datumbankon</entry>
-	<entry id="1201" string="Submit CDDB data">Sendi CDDB-datumon</entry>
-	<entry id="1202" string="Query CDDB database later">Pridemandi CDDB-datumbankon poste</entry>
-	<entry id="1203" string="Show queued CDDB entries">Montri la vicitajn CDDB-enskribojn</entry>
-	<entry id="1204" string="Show queued CDDB queries">Montri la vicitajn CDDB-pridemandojn</entry>
-	<entry id="1205" string="Enable CDDB cache">Aktivigi CDDB-konservejon</entry>
-	<entry id="1206" string="Manage CDDB cache entries">Administri CDDB-konservejo-enskribojn</entry>
-	<entry id="1207" string="Automatic CDDB queries">Aŭtomata CDDB-pridemando</entry>
-      </section>
-
       <section name="Options">
 	<entry id="1300" string="General settings">Ĝeneralaj agordoj</entry>
 	<entry id="1302" string="Configure selected encoder">Agordi elektitan kodilon</entry>
@@ -115,8 +104,6 @@
       <entry id="2001" string="Add audio CD contents to the joblist">Aldoni aŭdio-KD-enhavon al farenda listo</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">Forigi la elektan enskribon el la farenda listo</entry>
       <entry id="2003" string="Clear the entire joblist">Forigi la kompletan farendan liston</entry>
-      <entry id="2004" string="Query CDDB database">Demandi CDDB-datumbankon</entry>
-      <entry id="2005" string="Submit CDDB data">Sendi CDDB-datumon</entry>
       <entry id="2006" string="Configure general settings">Agordi ĝeneralajn agordojn</entry>
       <entry id="2008" string="Configure the selected audio encoder">Agordi la elektan kodilon</entry>
       <entry id="2009" string="Start the encoding process">Starti la kodadon</entry>
@@ -199,76 +186,113 @@
       </section>
     </section>
 
-    <section name="CDDB">
-
-      <section name="Submit">
-	<entry id="4000" string="CDDB data">CDDB-datumo</entry>
-	<entry id="4001" string="Submit">Sendi</entry>
-	<entry id="4002" string="No audio CD in drive!">Neniu KD en la diskligilo!</entry>
-	<entry id="4003" string="Submitting CD information">Sendanta KD-informaĵoj</entry>
-	<entry id="4004" string="Update joblist with this information">Aktualigi laborliston kun tiuj informoj</entry>
-	<entry id="4005" string="Status">Statuso</entry>
-	<entry id="4006" string="Successfully read CD!">La KD estas suksesplena legita</entry>
-	<entry id="4007" string="Save entry">Konservi</entry>
-	<entry id="4008" string="Various artists">Diversaj artistoj</entry>
-	<entry id="4009" string="Data track">Datumtrako</entry>
-	<entry id="4010" string="Submit to online database later">Sendi poste al interreta datumbanko</entry>
-	<entry id="4011" string="Active CD-ROM drive">Aktiva KD-ROM-diskligilo</entry>
-
-	<section name="Errors">
-	  <entry id="4050" string="Some error occurred trying to connect to the freedb server.">Okazis erarojn dum la konekto kun la freedb-servilo.</entry>
-	  <entry id="4051" string="Please fill all fields and track titles before submitting.">Bonvolu plenigi ĉiujn skribujon kaj titolnomojn antaŭ sendi.</entry>
-	</section>
-      </section>
+    <section name="Metadata">
 
       <section name="Query">
-	<entry id="4100" string="CDDB query">CDDB-pridemando</entry>
-	<entry id="4101" string="No freedb entry for this disc.">Neniu freedb-enskribo por tiu disko.</entry>
-	<entry id="4102" string="Connecting to freedb server at">Konektanta kun freedb-servilo ĉe</entry>
-	<entry id="4103" string="Requesting CD information">Demandanta la KD-informo</entry>
-	<entry id="4104" string="No exact matches found">Neniu ekzakta korespondaĵo estas trovita</entry>
-	<entry id="4105" string="Multiple matches found">Diversaj korespondaĵoj estas trovitaj</entry>
-	<entry id="4106" string="Matches">Korespondaĵoj</entry>
-	<entry id="4107" string="Select the entry that best fits your CD">Elektu la enskribon, kiun estas la plej bona por via KD</entry>
-	<entry id="4108" string="Would you like to perform this query again later?">Ĉu vi volas poste okazigi tiun pridemandon denove?</entry>
-	<entry id="4110" string="none">neniu</entry>
-	<entry id="4111" string="Preview">Antaŭmontro</entry>
+	<entry id="4003" string="Would you like to perform this query again later?">Ĉu vi volas poste okazigi tiun pridemandon denove?</entry>
+	<entry id="4007" string="Multiple matches found">Diversaj korespondaĵoj estas trovitaj</entry>
+	<entry id="4008" string="No exact matches found">Neniu ekzakta korespondaĵo estas trovita</entry>
+	<entry id="4009" string="Matches">Korespondaĵoj</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">Elektu la enskribon, kiun estas la plej bona por via KD</entry>
+	<entry id="4013" string="none">neniu</entry>
+	<entry id="4019" string="Preview">Antaŭmontro</entry>
+      </section>
+
+      <section name="Queue">
+	<entry id="4104" string="Remove entry">Forigi</entry>
+	<entry id="4105" string="Query">Pridemandi</entry>
+	<entry id="4106" string="Query all">Pridemandi ĉiujn</entry>
+      </section>
+
+      <section name="Submit">
+	<entry id="4205" string="Submit">Sendi</entry>
+	<entry id="4206" string="Submitting CD information">Sendanta KD-informaĵoj</entry>
+	<entry id="4207" string="Update joblist with this information">Aktualigi laborliston kun tiuj informoj</entry>
+	<entry id="4208" string="Status">Statuso</entry>
+	<entry id="4209" string="No audio CD in drive!">Neniu KD en la diskligilo!</entry>
+	<entry id="4210" string="Successfully read CD!">La KD estas suksesplena legita</entry>
+	<entry id="4212" string="Data track">Datumtrako</entry>
+	<entry id="4213" string="Active CD-ROM drive">Aktiva KD-ROM-diskligilo</entry>
 
 	<section name="Errors">
-	  <entry id="4150" string="Some error occurred trying to connect to the freedb server.">Okazis erarojn dum la konekto kun la freedb-servilo.</entry>
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">Bonvolu plenigi ĉiujn skribujon kaj titolnomojn antaŭ sendi.</entry>
 	</section>
       </section>
 
-      <section name="Manage queries">
-	<entry id="4200" string="Remove entry">Forigi</entry>
-	<entry id="4201" string="CDDB queries">CDDB-pridemandoj</entry>
-	<entry id="4202" string="Query">Pridemandi</entry>
-	<entry id="4203" string="Query all">Pridemandi ĉiujn</entry>
-	<entry id="4204" string="Query string">Pridemandi ĉenon</entry>
-	<entry id="4205" string="CDDB queries to perform">Farenda CDDB-pridemando</entry>
-      </section>
+      <section name="CDDB">
+	<entry id="4500" string="Enable CDDB cache">Aktivigi CDDB-konservejon</entry>
+	<entry id="4501" string="Manage CDDB cache entries">Administri CDDB-konservejo-enskribojn</entry>
+	<entry id="4502" string="Show queued CDDB entries">Montri la vicitajn CDDB-enskribojn</entry>
 
-      <section name="Manage submits">
-	<entry id="4300" string="Remove entry">Forigi</entry>
-	<entry id="4301" string="CDDB entries to submit">Sendenda CDDB-skribaĵo</entry>
-	<entry id="4302" string="Submit all">Sendi ĉiujn</entry>
-	<entry id="4303" string="CDDB data">CDDB-datumo</entry>
-	<entry id="4304" string="Submit">Sendi</entry>
-	<entry id="4305" string="Disc name">KD-titolo</entry>
-	<entry id="4306" string="Preview">Antaŭmontro</entry>
-	<entry id="4307" string="Category">Kategorio</entry>
-	<entry id="4308" string="Submitting CD information">Sendanta KD-informaĵoj</entry>
-      </section>
+	<section name="Submit">
+	  <entry id="4520" string="Various artists">Diversaj artistoj</entry>
 
-      <section name="Manage cache">
-	<entry id="4400" string="CDDB data">CDDB-datumo</entry>
-	<entry id="4401" string="Update joblist with this information">Aktualigi laborliston kun tiuj informoj</entry>
-	<entry id="4402" string="Charset">Signokodo</entry>
-	<entry id="4403" string="Downloaded CDDB entries">Elŝutitaj CDDB-enskriboj</entry>
-	<entry id="4404" string="Disc name">KD-titolo</entry>
-	<entry id="4405" string="Preview">Antaŭmontro</entry>
-	<entry id="4406" string="Remove entry">Forigi</entry>
-	<entry id="4407" string="Save entry">Konservi</entry>
+	  <section name="Errors">
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">Okazis erarojn dum la konekto kun la freedb-servilo.</entry>
+	  </section>
+	</section>
+
+	<section name="Query">
+
+	  <section name="Errors">
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Okazis erarojn dum la konekto kun la freedb-servilo.</entry>
+	  </section>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4550" string="Enable local CDDB database">Uzi lokan CDDB-datumbankon</entry>
+	  <entry id="4551" string="Enable remote CDDB database">Uzi forigitan CDDB-datumbankon</entry>
+	  <entry id="4552" string="CDDB path">CDDB-dosierujo</entry>
+	  <entry id="4553" string="Select">Elekti ujon</entry>
+	  <entry id="4554" string="Select the folder of the CDDB database">Elekti la dosierujon de la CDDB-datumbanko</entry>
+	  <entry id="4555" string="CDDB access mode">CDDB-atinga moduso</entry>
+	  <entry id="4556" string="CDDB server">CDDB-servilo</entry>
+	  <entry id="4557" string="Port">Konektejo</entry>
+	  <entry id="4558" string="eMail address">Retadreso</entry>
+	  <entry id="4559" string="HTTP settings">HTTP-agordoj</entry>
+	  <entry id="4560" string="Proxy settings">Proxy-agordoj</entry>
+	  <entry id="4562" string="Enable CDDB cache">Aktivigi CDDB-konservejon</entry>
+
+	  <section name="Extended">
+	    <entry id="4570" string="Extended CDDB settings">Plivastaj CDDB-agordoj</entry>
+	    <entry id="4571" string="CGI scripts">CGI-skriptoj</entry>
+	    <entry id="4572" string="CDDB query script">CDDB-demandskripto</entry>
+	    <entry id="4573" string="CDDB submit script">CDDB-sendskripto</entry>
+	    <entry id="4574" string="no proxy">neniu proxy</entry>
+	    <entry id="4575" string="Proxy type">Proxytipo</entry>
+	    <entry id="4576" string="Proxy server">Proxyservilo</entry>
+	    <entry id="4577" string="User name">Uzantnomo</entry>
+	    <entry id="4578" string="Password">Pasvorto</entry>
+	  </section>
+
+	  <section name="Errors">
+	    <entry id="4580" string="Please enter a valid eMail address.">Bonvolu enskribi validan retadreson.</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">La freedb CDDBP-protokolo ne uzeblas per HTTP&#10;Forward-Proxies!&#10;&#10;Ĉu vi volas ŝanĝi la protokolo al HTTP?</entry>
+	  </section>
+	</section>
+
+	<section name="Manage submits">
+	  <entry id="4600" string="Remove entry">Forigi</entry>
+	  <entry id="4601" string="CDDB entries to submit">Sendenda CDDB-skribaĵo</entry>
+	  <entry id="4602" string="Submit all">Sendi ĉiujn</entry>
+	  <entry id="4603" string="CDDB data">CDDB-datumo</entry>
+	  <entry id="4604" string="Submit">Sendi</entry>
+	  <entry id="4605" string="Disc name">KD-titolo</entry>
+	  <entry id="4606" string="Preview">Antaŭmontro</entry>
+	  <entry id="4607" string="Category">Kategorio</entry>
+	  <entry id="4608" string="Submitting CD information">Sendanta KD-informaĵoj</entry>
+	</section>
+
+	<section name="Manage cache">
+	  <entry id="4650" string="CDDB data">CDDB-datumo</entry>
+	  <entry id="4651" string="Update joblist with this information">Aktualigi laborliston kun tiuj informoj</entry>
+	  <entry id="4652" string="Charset">Signokodo</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">Elŝutitaj CDDB-enskriboj</entry>
+	  <entry id="4654" string="Disc name">KD-titolo</entry>
+	  <entry id="4655" string="Preview">Antaŭmontro</entry>
+	  <entry id="4656" string="Remove entry">Forigi</entry>
+	  <entry id="4657" string="Save entry">Konservi</entry>
+	</section>
       </section>
     </section>
 
@@ -277,6 +301,11 @@
       <entry id="5001" string="Encoders">Kodiloj</entry>
       <entry id="5002" string="Playlists">Leglistoj</entry>
       <entry id="5003" string="Language">Lingvo</entry>
+
+      <section name="Components">
+	<entry id="5051" string="Encoders">Kodiloj</entry>
+	<entry id="5056" string="Playlists">Leglistoj</entry>
+      </section>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">Agordi kodilon</entry>
@@ -313,40 +342,8 @@
 	<entry id="5251" string="Create cue sheets">Krei replikfolion</entry>
       </section>
 
-      <section name="CDDB">
-	<entry id="5300" string="Enable local CDDB database">Uzi lokan CDDB-datumbankon</entry>
-	<entry id="5301" string="Enable remote CDDB database">Uzi forigitan CDDB-datumbankon</entry>
-	<entry id="5302" string="CDDB path">CDDB-dosierujo</entry>
-	<entry id="5303" string="Select">Elekti ujon</entry>
-	<entry id="5304" string="Select the folder of the CDDB database">Elekti la dosierujon de la CDDB-datumbanko</entry>
-	<entry id="5305" string="CDDB access mode">CDDB-atinga moduso</entry>
-	<entry id="5306" string="CDDB server">CDDB-servilo</entry>
-	<entry id="5307" string="Port">Konektejo</entry>
-	<entry id="5308" string="eMail address">Retadreso</entry>
-	<entry id="5309" string="HTTP settings">HTTP-agordoj</entry>
-	<entry id="5310" string="Proxy settings">Proxy-agordoj</entry>
-	<entry id="5311" string="Options">Opcioj</entry>
-	<entry id="5312" string="Automatic CDDB queries">Aŭtomata CDDB-pridemando</entry>
-	<entry id="5313" string="Prefer CDDB over CD-Text">Preferi CDDB ol KD-teksto</entry>
-	<entry id="5314" string="Enable CDDB cache">Aktivigi CDDB-konservejon</entry>
-	<entry id="5315" string="Automatization">Aŭtomatigo</entry>
-
-	<section name="Extended">
-	  <entry id="5330" string="Extended CDDB settings">Plivastaj CDDB-agordoj</entry>
-	  <entry id="5331" string="CGI scripts">CGI-skriptoj</entry>
-	  <entry id="5332" string="CDDB query script">CDDB-demandskripto</entry>
-	  <entry id="5333" string="CDDB submit script">CDDB-sendskripto</entry>
-	  <entry id="5334" string="no proxy">neniu proxy</entry>
-	  <entry id="5335" string="Proxy type">Proxytipo</entry>
-	  <entry id="5336" string="Proxy server">Proxyservilo</entry>
-	  <entry id="5337" string="User name">Uzantnomo</entry>
-	  <entry id="5338" string="Password">Pasvorto</entry>
-	</section>
-
-	<section name="Errors">
-	  <entry id="5350" string="Please enter a valid eMail address.">Bonvolu enskribi validan retadreson.</entry>
-	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">La freedb CDDBP-protokolo ne uzeblas per HTTP&#10;Forward-Proxies!&#10;&#10;Ĉu vi volas ŝanĝi la protokolo al HTTP?</entry>
-	</section>
+      <section name="Metadata">
+	<entry id="5303" string="Options">Opcioj</entry>
       </section>
 
       <section name="Language">

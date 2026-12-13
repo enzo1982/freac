@@ -107,17 +107,6 @@
 	<entry id="1109" string="From folder">Från mapp</entry>
       </section>
 
-      <section name="Database">
-	<entry id="1200" string="Query CDDB database">Sök i CDDB-databas</entry>
-	<entry id="1201" string="Submit CDDB data">Registrera CDDB-data</entry>
-	<entry id="1202" string="Query CDDB database later">Sök i CDDB-databas senare</entry>
-	<entry id="1203" string="Show queued CDDB entries">Visa köade CDDB-poster</entry>
-	<entry id="1204" string="Show queued CDDB queries">Visa köade CDDB-sökningar</entry>
-	<entry id="1205" string="Enable CDDB cache">Aktivera CDDB-cache</entry>
-	<entry id="1206" string="Manage CDDB cache entries">Hantera CDDB-cacheposter</entry>
-	<entry id="1207" string="Automatic CDDB queries">Automatisk CDDB-sökning</entry>
-      </section>
-
       <section name="Options">
 	<entry id="1300" string="General settings">Allmänna inställningar</entry>
 	<entry id="1301" string="Configure signal processing">Konfigurera signalbehandling</entry>
@@ -164,8 +153,6 @@
       <entry id="2001" string="Add audio CD contents to the joblist">Lägg till innehåll från ljud-CD i jobblistan</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">Ta bort det markerade objektet från jobblistan</entry>
       <entry id="2003" string="Clear the entire joblist">Töm jobblistan</entry>
-      <entry id="2004" string="Query CDDB database">Sök i CDDB-databas</entry>
-      <entry id="2005" string="Submit CDDB data">Registrera CDDB-data</entry>
       <entry id="2006" string="Configure general settings">Allmänna inställningar</entry>
       <entry id="2007" string="Configure signal processing">Konfigurera signalbehandling</entry>
       <entry id="2008" string="Configure the selected audio encoder">Inställningar för aktuell kodare</entry>
@@ -318,79 +305,117 @@
       </section>
     </section>
 
-    <section name="CDDB">
-
-      <section name="Submit">
-	<entry id="4000" string="CDDB data">CDDB-data</entry>
-	<entry id="4001" string="Submit">Registrera</entry>
-	<entry id="4002" string="No audio CD in drive!">Ingen ljud-CD i enheten!</entry>
-	<entry id="4003" string="Submitting CD information">Registrerar CD-information</entry>
-	<entry id="4004" string="Update joblist with this information">Uppdatera jobblistan med denna information</entry>
-	<entry id="4005" string="Status">Status</entry>
-	<entry id="4006" string="Successfully read CD!">Läsningen av CD-skivan har slutförts!</entry>
-	<entry id="4007" string="Save entry">Spara post</entry>
-	<entry id="4008" string="Various artists">Olika artister</entry>
-	<entry id="4009" string="Data track">Dataspår</entry>
-	<entry id="4010" string="Submit to online database later">Skicka till webbdatabas senare</entry>
-	<entry id="4011" string="Active CD-ROM drive">Aktiv CD-ROM-enhet</entry>
-
-	<section name="Errors">
-	  <entry id="4050" string="Some error occurred trying to connect to the freedb server.">Ett fel inträffade när programmet försökte ansluta till freedb-servern.</entry>
-	  <entry id="4051" string="Please fill all fields and track titles before submitting.">Fyll i alla fält och spårtitlar innan registrering.</entry>
-	</section>
-      </section>
+    <section name="Metadata">
 
       <section name="Query">
-	<entry id="4100" string="CDDB query">CDDB-sökning</entry>
-	<entry id="4101" string="No freedb entry for this disc.">Det finns ingen freedb-post för denna skiva.</entry>
-	<entry id="4102" string="Connecting to freedb server at">Ansluter till freedb-server på</entry>
-	<entry id="4103" string="Requesting CD information">Begär CD-information</entry>
-	<entry id="4104" string="No exact matches found">Inga exakta träffar hittades</entry>
-	<entry id="4105" string="Multiple matches found">Flera träffar hittades</entry>
-	<entry id="4106" string="Matches">Träffar</entry>
-	<entry id="4107" string="Select the entry that best fits your CD">Välj den post som bäst beskriver din CD-skiva</entry>
-	<entry id="4108" string="Would you like to perform this query again later?">Vill du utföra denna sökning igen senare?</entry>
-	<entry id="4109" string="Would you like to perform the remaining queries again later?">Vill du utföra de återstående sökningarna igen senare?</entry>
-	<entry id="4110" string="none">ingen</entry>
-	<entry id="4111" string="Preview">Förhandsvisning</entry>
-	<entry id="4112" string="loading preview">läser in förhandsvisning</entry>
+	<entry id="4003" string="Would you like to perform this query again later?">Vill du utföra denna sökning igen senare?</entry>
+	<entry id="4004" string="Would you like to perform the remaining queries again later?">Vill du utföra de återstående sökningarna igen senare?</entry>
+	<entry id="4007" string="Multiple matches found">Flera träffar hittades</entry>
+	<entry id="4008" string="No exact matches found">Inga exakta träffar hittades</entry>
+	<entry id="4009" string="Matches">Träffar</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">Välj den post som bäst beskriver din CD-skiva</entry>
+	<entry id="4013" string="none">ingen</entry>
+	<entry id="4019" string="Preview">Förhandsvisning</entry>
+	<entry id="4020" string="loading preview">läser in förhandsvisning</entry>
+      </section>
+
+      <section name="Queue">
+	<entry id="4104" string="Remove entry">Ta bort post</entry>
+	<entry id="4105" string="Query">Sök</entry>
+	<entry id="4106" string="Query all">Sök alla</entry>
+	<entry id="4107" string="Querying CD information">Söker efter CD-information</entry>
+      </section>
+
+      <section name="Submit">
+	<entry id="4205" string="Submit">Registrera</entry>
+	<entry id="4206" string="Submitting CD information">Registrerar CD-information</entry>
+	<entry id="4207" string="Update joblist with this information">Uppdatera jobblistan med denna information</entry>
+	<entry id="4208" string="Status">Status</entry>
+	<entry id="4209" string="No audio CD in drive!">Ingen ljud-CD i enheten!</entry>
+	<entry id="4210" string="Successfully read CD!">Läsningen av CD-skivan har slutförts!</entry>
+	<entry id="4212" string="Data track">Dataspår</entry>
+	<entry id="4213" string="Active CD-ROM drive">Aktiv CD-ROM-enhet</entry>
 
 	<section name="Errors">
-	  <entry id="4150" string="Some error occurred trying to connect to the freedb server.">Ett fel inträffade när programmet försökte ansluta till freedb-servern.</entry>
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">Fyll i alla fält och spårtitlar innan registrering.</entry>
 	</section>
       </section>
 
-      <section name="Manage queries">
-	<entry id="4200" string="Remove entry">Ta bort post</entry>
-	<entry id="4201" string="CDDB queries">CDDB-sökningar</entry>
-	<entry id="4202" string="Query">Sök</entry>
-	<entry id="4203" string="Query all">Sök alla</entry>
-	<entry id="4204" string="Query string">Söksträng</entry>
-	<entry id="4205" string="CDDB queries to perform">CDDB-sökningar att utföra</entry>
-	<entry id="4206" string="Querying CD information">Söker efter CD-information</entry>
-      </section>
+      <section name="CDDB">
+	<entry id="4500" string="Enable CDDB cache">Aktivera CDDB-cache</entry>
+	<entry id="4501" string="Manage CDDB cache entries">Hantera CDDB-cacheposter</entry>
+	<entry id="4502" string="Show queued CDDB entries">Visa köade CDDB-poster</entry>
 
-      <section name="Manage submits">
-	<entry id="4300" string="Remove entry">Ta bort post</entry>
-	<entry id="4301" string="CDDB entries to submit">CDDB-poster att registrera</entry>
-	<entry id="4302" string="Submit all">Skicka alla</entry>
-	<entry id="4303" string="CDDB data">CDDB-data</entry>
-	<entry id="4304" string="Submit">Registrera</entry>
-	<entry id="4305" string="Disc name">Skivans namn</entry>
-	<entry id="4306" string="Preview">Förhandsvisning</entry>
-	<entry id="4307" string="Category">Kategori</entry>
-	<entry id="4308" string="Submitting CD information">Registrerar CD-information</entry>
-      </section>
+	<section name="Submit">
+	  <entry id="4520" string="Various artists">Olika artister</entry>
 
-      <section name="Manage cache">
-	<entry id="4400" string="CDDB data">CDDB-data</entry>
-	<entry id="4401" string="Update joblist with this information">Uppdatera jobblistan med denna information</entry>
-	<entry id="4402" string="Charset">Teckenuppsättning</entry>
-	<entry id="4403" string="Downloaded CDDB entries">Hämtade CDDB-poster</entry>
-	<entry id="4404" string="Disc name">Skivans namn</entry>
-	<entry id="4405" string="Preview">Förhandsvisning</entry>
-	<entry id="4406" string="Remove entry">Ta bort post</entry>
-	<entry id="4407" string="Save entry">Spara post</entry>
+	  <section name="Errors">
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">Ett fel inträffade när programmet försökte ansluta till freedb-servern.</entry>
+	  </section>
+	</section>
+
+	<section name="Query">
+
+	  <section name="Errors">
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Ett fel inträffade när programmet försökte ansluta till freedb-servern.</entry>
+	  </section>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4550" string="Enable local CDDB database">Använd lokal CDDB-databas</entry>
+	  <entry id="4551" string="Enable remote CDDB database">Aktivera extern CDDB-databas</entry>
+	  <entry id="4552" string="CDDB path">CDDB-sökväg</entry>
+	  <entry id="4553" string="Select">Bläddra &#8230;</entry>
+	  <entry id="4554" string="Select the folder of the CDDB database">Välj mapp för CDDB-databasen</entry>
+	  <entry id="4555" string="CDDB access mode">Anslutningsläge</entry>
+	  <entry id="4556" string="CDDB server">CDDB-server</entry>
+	  <entry id="4557" string="Port">Port</entry>
+	  <entry id="4558" string="eMail address">E-postadress</entry>
+	  <entry id="4559" string="HTTP settings">HTTP-inställningar</entry>
+	  <entry id="4560" string="Proxy settings">Proxyinställningar</entry>
+	  <entry id="4561" string="Cache">Cacheminne</entry>
+	  <entry id="4562" string="Enable CDDB cache">Aktivera CDDB-cache</entry>
+
+	  <section name="Extended">
+	    <entry id="4570" string="Extended CDDB settings">Fler CDDB-inställningar</entry>
+	    <entry id="4571" string="CGI scripts">CGI-skript</entry>
+	    <entry id="4572" string="CDDB query script">CDDB-sökningsskript</entry>
+	    <entry id="4573" string="CDDB submit script">CDDB-registreringsskript</entry>
+	    <entry id="4574" string="no proxy">ingen proxy</entry>
+	    <entry id="4575" string="Proxy type">Proxytyp</entry>
+	    <entry id="4576" string="Proxy server">Proxyserver</entry>
+	    <entry id="4577" string="User name">Användarnamn</entry>
+	    <entry id="4578" string="Password">Lösenord</entry>
+	  </section>
+
+	  <section name="Errors">
+	    <entry id="4580" string="Please enter a valid eMail address.">Ange en giltig e-postadress.</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb-protokollet CDDBP kan inte användas över&#10;HTTP-proxyservrar för vidarebefordran!&#10;&#10;Vill du ändra protokollet till HTTP?</entry>
+	  </section>
+	</section>
+
+	<section name="Manage submits">
+	  <entry id="4600" string="Remove entry">Ta bort post</entry>
+	  <entry id="4601" string="CDDB entries to submit">CDDB-poster att registrera</entry>
+	  <entry id="4602" string="Submit all">Skicka alla</entry>
+	  <entry id="4603" string="CDDB data">CDDB-data</entry>
+	  <entry id="4604" string="Submit">Registrera</entry>
+	  <entry id="4605" string="Disc name">Skivans namn</entry>
+	  <entry id="4606" string="Preview">Förhandsvisning</entry>
+	  <entry id="4607" string="Category">Kategori</entry>
+	  <entry id="4608" string="Submitting CD information">Registrerar CD-information</entry>
+	</section>
+
+	<section name="Manage cache">
+	  <entry id="4650" string="CDDB data">CDDB-data</entry>
+	  <entry id="4651" string="Update joblist with this information">Uppdatera jobblistan med denna information</entry>
+	  <entry id="4652" string="Charset">Teckenuppsättning</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">Hämtade CDDB-poster</entry>
+	  <entry id="4654" string="Disc name">Skivans namn</entry>
+	  <entry id="4655" string="Preview">Förhandsvisning</entry>
+	  <entry id="4656" string="Remove entry">Ta bort post</entry>
+	  <entry id="4657" string="Save entry">Spara post</entry>
+	</section>
       </section>
     </section>
 
@@ -399,15 +424,9 @@
       <entry id="5001" string="Encoders">Kodare</entry>
       <entry id="5002" string="Playlists">Spelningslistor</entry>
       <entry id="5003" string="Language">Språk</entry>
-      <entry id="5004" string="CDDB">CDDB</entry>
       <entry id="5005" string="Interface">Gränssnitt</entry>
       <entry id="5006" string="Metadata">Metadata</entry>
       <entry id="5007" string="Components">Komponenter</entry>
-      <entry id="5008" string="Decoders">Avkodare</entry>
-      <entry id="5009" string="Output">Utdata</entry>
-      <entry id="5010" string="DSP">Digital signalbehandling</entry>
-      <entry id="5011" string="Extensions">Tilläggsfunktioner</entry>
-      <entry id="5012" string="Other">Övrigt</entry>
       <entry id="5013" string="Active configuration">Aktiv konfiguration</entry>
       <entry id="5014" string="New">Ny</entry>
       <entry id="5015" string="Delete">Ta bort</entry>
@@ -418,11 +437,22 @@
       <entry id="5020" string="Ripper">Rippning</entry>
       <entry id="5021" string="Settings">Inställningar</entry>
       <entry id="5022" string="Resources">Resurser</entry>
-      <entry id="5023" string="Verifiers">Verifierare</entry>
-      <entry id="5024" string="Taggers">Taggare</entry>
       <entry id="5025" string="Processing">Signalbehandling</entry>
       <entry id="5026" string="Additional arguments">Ytterligare argument</entry>
       <entry id="5027" string="Output files">Målfiler</entry>
+
+      <section name="Components">
+	<entry id="5050" string="Extensions">Tilläggsfunktioner</entry>
+	<entry id="5051" string="Encoders">Kodare</entry>
+	<entry id="5052" string="Decoders">Avkodare</entry>
+	<entry id="5053" string="Verifiers">Verifierare</entry>
+	<entry id="5054" string="Metadata">Metadata</entry>
+	<entry id="5055" string="Taggers">Taggare</entry>
+	<entry id="5056" string="Playlists">Spelningslistor</entry>
+	<entry id="5057" string="DSP">Digital signalbehandling</entry>
+	<entry id="5058" string="Output">Utdata</entry>
+	<entry id="5059" string="Other">Övrigt</entry>
+      </section>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">Inställningar för kodare</entry>
@@ -477,41 +507,11 @@
 	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Inställningar för målmapp och filnamn för CUE-filer hittas i panelen Spelningslistor.</entry>
       </section>
 
-      <section name="CDDB">
-	<entry id="5300" string="Enable local CDDB database">Använd lokal CDDB-databas</entry>
-	<entry id="5301" string="Enable remote CDDB database">Aktivera extern CDDB-databas</entry>
-	<entry id="5302" string="CDDB path">CDDB-sökväg</entry>
-	<entry id="5303" string="Select">Bläddra &#8230;</entry>
-	<entry id="5304" string="Select the folder of the CDDB database">Välj mapp för CDDB-databasen</entry>
-	<entry id="5305" string="CDDB access mode">Anslutningsläge</entry>
-	<entry id="5306" string="CDDB server">CDDB-server</entry>
-	<entry id="5307" string="Port">Port</entry>
-	<entry id="5308" string="eMail address">E-postadress</entry>
-	<entry id="5309" string="HTTP settings">HTTP-inställningar</entry>
-	<entry id="5310" string="Proxy settings">Proxyinställningar</entry>
-	<entry id="5311" string="Options">Inställningar</entry>
-	<entry id="5312" string="Automatic CDDB queries">Automatisk CDDB-sökning</entry>
-	<entry id="5313" string="Prefer CDDB over CD-Text">Prioritera CDDB-info framför CD-Text</entry>
-	<entry id="5314" string="Enable CDDB cache">Aktivera CDDB-cache</entry>
-	<entry id="5315" string="Automatization">Automatisering</entry>
-	<entry id="5316" string="Always select first entry">Välj alltid första posten</entry>
-
-	<section name="Extended">
-	  <entry id="5330" string="Extended CDDB settings">Fler CDDB-inställningar</entry>
-	  <entry id="5331" string="CGI scripts">CGI-skript</entry>
-	  <entry id="5332" string="CDDB query script">CDDB-sökningsskript</entry>
-	  <entry id="5333" string="CDDB submit script">CDDB-registreringsskript</entry>
-	  <entry id="5334" string="no proxy">ingen proxy</entry>
-	  <entry id="5335" string="Proxy type">Proxytyp</entry>
-	  <entry id="5336" string="Proxy server">Proxyserver</entry>
-	  <entry id="5337" string="User name">Användarnamn</entry>
-	  <entry id="5338" string="Password">Lösenord</entry>
-	</section>
-
-	<section name="Errors">
-	  <entry id="5350" string="Please enter a valid eMail address.">Ange en giltig e-postadress.</entry>
-	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb-protokollet CDDBP kan inte användas över&#10;HTTP-proxyservrar för vidarebefordran!&#10;&#10;Vill du ändra protokollet till HTTP?</entry>
-	</section>
+      <section name="Metadata">
+	<entry id="5301" string="Up">Uppåt</entry>
+	<entry id="5302" string="Down">Nedåt</entry>
+	<entry id="5303" string="Options">Inställningar</entry>
+	<entry id="5305" string="Always select first entry">Välj alltid första posten</entry>
       </section>
 
       <section name="Language">
