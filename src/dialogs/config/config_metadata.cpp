@@ -11,6 +11,7 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <dialogs/config/config_metadata.h>
+#include <dialogs/config/configcomponent.h>
 
 #include <metadata/metadatalookup.h>
 
@@ -29,7 +30,6 @@ freac::ConfigureMetadata::ConfigureMetadata()
 	autoSelect	= config->GetIntValue(Config::CategoryMetadataID, Config::MetadataAutoSelectID, Config::MetadataAutoSelectDefault);
 	overwriteCDText	= config->GetIntValue(Config::CategoryMetadataID, Config::MetadataOverwriteCDTextID, Config::MetadataOverwriteCDTextDefault);
 	displayNotFound	= config->GetIntValue(Config::CategoryMetadataID, Config::MetadataDisplayNotFoundID, Config::MetadataDisplayNotFoundDefault);
-	updateJoblist	= config->GetIntValue(Config::CategoryMetadataID, Config::MetadataUpdateJoblistID, Config::MetadataUpdateJoblistDefault);
 
 	/* Providers, queried from top to bottom.
 	 */
@@ -50,32 +50,49 @@ freac::ConfigureMetadata::ConfigureMetadata()
 	button_down->Deactivate();
 	button_down->onAction.Connect(&ConfigureMetadata::ProviderMoveDown, this);
 
+	button_config	= new Button(i18n->TranslateString("Configure provider"), Point(90, 72), Size());
+	button_config->SetOrientation(OR_UPPERRIGHT);
+	button_config->Deactivate();
+	button_config->onAction.Connect(&ConfigureMetadata::ConfigureProvider, this);
+
+	Int	 maxTextSize = Math::Max(button_config->GetUnscaledTextWidth(), Math::Max(button_up->GetUnscaledTextWidth(), button_down->GetUnscaledTextWidth()));
+
+	button_up->SetWidth(Math::Max(button_up->GetWidth(), maxTextSize + 14));
+	button_up->SetX(button_up->GetWidth() + 10);
+
+	button_down->SetWidth(Math::Max(button_down->GetWidth(), maxTextSize + 14));
+	button_down->SetX(button_down->GetWidth() + 10);
+
+	button_config->SetWidth(Math::Max(button_config->GetWidth(), maxTextSize + 14));
+	button_config->SetX(button_config->GetWidth() + 10);
+
+	list_providers->SetWidth(524 - button_config->GetWidth());
+
 	group_providers->Add(list_providers);
 	group_providers->Add(button_up);
 	group_providers->Add(button_down);
+	group_providers->Add(button_config);
 
 	/* Options.
 	 */
-	group_options	= new GroupBox(i18n->TranslateString("Options"), Point(7, 127), Size(552, 142));
+	group_options	= new GroupBox(i18n->TranslateString("Options"), Point(7, 127), Size(552, 117));
 
 	check_autoquery	    = new CheckBox(i18n->TranslateString("Query online databases automatically"), Point(10, 14), Size(group_options->GetWidth() - 20, 0), &autoQuery);
 	check_autoselect    = new CheckBox(i18n->TranslateString("Always select first entry"), Point(10, 39), Size(group_options->GetWidth() - 20, 0), &autoSelect);
 	check_cdtext	    = new CheckBox(i18n->TranslateString("Prefer online data over CD-Text"), Point(10, 64), Size(group_options->GetWidth() - 20, 0), &overwriteCDText);
 	check_notfound	    = new CheckBox(i18n->TranslateString("Show a note when no record is found"), Point(10, 89), Size(group_options->GetWidth() - 20, 0), &displayNotFound);
-	check_updatejoblist = new CheckBox(i18n->TranslateString("Update joblist after a submit"), Point(10, 114), Size(group_options->GetWidth() - 20, 0), &updateJoblist);
 
 	group_options->Add(check_autoquery);
 	group_options->Add(check_autoselect);
 	group_options->Add(check_cdtext);
 	group_options->Add(check_notfound);
-	group_options->Add(check_updatejoblist);
 
 	FillProviderList();
 
 	Add(group_providers);
 	Add(group_options);
 
-	SetSize(Size(566, 276));
+	SetSize(Size(566, 251));
 }
 
 freac::ConfigureMetadata::~ConfigureMetadata()
@@ -84,13 +101,13 @@ freac::ConfigureMetadata::~ConfigureMetadata()
 	DeleteObject(list_providers);
 	DeleteObject(button_up);
 	DeleteObject(button_down);
+	DeleteObject(button_config);
 
 	DeleteObject(group_options);
 	DeleteObject(check_autoquery);
 	DeleteObject(check_autoselect);
 	DeleteObject(check_cdtext);
 	DeleteObject(check_notfound);
-	DeleteObject(check_updatejoblist);
 }
 
 /* Enabled providers first, in their order, then the others. The
@@ -125,6 +142,15 @@ Void freac::ConfigureMetadata::FillProviderList()
 	}
 }
 
+String freac::ConfigureMetadata::GetSelectedProvider() const
+{
+	ListEntry	*entry = list_providers->GetSelectedEntry();
+
+	if (entry != NIL) return providerIDs.Get(entry->GetHandle());
+
+	return NIL;
+}
+
 Void freac::ConfigureMetadata::OnSelectProvider()
 {
 	if (list_providers->GetSelectedEntryNumber() <= 0)				   button_up->Deactivate();
@@ -133,6 +159,21 @@ Void freac::ConfigureMetadata::OnSelectProvider()
 	if (list_providers->GetSelectedEntryNumber() == list_providers->Length() - 1 ||
 	    list_providers->GetSelectedEntryNumber() < 0)				   button_down->Deactivate();
 	else										   button_down->Activate();
+
+	if (list_providers->GetSelectedEntryNumber() >= 0)				   button_config->Activate();
+}
+
+Void freac::ConfigureMetadata::ConfigureProvider()
+{
+	Registry	&boca	   = Registry::Get();
+	Component	*component = boca.CreateComponentByID(GetSelectedProvider());
+
+	if (component != NIL)
+	{
+		ConfigComponentDialog(component).ShowDialog();
+
+		boca.DeleteComponent(component);
+	}
 }
 
 Void freac::ConfigureMetadata::ProviderMoveUp()
@@ -188,7 +229,6 @@ Int freac::ConfigureMetadata::SaveSettings()
 	config->SetIntValue(Config::CategoryMetadataID, Config::MetadataAutoSelectID, autoSelect);
 	config->SetIntValue(Config::CategoryMetadataID, Config::MetadataOverwriteCDTextID, overwriteCDText);
 	config->SetIntValue(Config::CategoryMetadataID, Config::MetadataDisplayNotFoundID, displayNotFound);
-	config->SetIntValue(Config::CategoryMetadataID, Config::MetadataUpdateJoblistID, updateJoblist);
 
 	return Success();
 }

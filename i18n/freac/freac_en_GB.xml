@@ -19,13 +19,6 @@
       </section>
     </section>
 
-    <section name="Configuration">
-
-      <section name="CDDB">
-	<entry id="5315" string="Automatization">Automatisation</entry>
-      </section>
-    </section>
-
     <section name="Errors">
       <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialogue.</entry>
       <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialogue.</entry>

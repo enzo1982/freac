@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2023 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -107,11 +107,13 @@ freac::ConfigDialog::ConfigDialog()
 
 	tree_components		= new Tree(i18n->TranslateString("Components"));
 
+	i18n->SetContext("Configuration::Components");
+
 	tree_extension		= new Tree(i18n->TranslateString("Extensions"));
 	tree_encoders		= new Tree(i18n->TranslateString("Encoders"));
 	tree_decoders		= new Tree(i18n->TranslateString("Decoders"));
 	tree_verifiers		= new Tree(i18n->TranslateString("Verifiers"));
-	tree_providers		= new Tree(i18n->TranslateString("Metadata providers"));
+	tree_providers		= new Tree(i18n->TranslateString("Metadata"));
 	tree_taggers		= new Tree(i18n->TranslateString("Taggers"));
 	tree_playlists		= new Tree(i18n->TranslateString("Playlists"));
 	tree_dsp		= new Tree(i18n->TranslateString("DSP"));
