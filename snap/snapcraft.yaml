@@ -1,16 +1,26 @@
 name: freac
-base: core24
-adopt-info: freac
+title: fre:ac
 summary: Audio converter and CD ripper
 description: |
   fre:ac is a free and open source audio converter. It comes with
   an integrated tag editor and converts between various formats.
-
-grade: stable
-confinement: strict
-
 icon: icons/freac.png
 
+license: GPL-2.0
+adopt-info: freac
+
+website:
+  - https://freac.org
+source-code:
+  - https://github.com/enzo1982/freac
+contact:
+  - https://github.com/enzo1982/freac/discussions
+issues:
+  - https://github.com/enzo1982/freac/issues
+
+base: core26
+grade: stable
+confinement: strict
 platforms:
   amd64:
   arm64:
@@ -114,7 +124,7 @@ parts:
     source: https://sourceforge.net/projects/lame/files/lame/4.1/lame-4.1.tar.gz
     source-checksum: sha256/9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11
     plugin: autotools
-    autotools-configure-parameters: [ --prefix=/usr, --disable-frontend ]
+    autotools-configure-parameters: [ --prefix=/usr, --disable-decoder, --disable-frontend ]
     build-environment:
       - CFLAGS: "${CFLAGS-} -O3 -funroll-loops"
     override-build: |
@@ -216,7 +226,7 @@ parts:
     plugin: autotools
     autotools-configure-parameters: [ --prefix=/usr ]
     build-environment:
-      - CFLAGS: "${CFLAGS-} -O3"
+      - CFLAGS: "${CFLAGS-} -O3 -Wno-int-conversion -Wno-implicit-int"
     override-build: |
       patch -p1 < $CRAFT_STAGE/libvorbis-1.3.7-aotuv-b6.03.patch
       if [ "$CRAFT_ARCH_BUILD_FOR" = "amd64" ]; then
@@ -292,7 +302,7 @@ parts:
       - libpulse-dev
       - liburiparser-dev
     stage-packages:
-      - librubberband2
+      - librubberband3
       - liburiparser1
       - musepack-tools
       - wavpack
