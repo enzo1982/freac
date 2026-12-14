@@ -111,15 +111,17 @@ parts:
 
   libmp3lame:
     after: [ patches ]
-    source: https://sourceforge.net/projects/lame/files/lame/4.0/lame-4.0.tar.gz
-    source-checksum: sha256/3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb
+    source: https://sourceforge.net/projects/lame/files/lame/4.1/lame-4.1.tar.gz
+    source-checksum: sha256/9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11
     plugin: autotools
-    autotools-configure-parameters: [ --prefix=/usr, --enable-nasm, --disable-frontend ]
+    autotools-configure-parameters: [ --prefix=/usr, --disable-frontend ]
     build-environment:
       - CFLAGS: "${CFLAGS-} -O3 -funroll-loops"
     override-build: |
       if [ "$CRAFT_ARCH_BUILD_FOR" = "amd64" ]; then
-        patch -p0 < $CRAFT_STAGE/lame-4.0-sse-20260715.patch
+        patch -p0 < $CRAFT_STAGE/lame-4.1-sse-20261210.patch
+      elif [ "$CRAFT_ARCH_BUILD_FOR" = "arm64" ]; then
+        patch -p0 < $CRAFT_STAGE/lame-4.1-neon-20261210.patch
       fi
       craftctl default
     prime:

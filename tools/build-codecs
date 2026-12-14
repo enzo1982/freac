@@ -174,7 +174,7 @@ faad2_version=2.11.4
 fdk_aac_version=3.0.0
 ffmpeg_version=9.1
 flac_version=1.5.0
-lame_version=4.0
+lame_version=4.1
 libcdio_version=2.4.0
 libcdio_paranoia_version=10.2+2.0.2
 libcdrip_version=2.4a
@@ -218,10 +218,13 @@ vorbis_location=https://ftp.osuosl.org/pub/xiph/releases/vorbis/libvorbis-$vorbi
 wavpack_location=https://github.com/dbry/WavPack/releases/download/$wavpack_version/wavpack-$wavpack_version.tar.xz
 
 # Patch locations
-lame_patches=(https://freac.org/patches/lame-$lame_version-sse-20260715.diff)
+lame_patches=(https://freac.org/patches/lame-$lame_version-sse-20261210.diff)
 lame_patch_levels=(0)
 
-lame_patches_ppc=(https://freac.org/patches/lame-$lame_version-altivec-20260715.diff)
+lame_patches_arm=(https://freac.org/patches/lame-$lame_version-neon-20261210.diff)
+lame_patch_levels_arm=(0)
+
+lame_patches_ppc=(https://freac.org/patches/lame-$lame_version-altivec-20261210.diff)
 lame_patch_levels_ppc=(0)
 
 rubberband_patches=(https://freac.org/patches/rubberband-$rubberband_version-fixed.diff)
@@ -542,22 +545,23 @@ for package in ${packages[@]}; do
 
   elif [ $package == lame ]; then
     # Build LAME
-    if [[ $ppc == true ]]; then
-      patches=${lame_patches_ppc[@]}
-      patch_levels=(${lame_patch_levels_ppc[@]})
-    elif [[ $x86 == true ]] || [[ $x86_64 == true ]]; then
+    if [[ $x86 == true ]] || [[ $x86_64 == true ]]; then
       patches=${lame_patches[@]}
       patch_levels=(${lame_patch_levels[@]})
+    elif [[ $arm == true ]] || [[ $arm64 == true ]]; then
+      patches=${lame_patches_arm[@]}
+      patch_levels=(${lame_patch_levels_arm[@]})
+    elif [[ $ppc == true ]]; then
+      patches=${lame_patches_ppc[@]}
+      patch_levels=(${lame_patch_levels_ppc[@]})
     fi
-    configure_flags="--disable-decoder --disable-frontend"
+    configure_flags="--disable-decoder --disable-frontend --disable-hardening"
     if [[ $ppc == true ]]; then
         export CFLAGS="$cflags $cflags_unroll -faltivec -DALTIVEC"
     elif [[ $x86 == true ]]; then
       if [[ $uname == *MINGW* ]] || [[ $uname == FreeBSD ]] || [[ $uname == Darwin ]]; then
         export CFLAGS="$cflags $cflags_unroll -mfpmath=sse"
       fi
-
-      configure_flags="$configure_flags --enable-nasm"
     fi
     build $lame_location libmp3lame/.libs/libmp3lame$sharedinfix.$sharedext LAME.$sharedext
 
