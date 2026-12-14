@@ -340,6 +340,27 @@ build () {
         echo endian=\'little\' >> cross.options
       fi
       meson setup .. $mesonflags $meson_flags --libdir lib --cross-file cross.options
+    elif [[ `uname -m` == x86_64 || `uname -m` == amd64 ]] && [[ $arm == true || $arm64 == true || $riscv64 == true || $ppc64el == true ]]; then
+      echo [host_machine] > cross.options
+      echo system=\'`echo $uname | tr '[:upper:]' '[:lower:]'`\' >> cross.options
+      if [[ $arm64 == true ]]; then
+        echo cpu_family=\'aarch64\' >> cross.options
+        echo cpu=\'aarch64\' >> cross.options
+        echo endian=\'little\' >> cross.options
+      elif [[ $arm == true ]]; then
+        echo cpu_family=\'arm\' >> cross.options
+        echo cpu=\'armv7\' >> cross.options
+        echo endian=\'little\' >> cross.options
+      elif [[ $riscv64 == true ]]; then
+        echo cpu_family=\'riscv64\' >> cross.options
+        echo cpu=\'riscv64\' >> cross.options
+        echo endian=\'little\' >> cross.options
+      elif [[ $ppc64el == true ]]; then
+        echo cpu_family=\'ppc64\' >> cross.options
+        echo cpu=\'ppc64le\' >> cross.options
+        echo endian=\'little\' >> cross.options
+      fi
+      meson setup .. $mesonflags $meson_flags --libdir lib --cross-file cross.options
     else
       meson setup .. $mesonflags $meson_flags --libdir lib
     fi
