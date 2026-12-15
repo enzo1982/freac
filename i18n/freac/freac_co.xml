@@ -7,7 +7,7 @@ Information about Corsican localization:
 
 2. History of Corsican translation for fre:ac:
 
-	- Updated in 2026 by Patriccollu di Santa Maria è Sichè: Aug. 13th (1.1.8), Dec. 6th (1.1.8)
+	- Updated in 2026 by Patriccollu di Santa Maria è Sichè: Aug. 13th (1.1.8), Dec. 15th (1.1.8)
 	- Updated in 2024 by Patriccollu di Santa Maria è Sichè: Mar. 30th (1.1.8)
 	- Updated in 2023 by Patriccollu di Santa Maria è Sichè: Jan. 6th (1.1.7), Jan. 28th (1.1.7), Aug. 1st (1.1.8)
 	- Updated in 2022 by Patriccollu di Santa Maria è Sichè: July 19th (1.1.7), Aug. 9th (1.1.7), Dec. 27th (1.1.7)
@@ -91,6 +91,7 @@ Information about Corsican localization:
       <entry id="516" string="%1 bytes">%1 ottetti</entry>
       <entry id="517" string="%1 kB">%1 kO</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">%1 x</entry>
     </section>
 
     <section name="Media types">
@@ -130,14 +131,11 @@ Information about Corsican localization:
       </section>
 
       <section name="Database">
-	<entry id="1200" string="Query CDDB database">Interrugà a basa di dati CDDB</entry>
-	<entry id="1201" string="Submit CDDB data">Sottumette i dati CDDB</entry>
-	<entry id="1202" string="Query CDDB database later">Interrugà a basa di dati CDDB più tardi</entry>
-	<entry id="1203" string="Show queued CDDB entries">Affissà l’entrate CDDB in a fila d’attesa</entry>
-	<entry id="1204" string="Show queued CDDB queries">Affissà e richieste CDDB in a fila d’attesa</entry>
-	<entry id="1205" string="Enable CDDB cache">Attivà l’impiatta CDDB</entry>
-	<entry id="1206" string="Manage CDDB cache entries">Urganizà l’entrate d’impiatta CDDB</entry>
-	<entry id="1207" string="Automatic CDDB queries">Richieste CDDB autumatiche</entry>
+	<entry id="1200" string="Query online databases">Interrugà e base di dati in linea</entry>
+	<entry id="1201" string="Submit disc data">Sottumette i dati di u discu</entry>
+	<entry id="1202" string="Query online databases later">Interrugà e base di dati in linea un’altra volta</entry>
+	<entry id="1204" string="Show queued database queries">Affissà e richieste di basa di dati in a fila d’attesa</entry>
+	<entry id="1207" string="Automatic online database queries">Richieste autumatiche di basa di dati in linea</entry>
       </section>
 
       <section name="Options">
@@ -186,8 +184,8 @@ Information about Corsican localization:
       <entry id="2001" string="Add audio CD contents to the joblist">Aghjunghje u cuntenutu di u CD audio à a lista di travagliu</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">Caccià l’elementu selezziunatu nant’à a lista di travagliu</entry>
       <entry id="2003" string="Clear the entire joblist">Viutà tutta a lista di travagliu</entry>
-      <entry id="2004" string="Query CDDB database">Interrugà a basa di dati CDDB</entry>
-      <entry id="2005" string="Submit CDDB data">Sottumette i dati CDDB</entry>
+      <entry id="2004" string="Query online databases">Interrugà e base di dati in linea</entry>
+      <entry id="2005" string="Submit disc data">Sottumette i dati di u discu</entry>
       <entry id="2006" string="Configure general settings">Cunfigurà i parametri generali</entry>
       <entry id="2007" string="Configure signal processing">Cunfigurà u trattamentu di u signale</entry>
       <entry id="2008" string="Configure the selected audio encoder">Cunfigurà u cudificatore audio selezziunatu</entry>
@@ -340,79 +338,180 @@ Information about Corsican localization:
       </section>
     </section>
 
-    <section name="CDDB">
-
-      <section name="Submit">
-	<entry id="4000" string="CDDB data">Dati CDDB</entry>
-	<entry id="4001" string="Submit">Sottumette</entry>
-	<entry id="4002" string="No audio CD in drive!">Alcunu CD audio in u lettore !</entry>
-	<entry id="4003" string="Submitting CD information">Sottumette l’infurmazione CD</entry>
-	<entry id="4004" string="Update joblist with this information">Rinfrescà a lista di travagliu cù st’infurmazione</entry>
-	<entry id="4005" string="Status">Statu</entry>
-	<entry id="4006" string="Successfully read CD!">U CD hè statu lettu bè !</entry>
-	<entry id="4007" string="Save entry">Arregistrà l’entrata</entry>
-	<entry id="4008" string="Various artists">Artisti diversi</entry>
-	<entry id="4009" string="Data track">Traccia di dati</entry>
-	<entry id="4010" string="Submit to online database later">Sottumette più tardi à a basa di dati in linea</entry>
-	<entry id="4011" string="Active CD-ROM drive">Lettore CD-ROM attivu</entry>
-
-	<section name="Errors">
-	  <entry id="4050" string="Some error occurred trying to connect to the freedb server.">Qualchì sbagliu hè accadutu pruvendu di cunnettassi à u servitore freedb.</entry>
-	  <entry id="4051" string="Please fill all fields and track titles before submitting.">Ci vole à riempie tutti i campi è i tituli di e traccie nanzu di sottumette.</entry>
-	</section>
-      </section>
+    <section name="Metadata">
 
       <section name="Query">
-	<entry id="4100" string="CDDB query">Richiesta CDDB</entry>
-	<entry id="4101" string="No freedb entry for this disc.">Nisuna entrata freeDB per stu discu.</entry>
-	<entry id="4102" string="Connecting to freedb server at">Cunnessione à u servitore freedb à</entry>
-	<entry id="4103" string="Requesting CD information">Dumanda d’infurmazione nant’à u CD</entry>
-	<entry id="4104" string="No exact matches found">Alcuna cuncurdanza esatta trova</entry>
-	<entry id="4105" string="Multiple matches found">Parechje cuncurdanze trove</entry>
-	<entry id="4106" string="Matches">Cuncurdanze</entry>
-	<entry id="4107" string="Select the entry that best fits your CD">Selezziunà l’lementu chì currisponde u più à u CD</entry>
-	<entry id="4108" string="Would you like to perform this query again later?">Vulete eseguisce sta richiesta un altra volta più tardi ?</entry>
-	<entry id="4109" string="Would you like to perform the remaining queries again later?">Vulete eseguisce e richieste rimanente un altra volta più tardi ?</entry>
-	<entry id="4110" string="none">nisunu</entry>
-	<entry id="4111" string="Preview">Fighjulata</entry>
-	<entry id="4112" string="loading preview">caricamentu di a fighjulata</entry>
+	<entry id="4000" string="Online database query">Richiesta in linea di basa di dati</entry>
+	<entry id="4001" string="Querying %1">Interrugazione di  %1</entry>
+	<entry id="4002" string="No record for this disc was found in the online databases.">Ùn si trova alcunu arregistramentu per stu discu in e base di dati in linea.</entry>
+
+	<entry id="4003" string="Would you like to perform this query again later?">Vulete eseguisce sta richiesta un altra volta più tardi ?</entry>
+	<entry id="4004" string="Would you like to perform the remaining queries again later?">Vulete eseguisce e richieste rimanente un altra volta più tardi ?</entry>
+	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">Nisunu furnidore di metadati hè attivatu. Ci vole à attivane unu nant’à a pagina di ricerca di metadati di u dialogu di cunfigurazione.</entry>
+	<entry id="4007" string="Multiple matches found">Parechje cuncurdanze trove</entry>
+	<entry id="4008" string="No exact matches found">Alcuna cuncurdanza esatta trova</entry>
+	<entry id="4009" string="Matches">Cuncurdanze</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">Selezziunà l’lementu chì currisponde u più à u CD</entry>
+	<entry id="4011" string="Provider">Furnidore</entry>
+	<entry id="4012" string="Match">Currispundenza</entry>
+	<entry id="4013" string="none">nisunu</entry>
+	<entry id="4017" string="No matches found">Nisuna currispundenza trova</entry>
+	<entry id="4018" string="No record was found for %1.">Ùn si trova alcunu arregistramentu per %1.</entry>
+	<entry id="4019" string="Preview">Fighjulata</entry>
+	<entry id="4020" string="loading preview">caricamentu di a fighjulata</entry>
+	<entry id="4021" string="Unable to load preview.">Ùn si pò caricà a fighjulata.</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">O circate un elementu da i so identificazione o indirizzu web di versione</entry>
+	<entry id="4023" string="ID or URL">Identificazione o indirizzu web</entry>
+	<entry id="4024" string="Look up">Circà</entry>
+	<entry id="4025" string="Looking up">Ricerca in corsu</entry>
+	<entry id="4026" string="No provider accepts this ID or URL.">Nisunu furnidore accetteghja st’identificazione o st’indirizzu web.</entry>
+	<entry id="4027" string="No release with a disc like this one was found for this ID.">Ùn si trova alcuna versione cù un discu cum’è quellu per st’identificazione.</entry>
+	<entry id="4028" string="Unable to look up this ID: %1">Impussibule di circà st’identificazione : %1</entry>
+	<entry id="4029" string="Look up a release">Circà una versione</entry>
+	<entry id="4030" string="The online databases could not be queried for %1.">E base di dati in linea ùn ponu micca esse interrugate per %1.</entry>
+	<entry id="4031" string="No provider can look up %1 automatically.">Nisunu furnidore pò circà %1 autumaticamente.</entry>
+      </section>
+
+      <section name="Queue">
+	<entry id="4100" string="%1 tracks, disc ID %2">%1 traccie, discu n° %2</entry>
+	<entry id="4101" string="Queued queries">Richieste in a fila d’attesa</entry>
+	<entry id="4102" string="Discs to look up">Dischi à circà</entry>
+	<entry id="4104" string="Remove entry">Caccià l’elementu</entry>
+	<entry id="4105" string="Query">Interrugà</entry>
+	<entry id="4106" string="Query all">Interrugà tuttu</entry>
+	<entry id="4107" string="Querying CD information">Richiesta d’infurmazione nant’à u CD</entry>
+	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">Ùn ci hè alcuna traccia di stu discu in a lista di travagliu. Aghjunghjite u discu o i so schedarii è interrugate torna.</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">Ùn ci hè alcuna traccia in a lista di travagliu di i dischi %1 messi in fila d’attesa. Aghjunghjite i dischi o i so schedarii è interrugate torna.</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">Ùn si trova alcunu arregistramentu in e base di dati in linea per i dischi %1 messi in fila d’attesa.</entry>
+	<entry id="4112" string="Unable to save the queue of metadata queries.">Impussibule d’arregistrà a fila d’attesa di e richieste di metadati.</entry>
+      </section>
+
+      <section name="Submit">
+	<entry id="4200" string="Disc data">Dati di u discu</entry>
+	<entry id="4201" string="Online database">Basa di dati in linea</entry>
+	<entry id="4202" string="No enabled online database takes submits.">Ùn ci hè alcuna basa di dati in linea attivata per piglià in contu e sottumissioni.</entry>
+	<entry id="4203" string="You finish the submit on the web site.">Finiscite a sottumissione nant’à u situ web.</entry>
+	<entry id="4205" string="Submit">Sottumette</entry>
+	<entry id="4206" string="Submitting CD information">Sottumissione di l’infurmazione CD</entry>
+	<entry id="4207" string="Update joblist with this information">Rinfrescà a lista di travagliu cù st’infurmazione</entry>
+	<entry id="4208" string="Status">Statu</entry>
+	<entry id="4209" string="No audio CD in drive!">Alcunu CD audio in u lettore !</entry>
+	<entry id="4210" string="Successfully read CD!">U CD hè statu lettu bè !</entry>
+	<entry id="4212" string="Data track">Traccia di dati</entry>
+	<entry id="4213" string="Active CD-ROM drive">Lettore CD-ROM attivu</entry>
 
 	<section name="Errors">
-	  <entry id="4150" string="Some error occurred trying to connect to the freedb server.">Qualchì sbagliu hè accadutu pruvendu di cunnettassi à u servitore freedb.</entry>
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">Ci vole à riempie tutti i campi è i tituli di e traccie nanzu di sottumette.</entry>
+	  <entry id="4221" string="The web browser could not be opened.">Ùn si pò micca apre u navigatore web.</entry>
+	  <entry id="4222" string="Unable to submit CD information.">Impussibule di sottumette l’infurmazione di u CD.</entry>
 	</section>
       </section>
 
-      <section name="Manage queries">
-	<entry id="4200" string="Remove entry">Caccià l’entrata</entry>
-	<entry id="4201" string="CDDB queries">Richieste CDDB</entry>
-	<entry id="4202" string="Query">Interrugà</entry>
-	<entry id="4203" string="Query all">Interrugà tuttu</entry>
-	<entry id="4204" string="Query string">Catena di richiesta</entry>
-	<entry id="4205" string="CDDB queries to perform">Richieste CDDB à eseguisce</entry>
-	<entry id="4206" string="Querying CD information">Richiesta d’infurmazione nant’à u CD</entry>
+      <section name="CDDB">
+	<entry id="4500" string="Enable CDDB cache">Attivà l’impiatta CDDB</entry>
+	<entry id="4501" string="Manage CDDB cache entries">Urganizà l’elementi d’impiatta CDDB</entry>
+	<entry id="4502" string="Show queued CDDB entries">Affissà l’elementi CDDB messi in a fila d’attesa</entry>
+
+	<section name="Submit">
+	  <entry id="4520" string="Various artists">Artisti diversi</entry>
+
+	  <section name="Errors">
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">Qualchì sbagliu hè accadutu pruvendu di cunnettassi à u servitore freedb.</entry>
+	    <entry id="4531" string="The disc has no table of contents.">U discu ùn hà alcuna tavula di cuntenutu.</entry>
+	    <entry id="4532" string="Unable to write to the local CDDB database.">Impussibule di scrive in a basa di dati CDDB lucale.</entry>
+	    <entry id="4533" string="Unable to add the record to the submit queue.">Impussibule d’aghjunghje l’arregistramentu in a fila d’attesa di e sottumissioni.</entry>
+	  </section>
+	</section>
+
+	<section name="Query">
+
+	  <section name="Errors">
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Qualchì sbagliu hè accadutu pruvendu di cunnettassi à u servitore freedb.</entry>
+	    <entry id="4541" string="Unable to read the local CDDB database.">Impussibule di leghje in a basa di dati CDDB lucale.</entry>
+	    <entry id="4542" string="The record ID %1 is not valid.">U n° d’arregistramentu %1 hè inaccettevule.</entry>
+	    <entry id="4543" string="The record %1 is not in the result of the last query.">L’arregistramentu %1 ùn si trova micca in u risultatu di l’ultima richiesta.</entry>
+	  </section>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4550" string="Enable local CDDB database">Attivà a basa di dati CDDB lucale</entry>
+	  <entry id="4551" string="Enable remote CDDB database">Attivà a basa di dati CDDB alluntanata</entry>
+	  <entry id="4552" string="CDDB path">Chjassu CDDB</entry>
+	  <entry id="4553" string="Select">Selezziunà</entry>
+	  <entry id="4554" string="Select the folder of the CDDB database">Selezziunà u cartulare di a basa di dati CDDB</entry>
+	  <entry id="4555" string="CDDB access mode">Modu d’accessu CDDB</entry>
+	  <entry id="4556" string="CDDB server">Servitore CDDB</entry>
+	  <entry id="4557" string="Port">Portu</entry>
+	  <entry id="4558" string="eMail address">Indirizzu elettronicu</entry>
+	  <entry id="4559" string="HTTP settings">Parametri HTTP</entry>
+	  <entry id="4560" string="Proxy settings">Parametri Proxy</entry>
+	  <entry id="4561" string="Cache">Impiatta</entry>
+	  <entry id="4562" string="Enable CDDB cache">Attivà l’impiatta CDDB</entry>
+	  <entry id="4564" string="Submits">Sottumissioni</entry>
+	  <entry id="4565" string="Queue submits and send them later">Mette in fila d’attesa e sottumissioni è mandalle un’altra volta</entry>
+
+	  <section name="Extended">
+	    <entry id="4570" string="Extended CDDB settings">Parametri CDDB avanzati</entry>
+	    <entry id="4571" string="CGI scripts">Scenarii CGI</entry>
+	    <entry id="4572" string="CDDB query script">Scenariu di richiesta CDDB</entry>
+	    <entry id="4573" string="CDDB submit script">Scenariu di sottumissione CDDB</entry>
+	    <entry id="4574" string="no proxy">alcunu proxy</entry>
+	    <entry id="4575" string="Proxy type">Tipu di proxy</entry>
+	    <entry id="4576" string="Proxy server">Servitore di proxy</entry>
+	    <entry id="4577" string="User name">Nome d’utilizatore</entry>
+	    <entry id="4578" string="Password">Parolla d’intesa</entry>
+	  </section>
+
+	  <section name="Errors">
+	    <entry id="4580" string="Please enter a valid eMail address.">Ci vole à stampittà un indirizzu elettronicu accettevule.</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">U protocollu CDDBP di freedb ùn pò micca esse&#10;impiegatu nant’à i servitori proxy HTTP Forward !&#10;&#10;Vulete cambià u protocollu è impiegà HTTP avà ?</entry>
+	  </section>
+	</section>
+
+	<section name="Manage submits">
+	  <entry id="4600" string="Remove entry">Caccià l’elementu</entry>
+	  <entry id="4601" string="CDDB entries to submit">Elementi CCDB à sottumette</entry>
+	  <entry id="4602" string="Submit all">Tuttu sottumette</entry>
+	  <entry id="4603" string="CDDB data">Dati CDDB</entry>
+	  <entry id="4604" string="Submit">Sottumette</entry>
+	  <entry id="4605" string="Disc name">Nome di u discu</entry>
+	  <entry id="4606" string="Preview">Fighjulata</entry>
+	  <entry id="4607" string="Category">Categuria</entry>
+	  <entry id="4608" string="Submitting CD information">Sottumette l’infurmazione CD</entry>
+	</section>
+
+	<section name="Manage cache">
+	  <entry id="4650" string="CDDB data">Dati CDDB</entry>
+	  <entry id="4651" string="Update joblist with this information">Rinfrescà a lista di travagliu cù st’infurmazione</entry>
+	  <entry id="4652" string="Charset">Gruppu di caratteri</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">Elementi CDDB scaricati</entry>
+	  <entry id="4654" string="Disc name">Nome di u discu</entry>
+	  <entry id="4655" string="Preview">Fighjulata</entry>
+	  <entry id="4656" string="Remove entry">Caccià l’entrata</entry>
+	  <entry id="4657" string="Save entry">Arregistrà l’elementu</entry>
+	</section>
       </section>
 
-      <section name="Manage submits">
-	<entry id="4300" string="Remove entry">Caccià l’entrata</entry>
-	<entry id="4301" string="CDDB entries to submit">Entrate CCDB à sottumette</entry>
-	<entry id="4302" string="Submit all">Sottumette tuttu</entry>
-	<entry id="4303" string="CDDB data">Dati CDDB</entry>
-	<entry id="4304" string="Submit">Sottumette</entry>
-	<entry id="4305" string="Disc name">Nome di discu</entry>
-	<entry id="4306" string="Preview">Fighjulata</entry>
-	<entry id="4307" string="Category">Categuria</entry>
-	<entry id="4308" string="Submitting CD information">Sottumette l’infurmazione CD</entry>
-      </section>
+      <section name="MusicBrainz">
 
-      <section name="Manage cache">
-	<entry id="4400" string="CDDB data">Dati CDDB</entry>
-	<entry id="4401" string="Update joblist with this information">Rinfrescà a lista di travagliu cù st’infurmazione</entry>
-	<entry id="4402" string="Charset">Gruppu di caratteri</entry>
-	<entry id="4403" string="Downloaded CDDB entries">Entrate CDDB scaricate</entry>
-	<entry id="4404" string="Disc name">Nome di discu</entry>
-	<entry id="4405" string="Preview">Fighjulata</entry>
-	<entry id="4406" string="Remove entry">Caccià l’entrata</entry>
-	<entry id="4407" string="Save entry">Arregistrà l’entrata</entry>
+	<section name="Errors">
+	  <entry id="4700" string="Unable to connect to %1.">Impussibule di cunnettesi à %1.</entry>
+	  <entry id="4701" string="The server %1 returned the HTTP status %2.">U servitore %1 hà restituitu u statu HTTP %2.</entry>
+	  <entry id="4702" string="The answer of %1 could not be read.">Ùn si pò leghje a risposta di %1.</entry>
+	  <entry id="4703" string="The record %1 is not in the answer of the server.">L’arregistramentu %1 ùn hè micca in a risposta di u servitore.</entry>
+	  <entry id="4704" string="The disc has no table of contents.">U discu ùn hà alcuna tavula di cuntenutu.</entry>
+	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 ùn hè micca un’identificazione di versione accettevule di MusicBrainz.</entry>
+    </section>
+
+	<section name="Configuration">
+	  <entry id="4750" string="Server">Servitore</entry>
+	  <entry id="4751" string="Server URL">Indirizzu web di u servitore</entry>
+	  <entry id="4752" string="Enter the address of a mirror to use it instead of musicbrainz.org.">Stampittate l’indirizzu d’un spechu da impiegà piuttostu chè musicbrainz.org.</entry>
+
+	  <section name="Errors">
+	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">Ci vole à stampittà un indirizzu web di servitore chì principieghja da http:// o https://.</entry>
+	  </section>
+	</section>
       </section>
     </section>
 
@@ -421,15 +520,9 @@ Information about Corsican localization:
       <entry id="5001" string="Encoders">Cudificatori</entry>
       <entry id="5002" string="Playlists">Liste di lettura</entry>
       <entry id="5003" string="Language">Lingua</entry>
-      <entry id="5004" string="CDDB">CDDB</entry>
       <entry id="5005" string="Interface">Interfaccia</entry>
       <entry id="5006" string="Metadata">Metadati</entry>
       <entry id="5007" string="Components">Cumpunenti</entry>
-      <entry id="5008" string="Decoders">Discudificatori</entry>
-      <entry id="5009" string="Output">Destinazione</entry>
-      <entry id="5010" string="DSP">DSP</entry>
-      <entry id="5011" string="Extensions">Estensioni</entry>
-      <entry id="5012" string="Other">Altra</entry>
       <entry id="5013" string="Active configuration">Cunfigurazione attiva</entry>
       <entry id="5014" string="New">Nove</entry>
       <entry id="5015" string="Delete">Squassà</entry>
@@ -440,11 +533,23 @@ Information about Corsican localization:
       <entry id="5020" string="Ripper">Estrattore</entry>
       <entry id="5021" string="Settings">Parametri</entry>
       <entry id="5022" string="Resources">Risorse</entry>
-      <entry id="5023" string="Verifiers">Verificadori</entry>
-      <entry id="5024" string="Taggers">Creatori d’etichetta</entry>
       <entry id="5025" string="Processing">Trattamentu</entry>
       <entry id="5026" string="Additional arguments">Parametri addiziunali</entry>
       <entry id="5027" string="Output files">Schedarii d’esciuta</entry>
+      <entry id="5028" string="Metadata lookup">Ricerca di metadati</entry>
+
+      <section name="Components">
+	<entry id="5050" string="Extensions">Estensioni</entry>
+	<entry id="5051" string="Encoders">Cudificatori</entry>
+	<entry id="5052" string="Decoders">Discudificatori</entry>
+	<entry id="5053" string="Verifiers">Verificadori</entry>
+	<entry id="5054" string="Metadata">Metadati</entry>
+	<entry id="5055" string="Taggers">Creatori d’etichetta</entry>
+	<entry id="5056" string="Playlists">Liste di lettura</entry>
+	<entry id="5057" string="DSP">DSP</entry>
+	<entry id="5058" string="Output">Destinazione</entry>
+	<entry id="5059" string="Other">Altra</entry>
+      </section>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">Cunfigurà u cudificatore</entry>
@@ -499,41 +604,16 @@ Information about Corsican localization:
 	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">I parametri di u cartulare d’esciuta è i nomi di schedariu di u fogliu di mischiera Cue&#10;sò cunfigurati in a sezzione Liste di lettura.</entry>
       </section>
 
-      <section name="CDDB">
-	<entry id="5300" string="Enable local CDDB database">Attivà a basa di dati CDDB lucale</entry>
-	<entry id="5301" string="Enable remote CDDB database">Attivà a basa di dati CDDB alluntanata</entry>
-	<entry id="5302" string="CDDB path">Chjassu CDDB</entry>
-	<entry id="5303" string="Select">Selezziunà</entry>
-	<entry id="5304" string="Select the folder of the CDDB database">Selezziunà u cartulare di a basa di dati CDDB</entry>
-	<entry id="5305" string="CDDB access mode">Modu d’accessu CDDB</entry>
-	<entry id="5306" string="CDDB server">Servitore CDDB</entry>
-	<entry id="5307" string="Port">Portu</entry>
-	<entry id="5308" string="eMail address">Indirizzu elettronicu</entry>
-	<entry id="5309" string="HTTP settings">Parametri HTTP</entry>
-	<entry id="5310" string="Proxy settings">Parametri Proxy</entry>
-	<entry id="5311" string="Options">Ozzioni</entry>
-	<entry id="5312" string="Automatic CDDB queries">Richieste CDDB autumatiche</entry>
-	<entry id="5313" string="Prefer CDDB over CD-Text">Preferisce CDDB à u CD-Text</entry>
-	<entry id="5314" string="Enable CDDB cache">Attivà l’impiatta CDDB</entry>
-	<entry id="5315" string="Automatization">Autumatisazione</entry>
-	<entry id="5316" string="Always select first entry">Selezziunà sempre u primu elementu</entry>
-
-	<section name="Extended">
-	  <entry id="5330" string="Extended CDDB settings">Parametri CDDB avanzati</entry>
-	  <entry id="5331" string="CGI scripts">Scenarii CGI</entry>
-	  <entry id="5332" string="CDDB query script">Scenariu di richiesta CDDB</entry>
-	  <entry id="5333" string="CDDB submit script">Scenariu di sottumissione CDDB</entry>
-	  <entry id="5334" string="no proxy">alcunu proxy</entry>
-	  <entry id="5335" string="Proxy type">Tipu di proxy</entry>
-	  <entry id="5336" string="Proxy server">Servitore di proxy</entry>
-	  <entry id="5337" string="User name">Nome d’utilizatore</entry>
-	  <entry id="5338" string="Password">Parolla d’intesa</entry>
-	</section>
-
-	<section name="Errors">
-	  <entry id="5350" string="Please enter a valid eMail address.">Ci vole à stampittà un indirizzu elettronicu accettevule.</entry>
-	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">U protocollu CDDBP di freedb ùn pò micca esse&#10;impiegatu nant’à i servitori proxy HTTP Forward !&#10;&#10;Vulete cambià u protocollu è impiegà HTTP avà ?</entry>
-	</section>
+      <section name="Metadata">
+	<entry id="5300" string="Metadata providers">Furnidore di metadati</entry>
+	<entry id="5301" string="Up">Sù</entry>
+	<entry id="5302" string="Down">Ghjò</entry>
+	<entry id="5303" string="Options">Ozzioni</entry>
+	<entry id="5304" string="Query online databases automatically">Interrugà autumaticamente e base di dati in linea</entry>
+	<entry id="5305" string="Always select first entry">Selezziunà sempre u primu elementu</entry>
+	<entry id="5306" string="Prefer online data over CD-Text">Preferisce i dati in linea piuttostu chè u CD-Text</entry>
+	<entry id="5307" string="Show a note when no record is found">Affissà una nota quandu ùn si trova alcunu arregistramentu</entry>
+	<entry id="5309" string="Configure provider">Cunfigurazione u furnidore</entry>
       </section>
 
       <section name="Language">
@@ -812,7 +892,7 @@ Information about Corsican localization:
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Discudificazione</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Permette a discudificazione à 24 bit</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Permette a discudificazione à %1 bit</entry>
       </section>
 
       <section name="mpg123">
@@ -837,8 +917,8 @@ Information about Corsican localization:
 	<entry id="23002" string="Enable Speech Bandwidth Extension">Attivà l’estensione di larghezza di striscia di discussione</entry>
 	<entry id="23003" string="Format">Furmatu</entry>
 	<entry id="23004" string="Sample format">Furmatu di campiunariu</entry>
-	<entry id="23005" string="16 bit integer">Numeru interu 16 bit</entry>
-	<entry id="23006" string="32 bit float">Virgula mobile 32 bit</entry>
+	<entry id="23005" string="%1 bit integer">Numeru interu %1 bit</entry>
+	<entry id="23006" string="%1 bit float">Virgula mobile %1 bit</entry>
       </section>
     </section>
 
@@ -903,12 +983,13 @@ Information about Corsican localization:
 	  <entry id="32205" string="Enable CRC">Permette CRC</entry>
 	  <entry id="32206" string="Stereo mode">Modu stereo</entry>
 	  <entry id="32207" string="auto">autumaticu</entry>
-	  <entry id="32208" string="Stereo">Stereo</entry>
-	  <entry id="32209" string="Joint Stereo">Joint Stereo</entry>
-	  <entry id="32210" string="Force Joint Stereo">Furzà Joint Stereo</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">Stesa di flussu binariu VBR/ABR</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Definisce u flussu binariu VBR/ABR minimu</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Definisce u flussu binariu VBR/ABR massimu</entry>
+	  <entry id="32208" string="Mono">Mono</entry>
+	  <entry id="32209" string="Stereo">Stereo</entry>
+	  <entry id="32210" string="Joint Stereo">Joint Stereo</entry>
+	  <entry id="32211" string="Force Joint Stereo">Furzà Joint Stereo</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">Stesa di flussu binariu VBR/ABR</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Definisce u flussu binariu VBR/ABR minimu</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Definisce u flussu binariu VBR/ABR massimu</entry>
 	</section>
 
 	<section name="Expert">
@@ -937,11 +1018,11 @@ Information about Corsican localization:
 
       <section name="AAC">
 	<entry id="33000" string="Codec">Cudecu</entry>
-	<entry id="33001" string="Quality">Qualità</entry>
-	<entry id="33002" string="Format">Furmatu</entry>
+	<entry id="33001" string="Format">Furmatu</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">Cudecu audio</entry>
+	  <entry id="33101" string="auto select">Selezzione autumatica</entry>
 	</section>
 
 	<section name="Quality">
@@ -1062,9 +1143,9 @@ Information about Corsican localization:
 	<entry id="39000" string="Profile">Prufilu</entry>
 	<entry id="39001" string="Select encoding profile">Selezziunà u prufilu di cudificazione</entry>
 	<entry id="39002" string="auto">autumaticu</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Fascia stretta (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Fascia larga (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Fascia ultra larga (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Fascia stretta (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Fascia larga (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Fascia ultra larga (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">Modu VBR</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (micca VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1290,15 +1371,12 @@ Information about Corsican localization:
 	<entry id="80105" string="reduced">riduttu</entry>
 	<entry id="80106" string="on">accesu</entry>
 	<entry id="80107" string="decoupled">scuppiatu</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">aumentatu 1.5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">aumentatu 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">aumentatu 2.5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">aumentatu 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">aumentatu 3/inf dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Ordine di fattura di trostu adattata</entry>
-	<entry id="80114" string="high">altu</entry>
-	<entry id="80115" string="Clear Voice Detection">Avventata di voce chjara</entry>
-	<entry id="80116" string="dual">doppiu</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">aumentatu %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">aumentatu %2/inf dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Ordine di fattura di trostu adattata</entry>
+	<entry id="80111" string="high">altu</entry>
+	<entry id="80112" string="Clear Voice Detection">Avventata di voce chjara</entry>
+	<entry id="80113" string="dual">doppiu</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">
