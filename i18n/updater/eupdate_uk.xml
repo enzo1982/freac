@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LangFile>
+  <info>
+    <property name="program">easyUpdate</property>
+    <property name="version">0.3</property>
+    <property name="language">Ukrainian / Українська</property>
+    <property name="righttoleft">false</property>
+    <property name="encoding">UTF-8</property>
+    <property name="template">eupdate.xml</property>
+    <property name="author">Robert Kausch &lt;robert.kausch@freac.org&gt;</property>
+    <property name="url">https://www.freac.org/</property>
+  </info>
+  <data>
+    <entry id="1" string="Cancel">Скасувати</entry>
+    <entry id="2" string="Install">Встановити</entry>
+    <entry id="3" string="Show unstable releases">Показувати нестабільні випуски</entry>
+    <entry id="4" string="Select the updated program version to be installed:">Виберіть оновлену версію програми для встановлення:</entry>
+    <entry id="5" string="You can select optional components to be installed:">Ви можете вибрати додаткові компоненти для встановлення:</entry>
+    <entry id="6" string="Version ID">ID версії</entry>
+    <entry id="7" string="Package">Пакет</entry>
+    <entry id="8" string="Description">Опис</entry>
+    <entry id="9" string="Latest">Найновіша</entry>
+    <entry id="10" string="Size">Розмір</entry>
+    <entry id="11" string="Yes">Так</entry>
+    <entry id="12" string="No">Ні</entry>
+    <entry id="13" string="unknown">невідомо</entry>
+    <entry id="14" string="Installing files...">Встановлення файлів...</entry>
+    <entry id="15" string="Installing file:">Встановлення файлу:</entry>
+    <entry id="16" string="Downloading file:">Завантаження файлу:</entry>
+    <entry id="17" string="Extracting file:">Розпакування файлу:</entry>
+    <entry id="18" string="Update complete">Оновлення завершено</entry>
+    <entry id="19" string="Your application has been successfully updated!">Вашу програму успішно оновлено!</entry>
+    <entry id="20" string="Error">Помилка</entry>
+    <entry id="21" string="Error downloading package!">Помилка завантаження пакета!</entry>
+    <entry id="22" string="Error installing &quot;%1&quot;!&#10;&#10;Access to the application directory was denied.">Помилка встановлення &quot;%1&quot;!&#10;&#10;Доступ до теки програми заборонено.</entry>
+  </data>
+</LangFile>

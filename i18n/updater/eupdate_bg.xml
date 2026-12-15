@@ -14,7 +14,7 @@
     <entry id="1" string="Cancel">Отказ</entry>
     <entry id="2" string="Install">Инсталиране</entry>
     <entry id="3" string="Show unstable releases">Показване на нестабилни издания</entry>
-    <entry id="4" string="Select the updated program version to be installed:">Изберете обновената версия на програмата за инсталиране:</entry>
+    <entry id="4" string="Select the updated program version to be installed:">Изберете актуализираната версия на програмата за инсталиране:</entry>
     <entry id="5" string="You can select optional components to be installed:">Можете да изберете допълнителни компоненти за инсталиране:</entry>
     <entry id="6" string="Version ID">ID на версията</entry>
     <entry id="7" string="Package">Пакет</entry>
@@ -28,8 +28,8 @@
     <entry id="15" string="Installing file:">Инсталиране на файл:</entry>
     <entry id="16" string="Downloading file:">Изтегляне на файл:</entry>
     <entry id="17" string="Extracting file:">Извличане на файл:</entry>
-    <entry id="18" string="Update complete">Обновяването завърши</entry>
-    <entry id="19" string="Your application has been successfully updated!">Вашето приложение беше обновено успешно!</entry>
+    <entry id="18" string="Update complete">Актуализирането завърши</entry>
+    <entry id="19" string="Your application has been successfully updated!">Вашето приложение беше актуализирано успешно!</entry>
     <entry id="20" string="Error">Грешка</entry>
     <entry id="21" string="Error downloading package!">Грешка при изтеглянето на пакета!</entry>
     <entry id="22" string="Error installing &quot;%1&quot;!&#10;&#10;Access to the application directory was denied.">Грешка при инсталиране на &quot;%1&quot;!&#10;&#10;Достъпът до папката на приложението беше отказан.</entry>

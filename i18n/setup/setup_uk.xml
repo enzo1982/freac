@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LangFile>
+  <info>
+    <property name="program">fre:ac Setup</property>
+    <property name="version">1.1</property>
+    <property name="language">Ukrainian / Українська</property>
+    <property name="righttoleft">false</property>
+    <property name="encoding">UTF-8</property>
+    <property name="template">setup.xml</property>
+    <property name="author">Robert Kausch &lt;robert.kausch@freac.org&gt;</property>
+    <property name="url">https://www.freac.org/</property>
+  </info>
+  <data>
+    <entry id="100" string="&lt;- Back">&lt;- Назад</entry>
+    <entry id="101" string="Next -&gt;">Далі -&gt;</entry>
+    <entry id="102" string="Cancel">Скасувати</entry>
+    <entry id="103" string="Finish">Готово</entry>
+    <entry id="104" string="Yes">Так</entry>
+    <entry id="105" string="No">Ні</entry>
+
+    <entry id="200" string="Current file progress:">Прогрес поточного файлу:</entry>
+    <entry id="201" string="Total installation progress:">Загальний прогрес встановлення:</entry>
+    <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Ви дійсно бажаєте вийти з програми встановлення?&#10;&#10;Якщо вийти зараз, програму не буде встановлено на ваш комп'ютер.&#10;Ви можете запустити програму встановлення пізніше, щоб завершити встановлення.</entry>
+    <entry id="203" string="Exit Setup">Вихід із програми встановлення</entry>
+    <entry id="204" string="The Setup will be canceled now!">Встановлення буде скасовано!</entry>
+    <entry id="205" string="Info">Інформація</entry>
+
+    <entry id="300" string="Destination directory">Тека призначення</entry>
+    <entry id="301" string="Select">Огляд</entry>
+    <entry id="302" string="Select the folder in which the program will be installed:">Виберіть теку, в яку буде встановлено програму:</entry>
+    <entry id="303" string="Available components">Доступні компоненти</entry>
+    <entry id="304" string="Description">Опис</entry>
+    <entry id="305" string="Move the mouse over a&#10;component entry to&#10;show a description">Наведіть мишу на&#10;компонент, щоб&#10;побачити опис</entry>
+    <entry id="306" string="Create Start Menu group">Створити групу в меню «Пуск»</entry>
+    <entry id="307" string="Create Desktop icon">Створити значок на робочому столі</entry>
+    <entry id="308" string="Create Quick Launch icon">Створити значок на панелі швидкого запуску</entry>
+
+    <entry id="1" string="%LONGNAME% Setup">Встановлення %LONGNAME%</entry>
+    <entry id="2" string="Welcome to the %NAME% Setup Wizard&#10;&#10;&#10;This will install %NAME% %VERSION% on your computer.&#10;&#10;It is recommended that you close all other applications you have running&#10;before continuing. This will help avoiding possible conflicts during the&#10;installation process.&#10;&#10;Click Next to continue, or Cancel to exit Setup.">Ласкаво просимо до майстра встановлення %NAME%&#10;&#10;&#10;На ваш комп'ютер буде встановлено %NAME% %VERSION%.&#10;&#10;Перед продовженням рекомендується закрити всі інші запущені програми.&#10;Це допоможе уникнути можливих конфліктів під час&#10;встановлення.&#10;&#10;Натисніть «Далі», щоб продовжити, або «Скасувати», щоб вийти з програми встановлення.</entry>
+    <entry id="3" string="Setup - License Agreement">Встановлення - Ліцензійна угода</entry>
+    <entry id="4" string="Please read the following license agreement. Click Yes to accept&#10;the agreement, or No to cancel the Setup.">Будь ласка, прочитайте ліцензійну угоду. Натисніть «Так», щоб прийняти&#10;угоду, або «Ні», щоб скасувати встановлення.</entry>
+    <entry id="5" string="Setup - Destination Directory">Встановлення - Тека призначення</entry>
+    <entry id="6" string="Setup will install %NAME% in the following folder.&#10;&#10;To install into a different folder, click Browse, and select another folder.">Програма встановлення встановить %NAME% у таку теку.&#10;&#10;Щоб встановити в іншу теку, натисніть «Огляд» і виберіть іншу теку.</entry>
+    <entry id="7" string="Setup - Components to install">Встановлення - Компоненти для встановлення</entry>
+    <entry id="8" string="Select the components you want to install.">Виберіть компоненти, які бажаєте встановити.</entry>
+    <entry id="9" string="Setup - Start Menu and Desktop Shortcuts">Встановлення - Ярлики в меню «Пуск» і на робочому столі</entry>
+    <entry id="10" string="Setup can create shortcuts to the installed program.&#10;Please select which shortcuts shall be created.">Програма встановлення може створити ярлики для встановленої програми.&#10;Будь ласка, виберіть, які ярлики слід створити.</entry>
+    <entry id="11" string="Setup - Ready to install">Встановлення - Готовність до встановлення</entry>
+    <entry id="12" string="Setup is now ready to install %NAME% on your computer.&#10;&#10;Click Next to install the program files on your computer, or Cancel&#10;to exit Setup.">Усе готово до встановлення %NAME% на ваш комп'ютер.&#10;&#10;Натисніть «Далі», щоб встановити файли програми, або «Скасувати»,&#10;щоб вийти з програми встановлення.</entry>
+    <entry id="13" string="Setup - Copying files">Встановлення - Копіювання файлів</entry>
+    <entry id="14" string="Setup is copying the program files to your computer.&#10;&#10;Please wait until the installation process has finished. You can then&#10;start working with the installed program.">Програма встановлення копіює файли програми на ваш комп'ютер.&#10;&#10;Будь ласка, зачекайте, доки встановлення завершиться. Після цього&#10;можна почати роботу зі встановленою програмою.</entry>
+    <entry id="15" string="Setup - Installation finished">Встановлення - Встановлення завершено</entry>
+    <entry id="16" string="Congratulations! %NAME% %VERSION% has been successfully installed&#10;on your computer.&#10;&#10;You can now start %NAME% from the Windows Start menu.&#10;&#10;Click Finish to close the setup wizard.">Вітаємо! %NAME% %VERSION% успішно встановлено&#10;на ваш комп'ютер.&#10;&#10;Тепер ви можете запустити %NAME% з меню «Пуск» Windows.&#10;&#10;Натисніть «Готово», щоб закрити майстер встановлення.</entry>
+    <entry id="17" string="%NAME% %VERSION% program files (required)">Файли програми %NAME% %VERSION% (обов'язково)</entry>
+    <entry id="18" string="easyUpdate online updater">Онлайн-оновлювач easyUpdate</entry>
+    <entry id="19" string="Install an online update&#10;component that will notify&#10;you about new software&#10;versions">Встановити компонент&#10;онлайн-оновлення, що&#10;сповіщатиме вас про нові&#10;версії програми</entry>
+    <entry id="20" string="%NAME% command line interface">Інтерфейс командного рядка %NAME%</entry>
+    <entry id="21" string="Install a command line&#10;interface useful for use&#10;in batch scripts">Встановити інтерфейс&#10;командного рядка, зручний&#10;для використання в&#10;пакетних скриптах</entry>
+    <entry id="22" string="smooth Translator utility">Утиліта smooth Translator</entry>
+    <entry id="23" string="Install an easy to use&#10;application for editing&#10;%NAME% XML language&#10;files">Встановити зручну&#10;програму для редагування&#10;мовних XML-файлів&#10;%NAME%</entry>
+    <entry id="24" string="%NAME% source code">Вихідний код %NAME%</entry>
+    <entry id="25" string="Install the complete C++&#10;source code to %NAME%">Встановити повний вихідний&#10;код %NAME% мовою C++</entry>
+    <entry id="26" string="%NAME% User Guide">Посібник користувача %NAME%</entry>
+    <entry id="27" string="Uninstall %NAME%">Видалити %NAME%</entry>
+  </data>
+</LangFile>
