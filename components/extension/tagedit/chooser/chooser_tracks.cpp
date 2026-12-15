@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2020 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -87,6 +87,20 @@ BoCA::ChooserTracks::~ChooserTracks()
 	DeleteObject(shortcut_remove);
 }
 
+String BoCA::ChooserTracks::GetEntryText(const Track &track)
+{
+	I18n		*i18n = I18n::Get();
+	const Info	&info = track.GetInfo();
+	String		 text;
+
+	if (info.artist == NIL && info.title == NIL) text = String(i18n->TranslateString("unknown artist")).Append(ListEntry::tabDelimiter).Append(track.fileName).Append(ListEntry::tabDelimiter);
+	else					     text = String(info.artist.Length() > 0 ? info.artist : i18n->TranslateString("unknown artist")).Append(ListEntry::tabDelimiter).Append(info.title.Length() > 0 ? info.title : i18n->TranslateString("unknown title")).Append(ListEntry::tabDelimiter);
+
+	text.Append(info.track > 0 ? I18n::LocalizeNumber(info.track, 2) : String()).Append(ListEntry::tabDelimiter).Append(track.GetLengthString()).Append(ListEntry::tabDelimiter).Append(track.GetFileSizeString());
+
+	return text;
+}
+
 /* Called when component canvas size changes.
  * ----
  */
@@ -117,6 +131,18 @@ Void BoCA::ChooserTracks::OnChangeLanguageSettings()
 
 	if (prevVisible) Hide();
 
+	/* Update entry texts.
+	 */
+	for (Int i = 0; i < tracks.Length(); i++)
+	{
+		const Track	&track = tracks.GetNth(i);
+		ListEntry	*entry = list_tracks->GetNthEntry(i);
+
+		entry->SetText(GetEntryText(track));
+	}
+
+	/* Update header tabs.
+	 */
 	Int	 numAlign = i18n->IsActiveLanguageRightToLeft() ? OR_LEFT : OR_RIGHT;
 
 	list_tracks->RemoveAllTabs();
@@ -226,15 +252,7 @@ Void BoCA::ChooserTracks::OnShortcutRemove()
  */
 Void BoCA::ChooserTracks::OnApplicationAddTrack(const Track &track)
 {
-	const Info	&info = track.GetInfo();
-	String		 jlEntry;
-
-	if (info.artist == NIL && info.title == NIL) jlEntry = String(I18n::Get()->TranslateString("unknown artist")).Append(ListEntry::tabDelimiter).Append(track.fileName).Append(ListEntry::tabDelimiter);
-	else					     jlEntry = String(info.artist.Length() > 0 ? info.artist : I18n::Get()->TranslateString("unknown artist")).Append(ListEntry::tabDelimiter).Append(info.title.Length() > 0 ? info.title : I18n::Get()->TranslateString("unknown title")).Append(ListEntry::tabDelimiter);
-
-	jlEntry.Append(info.track > 0 ? (info.track < 10 ? String("0").Append(String::FromInt(info.track)) : String::FromInt(info.track)) : String()).Append(ListEntry::tabDelimiter).Append(track.GetLengthString()).Append(ListEntry::tabDelimiter).Append(track.GetFileSizeString());
-
-	tracks.Add(track, list_tracks->AddEntry(jlEntry)->GetHandle());
+	tracks.Add(track, list_tracks->AddEntry(GetEntryText(track))->GetHandle());
 }
 
 /* Called when a track is modified by the application.
@@ -245,26 +263,17 @@ Void BoCA::ChooserTracks::OnApplicationModifyTrack(const Track &track)
 {
 	for (Int i = 0; i < list_tracks->Length(); i++)
 	{
-		if (tracks.Get(list_tracks->GetNthEntry(i)->GetHandle()).GetTrackID() == track.GetTrackID())
-		{
-			const Info	&info = track.GetInfo();
-			String		 jlEntry;
+		if (tracks.Get(list_tracks->GetNthEntry(i)->GetHandle()).GetTrackID() != track.GetTrackID()) continue;
 
-			if (info.artist == NIL && info.title == NIL) jlEntry = String(I18n::Get()->TranslateString("unknown artist")).Append(ListEntry::tabDelimiter).Append(track.fileName).Append(ListEntry::tabDelimiter);
-			else					     jlEntry = String(info.artist.Length() > 0 ? info.artist : I18n::Get()->TranslateString("unknown artist")).Append(ListEntry::tabDelimiter).Append(info.title.Length() > 0 ? info.title : I18n::Get()->TranslateString("unknown title")).Append(ListEntry::tabDelimiter);
+		list_tracks->GetNthEntry(i)->SetText(GetEntryText(track));
 
-			jlEntry.Append(info.track > 0 ? (info.track < 10 ? String("0").Append(String::FromInt(info.track)) : String::FromInt(info.track)) : String()).Append(ListEntry::tabDelimiter).Append(track.GetLengthString()).Append(ListEntry::tabDelimiter).Append(track.GetFileSizeString());
+		tracks.GetReference(list_tracks->GetNthEntry(i)->GetHandle()) = track;
 
-			list_tracks->GetNthEntry(i)->SetText(jlEntry);
+		/* Emit onSelectTrack to let edit layer update its input fields.
+		 */
+		if (IsActiveChooser() && list_tracks->GetSelectedEntryNumber() == i) onSelectTrack.Emit(track);
 
-			tracks.GetReference(list_tracks->GetNthEntry(i)->GetHandle()) = track;
-
-			/* Emit onSelectTrack to let edit layer update its input fields.
-			 */
-			if (IsActiveChooser() && list_tracks->GetSelectedEntryNumber() == i) onSelectTrack.Emit(track);
-
-			break;
-		}
+		break;
 	}
 }
 
@@ -276,14 +285,13 @@ Void BoCA::ChooserTracks::OnApplicationRemoveTrack(const Track &track)
 {
 	for (Int i = 0; i < list_tracks->Length(); i++)
 	{
-		if (tracks.Get(list_tracks->GetNthEntry(i)->GetHandle()).GetTrackID() == track.GetTrackID())
-		{
-			tracks.Remove(list_tracks->GetNthEntry(i)->GetHandle());
+		if (tracks.Get(list_tracks->GetNthEntry(i)->GetHandle()).GetTrackID() != track.GetTrackID()) continue;
 
-			list_tracks->Remove(list_tracks->GetNthEntry(i));
+		tracks.Remove(list_tracks->GetNthEntry(i)->GetHandle());
 
-			break;
-		}
+		list_tracks->Remove(list_tracks->GetNthEntry(i));
+
+		break;
 	}
 
 	if (IsActiveChooser() && (list_tracks->GetSelectedEntry() == NIL || list_tracks->Length() == 0)) onSelectNone.Emit();
@@ -297,12 +305,11 @@ Void BoCA::ChooserTracks::OnApplicationSelectTrack(const Track &track)
 {
 	for (Int i = 0; i < list_tracks->Length(); i++)
 	{
-		if (tracks.Get(list_tracks->GetNthEntry(i)->GetHandle()).GetTrackID() == track.GetTrackID())
-		{
-			if (list_tracks->GetSelectedEntryNumber() != i) list_tracks->SelectNthEntry(i);
+		if (tracks.Get(list_tracks->GetNthEntry(i)->GetHandle()).GetTrackID() != track.GetTrackID()) continue;
 
-			break;
-		}
+		if (list_tracks->GetSelectedEntryNumber() != i) list_tracks->SelectNthEntry(i);
+
+		break;
 	}
 }
 

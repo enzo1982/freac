@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2021 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -40,7 +40,7 @@ BoCA::ConfigureYouTube::ConfigureYouTube()
 
 	text_max_downloads	= new Text(i18n->AddColon(i18n->TranslateString("Maximum number of simultaneous downloads")), Point(10, 14));
 
-	edit_max_downloads	= new EditBox(String::FromInt(maxDownloads), Point(text_max_downloads->GetUnscaledTextWidth() + 17, 11), Size(18, 0), 2);
+	edit_max_downloads	= new EditBox(I18n::LocalizeNumber(maxDownloads), Point(text_max_downloads->GetUnscaledTextWidth() + 17, 11), Size(18, 0), 2);
 	edit_max_downloads->onInput.Connect(&ConfigureYouTube::EditMaxDownloads, this);
 	edit_max_downloads->SetFlags(EDB_NUMERIC);
 
@@ -126,12 +126,12 @@ BoCA::ConfigureYouTube::~ConfigureYouTube()
 
 Void BoCA::ConfigureYouTube::EditMaxDownloads()
 {
-	arrows_max_downloads->SetValue(edit_max_downloads->GetText().ToInt());
+	arrows_max_downloads->SetValue(I18n::ParseLocalizedInt(edit_max_downloads->GetText()));
 }
 
 Void BoCA::ConfigureYouTube::ArrowsMaxDownloads()
 {
-	edit_max_downloads->SetText(String::FromInt(maxDownloads));
+	edit_max_downloads->SetText(I18n::LocalizeNumber(maxDownloads));
 }
 
 Void BoCA::ConfigureYouTube::ToggleKeepFiles()

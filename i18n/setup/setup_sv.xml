@@ -22,7 +22,7 @@
     <entry id="201" string="Total installation progress:">Installationsförlopp:</entry>
     <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Vill du verkligen avsluta installationen nu?&#10;&#10;Om du avslutar nu kommer inte programmet installeras på din dator.&#10;Du kan köra installationen igen senare för att slutföra den.</entry>
     <entry id="203" string="Exit Setup">Avsluta installationen</entry>
-    <entry id="204" string="The Setup will be cancelled now!">Installationen kommer avbrytas nu!</entry>
+    <entry id="204" string="The Setup will be canceled now!">Installationen kommer avbrytas nu!</entry>
     <entry id="205" string="Info">Info</entry>
 
     <entry id="300" string="Destination directory">Målkatalog</entry>

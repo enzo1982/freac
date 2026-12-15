@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2024 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -374,7 +374,7 @@ freac::freacCommandline::freacCommandline(const Array<String> &arguments) : args
 	if (numberOfThreads == "1") config->SetIntValue(Config::CategoryResourcesID, Config::ResourcesEnableParallelConversionsID, False);
 	if (numberOfThreads != NIL) config->SetIntValue(Config::CategoryResourcesID, Config::ResourcesNumberOfConversionThreadsID, numberOfThreads.ToInt());
 	
-	if (enableCDDB		  ) config->SetIntValue(Config::CategoryFreedbID, Config::FreedbAutoQueryID, True);
+	if (enableCDDB		  ) config->SetIntValue(Config::CategoryMetadataID, Config::MetadataAutoQueryID, True);
 
 	if (ripperTimeout   != NIL) config->SetIntValue(Config::CategoryRipperID, Config::RipperTimeoutID, ripperTimeout.ToInt ());
 
@@ -531,7 +531,7 @@ freac::freacCommandline::freacCommandline(const Array<String> &arguments) : args
 
 			/* Handle splitting chapters and cue sheets.
 			 */
-			Bool	 splitFile = splitChapters || currentFile.EndsWith(".cue");
+			Bool	 splitFile = splitChapters || currentFile.ToLower().EndsWith(".cue");
 			String	 pattern   = config->GetStringValue(Config::CategorySettingsID, Config::SettingsEncoderFilenamePatternID, "<filename>");
 
 			config->SetIntValue(Config::CategorySettingsID, Config::SettingsEncodeToSingleFileID, !splitFile);
@@ -1015,7 +1015,7 @@ Bool freac::freacCommandline::SetConfigDefaults(BoCA::Config *config, Bool userC
 
 	config->SetIntValue(Config::CategoryResourcesID, Config::ResourcesEnableParallelConversionsID, True);
 
-	config->SetIntValue(Config::CategoryFreedbID, Config::FreedbAutoSelectID, True);
+	config->SetIntValue(Config::CategoryMetadataID, Config::MetadataAutoSelectID, True);
 	config->SetIntValue(Config::CategoryFreedbID, Config::FreedbEnableCacheID, True);
 
 	config->SetIntValue(Config::CategoryRipperID, Config::RipperEjectAfterRippingID, False);
@@ -1042,7 +1042,7 @@ Bool freac::freacCommandline::SetConfigDefaults(BoCA::Config *config, Bool userC
 	config->SetIntValue(Config::CategoryResourcesID, Config::ResourcesEnableSuperFastModeID, False);
 	config->SetIntValue(Config::CategoryResourcesID, Config::ResourcesNumberOfConversionThreadsID, 0);
 
-	config->SetIntValue(Config::CategoryFreedbID, Config::FreedbAutoQueryID, False);
+	config->SetIntValue(Config::CategoryMetadataID, Config::MetadataAutoQueryID, False);
 
 	config->SetIntValue(Config::CategoryRipperID, Config::RipperTimeoutID, 0);
 
@@ -1176,6 +1176,19 @@ Bool freac::freacCommandline::SetEncoderDefaults(BoCA::Config *config, Bool user
 	return !broken;
 }
 
+/* Get an option's alias with %1 replaced by the option
+ * value and %2, %3, etc. by the option's arguments.
+ */
+String freac::freacCommandline::GetOptionAlias(const Option *option)
+{
+	String			 alias	   = option->GetAlias();
+	const Array<String>	&arguments = option->GetArguments();
+
+	for (Int i = arguments.Length() - 1; i >= 0; i--) alias.Replace(String("%").Append(String::FromInt(i + 2)), arguments.GetNth(i));
+
+	return alias.Replace("%1", option->GetValue());
+}
+
 Void freac::freacCommandline::ShowHelp(const String &helpenc)
 {
 	Console::OutputString(String(freac::appLongName).Append(" ").Append(freac::version).Append(" (").Append(freac::architecture).Append(") command line interface\n").Append(freac::copyright).Append("\n\n"));
@@ -1201,7 +1214,7 @@ Void freac::freacCommandline::ShowHelp(const String &helpenc)
 				Console::OutputString("  --drive=<n|id>  | -cd <n|id>\tSpecify active CD drive (0..n or device path)\n");
 				Console::OutputString("  --track=<n>     | -t <n>\tSpecify input track(s) to rip (e.g. 1-5,7,9 or 'all')\n");
 				Console::OutputString("  --timeout=<s>\t\t\tTimeout for CD track ripping (disabled by default)\n");
-				Console::OutputString("  --cddb\t\t\tEnable CDDB database lookup\n");
+				Console::OutputString("  --cddb\t\t\tEnable online database lookup\n");
 				Console::OutputString("  --eject\t\t\tEject disc after ripping\n\n");
 			}
 
@@ -1326,7 +1339,7 @@ Void freac::freacCommandline::ShowHelp(const String &helpenc)
 						{
 							if (foreachindex > 0) Console::OutputString(String().FillN('\t', maxTabs + 1).Append(String().FillN(' ', name.Length() + 2)));
 
-							Console::OutputString(option->GetValue().Append(option->GetAlias() != option->GetValue() ? String(" (").Append(option->GetAlias().Replace("%1", option->GetValue())).Append(")") : String()).Append(def == option->GetValue() ? ", default" : NIL).Append("\n"));
+							Console::OutputString(option->GetValue().Append(option->GetAlias() != option->GetValue() ? String(" (").Append(GetOptionAlias(option)).Append(")") : String()).Append(def == option->GetValue() ? ", default" : NIL).Append("\n"));
 						}
 					}
 
@@ -1336,8 +1349,8 @@ Void freac::freacCommandline::ShowHelp(const String &helpenc)
 				{
 					Console::OutputString(String("\t").Append(spec).Append(String().FillN('\t', maxTabs - Math::Floor(spec.Length() / 8.0))).Append(name).Append(": "));
 
-					foreach (Option *option, options) if (option->GetType() == OPTION_TYPE_MIN) Console::OutputString(String(option->GetValue()).Append(option->GetAlias() != option->GetValue() ? String(" (").Append(option->GetAlias().Replace("%1", option->GetValue())).Append(")") : String()).Append(" - "));
-					foreach (Option *option, options) if (option->GetType() == OPTION_TYPE_MAX) Console::OutputString(String(option->GetValue()).Append(option->GetAlias() != option->GetValue() ? String(" (").Append(option->GetAlias().Replace("%1", option->GetValue())).Append(")") : String()));
+					foreach (Option *option, options) if (option->GetType() == OPTION_TYPE_MIN) Console::OutputString(String(option->GetValue()).Append(option->GetAlias() != option->GetValue() ? String(" (").Append(GetOptionAlias(option)).Append(")") : String()).Append(" - "));
+					foreach (Option *option, options) if (option->GetType() == OPTION_TYPE_MAX) Console::OutputString(String(option->GetValue()).Append(option->GetAlias() != option->GetValue() ? String(" (").Append(GetOptionAlias(option)).Append(")") : String()));
 
 					if (def != NIL) Console::OutputString(String(", default ").Append(def));
 

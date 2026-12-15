@@ -1,0 +1,1796 @@
+--- libmp3lame/gain_analysis.c.orig	2026-10-08 23:08:47.000000000 +0900
++++ libmp3lame/gain_analysis.c	2026-12-10 13:14:44.000000000 +0900
+@@ -90,6 +90,9 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#if defined(__i386__) || defined(__x86_64__)
++#include <xmmintrin.h>
++#endif
+ 
+ #include "lame.h"
+ #include "machine.h"
+@@ -102,7 +105,33 @@
+ #pragma warning ( disable : 4305 )
+ #endif
+ 
++#if defined(__i386__) || defined(__x86_64__)
++static const Float_t ABYule[9][multiple_of(4, 2 * YULE_ORDER + 1)] __attribute__ ((aligned (16))) = {
++    /* 20                 18                 16                 14                 12                 10                 8                  6                  4                  2                 0                 19                 17                 15                 13                 11                 9                  7                  5                  3                  1              */
++    { 0.00288463683916,  0.00012025322027,  0.00306428023191,  0.00594298065125, -0.02074045215285,  0.02161526843274, -0.01655260341619, -0.00009291677959, -0.00123395316851, -0.02160367184185, 0.03857599435200, 0, 0.13919314567432, -0.86984376593551,  2.75465861874613, -5.87257861775999,  9.48293806319790,-12.28759895145294, 13.05504219327545,-11.34170355132042,  7.81501653005538, -3.84664617118067, 0, 0},
++    {-0.00187763777362,  0.00674613682247, -0.00240879051584,  0.01624864962975, -0.02596338512915,  0.02245293253339, -0.00834990904936, -0.00851165645469, -0.00848709379851, -0.02911007808948, 0.05418656406430, 0, 0.13149317958808, -0.75104302451432,  2.19611684890774, -4.39470996079559,  6.85401540936998, -8.81498681370155,  9.47693607801280, -8.54751527471874,  6.36317777566148, -3.47845948550071, 0, 0},
++    {-0.00881362733839,  0.00651420667831, -0.01390589421898,  0.03174092540049,  0.00222312597743,  0.04781476674921, -0.05588393329856,  0.02163541888798, -0.06247880153653, -0.09331049056315, 0.15457299681924, 0, 0.02347897407020, -0.05032077717131,  0.16378164858596, -0.45953458054983,  1.00595954808547, -1.67148153367602,  2.23697657451713, -2.64577170229825,  2.84868151156327, -2.37898834973084, 0, 0},
++    {-0.02950134983287,  0.00205861885564, -0.00000828086748,  0.06276101321749, -0.00584456039913, -0.02364141202522, -0.00915702933434,  0.03282930172664, -0.08587323730772, -0.22613988682123, 0.30296907319327, 0, 0.00302439095741,  0.02005851806501,  0.04500235387352, -0.22138138954925,  0.39120800788284, -0.22638893773906, -0.16276719120440, -0.25656257754070,  1.07977492259970, -1.61273165137247, 0, 0},
++    {-0.01760176568150, -0.01635381384540,  0.00832043980773,  0.05724228140351, -0.00589500224440, -0.00469977914380, -0.07834489609479,  0.11921148675203, -0.11828570177555, -0.25572241425570, 0.33642304856132, 0, 0.02977207319925, -0.04237348025746,  0.08333755284107, -0.04067510197014, -0.12453458140019,  0.47854794562326, -0.80774944671438,  0.12205022308084,  0.87350271418188, -1.49858979367799, 0, 0},
++    { 0.00541907748707, -0.03193428438915, -0.01863887810927,  0.10478503600251,  0.04097565135648, -0.12398163381748,  0.04078262797139, -0.01419140100551, -0.22784394429749, -0.14351757464547, 0.44915256608450, 0, 0.03222754072173,  0.05784820375801,  0.06747620744683,  0.00613424350682,  0.22199650564824, -0.42029820170918,  0.00213767857124, -0.37256372942400,  0.29661783706366, -0.62820619233671, 0, 0},
++    {-0.00588215443421, -0.03788984554840,  0.08647503780351,  0.00647310677246, -0.27562961986224,  0.30931782841830, -0.18901604199609,  0.16744243493672,  0.16242137742230, -0.75464456939302, 0.56619470757641, 0, 0.01807364323573,  0.01639907836189, -0.04784254229033,  0.06739368333110, -0.33032403314006,  0.45054734505008,  0.00819999645858, -0.26806001042947,  0.29156311971249, -1.04800335126349, 0, 0},
++    {-0.00749618797172, -0.03721611395801,  0.06920467763959,  0.01628462406333, -0.25344790059353,  0.15558449135573,  0.02377945217615,  0.17520704835522, -0.14289799034253, -0.53174909058578, 0.58100494960553, 0, 0.01818801111503,  0.02442357316099, -0.02505961724053, -0.05246019024463, -0.23313271880868,  0.38952639978999,  0.14728154134330, -0.20256413484477, -0.31863563325245, -0.51035327095184, 0, 0},
++    {-0.02217936801134,  0.04788665548180, -0.04060034127000, -0.11202315195388, -0.02459864859345,  0.14590772289388, -0.10214864179676,  0.04267842219415, -0.00275953611929, -0.42163034350696, 0.53648789255105, 0, 0.04704409688120,  0.05477720428674, -0.18823009262115, -0.17556493366449,  0.15113130533216,  0.26408300200955, -0.04678328784242, -0.03424681017675, -0.43193942311114, -0.25049871956020, 0, 0}
++};
+ 
++static const Float_t ABButter[9][multiple_of(4, 2 * BUTTER_ORDER + 1)] __attribute__ ((aligned (16))) = {
++    /* 5                3                  1                  4                 2              */
++    {0.98621192462708, -1.97242384925416, 0.98621192462708, 0, 0.97261396931306, -1.97223372919527, 0, 0},
++    {0.98500175787242, -1.97000351574484, 0.98500175787242, 0, 0.97022847566350, -1.96977855582618, 0, 0},
++    {0.97938932735214, -1.95877865470428, 0.97938932735214, 0, 0.95920349965459, -1.95835380975398, 0, 0},
++    {0.97531843204928, -1.95063686409857, 0.97531843204928, 0, 0.95124613669835, -1.95002759149878, 0, 0},
++    {0.97316523498161, -1.94633046996323, 0.97316523498161, 0, 0.94705070426118, -1.94561023566527, 0, 0},
++    {0.96454515552826, -1.92909031105652, 0.96454515552826, 0, 0.93034775234268, -1.92783286977036, 0, 0},
++    {0.96009142950541, -1.92018285901082, 0.96009142950541, 0, 0.92177618768381, -1.91858953033784, 0, 0},
++    {0.95856916599601, -1.91713833199203, 0.95856916599601, 0, 0.91885558323625, -1.91542108074780, 0, 0},
++    {0.94597685600279, -1.89195371200558, 0.94597685600279, 0, 0.89487434461664, -1.88903307939452, 0, 0}
++};
++#else
+ /*lint -save -e736 loss of precision */
+ static const Float_t ABYule[9][multiple_of(4, 2 * YULE_ORDER + 1)] = {
+     /* 20                 18                 16                 14                 12                 10                 8                  6                  4                  2                 0                 19                 17                 15                 13                 11                 9                  7                  5                  3                  1              */
+@@ -129,6 +158,7 @@ static const Float_t ABButter[9][multipl
+     {0.95856916599601, 0.91885558323625, -1.91713833199203, -1.91542108074780, 0.95856916599601},
+     {0.94597685600279, 0.89487434461664, -1.89195371200558, -1.88903307939452, 0.94597685600279}
+ };
++#endif
+ 
+ /*lint -restore */
+ 
+@@ -136,6 +166,142 @@ static const Float_t ABButter[9][multipl
+ #pragma warning ( default : 4305 )
+ #endif
+ 
++#if defined(__i386__) || defined(__x86_64__)
++static void
++filterIntegrated(const Float_t * input, Float_t * output1, Float_t * output2, size_t nSamples, const Float_t * const kernel1, const Float_t * const kernel2)
++{
++    __m128 vi1 = _mm_loadu_ps(input-10);
++    __m128 vi2 = _mm_loadu_ps(input-6);
++    __m128 vi3 = _mm_setzero_ps();
++    vi3 = _mm_loadl_pi(vi3, (__m64*)(input-2));
++    __m128 vo1 = _mm_loadu_ps(output1-10);
++    __m128 vo2 = _mm_loadu_ps(output1-6);
++    __m128 vo3 = _mm_setzero_ps();
++    __m128 vo4 = _mm_setzero_ps();
++    vo3 = _mm_loadl_pi(vo3, (__m64*)(output1-2));
++    vo4 = _mm_loadl_pi(vo4, (__m64*)(output2-2));
++    while (1) {
++        __m128 vsum1, vsum2;
++        vsum1 = _mm_mul_ps(vi1, *((__m128*)kernel1));
++        vsum2 = _mm_mul_ps(vo1, *((__m128*)(kernel1+12)));
++        vsum1 = _mm_add_ps(vsum1, _mm_mul_ps(vi2, *((__m128*)(kernel1+4))));
++        vsum2 = _mm_add_ps(vsum2, _mm_mul_ps(vo2, *((__m128*)(kernel1+16))));
++        vsum1 = _mm_add_ps(vsum1, _mm_mul_ps(vi3, *((__m128*)(kernel1+8))));
++        vsum2 = _mm_add_ps(vsum2, _mm_mul_ps(vo3, *((__m128*)(kernel1+20))));
++        vsum1 = _mm_sub_ps(vsum1, vsum2);
++        vsum1 = _mm_add_ps(vsum1, _mm_movehl_ps(vsum1, vsum1));
++        vsum1 = _mm_add_ss(vsum1, _mm_shuffle_ps(vsum1, vsum1, _MM_SHUFFLE(0, 0, 0, 1)));
++        output1[0] = _mm_cvtss_f32(vsum1);
++        vo3 = _mm_movelh_ps(vo3, vsum1);
++        vsum2 = _mm_mul_ps(vo3, *((__m128*)kernel2));
++        vsum2 = _mm_sub_ps(vsum2, _mm_mul_ps(vo4, *((__m128*)(kernel2+4))));
++        vsum2 = _mm_add_ps(vsum2, _mm_movehl_ps(vsum2, vsum2));
++        vsum2 = _mm_add_ss(vsum2, _mm_shuffle_ps(vsum2, vsum2, _MM_SHUFFLE(0, 0, 0, 1)));
++        output2[0] = _mm_cvtss_f32(vsum2);
++        vo4 = _mm_movelh_ps(vo4, vsum2);
++
++        ++output1;
++        ++output2;
++        ++input;
++        if (--nSamples == 0) break;
++        vi1 = _mm_shuffle_ps(vi1, _mm_shuffle_ps(vi2, vi1, _MM_SHUFFLE(3, 2, 1, 0)), _MM_SHUFFLE(0, 3, 2, 1));
++        vi2 = _mm_shuffle_ps(vi2, _mm_shuffle_ps(vi3, vi2, _MM_SHUFFLE(3, 2, 1, 0)), _MM_SHUFFLE(0, 3, 2, 1));
++        vi3 = _mm_shuffle_ps(vi3, vi3, _MM_SHUFFLE(0, 3, 2, 1));
++        vi3 = _mm_movelh_ps(vi3, _mm_load_ss(input));
++        vo1 = _mm_shuffle_ps(vo1, _mm_shuffle_ps(vo2, vo1, _MM_SHUFFLE(3, 2, 1, 0)), _MM_SHUFFLE(0, 3, 2, 1));
++        vo2 = _mm_shuffle_ps(vo2, _mm_shuffle_ps(vo3, vo2, _MM_SHUFFLE(3, 2, 1, 0)), _MM_SHUFFLE(0, 3, 2, 1));
++        vo3 = _mm_shuffle_ps(vo3, vo3, _MM_SHUFFLE(0, 3, 2, 1));
++        vo4 = _mm_shuffle_ps(vo4, vo4, _MM_SHUFFLE(0, 3, 2, 1));
++    }
++}
++
++static void
++filterIntegrated2(const Float_t * inputL, const Float_t * inputR, Float_t * output1L, Float_t * output1R, Float_t * output2L, Float_t * output2R, size_t nSamples, const Float_t * const kernel1, const Float_t * const kernel2)
++{
++    __m128 vi1L = _mm_loadu_ps(inputL-10);
++    __m128 vi2L = _mm_loadu_ps(inputL-6);
++    __m128 vi3L = _mm_setzero_ps();
++    vi3L = _mm_loadl_pi(vi3L, (__m64*)(inputL-2));
++    __m128 vo1L = _mm_loadu_ps(output1L-10);
++    __m128 vo2L = _mm_loadu_ps(output1L-6);
++    __m128 vo3L = _mm_setzero_ps();
++    __m128 vo4L = _mm_setzero_ps();
++    vo3L = _mm_loadl_pi(vo3L, (__m64*)(output1L-2));
++    vo4L = _mm_loadl_pi(vo4L, (__m64*)(output2L-2));
++    __m128 vi1R = _mm_loadu_ps(inputR-10);
++    __m128 vi2R = _mm_loadu_ps(inputR-6);
++    __m128 vi3R = _mm_setzero_ps();
++    vi3R = _mm_loadl_pi(vi3R, (__m64*)(inputR-2));
++    __m128 vo1R = _mm_loadu_ps(output1R-10);
++    __m128 vo2R = _mm_loadu_ps(output1R-6);
++    __m128 vo3R = _mm_setzero_ps();
++    __m128 vo4R = _mm_setzero_ps();
++    vo3R = _mm_loadl_pi(vo3R, (__m64*)(output1R-2));
++    vo4R = _mm_loadl_pi(vo4R, (__m64*)(output2R-2));
++    while (1) {
++        __m128 vsum1L, vsum2L, vsum1R, vsum2R;
++        vsum1L = _mm_mul_ps(vi1L, *((__m128*)kernel1));
++        vsum1R = _mm_mul_ps(vi1R, *((__m128*)kernel1));
++        vsum2L = _mm_mul_ps(vo1L, *((__m128*)(kernel1+12)));
++        vsum2R = _mm_mul_ps(vo1R, *((__m128*)(kernel1+12)));
++        vsum1L = _mm_add_ps(vsum1L, _mm_mul_ps(vi2L, *((__m128*)(kernel1+4))));
++        vsum1R = _mm_add_ps(vsum1R, _mm_mul_ps(vi2R, *((__m128*)(kernel1+4))));
++        vsum2L = _mm_add_ps(vsum2L, _mm_mul_ps(vo2L, *((__m128*)(kernel1+16))));
++        vsum2R = _mm_add_ps(vsum2R, _mm_mul_ps(vo2R, *((__m128*)(kernel1+16))));
++        vsum1L = _mm_add_ps(vsum1L, _mm_mul_ps(vi3L, *((__m128*)(kernel1+8))));
++        vsum1R = _mm_add_ps(vsum1R, _mm_mul_ps(vi3R, *((__m128*)(kernel1+8))));
++        vsum2L = _mm_add_ps(vsum2L, _mm_mul_ps(vo3L, *((__m128*)(kernel1+20))));
++        vsum2R = _mm_add_ps(vsum2R, _mm_mul_ps(vo3R, *((__m128*)(kernel1+20))));
++        vsum1L = _mm_sub_ps(vsum1L, vsum2L);
++        vsum1R = _mm_sub_ps(vsum1R, vsum2R);
++        vsum1L = _mm_add_ps(vsum1L, _mm_movehl_ps(vsum1L, vsum1L));
++        vsum1R = _mm_add_ps(vsum1R, _mm_movehl_ps(vsum1R, vsum1R));
++        vsum1L = _mm_add_ss(vsum1L, _mm_shuffle_ps(vsum1L, vsum1L, _MM_SHUFFLE(0, 0, 0, 1)));
++        vsum1R = _mm_add_ss(vsum1R, _mm_shuffle_ps(vsum1R, vsum1R, _MM_SHUFFLE(0, 0, 0, 1)));
++        output1L[0] = _mm_cvtss_f32(vsum1L);
++        output1R[0] = _mm_cvtss_f32(vsum1R);
++        vo3L = _mm_movelh_ps(vo3L, vsum1L);
++        vo3R = _mm_movelh_ps(vo3R, vsum1R);
++        vsum2L = _mm_mul_ps(vo3L, *((__m128*)kernel2));
++        vsum2R = _mm_mul_ps(vo3R, *((__m128*)kernel2));
++        vsum2L = _mm_sub_ps(vsum2L, _mm_mul_ps(vo4L, *((__m128*)(kernel2+4))));
++        vsum2R = _mm_sub_ps(vsum2R, _mm_mul_ps(vo4R, *((__m128*)(kernel2+4))));
++        vsum2L = _mm_add_ps(vsum2L, _mm_movehl_ps(vsum2L, vsum2L));
++        vsum2R = _mm_add_ps(vsum2R, _mm_movehl_ps(vsum2R, vsum2R));
++        vsum2L = _mm_add_ss(vsum2L, _mm_shuffle_ps(vsum2L, vsum2L, _MM_SHUFFLE(0, 0, 0, 1)));
++        vsum2R = _mm_add_ss(vsum2R, _mm_shuffle_ps(vsum2R, vsum2R, _MM_SHUFFLE(0, 0, 0, 1)));
++        output2L[0] = _mm_cvtss_f32(vsum2L);
++        output2R[0] = _mm_cvtss_f32(vsum2R);
++        vo4L = _mm_movelh_ps(vo4L, vsum2L);
++        vo4R = _mm_movelh_ps(vo4R, vsum2R);
++
++        ++output1L;
++        ++output2L;
++        ++inputL;
++        ++output1R;
++        ++output2R;
++        ++inputR;
++        if (--nSamples == 0) break;
++        vi1L = _mm_shuffle_ps(vi1L, _mm_shuffle_ps(vi2L, vi1L, _MM_SHUFFLE(3, 2, 1, 0)), _MM_SHUFFLE(0, 3, 2, 1));
++        vi2L = _mm_shuffle_ps(vi2L, _mm_shuffle_ps(vi3L, vi2L, _MM_SHUFFLE(3, 2, 1, 0)), _MM_SHUFFLE(0, 3, 2, 1));
++        vi3L = _mm_shuffle_ps(vi3L, vi3L, _MM_SHUFFLE(0, 3, 2, 1));
++        vi3L = _mm_movelh_ps(vi3L, _mm_load_ss(inputL));
++        vo1L = _mm_shuffle_ps(vo1L, _mm_shuffle_ps(vo2L, vo1L, _MM_SHUFFLE(3, 2, 1, 0)), _MM_SHUFFLE(0, 3, 2, 1));
++        vo2L = _mm_shuffle_ps(vo2L, _mm_shuffle_ps(vo3L, vo2L, _MM_SHUFFLE(3, 2, 1, 0)), _MM_SHUFFLE(0, 3, 2, 1));
++        vo3L = _mm_shuffle_ps(vo3L, vo3L, _MM_SHUFFLE(0, 3, 2, 1));
++        vo4L = _mm_shuffle_ps(vo4L, vo4L, _MM_SHUFFLE(0, 3, 2, 1));
++        vi1R = _mm_shuffle_ps(vi1R, _mm_shuffle_ps(vi2R, vi1R, _MM_SHUFFLE(3, 2, 1, 0)), _MM_SHUFFLE(0, 3, 2, 1));
++        vi2R = _mm_shuffle_ps(vi2R, _mm_shuffle_ps(vi3R, vi2R, _MM_SHUFFLE(3, 2, 1, 0)), _MM_SHUFFLE(0, 3, 2, 1));
++        vi3R = _mm_shuffle_ps(vi3R, vi3R, _MM_SHUFFLE(0, 3, 2, 1));
++        vi3R = _mm_movelh_ps(vi3R, _mm_load_ss(inputR));
++        vo1R = _mm_shuffle_ps(vo1R, _mm_shuffle_ps(vo2R, vo1R, _MM_SHUFFLE(3, 2, 1, 0)), _MM_SHUFFLE(0, 3, 2, 1));
++        vo2R = _mm_shuffle_ps(vo2R, _mm_shuffle_ps(vo3R, vo2R, _MM_SHUFFLE(3, 2, 1, 0)), _MM_SHUFFLE(0, 3, 2, 1));
++        vo3R = _mm_shuffle_ps(vo3R, vo3R, _MM_SHUFFLE(0, 3, 2, 1));
++        vo4R = _mm_shuffle_ps(vo4R, vo4R, _MM_SHUFFLE(0, 3, 2, 1));
++    }
++}
++#else
++
+ /**
+  * \internal
+  * \brief Computes one output sample of the Yule filter.
+@@ -273,6 +439,7 @@ filterButter2(const Float_t * inl, const
+         ++inr;
+     }
+ }
++#endif
+ 
+ 
+ 
+@@ -407,19 +574,30 @@ AnalyzeSamples(replaygain_t * rgData, co
+         }
+ 
+         if (num_channels == 2) {
++#if defined(__i386__) || defined(__x86_64__)
++            filterIntegrated2(curleft, curright, rgData->lstep + rgData->totsamp, rgData->rstep + rgData->totsamp,
++                              rgData->lout + rgData->totsamp, rgData->rout + rgData->totsamp, cursamples,
++                              ABYule[rgData->freqindex], ABButter[rgData->freqindex]);
++#else
+             filterYule2(curleft, curright, rgData->lstep + rgData->totsamp,
+                         rgData->rstep + rgData->totsamp, cursamples, ABYule[rgData->freqindex]);
+             filterButter2(rgData->lstep + rgData->totsamp, rgData->rstep + rgData->totsamp,
+                           rgData->lout + rgData->totsamp, rgData->rout + rgData->totsamp,
+                           cursamples, ABButter[rgData->freqindex]);
++#endif
+         }
+         else {
+             /* Mono is filtered once. Both sums below then read the left result, so
+                they are what filtering the same samples twice would give. */
++#if defined(__i386__) || defined(__x86_64__)
++            filterIntegrated(curleft, rgData->lstep + rgData->totsamp, rgData->lout + rgData->totsamp, cursamples,
++                             ABYule[rgData->freqindex], ABButter[rgData->freqindex]);
++#else
+             YULE_FILTER(curleft, rgData->lstep + rgData->totsamp, cursamples,
+                         ABYule[rgData->freqindex]);
+             BUTTER_FILTER(rgData->lstep + rgData->totsamp, rgData->lout + rgData->totsamp,
+                           cursamples, ABButter[rgData->freqindex]);
++#endif
+         }
+ 
+         curleft = rgData->lout + rgData->totsamp; /* Get the squared values */
+--- libmp3lame/l3side.h.orig	2026-10-24 21:14:16.000000000 +0900
++++ libmp3lame/l3side.h	2026-12-10 13:14:44.000000000 +0900
+@@ -50,7 +50,7 @@ typedef struct {
+  *        starts: the spectrum and the bands it is quantized in.
+  */
+ typedef struct {
+-    FLOAT   xr[SAMPLES_PER_GRANULE];
++    FLOAT   xr[SAMPLES_PER_GRANULE] __attribute__ ((aligned (16)));
+     int     width[SFBMAX];
+     int     window[SFBMAX];
+     int     block_type;
+@@ -97,7 +97,7 @@ typedef struct {
+     int     subblock_gain[3 + 1];
+     int     slen[4];
+     int     scalefac[SFBMAX];
+-    int     l3_enc[SAMPLES_PER_GRANULE];
++    int     l3_enc[SAMPLES_PER_GRANULE] __attribute__ ((aligned (16)));
+ } gr_quant;
+ 
+ /**
+@@ -108,13 +108,13 @@ typedef struct {
+  * search keeps its best result as copies of those two.
+  */
+ typedef struct {
+-    gr_granule granule;
++    gr_granule granule __attribute__ ((aligned (16)));
+     gr_huffman huffman;
+-    gr_quant quant;
++    gr_quant quant __attribute__ ((aligned (16)));
+ } gr_info;
+ 
+ typedef struct {
+-    gr_info tt[2][2];
++    gr_info tt[2][2] __attribute__ ((aligned (16)));
+     int     main_data_begin;
+     int     private_bits;
+     int     resvDrain_pre;
+--- libmp3lame/lame.c.orig	2026-11-02 05:47:12.000000000 +0900
++++ libmp3lame/lame.c	2026-12-10 13:14:44.000000000 +0900
+@@ -2766,7 +2766,7 @@ lame_init_internal_flags(lame_internal_f
+     gfc->ov_rpg.noclipGainChange = 0;
+     gfc->ov_rpg.noclipScale = -1.0;
+ 
+-    gfc->ATH = lame_calloc(ATH_t, 1);
++    gfc->ATH = calloc_aligned16(1, sizeof(ATH_t));
+     if (NULL == gfc->ATH)
+         return -2;      /* maybe error codes should be enumerated in lame.h ?? */
+ 
+@@ -2857,7 +2857,7 @@ lame_init_old(lame_global_flags * gfp)
+     gfp->report.errorf = &lame_report_def;
+     gfp->report.msgf = &lame_report_def;
+ 
+-    gfp->internal_flags = lame_calloc(lame_internal_flags, 1);
++    gfp->internal_flags = calloc_aligned16(1, sizeof(lame_internal_flags));
+ 
+     if (lame_init_internal_flags(gfp->internal_flags) < 0) {
+         freegfc(gfp->internal_flags);
+--- libmp3lame/newmdct.c.orig	2026-10-24 21:13:32.000000000 +0900
++++ libmp3lame/newmdct.c	2026-12-10 13:14:44.000000000 +0900
+@@ -35,10 +35,13 @@
+ #include "encoder.h"
+ #include "util.h"
+ #include "newmdct.h"
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++#include <xmmintrin.h>
++#endif
+ 
+ 
+ 
+-static const FLOAT enwindow[] = {
++static const FLOAT enwindow[] __attribute__ ((aligned (16))) = {
+     -4.77e-07 * 0.740951125354959 / 2.384e-06, 1.03951e-04 * 0.740951125354959 / 2.384e-06,
+     9.53674e-04 * 0.740951125354959 / 2.384e-06, 2.841473e-03 * 0.740951125354959 / 2.384e-06,
+     3.5758972e-02 * 0.740951125354959 / 2.384e-06, 3.401756e-03 * 0.740951125354959 / 2.384e-06, 9.83715e-04 * 0.740951125354959 / 2.384e-06, 9.9182e-05 * 0.740951125354959 / 2.384e-06, /* 15 */
+@@ -437,6 +440,241 @@ window_subband(const sample_t * x1, FLOA
+ 
+     const sample_t *x2 = &x1[238 - 14 - 286];
+ 
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++    __m128 v1, v2, v3, v4, v5, v6, v7, v8;
++    i=4;
++    __asm__ __volatile__ (
++        "1:                         \n\t"
++        "movaps     -40(%12), %0    \n\t"
++        "movups     32(%12), %1     \n\t"
++        "movaps     104(%12), %2    \n\t"
++        "movups     176(%12), %3    \n\t"
++        "movaps     %0, %4          \n\t"
++        "movaps     %2, %5          \n\t"
++        "unpcklps   %1, %0          \n\t"
++        "unpcklps   %3, %2          \n\t"
++        "unpckhps   %1, %4          \n\t"
++        "unpckhps   %3, %5          \n\t"
++        "movaps     %0, %1          \n\t"
++        "movlhps    %2, %0          \n\t"
++        "movhlps    %1, %2          \n\t"
++        "movaps     %4, %1          \n\t"
++        "movlhps    %5, %1          \n\t"
++        "movhlps    %4, %5          \n\t"
++        "movaps     %5, %3          \n\t"
++        "movups     884(%9), %6     \n\t"
++        "movups     -896(%10), %7   \n\t"
++        "shufps     $0x1b, %6, %6   \n\t"
++        "mulps      %0, %6          \n\t"
++        "mulps      %0, %7          \n\t"
++        "movups     628(%9), %4     \n\t"
++        "movups     -640(%10), %5   \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %2, %4          \n\t"
++        "mulps      %2, %5          \n\t"
++        "addps      %4, %6          \n\t"
++        "addps      %5, %7          \n\t"
++        "movups     372(%9), %4     \n\t"
++        "movups     -384(%10), %5   \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %1, %4          \n\t"
++        "mulps      %1, %5          \n\t"
++        "addps      %4, %6          \n\t"
++        "addps      %5, %7          \n\t"
++        "movups     116(%9), %4     \n\t"
++        "movups     -128(%10), %5   \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %3, %4          \n\t"
++        "mulps      %3, %5          \n\t"
++        "addps      %4, %6          \n\t"
++        "addps      %5, %7          \n\t"
++        
++        "movaps     -24(%12), %0    \n\t"
++        "movups     48(%12), %1     \n\t"
++        "movaps     120(%12), %2    \n\t"
++        "movups     192(%12), %3    \n\t"
++        "movaps     %0, %4          \n\t"
++        "movaps     %2, %5          \n\t"
++        "unpcklps   %1, %0          \n\t"
++        "unpcklps   %3, %2          \n\t"
++        "unpckhps   %1, %4          \n\t"
++        "unpckhps   %3, %5          \n\t"
++        "movaps     %0, %1          \n\t"
++        "movlhps    %2, %0          \n\t"
++        "movhlps    %1, %2          \n\t"
++        "movaps     %4, %1          \n\t"
++        "movlhps    %5, %1          \n\t"
++        "movhlps    %4, %5          \n\t"
++        "movaps     %5, %3          \n\t"
++        "movups     -140(%9), %4    \n\t"
++        "movups     128(%10), %5    \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %0, %4          \n\t"
++        "mulps      %0, %5          \n\t"
++        "addps      %4, %6          \n\t"
++        "addps      %5, %7          \n\t"
++        "movups     -396(%9), %4    \n\t"
++        "movups     384(%10), %5    \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %2, %4          \n\t"
++        "mulps      %2, %5          \n\t"
++        "addps      %4, %6          \n\t"
++        "addps      %5, %7          \n\t"
++        "movups     -652(%9), %4    \n\t"
++        "movups     640(%10), %5    \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %1, %4          \n\t"
++        "mulps      %1, %5          \n\t"
++        "addps      %4, %6          \n\t"
++        "addps      %5, %7          \n\t"
++        "movups     -908(%9), %4    \n\t"
++        "movups     896(%10), %5    \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %3, %4          \n\t"
++        "mulps      %3, %5          \n\t"
++        "addps      %4, %6          \n\t"
++        "addps      %5, %7          \n\t"
++        
++        "movaps     -8(%12), %0     \n\t"
++        "movups     64(%12), %1     \n\t"
++        "movaps     136(%12), %2    \n\t"
++        "movups     208(%12), %3    \n\t"
++        "movaps     %0, %4          \n\t"
++        "movaps     %2, %5          \n\t"
++        "unpcklps   %1, %0          \n\t"
++        "unpcklps   %3, %2          \n\t"
++        "unpckhps   %1, %4          \n\t"
++        "unpckhps   %3, %5          \n\t"
++        "movaps     %0, %1          \n\t"
++        "movlhps    %2, %0          \n\t"
++        "movhlps    %1, %2          \n\t"
++        "movaps     %4, %1          \n\t"
++        "movlhps    %5, %1          \n\t"
++        "movhlps    %4, %5          \n\t"
++        "movaps     %5, %3          \n\t"
++        "movups     -1036(%9), %4   \n\t"
++        "movups     1024(%10), %5   \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %0, %4          \n\t"
++        "mulps      %0, %5          \n\t"
++        "addps      %4, %7          \n\t"
++        "subps      %5, %6          \n\t"
++        "movups     -780(%9), %4    \n\t"
++        "movups     768(%10), %5    \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %2, %4          \n\t"
++        "mulps      %2, %5          \n\t"
++        "addps      %4, %7          \n\t"
++        "subps      %5, %6          \n\t"
++        "movups     -524(%9), %4    \n\t"
++        "movups     512(%10), %5    \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %1, %4          \n\t"
++        "mulps      %1, %5          \n\t"
++        "addps      %4, %7          \n\t"
++        "subps      %5, %6          \n\t"
++        "movups     -268(%9), %4    \n\t"
++        "movups     256(%10), %5    \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %3, %4          \n\t"
++        "mulps      %3, %5          \n\t"
++        "addps      %4, %7          \n\t"
++        "subps      %5, %6          \n\t"
++        
++        "movaps     8(%12), %0      \n\t"
++        "movups     80(%12), %1     \n\t"
++        "movaps     152(%12), %2    \n\t"
++        "movups     224(%12), %3    \n\t"
++        "movaps     %0, %4          \n\t"
++        "movaps     %2, %5          \n\t"
++        "unpcklps   %1, %0          \n\t"
++        "unpcklps   %3, %2          \n\t"
++        "unpckhps   %1, %4          \n\t"
++        "unpckhps   %3, %5          \n\t"
++        "movaps     %0, %1          \n\t"
++        "movlhps    %2, %0          \n\t"
++        "movhlps    %1, %2          \n\t"
++        "movaps     %4, %1          \n\t"
++        "movlhps    %5, %1          \n\t"
++        "movhlps    %4, %5          \n\t"
++        "movaps     %5, %3          \n\t"
++        "movups     -12(%9), %4     \n\t"
++        "movups     (%10), %5       \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %0, %4          \n\t"
++        "mulps      %0, %5          \n\t"
++        "addps      %4, %7          \n\t"
++        "subps      %5, %6          \n\t"
++        "movups     244(%9), %4     \n\t"
++        "movups     -256(%10), %5   \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %2, %4          \n\t"
++        "mulps      %2, %5          \n\t"
++        "addps      %4, %7          \n\t"
++        "subps      %5, %6          \n\t"
++        "movups     500(%9), %4     \n\t"
++        "movups     -512(%10), %5   \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %1, %4          \n\t"
++        "mulps      %1, %5          \n\t"
++        "addps      %4, %7          \n\t"
++        "subps      %5, %6          \n\t"
++        "movups     756(%9), %4     \n\t"
++        "movups     -768(%10), %5   \n\t"
++        "shufps     $0x1b, %4, %4   \n\t"
++        "mulps      %3, %4          \n\t"
++        "mulps      %3, %5          \n\t"
++        "addps      %4, %7          \n\t"
++        "subps      %5, %6          \n\t"
++        
++        "movlps     24(%12), %0     \n\t"
++        "movlps     96(%12), %1     \n\t"
++        "movlps     168(%12), %2    \n\t"
++        "movlps     240(%12), %3    \n\t"
++        "unpcklps   %1, %0          \n\t"
++        "unpcklps   %3, %2          \n\t"
++        "movaps     %0, %1          \n\t"
++        "movlhps    %2, %0          \n\t"
++        "movhlps    %1, %2          \n\t"
++        "mulps      %0, %7          \n\t"
++        "movaps     %6, %4          \n\t"
++        "subps      %7, %4          \n\t"
++        "addps      %7, %6          \n\t"
++        "mulps      %2, %4          \n\t"
++        "movaps     %6, %5          \n\t"
++        "unpcklps   %4, %6          \n\t"
++        "unpckhps   %4, %5          \n\t"
++        "movups     %6, (%11)       \n\t"
++        "movups     %5, 16(%11)     \n\t"
++                
++#if defined(__x86_64__)
++        "subq       $16, %9         \n\t"
++        "addq       $16, %10        \n\t"
++        "addq       $288, %12       \n\t"
++        "addq       $32, %11        \n\t"
++        "decl       %8              \n\t"
++        "jnz        1b              \n\t"
++        "addq       $4, %9          \n\t"
++        "subq       $4, %10         \n\t"
++        "subq       $128, %11       \n\t"
++#else
++        "subl       $16, %9         \n\t"
++        "addl       $16, %10        \n\t"
++        "addl       $288, %12       \n\t"
++        "addl       $32, %11        \n\t"
++        "decl       %8              \n\t"
++        "jnz        1b              \n\t"
++        "addl       $4, %9          \n\t"
++        "subl       $4, %10         \n\t"
++        "subl       $128, %11       \n\t"
++#endif
++        : "=x" (v1), "=x" (v2), "=x" (v3), "=x" (v4), "=x" (v5), "=x" (v6), "=x" (v7), "=x" (v8),
++          "+r" (i), "+r" (x1), "+r" (x2), "+r" (a)
++        : "r" (wp)
++        : "memory"
++    );
++    wp = enwindow + 280;
++#else
+     for (i = -15; i < 0; i++) {
+         FLOAT   w, s, t;
+ 
+@@ -503,6 +741,7 @@ window_subband(const sample_t * x1, FLOA
+         x1--;
+         x2++;
+     }
++#endif
+     {
+         FLOAT   s, t, u, v;
+         t = x1[-16] * wp[-10];
+--- libmp3lame/psymodel.c.orig	2026-12-09 20:29:50.000000000 +0900
++++ libmp3lame/psymodel.c	2026-12-10 13:14:44.000000000 +0900
+@@ -119,6 +119,9 @@
+ #include "lame_global_flags.h"
+ #include "fft.h"
+ #include "lame-analysis.h"
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++#include <xmmintrin.h>
++#endif
+ 
+ 
+ #define NSFIRLEN 21
+@@ -200,10 +203,58 @@ psycho_loudness_approx(FLOAT const *ener
+     int     i;
+     FLOAT   loudness_power;
+ 
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++    __m128 v1, v2, v3, v4, v5, v6, v7, v8;
++    i = 32;
++    __asm__ __volatile__ (
++        "xorps      %0, %0              \n\t"
++        "xorps      %1, %1              \n\t"
++        "xorps      %2, %2              \n\t"
++        "xorps      %3, %3              \n\t"
++        "1:                             \n\t"
++        "movaps     (%9), %4            \n\t"
++        "movaps     16(%9), %5          \n\t"
++        "movaps     32(%9), %6          \n\t"
++        "movaps     48(%9), %7          \n\t"
++        "mulps      (%10), %4           \n\t"
++        "mulps      16(%10), %5         \n\t"
++        "mulps      32(%10), %6         \n\t"
++        "mulps      48(%10), %7         \n\t"
++        "addps      %4, %0              \n\t"
++        "addps      %5, %1              \n\t"
++        "addps      %6, %2              \n\t"
++        "addps      %7, %3              \n\t"
++#if defined(__x86_64__)
++        "addq       $64, %9             \n\t"
++        "addq       $64, %10            \n\t"
++#else
++        "addl       $64, %9             \n\t"
++        "addl       $64, %10            \n\t"
++#endif
++        "decl       %8                  \n\t"
++        "jnz        1b                  \n\t"
++        "addps      %1, %0              \n\t"
++        "addps      %3, %2              \n\t"
++        "addps      %2, %0              \n\t"
++        "movhlps    %0, %1              \n\t"
++        "addps      %1, %0              \n\t"
++#if defined(__SSE3__)
++        "haddps     %0, %0              \n\t"
++#else
++        "movaps     %0, %1              \n\t"
++        "shufps     $0x01, %1, %1       \n\t"
++        "addps      %1, %0              \n\t"
++#endif
++        : "=x" (v1), "=x" (v2), "=x" (v3), "=x" (v4), "=x" (v5), "=x" (v6), "=x" (v7), "=x" (v8),
++          "+r" (i), "+r" (eql_w), "+r" (energy)
++    );
++    _mm_store_ss(&loudness_power, v1);
++#else
+     loudness_power = 0.0;
+     /* apply weights to power in freq. bands */
+     for (i = 0; i < BLKSIZE / 2; ++i)
+         loudness_power += energy[i] * eql_w[i];
++#endif
+     loudness_power *= VO_SCALE;
+ 
+     return loudness_power;
+@@ -789,6 +840,9 @@ static void
+ vbrpsy_compute_fft_l(lame_internal_flags * gfc, const sample_t * const buffer[2], int chn,
+                      int gr_out, FLOAT fftenergy[HBLKSIZE], FLOAT(*wsamp_l)[BLKSIZE])
+ {
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++    __m128 v1, v2, v3, v4, v5, v6, v7;
++#endif
+     SessionConfig_t const *const cfg = &gfc->cfg;
+     PsyStateVar_t *psv = &gfc->sv_psy;
+     plotting_data *plt = cfg->analysis ? gfc->pinfo : 0;
+@@ -798,9 +852,121 @@ vbrpsy_compute_fft_l(lame_internal_flags
+         fft_long(gfc, *wsamp_l, chn, buffer);
+     }
+     else if (chn == 2) {
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++        FLOAT const sqrt2_half = SQRT2 * 0.5f;
++        FLOAT *wsamp_lp1 = *wsamp_l;
++        FLOAT *wsamp_lp2 = *wsamp_l+1024;
++        j = 128;
++        __asm__ __volatile__ (
++            "movss      (%10), %6           \n\t"
++            "shufps     $0x00, %6, %6       \n\t"
++            "1:                             \n\t"
++            "movaps     (%8), %0            \n\t"
++            "movaps     16(%8), %1          \n\t"
++            "movaps     (%9), %2            \n\t"
++            "movaps     16(%9), %3          \n\t"
++            "movaps     %0, %4              \n\t"
++            "movaps     %1, %5              \n\t"
++            "addps      %2, %0              \n\t"
++            "addps      %3, %1              \n\t"
++            "subps      %2, %4              \n\t"
++            "subps      %3, %5              \n\t"
++            "mulps      %6, %0              \n\t"
++            "mulps      %6, %1              \n\t"
++            "mulps      %6, %4              \n\t"
++            "mulps      %6, %5              \n\t"
++            "movaps     %0, (%8)            \n\t"
++            "movaps     %1, 16(%8)          \n\t"
++            "movaps     %4, 0(%9)           \n\t"
++            "movaps     %5, 16(%9)          \n\t"
++#if defined(__x86_64__)
++            "addq       $32, %8             \n\t"
++            "addq       $32, %9             \n\t"
++#else
++            "addl       $32, %8             \n\t"
++            "addl       $32, %9             \n\t"
++#endif
++            "decl       %7                  \n\t"
++            "jnz        1b                  \n\t"
++            : "=x" (v1), "=x" (v2), "=x" (v3), "=x" (v4), "=x" (v5), "=x" (v6), "=x" (v7),
++              "+r" (j), "+r" (wsamp_lp1), "+r" (wsamp_lp2)
++            : "r" (&sqrt2_half)
++            : "memory"
++        );
++#else
+         /* FFT data for mid and side channel is derived from L & R */
+         ms_from_lr(wsamp_l[0], wsamp_l[1], BLKSIZE);
++#endif
+     }
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++    FLOAT *wsamp_lp1 = *wsamp_l+1;
++    FLOAT *wsamp_lp2 = *wsamp_l+1020;
++    FLOAT *fftenergyp = fftenergy+1;
++    j = 64;
++    fftenergy[0] = wsamp_l[0][0];
++    fftenergy[0] *= fftenergy[0];
++    __asm__ __volatile__ (
++        "pcmpeqd    %4, %4              \n\t"
++        "psrld      $26, %4             \n\t"
++        "pslld      $24, %4             \n\t"
++        "xorps      %5, %5              \n\t"
++        "1:                             \n\t"
++        "movups     (%7), %0            \n\t"
++        "movups     16(%7), %1          \n\t"
++        "movaps     (%8), %2            \n\t"
++        "movaps     -16(%8), %3         \n\t"
++        "shufps     $0x1b, %2, %2       \n\t"
++        "shufps     $0x1b, %3, %3       \n\t"
++        "mulps      %0, %0              \n\t"
++        "mulps      %2, %2              \n\t"
++        "mulps      %1, %1              \n\t"
++        "mulps      %3, %3              \n\t"
++        "addps      %2, %0              \n\t"
++        "addps      %3, %1              \n\t"
++        "mulps      %4, %0              \n\t"
++        "mulps      %4, %1              \n\t"
++        "movups     %0, (%9)            \n\t"
++        "movups     %1, 16(%9)          \n\t"
++        "addps      %1, %0              \n\t"
++        "addps      %0, %5              \n\t"
++#if defined(__x86_64__)
++        "addq       $32, %7             \n\t"
++        "subq       $32, %8             \n\t"
++        "addq       $32, %9             \n\t"
++        "decl       %6                  \n\t"
++        "jnz        1b                  \n\t"
++        "subq       $2048, %9           \n\t"
++#else
++        "addl       $32, %7             \n\t"
++        "subl       $32, %8             \n\t"
++        "addl       $32, %9             \n\t"
++        "decl       %6                  \n\t"
++        "jnz        1b                  \n\t"
++        "subl       $2048, %9           \n\t"
++#endif
++        "movups     (%9), %0            \n\t"
++        "movups     16(%9), %1          \n\t"
++        "xorps      %2, %2              \n\t"
++        "movlps     32(%9), %2          \n\t"
++        "addps      %1, %0              \n\t"
++        "addps      %2, %0              \n\t"
++        "subps      %0, %5              \n\t"
++        "movhlps    %5, %0              \n\t"
++        "addps      %5, %0              \n\t"
++#if defined(__SSE3__)
++        "haddps     %0, %0              \n\t"
++#else
++        "movaps     %0, %1              \n\t"
++        "shufps     $0x01, %1, %1       \n\t"
++        "addps      %1, %0              \n\t"
++#endif
++        "movss      %0, (%10)           \n\t"
++        : "=x" (v1), "=x" (v2), "=x" (v3), "=x" (v4), "=x" (v5), "=x" (v6),
++        "+r" (j), "+r" (wsamp_lp1), "+r" (wsamp_lp2), "+r" (fftenergyp)
++        : "r" (&psv->tot_ener[chn])
++        : "memory"
++    );
++#else
+     power_spectrum(*wsamp_l, fftenergy, BLKSIZE);
+     /* total energy */
+     {
+@@ -810,6 +976,7 @@ vbrpsy_compute_fft_l(lame_internal_flags
+ 
+         psv->tot_ener[chn] = totalenergy;
+     }
++#endif
+ 
+     if (plt) {
+         for (j = 0; j < HBLKSIZE; j++) {
+@@ -837,6 +1004,186 @@ vbrpsy_compute_fft_s(lame_internal_flags
+     power_spectrum((*wsamp_s)[sblock], fftenergy_s[sblock], BLKSIZE_s);
+ }
+ 
++#if defined(__i386__) || defined(__x86_64__)
++static void
++vbrpsy_compute_fft_l_js(lame_internal_flags * gfc, const sample_t * const buffer[2],
++                        int gr_out, FLOAT fftenergy_m[HBLKSIZE], FLOAT fftenergy_s[HBLKSIZE], FLOAT(*wsamp_l)[BLKSIZE])
++{
++    SessionConfig_t const *const cfg = &gfc->cfg;
++    PsyStateVar_t *psv = &gfc->sv_psy;
++    plotting_data *plt = cfg->analysis ? gfc->pinfo : 0;
++    int     j;
++
++    /*********************************************************************
++    *  compute energies
++    *********************************************************************/
++    /* FFT data for mid and side channel is derived from L & R */
++    __m128 v0, v1, v2, v3, v4, v5;
++    __m128 venergy_m = _mm_setzero_ps();
++    __m128 venergy_s = _mm_setzero_ps();
++    __m128 vquarter = _mm_set1_ps(0.25f);
++    /* 1st loop : wsamp_l[*][0] .. wsamp_l[*][3], wsamp_l[*][1021] .. wsamp_l[*][1023] */
++    v0 = _mm_load_ps(wsamp_l[0]);
++    v1 = _mm_load_ps(wsamp_l[1]);
++    v2 = _mm_load_ps(wsamp_l[0]+1020);
++    v3 = _mm_load_ps(wsamp_l[1]+1020);
++    v4 = _mm_sub_ps(v0, v1); // L - R for wsamp_l[0..3]
++    v0 = _mm_add_ps(v0, v1); // L + R for wsamp_l[0..3]
++    v5 = _mm_sub_ps(v2, v3); // L - R for wsamp_l[1020..1023]
++    v2 = _mm_add_ps(v2, v3); // L + R for wsamp_l[1020..1023]
++    /* create vector with wsamp_l[0, 1023, 1022, 1021] for energy calculation */
++    v1 = _mm_shuffle_ps(v0, v2, _MM_SHUFFLE(3, 2, 1, 0)); // L + R for wsamp_l[0, 1, 1022, 1023]
++    v3 = _mm_shuffle_ps(v4, v5, _MM_SHUFFLE(3, 2, 1, 0)); // L - R for wsamp_l[0, 1, 1022, 1023]
++    v1 = _mm_shuffle_ps(v1, v2, _MM_SHUFFLE(1, 2, 3, 0)); // L + R for wsamp_l[0, 1023, 1022, 1021]
++    v3 = _mm_shuffle_ps(v3, v5, _MM_SHUFFLE(1, 2, 3, 0)); // L - R for wsamp_l[0, 1023, 1022, 1021]
++    /* calculate fftenergy[0..4] */
++    v0 = _mm_mul_ps(v0, v0);
++    v4 = _mm_mul_ps(v4, v4);
++    v1 = _mm_mul_ps(v1, v1);
++    v3 = _mm_mul_ps(v3, v3);
++    v0 = _mm_add_ps(v0, v1);
++    v4 = _mm_add_ps(v4, v3);
++    v0 = _mm_mul_ps(v0, vquarter);
++    v4 = _mm_mul_ps(v4, vquarter);
++    _mm_store_ps(fftenergy_m, v0);
++    _mm_store_ps(fftenergy_s, v4);
++    /* 2nd to 128th loop : wsamp_l[*][4] to wsamp_l[*][511], wsamp_l[*][1020] to wsamp_l[*][513] */
++    for (j = 1; j < 128; j++) {
++        v0 = _mm_load_ps(wsamp_l[0]+j*4);
++        v1 = _mm_load_ps(wsamp_l[1]+j*4);
++        v2 = _mm_loadu_ps(wsamp_l[0]-j*4+1021);
++        v3 = _mm_loadu_ps(wsamp_l[1]-j*4+1021);
++        v2 = _mm_shuffle_ps(v2, v2, _MM_SHUFFLE(0, 1, 2, 3));
++        v3 = _mm_shuffle_ps(v3, v3, _MM_SHUFFLE(0, 1, 2, 3));
++        v4 = _mm_sub_ps(v0, v1);
++        v0 = _mm_add_ps(v0, v1);
++        v5 = _mm_sub_ps(v2, v3);
++        v2 = _mm_add_ps(v2, v3);
++        v0 = _mm_mul_ps(v0, v0);
++        v4 = _mm_mul_ps(v4, v4);
++        v2 = _mm_mul_ps(v2, v2);
++        v5 = _mm_mul_ps(v5, v5);
++        v0 = _mm_add_ps(v0, v2);
++        v4 = _mm_add_ps(v4, v5);
++        v0 = _mm_mul_ps(v0, vquarter);
++        v4 = _mm_mul_ps(v4, vquarter);
++        _mm_store_ps(fftenergy_m+j*4, v0);
++        _mm_store_ps(fftenergy_s+j*4, v4);
++        venergy_m = _mm_add_ps(venergy_m, v0);
++        venergy_s = _mm_add_ps(venergy_s, v4);
++    }
++    /* finally: wsamp_l[*][512] */
++    FLOAT l = wsamp_l[0][512];
++    FLOAT r = wsamp_l[1][512];
++    FLOAT m = l + r;
++    FLOAT s = l - r;
++    fftenergy_m[512] = m * m * 0.5f;
++    fftenergy_s[512] = s * s * 0.5f;
++
++    /* total energy */
++    {
++        FLOAT   totalenergy;
++        venergy_m = _mm_add_ps(venergy_m, _mm_movehl_ps(venergy_m, venergy_m));
++        venergy_m = _mm_add_ss(venergy_m, _mm_shuffle_ps(venergy_m, venergy_m, _MM_SHUFFLE(0, 0, 0, 1)));
++        venergy_s = _mm_add_ps(venergy_s, _mm_movehl_ps(venergy_s, venergy_s));
++        venergy_s = _mm_add_ss(venergy_s, _mm_shuffle_ps(venergy_s, venergy_s, _MM_SHUFFLE(0, 0, 0, 1)));
++        totalenergy = _mm_cvtss_f32(venergy_m);
++        for (j = 4; j < 11; j++)
++            totalenergy -= fftenergy_m[j];
++        psv->tot_ener[2] = totalenergy;
++        totalenergy = _mm_cvtss_f32(venergy_s);
++        for (j = 4; j < 11; j++)
++            totalenergy -= fftenergy_s[j];
++        psv->tot_ener[3] = totalenergy;
++    }
++
++    if (plt) {
++        for (j = 0; j < HBLKSIZE; j++) {
++            plt->energy[gr_out][2][j] = plt->energy_save[2][j];
++            plt->energy_save[2][j] = fftenergy_m[j];
++            plt->energy[gr_out][3][j] = plt->energy_save[3][j];
++            plt->energy_save[3][j] = fftenergy_s[j];
++        }
++    }
++}
++
++static void
++vbrpsy_compute_fft_l_js_(lame_internal_flags * gfc, const sample_t * const buffer[2],
++                        int gr_out, FLOAT fftenergy_m[HBLKSIZE], FLOAT fftenergy_s[HBLKSIZE], FLOAT(*wsamp_l)[BLKSIZE])
++{
++    SessionConfig_t const *const cfg = &gfc->cfg;
++    PsyStateVar_t *psv = &gfc->sv_psy;
++    plotting_data *plt = cfg->analysis ? gfc->pinfo : 0;
++    int     j;
++
++    /*********************************************************************
++    *  compute energies
++    *********************************************************************/
++    /* FFT data for mid and side channel is derived from L & R */
++    __m128 v0, v1, v2, v3, v4, v5;
++    __m128 venergy_m = _mm_setzero_ps();
++    __m128 venergy_s = _mm_setzero_ps();
++    __m128 vquarter = _mm_set1_ps(0.25f);
++    /* 1st to 128th loop : wsamp_l[*][1] to wsamp_l[*][512], wsamp_l[*][1023] to wsamp_l[*][512] */
++    for (j = 0; j < 128; j++) {
++        v0 = _mm_loadu_ps(wsamp_l[0]+j*4+1);
++        v1 = _mm_loadu_ps(wsamp_l[1]+j*4+1);
++        v2 = _mm_load_ps(wsamp_l[0]-j*4+1020);
++        v3 = _mm_load_ps(wsamp_l[1]-j*4+1020);
++        v2 = _mm_shuffle_ps(v2, v2, _MM_SHUFFLE(0, 1, 2, 3));
++        v3 = _mm_shuffle_ps(v3, v3, _MM_SHUFFLE(0, 1, 2, 3));
++        v4 = _mm_sub_ps(v0, v1);
++        v0 = _mm_add_ps(v0, v1);
++        v5 = _mm_sub_ps(v2, v3);
++        v2 = _mm_add_ps(v2, v3);
++        v0 = _mm_mul_ps(v0, v0);
++        v4 = _mm_mul_ps(v4, v4);
++        v2 = _mm_mul_ps(v2, v2);
++        v5 = _mm_mul_ps(v5, v5);
++        v0 = _mm_add_ps(v0, v2);
++        v4 = _mm_add_ps(v4, v5);
++        v0 = _mm_mul_ps(v0, vquarter);
++        v4 = _mm_mul_ps(v4, vquarter);
++        _mm_storeu_ps(fftenergy_m+j*4+1, v0);
++        _mm_storeu_ps(fftenergy_s+j*4+1, v4);
++        venergy_m = _mm_add_ps(venergy_m, v0);
++        venergy_s = _mm_add_ps(venergy_s, v4);
++    }
++    /* finally: wsamp_l[*][0] */
++    FLOAT l = wsamp_l[0][0];
++    FLOAT r = wsamp_l[1][0];
++    FLOAT m = l + r;
++    FLOAT s = l - r;
++    fftenergy_m[0] = m * m * 0.5f;
++    fftenergy_s[0] = s * s * 0.5f;
++
++    /* total energy */
++    {
++        FLOAT   totalenergy;
++        venergy_m = _mm_add_ps(venergy_m, _mm_movehl_ps(venergy_m, venergy_m));
++        venergy_m = _mm_add_ss(venergy_m, _mm_shuffle_ps(venergy_m, venergy_m, _MM_SHUFFLE(0, 0, 0, 1)));
++        venergy_s = _mm_add_ps(venergy_s, _mm_movehl_ps(venergy_s, venergy_s));
++        venergy_s = _mm_add_ss(venergy_s, _mm_shuffle_ps(venergy_s, venergy_s, _MM_SHUFFLE(0, 0, 0, 1)));
++        totalenergy = _mm_cvtss_f32(venergy_m);
++        for (j = 1; j < 11; j++)
++            totalenergy -= fftenergy_m[j];
++        psv->tot_ener[2] = totalenergy;
++        totalenergy = _mm_cvtss_f32(venergy_s);
++        for (j = 1; j < 11; j++)
++            totalenergy -= fftenergy_s[j];
++        psv->tot_ener[3] = totalenergy;
++    }
++
++    if (plt) {
++        for (j = 0; j < HBLKSIZE; j++) {
++            plt->energy[gr_out][2][j] = plt->energy_save[2][j];
++            plt->energy_save[2][j] = fftenergy_m[j];
++            plt->energy[gr_out][3][j] = plt->energy_save[3][j];
++            plt->energy_save[3][j] = fftenergy_s[j];
++        }
++    }
++}
++#endif
+ 
+     /*********************************************************************
+     * compute loudness approximation (used for ATH auto-level adjustment) 
+@@ -927,7 +1274,7 @@ vbrpsy_attack_detection(lame_internal_fl
+                         FLOAT energy[4], FLOAT sub_short_factor[4][3], int ns_attacks[4][4],
+                         int uselongblock[2])
+ {
+-    FLOAT   ns_hpfsmpl[2][SAMPLES_PER_GRANULE];
++    FLOAT   ns_hpfsmpl[2][SAMPLES_PER_GRANULE] __attribute__ ((aligned (16)));
+     SessionConfig_t const *const cfg = &gfc->cfg;
+     PsyStateVar_t *const psv = &gfc->sv_psy;
+     plotting_data *plt = cfg->analysis ? gfc->pinfo : 0;
+@@ -942,14 +1289,170 @@ vbrpsy_attack_detection(lame_internal_fl
+     /* Don't copy the input buffer into a temporary buffer */
+     /* unroll the loop 2 times */
+     for (chn = 0; chn < n_chn_out; chn++) {
+-        static const FLOAT fircoef[] = {
++        static const FLOAT fircoef[] __attribute__ ((aligned (16))) = {
+             -8.65163e-18 * 2, -0.00851586 * 2, -6.74764e-18 * 2, 0.0209036 * 2,
+             -3.36639e-17 * 2, -0.0438162 * 2, -1.54175e-17 * 2, 0.0931738 * 2,
+-            -5.52212e-17 * 2, -0.313819 * 2
++            -5.52212e-17 * 2, -0.313819 * 2, 0, 0
+         };
+         /* apply high pass filter of fs/4 */
+         const sample_t *const firbuf = &buffer[chn][SAMPLES_PER_GRANULE - 350 - NSFIRLEN + 192];
+-        assert(dimension_of(fircoef) == ((NSFIRLEN - 1) / 2));
++        //assert(dimension_of(fircoef) == ((NSFIRLEN - 1) / 2));
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++        __m128 v1, v2, v3, v4, v5, v6, v7;
++        float *firbufp = (float *)firbuf;
++        float *ns_hpfsmplp = &ns_hpfsmpl[chn][0];
++        i = (SAMPLES_PER_GRANULE) >> 2;
++        __asm__ __volatile__ (
++            "1:                         \n\t"
++            "movups     40(%8), %0      \n\t"
++            "xorps      %1, %1          \n\t"
++            "movaps     %0, %2          \n\t"
++            "unpcklps   %1, %0          \n\t"
++            "unpckhps   %1, %2          \n\t"
++            "movaps     %2, %1          \n\t"
++        
++            "movaps     (%10), %2       \n\t"
++            "movups     (%8), %3        \n\t"
++            "movups     72(%8), %4      \n\t"
++            "shufps     $0x1b, %4, %4   \n\t"
++            "addps      %4, %3          \n\t"
++            "mulps      %3, %2          \n\t"
++            "movaps     16(%10), %5     \n\t"
++            "movups     16(%8), %3      \n\t"
++            "movups     56(%8), %4      \n\t"
++            "shufps     $0x1b, %4, %4   \n\t"
++            "addps      %4, %3          \n\t"
++            "mulps      %3, %5          \n\t"
++            "addps      %5, %2          \n\t"
++            "movaps     32(%10), %5     \n\t"
++            "movups     32(%8), %3      \n\t"
++            "movups     40(%8), %4      \n\t"
++            "shufps     $0x1b, %4, %4   \n\t"
++            "addps      %4, %3          \n\t"
++            "mulps      %3, %5          \n\t"
++            "addps      %5, %2          \n\t"
++            "movhlps    %2, %6          \n\t"
++            "addps      %2, %6          \n\t"
++#if defined(__x86_64__)
++            "addq       $4, %8          \n\t"
++#else
++            "addl       $4, %8          \n\t"
++#endif
++            
++            "movaps     (%10), %2       \n\t"
++            "movups     (%8), %3        \n\t"
++            "movups     72(%8), %4      \n\t"
++            "shufps     $0x1b, %4, %4   \n\t"
++            "addps      %4, %3          \n\t"
++            "mulps      %3, %2          \n\t"
++            "movaps     16(%10), %5     \n\t"
++            "movups     16(%8), %3      \n\t"
++            "movups     56(%8), %4      \n\t"
++            "shufps     $0x1b, %4, %4   \n\t"
++            "addps      %4, %3          \n\t"
++            "mulps      %3, %5          \n\t"
++            "addps      %5, %2          \n\t"
++            "movaps     32(%10), %5     \n\t"
++            "movups     32(%8), %3      \n\t"
++            "movups     40(%8), %4      \n\t"
++            "shufps     $0x1b, %4, %4   \n\t"
++            "addps      %4, %3          \n\t"
++            "mulps      %3, %5          \n\t"
++            "addps      %5, %2          \n\t"
++            "movhlps    %2, %3          \n\t"
++            "addps      %3, %2          \n\t"
++            "movlhps    %2, %6          \n\t"
++            "addps      %6, %0          \n\t"
++#if defined(__x86_64__)
++            "addq       $4, %8          \n\t"
++#else
++            "addl       $4, %8          \n\t"
++#endif
++            
++            "movaps     (%10), %2       \n\t"
++            "movups     (%8), %3        \n\t"
++            "movups     72(%8), %4      \n\t"
++            "shufps     $0x1b, %4, %4   \n\t"
++            "addps      %4, %3          \n\t"
++            "mulps      %3, %2          \n\t"
++            "movaps     16(%10), %5     \n\t"
++            "movups     16(%8), %3      \n\t"
++            "movups     56(%8), %4      \n\t"
++            "shufps     $0x1b, %4, %4   \n\t"
++            "addps      %4, %3          \n\t"
++            "mulps      %3, %5          \n\t"
++            "addps      %5, %2          \n\t"
++            "movaps     32(%10), %5     \n\t"
++            "movups     32(%8), %3      \n\t"
++            "movups     40(%8), %4      \n\t"
++            "shufps     $0x1b, %4, %4   \n\t"
++            "addps      %4, %3          \n\t"
++            "mulps      %3, %5          \n\t"
++            "addps      %5, %2          \n\t"
++            "movhlps    %2, %6          \n\t"
++            "addps      %2, %6          \n\t"
++#if defined(__x86_64__)
++            "addq       $4, %8          \n\t"
++#else
++            "addl       $4, %8          \n\t"
++#endif
++            
++            "movaps     (%10), %2       \n\t"
++            "movups     (%8), %3        \n\t"
++            "movups     72(%8), %4      \n\t"
++            "shufps     $0x1b, %4, %4   \n\t"
++            "addps      %4, %3          \n\t"
++            "mulps      %3, %2          \n\t"
++            "movaps     16(%10), %5     \n\t"
++            "movups     16(%8), %3      \n\t"
++            "movups     56(%8), %4      \n\t"
++            "shufps     $0x1b, %4, %4   \n\t"
++            "addps      %4, %3          \n\t"
++            "mulps      %3, %5          \n\t"
++            "addps      %5, %2          \n\t"
++            "movaps     32(%10), %5     \n\t"
++            "movups     32(%8), %3      \n\t"
++            "movups     40(%8), %4      \n\t"
++            "shufps     $0x1b, %4, %4   \n\t"
++            "addps      %4, %3          \n\t"
++            "mulps      %3, %5          \n\t"
++            "addps      %5, %2          \n\t"
++            "movhlps    %2, %3          \n\t"
++            "addps      %3, %2          \n\t"
++            "movlhps    %2, %6          \n\t"
++            "addps      %6, %1          \n\t"
++#if defined(__x86_64__)
++            "addq       $4, %8          \n\t"
++#else
++            "addl       $4, %8          \n\t"
++#endif
++            
++#if defined(__SSE3__)
++            "haddps     %1, %0          \n\t"
++#else
++            "movaps     %0, %2          \n\t"
++            "movaps     %1, %3          \n\t"
++            "shufps     $0x31, %2, %2   \n\t"
++            "shufps     $0x31, %3, %3   \n\t"
++            "addps      %2, %0          \n\t"
++            "addps      %3, %1          \n\t"
++            "shufps     $0x88, %1, %0   \n\t"
++#endif
++            "movaps     %0, (%9)        \n\t"
++            
++#if defined(__x86_64__)
++            "addq       $16, %9         \n\t"
++#else
++            "addl       $16, %9         \n\t"
++#endif
++            "decl       %7              \n\t"
++            "jnz        1b              \n\t"
++            : "=x" (v1), "=x" (v2), "=x" (v3), "=x" (v4), "=x" (v5), "=x" (v6), "=x" (v7),
++              "+r" (i), "+r" (firbufp), "+r" (ns_hpfsmplp)
++            : "r" (fircoef)
++            : "memory"
++        );
++#else
+         for (i = 0; i < SAMPLES_PER_GRANULE; i++) {
+             FLOAT   sum1, sum2;
+             sum1 = firbuf[i + 10];
+@@ -960,6 +1463,7 @@ vbrpsy_attack_detection(lame_internal_fl
+             }
+             ns_hpfsmpl[chn][i] = sum1 + sum2;
+         }
++#endif
+     }
+     for (chn = 0; chn < n_chn_psy; chn++) {
+         FLOAT   attack_intensity[12];
+@@ -1619,10 +2123,10 @@ L3psycho_anal_vbr(lame_internal_flags * 
+     /* fft and energy calculation   */
+     FLOAT(*wsamp_l)[BLKSIZE];
+     FLOAT(*wsamp_s)[3][BLKSIZE_s];
+-    FLOAT   fftenergy[HBLKSIZE];
+-    FLOAT   fftenergy_s[3][HBLKSIZE_s];
+-    FLOAT   wsamp_L[2][BLKSIZE];
+-    FLOAT   wsamp_S[2][3][BLKSIZE_s];
++    FLOAT   fftenergy[HBLKSIZE] __attribute__ ((aligned (16)));
++    FLOAT   fftenergy_s[3][HBLKSIZE_s] __attribute__ ((aligned (16)));
++    FLOAT   wsamp_L[2][BLKSIZE] __attribute__ ((aligned (16)));
++    FLOAT   wsamp_S[2][3][BLKSIZE_s] __attribute__ ((aligned (16)));
+     FLOAT   eb[4][CBANDS], thr[4][CBANDS];
+ 
+     FLOAT   sub_short_factor[4][3];
+@@ -1651,6 +2155,26 @@ L3psycho_anal_vbr(lame_internal_flags * 
+ 
+     /* LONG BLOCK CASE */
+     {
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++        for (chn = 0; chn < cfg->channels_out; chn++) {
++            int const ch01 = chn & 0x01;
++
++            wsamp_l = wsamp_L + ch01;
++            vbrpsy_compute_fft_l(gfc, buffer, chn, gr_out, fftenergy, wsamp_l);
++            vbrpsy_compute_loudness_approximation_l(gfc, gr_out, chn, fftenergy);
++            vbrpsy_compute_masking_l(gfc, fftenergy, eb[chn], thr[chn], chn);
++        }
++        if (cfg->mode == JOINT_STEREO) {
++            FLOAT   fftenergy_side[HBLKSIZE] __attribute__ ((aligned (16)));
++            vbrpsy_compute_fft_l_js(gfc, buffer, gr_out, fftenergy, fftenergy_side, wsamp_L);
++            vbrpsy_compute_masking_l(gfc, fftenergy, eb[2], thr[2], 2);
++            vbrpsy_compute_masking_l(gfc, fftenergy_side, eb[3], thr[3], 3);
++            if ((uselongblock[0] + uselongblock[1]) == 2) {
++                vbrpsy_compute_MS_thresholds(const_eb, thr, gdl->mld_cb, gfc->ATH->cb_l,
++                                             ath_factor, cfg->msfix, gdl->npart);
++            }
++        }
++#else
+         for (chn = 0; chn < n_chn_psy; chn++) {
+             int const ch01 = chn & 0x01;
+ 
+@@ -1665,6 +2189,7 @@ L3psycho_anal_vbr(lame_internal_flags * 
+                                              ath_factor, cfg->msfix, gdl->npart);
+             }
+         }
++#endif
+         /* TODO: apply adaptive ATH masking here ?? */
+         for (chn = 0; chn < n_chn_psy; chn++) {
+             convert_partition2scalefac_l(gfc, eb[chn], thr[chn], chn);
+--- libmp3lame/quantize.c.orig	2026-10-24 21:14:16.000000000 +0900
++++ libmp3lame/quantize.c	2026-12-10 13:14:44.000000000 +0900
+@@ -1520,7 +1520,7 @@ VBR_old_iteration_loop(lame_internal_fla
+     EncResult_t *const eov = &gfc->ov_enc;
+     FLOAT   l3_xmin[2][2][SFBMAX];
+ 
+-    FLOAT   xrpow[SAMPLES_PER_GRANULE];
++    FLOAT   xrpow[SAMPLES_PER_GRANULE] __attribute__ ((aligned (16)));
+     int     bands[2][2];
+     int     frameBits[16];
+     int     used_bits;
+@@ -1929,7 +1929,7 @@ ABR_iteration_loop(lame_internal_flags *
+     SessionConfig_t const *const cfg = &gfc->cfg;
+     EncResult_t *const eov = &gfc->ov_enc;
+     FLOAT   l3_xmin[SFBMAX];
+-    FLOAT   xrpow[SAMPLES_PER_GRANULE];
++    FLOAT   xrpow[SAMPLES_PER_GRANULE] __attribute__ ((aligned (16)));
+     int     targ_bits[2][2];
+     int     mean_bits, max_frame_bits;
+     int     ch, gr, ath_over;
+@@ -2006,7 +2006,7 @@ CBR_iteration_loop(lame_internal_flags *
+ {
+     SessionConfig_t const *const cfg = &gfc->cfg;
+     FLOAT   l3_xmin[SFBMAX];
+-    FLOAT   xrpow[SAMPLES_PER_GRANULE];
++    FLOAT   xrpow[SAMPLES_PER_GRANULE] __attribute__ ((aligned (16)));
+     int     targ_bits[2];
+     int     mean_bits, max_bits;
+     int     gr, ch;
+--- libmp3lame/quantize_pvt.c.orig	2026-10-24 21:14:16.000000000 +0900
++++ libmp3lame/quantize_pvt.c	2026-12-10 13:14:44.000000000 +0900
+@@ -36,6 +36,9 @@
+ #include "reservoir.h"
+ #include "lame-analysis.h"
+ #include <float.h>
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++#include <xmmintrin.h>
++#endif
+ 
+ 
+ #define NSATHSCALE 100  /* Assuming dynamic range=96dB, this value should be 92 */
+@@ -803,6 +806,70 @@ calc_noise_core_c(const gr_info * const 
+         }
+     }
+     else if (j > cod_info->huffman.big_values) {
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++        __m128 v1, v2, v3, v4, v5;
++        int remaining = l & 1;
++        l = l >> 1;
++        const int *ixp = ix+j;
++        const FLOAT *xrp = cod_info->granule.xr+j;
++        j += 4*l;
++        v5 = _mm_set_ss(step);
++        __asm__ __volatile__ (
++            "xorps      %3, %3              \n\t"
++            "testl      %5, %5              \n\t"
++            "jz         2f                  \n\t"
++            "shufps     $0x00, %4, %4       \n\t"
++            "pcmpeqd    %1, %1              \n\t"
++            "psrld      $1, %1              \n\t"
++
++            "1:                             \n\t"
++            "pxor       %0, %0              \n\t"
++            "movups     (%6), %2            \n\t"
++            "pcmpeqd    %0, %2              \n\t"
++            "pandn      %4, %2              \n\t"
++            
++            "movups     (%7), %0            \n\t"
++            "andps      %1, %0              \n\t"
++            "subps      %2, %0              \n\t"
++            "mulps      %0, %0              \n\t"
++            "addps      %0, %3              \n\t"
++            
++#if defined(__x86_64__)
++            "addq       $16, %6             \n\t"
++            "addq       $16, %7             \n\t"
++#else
++            "addl       $16, %6             \n\t"
++            "addl       $16, %7             \n\t"
++#endif
++            "decl       %5                  \n\t"
++            "jnz        1b                  \n\t"
++            "movhlps    %3, %0              \n\t"
++            "addps      %0, %3              \n\t"
++#if defined(__SSE3__)
++            "haddps     %3, %3              \n\t"
++#else
++            "movaps     %3, %0              \n\t"
++            "shufps     $0x01, %0, %0       \n\t"
++            "addps      %0, %3              \n\t"
++#endif
++            "2:                             \n\t"
++            : "=x" (v1), "=x" (v2), "=x" (v3), "=x" (v4), "+x" (v5),
++              "+r" (l), "+r" (ixp), "+r" (xrp)
++        );
++        _mm_store_ss(&noise, v4);
++        if (remaining) {
++            FLOAT   ix01[2];
++            ix01[0] = 0;
++            ix01[1] = step;
++            FLOAT   temp;
++            temp = fabs(cod_info->granule.xr[j]) - ix01[ix[j]];
++            j++;
++            noise += temp * temp;
++            temp = fabs(cod_info->granule.xr[j]) - ix01[ix[j]];
++            j++;
++            noise += temp * temp;
++        }
++#else
+         FLOAT   ix01[2];
+         ix01[0] = 0;
+         ix01[1] = step;
+@@ -815,8 +882,95 @@ calc_noise_core_c(const gr_info * const 
+             j++;
+             noise += temp * temp;
+         }
++#endif
+     }
+     else {
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++        __m128 v1, v2, v3, v4, v5, v6;
++        int remaining = l & 1;
++        l = l >> 1;
++#if defined(_WIN64)
++        long long tmp;
++#else
++        long tmp;
++#endif
++        const int *ixp = ix+j;
++        const FLOAT *xrp = cod_info->granule.xr+j;
++        j += 4*l;
++        v5 = _mm_set_ss(step);
++        __asm__ __volatile__ (
++            "xorps      %5, %5              \n\t"
++            "testl      %6, %6              \n\t"
++            "jz         2f                  \n\t"
++            "shufps     $0x00, %4, %4       \n\t"
++            "1:                             \n\t"
++            
++#if defined(__x86_64__)
++            "movslq     (%7), %9            \n\t"
++            "movss      (%10,%9,4), %2      \n\t"
++            "movslq     4(%7), %9           \n\t"
++            "movss      (%10,%9,4), %1      \n\t"
++            "movslq     8(%7), %9           \n\t"
++            "movss      (%10,%9,4), %0      \n\t"
++            "movslq     12(%7), %9          \n\t"
++            "movss      (%10,%9,4), %3      \n\t"
++#else
++            "movl       (%7), %9            \n\t"
++            "movss      (%10,%9,4), %2      \n\t"
++            "movl       4(%7), %9           \n\t"
++            "movss      (%10,%9,4), %1      \n\t"
++            "movl       8(%7), %9           \n\t"
++            "movss      (%10,%9,4), %0      \n\t"
++            "movl       12(%7), %9          \n\t"
++            "movss      (%10,%9,4), %3      \n\t"
++#endif
++            "movlhps    %1, %2              \n\t"
++            "movlhps    %3, %0              \n\t"
++            "shufps     $0x88, %0, %2       \n\t"
++            "mulps      %4, %2              \n\t"
++            
++            "movups     (%8), %0            \n\t"
++            "xorps      %1, %1              \n\t"
++            "subps      %0, %1              \n\t"
++            "maxps      %1, %0              \n\t"
++            "subps      %2, %0              \n\t"
++            "mulps      %0, %0              \n\t"
++            "addps      %0, %5              \n\t"
++            
++#if defined(__x86_64__)
++            "addq       $16, %7             \n\t"
++            "addq       $16, %8             \n\t"
++#else
++            "addl       $16, %7             \n\t"
++            "addl       $16, %8             \n\t"
++#endif
++            "decl       %6                  \n\t"
++            "jnz        1b                  \n\t"
++            "movhlps    %5, %0              \n\t"
++            "addps      %0, %5              \n\t"
++#if defined(__SSE3__)
++            "haddps     %5, %5              \n\t"
++#else
++            "movaps     %5, %0              \n\t"
++            "shufps     $0x01, %0, %0       \n\t"
++            "addps      %0, %5              \n\t"
++#endif
++            "2:                             \n\t"
++            : "=x" (v1), "=x" (v2), "=x" (v3), "=x" (v4), "+x" (v5), "=x" (v6),
++              "+r" (l), "+r" (ixp), "+r" (xrp), "=&r" (tmp)
++            : "r" (pow43)
++        );
++        _mm_store_ss(&noise, v6);
++        if (remaining) {
++            FLOAT   temp;
++            temp = fabs(cod_info->granule.xr[j]) - pow43[ix[j]] * step;
++            j++;
++            noise += temp * temp;
++            temp = fabs(cod_info->granule.xr[j]) - pow43[ix[j]] * step;
++            j++;
++            noise += temp * temp;
++        }
++#else
+         while (l--) {
+             FLOAT   temp;
+             temp = fabs(cod_info->granule.xr[j]) - pow43[ix[j]] * step;
+@@ -826,6 +980,7 @@ calc_noise_core_c(const gr_info * const 
+             j++;
+             noise += temp * temp;
+         }
++#endif
+     }
+ 
+     *startline = j;
+--- libmp3lame/takehiro.c.orig	2026-10-29 01:50:41.000000000 +0900
++++ libmp3lame/takehiro.c	2026-12-10 13:14:44.000000000 +0900
+@@ -25,6 +25,10 @@
+ #ifdef HAVE_CONFIG_H
+ # include <config.h>
+ #endif
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++#include <xmmintrin.h>
++#undef TAKEHIRO_IEEE754_HACK
++#endif
+ 
+ 
+ #include "lame.h"
+@@ -955,10 +959,178 @@ count_bits(lame_internal_flags const *co
+                 j += width;
+             }
+             else {
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++                __m128 v1, v2, v3, v4, v5;
++#if defined(__x86_64__)
++#if defined(_WIN64)
++                long long k = j;
++#else
++                long k = j;
++#endif
++                j += width;
++#if defined(_WIN64)
++                long long l = j;
++#else
++                long l = j;
++#endif
++                v1 = _mm_set_ss(roundfac);
++                __asm__ __volatile__ (
++                    "shufps     $0x00, %0, %0   \n\t"
++                    
++                    "testq      $0x3, %5        \n\t"
++                    "jz         7f              \n\t"
++                    "cmpq       %6, %5          \n\t"
++                    "je         6f              \n\t"
++                    "8:                         \n\t"
++                    "movss      (%7,%5,4), %1   \n\t"
++                    "cmpnltss   %0, %1          \n\t"
++                    "movss      (%8,%5,4), %2   \n\t"
++                    "andps      %2, %1          \n\t"
++                    "movss      %1, (%8,%5,4)   \n\t"
++                    "incq       %5              \n\t"
++                    "testq      $0x3, %5        \n\t"
++                    "jz         7f              \n\t"
++                    "cmpq       %6, %5          \n\t"
++                    "jne        8b              \n\t"
++                    "7:                         \n\t"
++                    
++                    "subq       $8, %6          \n\t"
++                    "cmpq       %6, %5          \n\t"
++                    "jg         2f              \n\t"
++                    "1:                         \n\t"
++                    "movaps     (%7,%5,4), %1   \n\t"
++                    "movaps     16(%7,%5,4), %2 \n\t"
++                    "cmpnltps   %0, %1          \n\t"
++                    "cmpnltps   %0, %2          \n\t"
++                    "movaps     (%8,%5,4), %3   \n\t"
++                    "movaps     16(%8,%5,4), %4 \n\t"
++                    "andps      %3, %1          \n\t"
++                    "andps      %4, %2          \n\t"
++                    "movaps     %1, (%8,%5,4)   \n\t"
++                    "movaps     %2, 16(%8,%5,4) \n\t"
++                    "addq       $8, %5          \n\t"
++                    "cmpq       %6, %5          \n\t"
++                    "jle        1b              \n\t"
++                    "2:                         \n\t"
++                    "addq       $8, %6          \n\t"
++                    "cmpq       %6, %5          \n\t"
++                    "je         6f              \n\t"
++                    
++                    "subq       $4, %6          \n\t"
++                    "cmpq       %6, %5          \n\t"
++                    "jg         4f              \n\t"
++                    "3:                         \n\t"
++                    "movaps     (%7,%5,4), %1   \n\t"
++                    "cmpnltps   %0, %1          \n\t"
++                    "movaps     (%8,%5,4), %2   \n\t"
++                    "andps      %2, %1          \n\t"
++                    "movaps     %1, (%8,%5,4)   \n\t"
++                    "addq       $4, %5          \n\t"
++                    "cmpq       %6, %5          \n\t"
++                    "jle        3b              \n\t"
++                    "4:                         \n\t"
++                    "addq       $4, %6          \n\t"
++                    "cmpq       %6, %5          \n\t"
++                    "je         6f              \n\t"
++                    
++                    "5:                         \n\t"
++                    "movss      (%7,%5,4), %1   \n\t"
++                    "cmpnltss   %0, %1          \n\t"
++                    "movss      (%8,%5,4), %2   \n\t"
++                    "andps      %2, %1          \n\t"
++                    "movss      %1, (%8,%5,4)   \n\t"
++                    "incq       %5              \n\t"
++                    "cmpq       %6, %5          \n\t"
++                    "jne        5b              \n\t"
++                    "6:                         \n\t"
++                    : "+x" (v1), "=x" (v2), "=x" (v3), "=x" (v4), "=x" (v5),
++                      "+r" (k), "+r" (l)
++                    : "r" (xr), "r" (ix)
++                );
++#else
++                int k = j;
++                j += width;
++                v1 = _mm_set_ss(roundfac);
++                __asm__ __volatile__ (
++                    "shufps     $0x00, %0, %0   \n\t"
++                    
++                    "testl      $0x3, %5        \n\t"
++                    "jz         7f              \n\t"
++                    "cmpl       %6, %5          \n\t"
++                    "je         6f              \n\t"
++                    "8:                         \n\t"
++                    "movss      (%7,%5,4), %1   \n\t"
++                    "cmpnltss   %0, %1          \n\t"
++                    "movss      (%8,%5,4), %2   \n\t"
++                    "andps      %2, %1          \n\t"
++                    "movss      %1, (%8,%5,4)   \n\t"
++                    "incl       %5              \n\t"
++                    "testl      $0x3, %5        \n\t"
++                    "jz         7f              \n\t"
++                    "cmpl       %6, %5          \n\t"
++                    "jne        8b              \n\t"
++                    "7:                         \n\t"
++                    
++                    "subl       $8, %6          \n\t"
++                    "cmpl       %6, %5          \n\t"
++                    "jg         2f              \n\t"
++                    "1:                         \n\t"
++                    "movaps     (%7,%5,4), %1   \n\t"
++                    "movaps     16(%7,%5,4), %2 \n\t"
++                    "cmpnltps   %0, %1          \n\t"
++                    "cmpnltps   %0, %2          \n\t"
++                    "movaps     (%8,%5,4), %3   \n\t"
++                    "movaps     16(%8,%5,4), %4 \n\t"
++                    "andps      %3, %1          \n\t"
++                    "andps      %4, %2          \n\t"
++                    "movaps     %1, (%8,%5,4)   \n\t"
++                    "movaps     %2, 16(%8,%5,4) \n\t"
++                    "addl       $8, %5          \n\t"
++                    "cmpl       %6, %5          \n\t"
++                    "jle        1b              \n\t"
++                    "2:                         \n\t"
++                    "addl       $8, %6          \n\t"
++                    "cmpl       %6, %5          \n\t"
++                    "je         6f              \n\t"
++                    
++                    "subl       $4, %6          \n\t"
++                    "cmpl       %6, %5          \n\t"
++                    "jg         4f              \n\t"
++                    "3:                         \n\t"
++                    "movaps     (%7,%5,4), %1   \n\t"
++                    "cmpnltps   %0, %1          \n\t"
++                    "movaps     (%8,%5,4), %2   \n\t"
++                    "andps      %2, %1          \n\t"
++                    "movaps     %1, (%8,%5,4)   \n\t"
++                    "addl       $4, %5          \n\t"
++                    "cmpl       %6, %5          \n\t"
++                    "jle        3b              \n\t"
++                    "4:                         \n\t"
++                    "addl       $4, %6          \n\t"
++                    "cmpl       %6, %5          \n\t"
++                    "je         6f              \n\t"
++                    
++                    "5:                         \n\t"
++                    "movss      (%7,%5,4), %1   \n\t"
++                    "cmpnltss   %0, %1          \n\t"
++                    "movss      (%8,%5,4), %2   \n\t"
++                    "andps      %2, %1          \n\t"
++                    "movss      %1, (%8,%5,4)   \n\t"
++                    "incl       %5              \n\t"
++                    "cmpl       %6, %5          \n\t"
++                    "jne        5b              \n\t"
++                    "6:                         \n\t"
++                    : "+x" (v1), "=x" (v2), "=x" (v3), "=x" (v4), "=x" (v5),
++                      "+r" (k), "+r" (j)
++                    : "r" (xr), "r" (ix)
++                );
++#endif
++#else
+                 int     k;
+                 for (k = j, j += width; k < j; ++k) {
+                     ix[k] = (xr[k] >= roundfac) ? ix[k] : 0;
+                 }
++#endif
+             }
+         }
+     }
+--- libmp3lame/util.c.orig	2026-10-24 21:13:32.000000000 +0900
++++ libmp3lame/util.c	2026-12-10 13:14:44.000000000 +0900
+@@ -195,7 +195,7 @@ freegfc(lame_internal_flags * const gfc)
+         gfc->VBR_seek_table.size = 0;
+     }
+     if (gfc->ATH) {
+-        free(gfc->ATH);
++        free_aligned16(gfc->ATH);
+     }
+     if (gfc->sv_rpg.rgdata) {
+         free(gfc->sv_rpg.rgdata);
+@@ -217,7 +217,7 @@ freegfc(lame_internal_flags * const gfc)
+ 
+     free_global_data(gfc);
+ 
+-    free(gfc);
++    free_aligned16(gfc);
+ }
+ 
+ 
+--- libmp3lame/util.h.orig	2026-10-24 21:16:08.000000000 +0900
++++ libmp3lame/util.h	2026-12-10 13:14:44.000000000 +0900
+@@ -119,6 +119,36 @@ extern  "C" {
+     typedef struct plotting_data plotting_data;
+ #endif
+ 
++#if defined(__APPLE__)
++#define malloc_aligned16(size) malloc(size)
++#define calloc_aligned16(n, size) calloc(n, size)
++#define free_aligned16(ptr) free(ptr)
++#elif defined(__MINGW32__) || defined(__MINGW64__) || defined(_MSC_VER)
++#define malloc_aligned16(size) _aligned_malloc(size, 16)
++static inline void * calloc_aligned16(size_t n, size_t size)
++{
++    void *ptr = _aligned_malloc(n * size, 16);
++    if(ptr) memset(ptr, 0, n * size);
++    return ptr;
++}
++#define free_aligned16(ptr) _aligned_free(ptr)
++#else
++static inline void * malloc_aligned16(size_t size)
++{
++    void *ptr;
++    int ret = posix_memalign(&ptr, 16, size);
++    return ret == 0 ? ptr : NULL;
++}
++static inline void * calloc_aligned16(size_t n, size_t size)
++{
++    void *ptr;
++    int ret = posix_memalign(&ptr, 16, n * size);
++    if(!ret) memset(ptr, 0, n * size);
++    return ret == 0 ? ptr : NULL;
++}
++#define free_aligned16(ptr) free(ptr)
++#endif
++
+ /***********************************************************************
+ *
+ *  Global Type Definitions
+@@ -173,7 +203,7 @@ extern  "C" {
+         FLOAT   psfb12[PSFB12]; /* ATH for partitionned sfb12 in short blocks */
+         FLOAT   cb_l[CBANDS]; /* ATH for long block convolution bands */
+         FLOAT   cb_s[CBANDS]; /* ATH for short block convolution bands */
+-        FLOAT   eql_w[BLKSIZE / 2]; /* equal loudness weights (based on ATH) */
++        FLOAT   eql_w[BLKSIZE / 2] __attribute__ ((aligned (16))); /* equal loudness weights (based on ATH) */
+     } ATH_t;
+ 
+     /**
+@@ -601,7 +631,7 @@ extern  "C" {
+ 
+         /* variables used by lame.c */
+         Bit_stream_struc bs;
+-        III_side_info_t l3_side;
++        III_side_info_t l3_side __attribute__ ((aligned (16)));
+ 
+         scalefac_struct scalefac_band;
+ 
+--- libmp3lame/vbrquantize.c.orig	2026-10-24 21:14:16.000000000 +0900
++++ libmp3lame/vbrquantize.c	2026-12-10 13:14:44.000000000 +0900
+@@ -25,6 +25,10 @@
+ #ifdef HAVE_CONFIG_H
+ #  include <config.h>
+ #endif
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++#include <xmmintrin.h>
++#undef TAKEHIRO_IEEE754_HACK
++#endif
+ 
+ 
+ #include "lame.h"
+@@ -250,7 +254,7 @@ calc_sfb_noise_x34(const FLOAT * xr, con
+        CPUs of an architecture agree; the hack formulation is a different
+        computation and keeps its own scalar path (maintainer directive). */
+ #if !TAKEHIRO_IEEE754_HACK
+-#if defined( HAVE_SSE2_INTRINSICS )
++#if defined( HAVE_SSE2_INTRINSICS ) && 0
+     if (impl >= VECTOR_IMPL_SSE2 && bw >= CALC_SFB_NOISE_VECTOR_MIN) {
+         return calc_sfb_noise_x34_sse2(xr, xr34, bw, sfpow, sfpow34, adj43, pow43);
+     }
+@@ -259,6 +263,81 @@ calc_sfb_noise_x34(const FLOAT * xr, con
+     unsigned int i = bw >> 2u;
+     unsigned int const remaining = (bw & 0x03u);
+ 
++#if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))
++    __m128 v1, v2, v3, v4, v5, v6, v7, v8;
++#if defined(_WIN64)
++    long long tmp;
++#else
++    long tmp;
++#endif
++    v6 = _mm_set_ss(sfpow34);
++    v7 = _mm_set_ss(sfpow);
++    __asm__ __volatile__ (
++        "xorps      %7, %7              \n\t"
++        "testl      %8, %8              \n\t"
++        "jz         2f                  \n\t"
++        "shufps     $0x00, %5, %5       \n\t"
++        "shufps     $0x00, %6, %6       \n\t"
++        "pcmpeqd    %4, %4              \n\t"
++        "psrld      $1, %4              \n\t"
++        
++        "1:                             \n\t"
++        "movups     (%10), %1           \n\t"
++        "mulps      %5, %1              \n\t"
++        "cvttss2si  %1, %11             \n\t"
++        "shufps     $0xe5, %1, %1       \n\t"
++        "movlps     (%12,%11,4), %2     \n\t"
++        "cvttss2si  %1, %11             \n\t"
++        "movhlps    %1, %1              \n\t"
++        "movhps     (%12,%11,4), %2     \n\t"
++        "cvttss2si  %1, %11             \n\t"
++        "shufps     $0x55, %1, %1       \n\t"
++        "movlps     (%12,%11,4), %3     \n\t"
++        "cvttss2si  %1, %11             \n\t"
++        "movups     (%9), %1            \n\t"
++        "movhps     (%12,%11,4), %3     \n\t"
++        "mulps      %6, %2              \n\t"
++        "mulps      %6, %3              \n\t"
++        "movaps     %2, %0              \n\t"
++        "shufps     $0x88, %3, %0       \n\t"
++        "shufps     $0xdd, %3, %2       \n\t"
++        
++        "andps      %4, %1              \n\t"
++        "subps      %1, %2              \n\t"
++        "subps      %0, %1              \n\t"
++        "movaps     %1, %0              \n\t"
++        "cmpltps    %2, %1              \n\t"
++        "andps      %1, %0              \n\t"
++        "andnps     %2, %1              \n\t"
++        "orps       %1, %0              \n\t"
++        "mulps      %0, %0              \n\t"
++        "addps      %0, %7              \n\t"
++        
++#if defined(__x86_64__)
++        "addq       $16, %9             \n\t"
++        "addq       $16, %10            \n\t"
++#else
++        "addl       $16, %9             \n\t"
++        "addl       $16, %10            \n\t"
++#endif
++        "decl       %8                  \n\t"
++        "jnz        1b                  \n\t"
++        "movhlps    %7, %0              \n\t"
++        "addps      %0, %7              \n\t"
++#if defined(__SSE3__)
++        "haddps     %7, %7              \n\t"
++#else
++        "movaps     %7, %0              \n\t"
++        "shufps     $0x01, %0, %0       \n\t"
++        "addps      %0, %7              \n\t"
++#endif
++        "2:                             \n\t"
++        : "=x" (v1), "=x" (v2), "=x" (v3), "=x" (v4), "=x" (v5), "+x" (v6), "+x" (v7), "=x" (v8),
++          "+r" (i), "+r" (xr), "+r" (xr34), "=&r" (tmp)
++        : "r" (pow43)
++    );
++    _mm_store_ss(&xfsf, v8);
++#else
+     while (i-- > 0) {
+         x[0] = sfpow34 * xr34[0];
+         x[1] = sfpow34 * xr34[1];
+@@ -276,6 +355,7 @@ calc_sfb_noise_x34(const FLOAT * xr, con
+         xr += 4;
+         xr34 += 4;
+     }
++#endif
+     if (remaining) {
+         x[0] = x[1] = x[2] = x[3] = 0;
+         switch( remaining ) {

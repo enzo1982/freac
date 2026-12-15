@@ -490,7 +490,6 @@ Information about Corsican localization:
 	  <entry id="4656" string="Remove entry">Caccià l’entrata</entry>
 	  <entry id="4657" string="Save entry">Arregistrà l’elementu</entry>
 	</section>
-      </section>
 
       <section name="MusicBrainz">
 
@@ -537,6 +536,19 @@ Information about Corsican localization:
       <entry id="5026" string="Additional arguments">Parametri addiziunali</entry>
       <entry id="5027" string="Output files">Schedarii d’esciuta</entry>
       <entry id="5028" string="Metadata lookup">Ricerca di metadati</entry>
+
+      <section name="Components">
+	<entry id="5050" string="Extensions">Estensioni</entry>
+	<entry id="5051" string="Encoders">Cudificatori</entry>
+	<entry id="5052" string="Decoders">Discudificatori</entry>
+	<entry id="5053" string="Verifiers">Verificadori</entry>
+	<entry id="5054" string="Metadata">Metadati</entry>
+	<entry id="5055" string="Taggers">Creatori d’etichetta</entry>
+	<entry id="5056" string="Playlists">Liste di lettura</entry>
+	<entry id="5057" string="DSP">DSP</entry>
+	<entry id="5058" string="Output">Destinazione</entry>
+	<entry id="5059" string="Other">Altra</entry>
+      </section>
 
       <section name="Components">
 	<entry id="5050" string="Extensions">Estensioni</entry>

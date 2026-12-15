@@ -70,17 +70,6 @@
 	<entry id="1109" string="From folder">Agiritegitik</entry>
       </section>
 
-      <section name="Database">
-	<entry id="1200" string="Query CDDB database">CDDB datubase eskabidea</entry>
-	<entry id="1201" string="Submit CDDB data">Aurkeztu CDDB datuak</entry>
-	<entry id="1202" string="Query CDDB database later">CDDB datubase eskabidea geroago</entry>
-	<entry id="1203" string="Show queued CDDB entries">Erakutsi lerrokatutako CDDB sarrerak</entry>
-	<entry id="1204" string="Show queued CDDB queries">Erakutsi lerrokatutako CDDB eskabideak</entry>
-	<entry id="1205" string="Enable CDDB cache">Gaitu CDDB katxea</entry>
-	<entry id="1206" string="Manage CDDB cache entries">Kudeatu CDDB katxe sarrerak</entry>
-	<entry id="1207" string="Automatic CDDB queries">Berez CDDB eskaerak</entry>
-      </section>
-
       <section name="Options">
 	<entry id="1300" string="General settings">Ezarpen orokorrak</entry>
 	<entry id="1302" string="Configure selected encoder">Itxuratu hautaturiko kodeatzailea</entry>
@@ -115,8 +104,6 @@
       <entry id="2001" string="Add audio CD contents to the joblist">Gehitu audio CD edukiak lan-zerrendara</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">Kendu hautaturiko sarrera lan-zerrendatik</entry>
       <entry id="2003" string="Clear the entire joblist">Garbitu lan-zerrenda osoa</entry>
-      <entry id="2004" string="Query CDDB database">CDDB datubase eskabidea</entry>
-      <entry id="2005" string="Submit CDDB data">Aurkeztu CDDB datuak</entry>
       <entry id="2006" string="Configure general settings">Itxuratu ezarpen orokorrak</entry>
       <entry id="2008" string="Configure the selected audio encoder">Itxuratu hautaturiko audio kodeatzailea</entry>
       <entry id="2009" string="Start the encoding process">Hasi kodeaketa garapena</entry>
@@ -199,76 +186,113 @@
       </section>
     </section>
 
-    <section name="CDDB">
-
-      <section name="Submit">
-	<entry id="4000" string="CDDB data">CDDB datuak</entry>
-	<entry id="4001" string="Submit">Aurkeztu</entry>
-	<entry id="4002" string="No audio CD in drive!">Ez dago CD-rik gidagailuan!</entry>
-	<entry id="4003" string="Submitting CD information">CD argibideak aurkezten</entry>
-	<entry id="4004" string="Update joblist with this information">Eguneratu lan-zerrenda argibide hauekin</entry>
-	<entry id="4005" string="Status">Egoera</entry>
-	<entry id="4006" string="Successfully read CD!">CD-a ongi irakurri da!</entry>
-	<entry id="4007" string="Save entry">Gorde sarrera</entry>
-	<entry id="4008" string="Various artists">Artista ugari</entry>
-	<entry id="4009" string="Data track">Datu bidea</entry>
-	<entry id="4010" string="Submit to online database later">Aurkeztu onlineko datubasera geroago</entry>
-	<entry id="4011" string="Active CD-ROM drive">Erabiltzeko CD-ROM gidagailua</entry>
-
-	<section name="Errors">
-	  <entry id="4050" string="Some error occurred trying to connect to the freedb server.">Akatsen bat gertatu da freedb zerbitzariarekin elkartzen saiatzerakoan.</entry>
-	  <entry id="4051" string="Please fill all fields and track titles before submitting.">Mesedez bete eremu guztiak eta bide izenburuak aurkeztu aurretik.</entry>
-	</section>
-      </section>
+    <section name="Metadata">
 
       <section name="Query">
-	<entry id="4100" string="CDDB query">CDDB eskaera</entry>
-	<entry id="4101" string="No freedb entry for this disc.">Ez dago freedb sarrerarik diska honentzat.</entry>
-	<entry id="4102" string="Connecting to freedb server at">freedb zerbitzariarekin elkartzen</entry>
-	<entry id="4103" string="Requesting CD information">CD argibideak eskatzen</entry>
-	<entry id="4104" string="No exact matches found">Ez da bat datorrenik aurkitu</entry>
-	<entry id="4105" string="Multiple matches found">Bat datorren ugari aurkitu dira</entry>
-	<entry id="4106" string="Matches">Bat datoz</entry>
-	<entry id="4107" string="Select the entry that best fits your CD">Hautatu zure CD-ra hobekien finkatzen den sarrera</entry>
-	<entry id="4108" string="Would you like to perform this query again later?">Nahi duzu eskabide hau geroago berriro egitea?</entry>
-	<entry id="4110" string="none">ezer ez</entry>
-	<entry id="4111" string="Preview">Aurreikuspena</entry>
+	<entry id="4003" string="Would you like to perform this query again later?">Nahi duzu eskabide hau geroago berriro egitea?</entry>
+	<entry id="4007" string="Multiple matches found">Bat datorren ugari aurkitu dira</entry>
+	<entry id="4008" string="No exact matches found">Ez da bat datorrenik aurkitu</entry>
+	<entry id="4009" string="Matches">Bat datoz</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">Hautatu zure CD-ra hobekien finkatzen den sarrera</entry>
+	<entry id="4013" string="none">ezer ez</entry>
+	<entry id="4019" string="Preview">Aurreikuspena</entry>
+      </section>
+
+      <section name="Queue">
+	<entry id="4104" string="Remove entry">Kendu sarrera</entry>
+	<entry id="4105" string="Query">Eskabidea</entry>
+	<entry id="4106" string="Query all">Eskabidetu denak</entry>
+      </section>
+
+      <section name="Submit">
+	<entry id="4205" string="Submit">Aurkeztu</entry>
+	<entry id="4206" string="Submitting CD information">CD argibideak aurkezten</entry>
+	<entry id="4207" string="Update joblist with this information">Eguneratu lan-zerrenda argibide hauekin</entry>
+	<entry id="4208" string="Status">Egoera</entry>
+	<entry id="4209" string="No audio CD in drive!">Ez dago CD-rik gidagailuan!</entry>
+	<entry id="4210" string="Successfully read CD!">CD-a ongi irakurri da!</entry>
+	<entry id="4212" string="Data track">Datu bidea</entry>
+	<entry id="4213" string="Active CD-ROM drive">Erabiltzeko CD-ROM gidagailua</entry>
 
 	<section name="Errors">
-	  <entry id="4150" string="Some error occurred trying to connect to the freedb server.">Akatsen bat gertatu da freedb zerbitzariarekin elkartzen saiatzerakoan.</entry>
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">Mesedez bete eremu guztiak eta bide izenburuak aurkeztu aurretik.</entry>
 	</section>
       </section>
 
-      <section name="Manage queries">
-	<entry id="4200" string="Remove entry">Kendu sarrera</entry>
-	<entry id="4201" string="CDDB queries">CDDB eskabideak</entry>
-	<entry id="4202" string="Query">Eskabidea</entry>
-	<entry id="4203" string="Query all">Eskabidetu denak</entry>
-	<entry id="4204" string="Query string">Eskabide katea</entry>
-	<entry id="4205" string="CDDB queries to perform">CDDB eskabideak honetarako</entry>
-      </section>
+      <section name="CDDB">
+	<entry id="4500" string="Enable CDDB cache">Gaitu CDDB katxea</entry>
+	<entry id="4501" string="Manage CDDB cache entries">Kudeatu CDDB katxe sarrerak</entry>
+	<entry id="4502" string="Show queued CDDB entries">Erakutsi lerrokatutako CDDB sarrerak</entry>
 
-      <section name="Manage submits">
-	<entry id="4300" string="Remove entry">Kendu sarrera</entry>
-	<entry id="4301" string="CDDB entries to submit">CDDB sarrerak aurkezteko</entry>
-	<entry id="4302" string="Submit all">Aurkeztu denak</entry>
-	<entry id="4303" string="CDDB data">CDDB datuak</entry>
-	<entry id="4304" string="Submit">Aurkeztu</entry>
-	<entry id="4305" string="Disc name">Diskaren izena</entry>
-	<entry id="4306" string="Preview">Aurreikuspena</entry>
-	<entry id="4307" string="Category">Kategoria</entry>
-	<entry id="4308" string="Submitting CD information">CD argibideak aurkezten</entry>
-      </section>
+	<section name="Submit">
+	  <entry id="4520" string="Various artists">Artista ugari</entry>
 
-      <section name="Manage cache">
-	<entry id="4400" string="CDDB data">CDDB datuak</entry>
-	<entry id="4401" string="Update joblist with this information">Eguneratu lan-zerrenda argibide hauekin</entry>
-	<entry id="4402" string="Charset">Hizki-kodeaketa</entry>
-	<entry id="4403" string="Downloaded CDDB entries">Jeitsitako CDDB sarrerak</entry>
-	<entry id="4404" string="Disc name">Diskaren izena</entry>
-	<entry id="4405" string="Preview">Aurreikuspena</entry>
-	<entry id="4406" string="Remove entry">Kendu sarrera</entry>
-	<entry id="4407" string="Save entry">Gorde sarrera</entry>
+	  <section name="Errors">
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">Akatsen bat gertatu da freedb zerbitzariarekin elkartzen saiatzerakoan.</entry>
+	  </section>
+	</section>
+
+	<section name="Query">
+
+	  <section name="Errors">
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Akatsen bat gertatu da freedb zerbitzariarekin elkartzen saiatzerakoan.</entry>
+	  </section>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4550" string="Enable local CDDB database">Gaitu tokiko CDDB datubasea</entry>
+	  <entry id="4551" string="Enable remote CDDB database">Gaitu hurruneko CDDB datubasea</entry>
+	  <entry id="4552" string="CDDB path">CDDB helburua</entry>
+	  <entry id="4553" string="Select">Bilatu</entry>
+	  <entry id="4554" string="Select the folder of the CDDB database">Hautau CDDB datubasearen agiritegia</entry>
+	  <entry id="4555" string="CDDB access mode">CDDB sarbide modua</entry>
+	  <entry id="4556" string="CDDB server">CDDB zerbitzaria</entry>
+	  <entry id="4557" string="Port">Ataka</entry>
+	  <entry id="4558" string="eMail address">Post@ helbidea</entry>
+	  <entry id="4559" string="HTTP settings">HTTP ezarpenak</entry>
+	  <entry id="4560" string="Proxy settings">Proxy ezarpenak</entry>
+	  <entry id="4562" string="Enable CDDB cache">Gaitu CDDB katxea</entry>
+
+	  <section name="Extended">
+	    <entry id="4570" string="Extended CDDB settings">CDDB ezarpen hedatuak</entry>
+	    <entry id="4571" string="CGI scripts">CGI eskriptak</entry>
+	    <entry id="4572" string="CDDB query script">CDDB eskaera eskripta</entry>
+	    <entry id="4573" string="CDDB submit script">CDDB aurkezpen eskripta</entry>
+	    <entry id="4574" string="no proxy">proxy gabe</entry>
+	    <entry id="4575" string="Proxy type">Proxy mota</entry>
+	    <entry id="4576" string="Proxy server">Proxy zerbitzaria</entry>
+	    <entry id="4577" string="User name">Erabiltzaile izena</entry>
+	    <entry id="4578" string="Password">Sarhitza</entry>
+	  </section>
+
+	  <section name="Errors">
+	    <entry id="4580" string="Please enter a valid eMail address.">Mesedez sartu baliozko post@ helbide bat</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb CDDBP protokoloa ezin da HTTP Bidalketa&#10;proxien gain erabili!&#10;&#10;Nahi duzu protokoloa HTTP-ra aldatzea?</entry>
+	  </section>
+	</section>
+
+	<section name="Manage submits">
+	  <entry id="4600" string="Remove entry">Kendu sarrera</entry>
+	  <entry id="4601" string="CDDB entries to submit">CDDB sarrerak aurkezteko</entry>
+	  <entry id="4602" string="Submit all">Aurkeztu denak</entry>
+	  <entry id="4603" string="CDDB data">CDDB datuak</entry>
+	  <entry id="4604" string="Submit">Aurkeztu</entry>
+	  <entry id="4605" string="Disc name">Diskaren izena</entry>
+	  <entry id="4606" string="Preview">Aurreikuspena</entry>
+	  <entry id="4607" string="Category">Kategoria</entry>
+	  <entry id="4608" string="Submitting CD information">CD argibideak aurkezten</entry>
+	</section>
+
+	<section name="Manage cache">
+	  <entry id="4650" string="CDDB data">CDDB datuak</entry>
+	  <entry id="4651" string="Update joblist with this information">Eguneratu lan-zerrenda argibide hauekin</entry>
+	  <entry id="4652" string="Charset">Hizki-kodeaketa</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">Jeitsitako CDDB sarrerak</entry>
+	  <entry id="4654" string="Disc name">Diskaren izena</entry>
+	  <entry id="4655" string="Preview">Aurreikuspena</entry>
+	  <entry id="4656" string="Remove entry">Kendu sarrera</entry>
+	  <entry id="4657" string="Save entry">Gorde sarrera</entry>
+	</section>
       </section>
     </section>
 
@@ -277,8 +301,12 @@
       <entry id="5001" string="Encoders">Kodeatzaileak</entry>
       <entry id="5002" string="Playlists">Irakur-zerrendak</entry>
       <entry id="5003" string="Language">Hizkuntza</entry>
-      <entry id="5004" string="CDDB">CDDB</entry>
       <entry id="5020" string="Ripper">CD Erauzketa</entry>
+
+      <section name="Components">
+	<entry id="5051" string="Encoders">Kodeatzaileak</entry>
+	<entry id="5056" string="Playlists">Irakur-zerrendak</entry>
+      </section>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">Itxuratu kodeatzailea</entry>
@@ -315,40 +343,8 @@
 	<entry id="5251" string="Create cue sheets">Sortu cue orriak</entry>
       </section>
 
-      <section name="CDDB">
-	<entry id="5300" string="Enable local CDDB database">Gaitu tokiko CDDB datubasea</entry>
-	<entry id="5301" string="Enable remote CDDB database">Gaitu hurruneko CDDB datubasea</entry>
-	<entry id="5302" string="CDDB path">CDDB helburua</entry>
-	<entry id="5303" string="Select">Bilatu</entry>
-	<entry id="5304" string="Select the folder of the CDDB database">Hautau CDDB datubasearen agiritegia</entry>
-	<entry id="5305" string="CDDB access mode">CDDB sarbide modua</entry>
-	<entry id="5306" string="CDDB server">CDDB zerbitzaria</entry>
-	<entry id="5307" string="Port">Ataka</entry>
-	<entry id="5308" string="eMail address">Post@ helbidea</entry>
-	<entry id="5309" string="HTTP settings">HTTP ezarpenak</entry>
-	<entry id="5310" string="Proxy settings">Proxy ezarpenak</entry>
-	<entry id="5311" string="Options">Aukerak</entry>
-	<entry id="5312" string="Automatic CDDB queries">Berez CDDB eskaerak</entry>
-	<entry id="5313" string="Prefer CDDB over CD-Text">Hobetsi CDDB CD-Text gain</entry>
-	<entry id="5314" string="Enable CDDB cache">Gaitu CDDB katxea</entry>
-	<entry id="5315" string="Automatization">Berezgaitasuna</entry>
-
-	<section name="Extended">
-	  <entry id="5330" string="Extended CDDB settings">CDDB ezarpen hedatuak</entry>
-	  <entry id="5331" string="CGI scripts">CGI eskriptak</entry>
-	  <entry id="5332" string="CDDB query script">CDDB eskaera eskripta</entry>
-	  <entry id="5333" string="CDDB submit script">CDDB aurkezpen eskripta</entry>
-	  <entry id="5334" string="no proxy">proxy gabe</entry>
-	  <entry id="5335" string="Proxy type">Proxy mota</entry>
-	  <entry id="5336" string="Proxy server">Proxy zerbitzaria</entry>
-	  <entry id="5337" string="User name">Erabiltzaile izena</entry>
-	  <entry id="5338" string="Password">Sarhitza</entry>
-	</section>
-
-	<section name="Errors">
-	  <entry id="5350" string="Please enter a valid eMail address.">Mesedez sartu baliozko post@ helbide bat</entry>
-	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb CDDBP protokoloa ezin da HTTP Bidalketa&#10;proxien gain erabili!&#10;&#10;Nahi duzu protokoloa HTTP-ra aldatzea?</entry>
-	</section>
+      <section name="Metadata">
+	<entry id="5303" string="Options">Aukerak</entry>
       </section>
 
       <section name="Language">
@@ -498,12 +494,13 @@
 	  <entry id="32205" string="Enable CRC">Gaitu CRC</entry>
 	  <entry id="32206" string="Stereo mode">Estereo modua</entry>
 	  <entry id="32207" string="auto">berez</entry>
-	  <entry id="32208" string="Stereo">Estereoa</entry>
-	  <entry id="32209" string="Joint Stereo">Estereoa Batzea</entry>
-	  <entry id="32210" string="Force Joint Stereo">Behartu Batzea</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">BNA/BBBN bitneurri maila</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Ezarri gutx. BNA/BBBN bitneurria</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Ezarri geh. BNA/BBBN bitneurria</entry>
+	  <entry id="32208" string="Mono">Monoa</entry>
+	  <entry id="32209" string="Stereo">Estereoa</entry>
+	  <entry id="32210" string="Joint Stereo">Estereoa Batzea</entry>
+	  <entry id="32211" string="Force Joint Stereo">Behartu Batzea</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">BNA/BBBN bitneurri maila</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Ezarri gutx. BNA/BBBN bitneurria</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Ezarri geh. BNA/BBBN bitneurria</entry>
 	</section>
 
 	<section name="Expert">
@@ -531,8 +528,7 @@
       </section>
 
       <section name="AAC">
-	<entry id="33001" string="Quality">Ontasuna</entry>
-	<entry id="33002" string="Format">Heuskarria</entry>
+	<entry id="33001" string="Format">Heuskarria</entry>
 
 	<section name="Quality">
 	  <entry id="33200" string="Bitrate">Bitneurria</entry>

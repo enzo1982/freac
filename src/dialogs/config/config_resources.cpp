@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2019 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -128,7 +128,7 @@ Void freac::ConfigureResources::ChangeConversionThreads()
 	i18n->SetContext("Configuration::Resources");
 
 	if (slider_threads->GetValue() == 1) text_threads_value->SetText(i18n->TranslateString("auto"));
-	else				     text_threads_value->SetText(String::FromInt(slider_threads->GetValue()));
+	else				     text_threads_value->SetText(BoCA::I18n::LocalizeNumber(slider_threads->GetValue()));
 }
 
 Void freac::ConfigureResources::ChangePriority()

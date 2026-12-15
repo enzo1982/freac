@@ -22,7 +22,7 @@
     <entry id="201" string="Total installation progress:">Prugressione tutale di schedariu :</entry>
     <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Site sicuru di vulè abbandunà l’installazione avà ?&#10;&#10;S’è voi chitate l’assistente avà, u prugramma ùn serà micca installatu nant’à l’urdinatore.&#10;Pudete impiegà l’assistente torna un altra volta per compie l’installazione.</entry>
     <entry id="203" string="Exit Setup">Compie l’assistente</entry>
-    <entry id="204" string="The Setup will be cancelled now!">L’assistente hà da abbandunà l’installazione avà !</entry>
+    <entry id="204" string="The Setup will be canceled now!">L’assistente hà da abbandunà l’installazione avà !</entry>
     <entry id="205" string="Info">Infurmazione</entry>
 
     <entry id="300" string="Destination directory">Cartulare di destinazione</entry>

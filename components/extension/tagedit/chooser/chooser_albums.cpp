@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2023 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -88,6 +88,19 @@ BoCA::ChooserAlbums::~ChooserAlbums()
 	DeleteObject(shortcut_last);
 }
 
+String BoCA::ChooserAlbums::GetEntryText(const Track &track)
+{
+	I18n		*i18n = I18n::Get();
+	const Info	&info = track.GetInfo();
+
+	String	 text = String(info.artist != NIL ? info.artist : i18n->TranslateString("unknown artist")).Append(ListEntry::tabDelimiter)
+		       .Append(info.album  != NIL ? info.album  : i18n->TranslateString("unknown album")).Append(ListEntry::tabDelimiter);
+
+	if (info.disc > 0) text.Append(I18n::LocalizeNumber(info.disc, 2).Append(info.numDiscs > 0 ? String("/").Append(I18n::LocalizeNumber(info.numDiscs, 2)) : String()));
+
+	return text;
+}
+
 /* Called when component canvas size changes.
  * ----
  */
@@ -118,6 +131,18 @@ Void BoCA::ChooserAlbums::OnChangeLanguageSettings()
 
 	if (prevVisible) Hide();
 
+	/* Update entry texts.
+	 */
+	for (Int i = 0; i < albums.Length(); i++)
+	{
+		const Track	&album = albums.GetNth(i);
+		ListEntry	*entry = list_albums->GetNthEntry(i);
+
+		entry->SetText(GetEntryText(album));
+	}
+
+	/* Update header tabs.
+	 */
 	list_albums->RemoveAllTabs();
 
 	list_albums->AddTab(i18n->TranslateString("Artist"), 120);
@@ -224,13 +249,7 @@ Void BoCA::ChooserAlbums::OnModifyTrack(const Track &track)
 
 		/* Update joblist entry.
 		 */
-		I18n	*i18n	 = I18n::Get();
-		String	 jlEntry = String(info.artist != NIL ? info.artist : i18n->TranslateString("unknown artist")).Append(ListEntry::tabDelimiter)
-				  .Append(info.album  != NIL ? info.album  : i18n->TranslateString("unknown album")).Append(ListEntry::tabDelimiter);
-
-		if (info.disc > 0) jlEntry.Append((info.disc < 10 ? String("0").Append(String::FromInt(info.disc)) : String::FromInt(info.disc)).Append(info.numDiscs > 0 ? String("/").Append(info.numDiscs < 10 ? String("0").Append(String::FromInt(info.numDiscs)) : String::FromInt(info.numDiscs)) : String()));
-
-		list_albums->GetNthEntry(i)->SetText(jlEntry);
+		list_albums->GetNthEntry(i)->SetText(GetEntryText(track));
 
 		/* Check for changed album art.
 		 */
@@ -523,14 +542,7 @@ Void BoCA::ChooserAlbums::AddToAlbumList(const Track &track)
 
 	/* Add to album list.
 	 */
-	I18n		*i18n	 = I18n::Get();
-	const Info	&info	 = album.GetInfo();
-	String		 jlEntry = String(info.artist != NIL ? info.artist : i18n->TranslateString("unknown artist")).Append(ListEntry::tabDelimiter)
-				  .Append(info.album  != NIL ? info.album  : i18n->TranslateString("unknown album")).Append(ListEntry::tabDelimiter);
-
-	if (info.disc > 0) jlEntry.Append((info.disc < 10 ? String("0").Append(String::FromInt(info.disc)) : String::FromInt(info.disc)).Append(info.numDiscs > 0 ? String("/").Append(info.numDiscs < 10 ? String("0").Append(String::FromInt(info.numDiscs)) : String::FromInt(info.numDiscs)) : String()));
-
-	albums.Add(album, list_albums->AddEntry(jlEntry)->GetHandle());
+	albums.Add(album, list_albums->AddEntry(GetEntryText(album))->GetHandle());
 
 	UpdateAlbum(track);
 }

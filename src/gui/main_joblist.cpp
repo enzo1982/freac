@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2024 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -454,7 +454,9 @@ freac::LayerJoblist::LayerJoblist() : Layer("Joblist")
 	edb_totalPercent->SetOrientation(OR_LOWERLEFT);
 	edb_totalPercent->Deactivate();
 
-	edb_trackTime = new EditBox("00:00", Point(87, 51), Size(34, 0), 5);
+	String	 zeroTime = BoCA::I18n::LocalizeNumberString("00:00");
+
+	edb_trackTime = new EditBox(zeroTime, Point(87, 51), Size(34, 0), 5);
 	edb_trackTime->SetWidth(Math::Max(34, edb_trackTime->GetUnscaledTextWidth() + 6));
 	edb_trackTime->SetOrientation(OR_LOWERRIGHT);
 	edb_trackTime->Deactivate();
@@ -462,7 +464,7 @@ freac::LayerJoblist::LayerJoblist() : Layer("Joblist")
 	txt_splitTime		= new Text("/", Point(50, 48));
 	txt_splitTime->SetOrientation(OR_LOWERRIGHT);
 
-	edb_totalTime = new EditBox("00:00", Point(41, 51), Size(34, 0), 5);
+	edb_totalTime = new EditBox(zeroTime, Point(41, 51), Size(34, 0), 5);
 	edb_totalTime->SetWidth(Math::Max(34, edb_totalTime->GetUnscaledTextWidth() + 6));
 	edb_totalTime->SetOrientation(OR_LOWERRIGHT);
 	edb_totalTime->Deactivate();
@@ -793,17 +795,28 @@ Void freac::LayerJoblist::OnChangeSize(const Size &nSize)
 	txt_splitTime->Hide();
 	edb_totalTime->Hide();
 
-	edb_totalTime->SetX(edb_totalTime->GetWidth() + 7);
-	txt_splitTime->SetX(edb_totalTime->GetX() + 9);
-	edb_trackTime->SetX(txt_splitTime->GetX() + edb_trackTime->GetWidth() + 3);
-	txt_time->SetX(edb_trackTime->GetX() + txt_time->GetUnscaledTextWidth() + 7);
+	/* Keep track and total values in left to right order in right to left
+	 * layouts, as number sequences like 3/12 are read from left to right.
+	 * Left and right refer to the unmirrored layout here, so the boxes
+	 * are swapped for right to left languages.
+	 */
+	Bool	 rightToLeft  = BoCA::I18n::Get()->IsActiveLanguageRightToLeft();
+	EditBox	*leftTime     = rightToLeft ? edb_totalTime    : edb_trackTime;
+	EditBox	*rightTime    = rightToLeft ? edb_trackTime    : edb_totalTime;
+	EditBox	*leftPercent  = rightToLeft ? edb_totalPercent : edb_trackPercent;
+	EditBox	*rightPercent = rightToLeft ? edb_trackPercent : edb_totalPercent;
+
+	rightTime->SetX(rightTime->GetWidth() + 7);
+	txt_splitTime->SetX(rightTime->GetX() + 9);
+	leftTime->SetX(txt_splitTime->GetX() + leftTime->GetWidth() + 3);
+	txt_time->SetX(leftTime->GetX() + txt_time->GetUnscaledTextWidth() + 7);
 
 	progress->SetWidth(clientSize.cx - 125 - maxTextSize - txt_time->GetUnscaledTextWidth() - edb_trackTime->GetWidth() - edb_totalTime->GetWidth());
 	progress_total->SetWidth(clientSize.cx - 125 - maxTextSize - txt_time->GetUnscaledTextWidth() - edb_trackTime->GetWidth() - edb_totalTime->GetWidth());
 
-	edb_trackPercent->SetX(progress->GetX() + progress->GetWidth());
+	leftPercent->SetX(progress->GetX() + progress->GetWidth());
 	txt_splitPercent->SetX(progress->GetX() + progress->GetWidth() + 36);
-	edb_totalPercent->SetX(progress->GetX() + progress->GetWidth() + 45);
+	rightPercent->SetX(progress->GetX() + progress->GetWidth() + 45);
 
 	progress_total->Show();
 	progress->Show();
@@ -940,8 +953,14 @@ Void freac::LayerJoblist::OnChangeLanguageSettings()
 	edb_format->SetX(maxTextSize + 14);
 	edb_outdir->SetX(maxTextSize + 14);
 
-	edb_trackPercent->SetText(i18n->TranslateString("%1%", "Technical").Replace("%1", "0"));
-	edb_totalPercent->SetText(i18n->TranslateString("%1%", "Technical").Replace("%1", "0"));
+	String	 zeroPercent = BoCA::I18n::LocalizeNumberString(i18n->TranslateString("%1%", "Technical").Replace("%1", "0"));
+	String	 zeroTime    = BoCA::I18n::LocalizeNumberString("00:00");
+
+	edb_trackPercent->SetText(zeroPercent);
+	edb_trackTime->SetText(zeroTime);
+
+	edb_totalPercent->SetText(zeroPercent);
+	edb_totalTime->SetText(zeroTime);
 
 	progress->SetX(maxTextSize + 14);
 	progress_total->SetX(maxTextSize + 14);
@@ -1166,11 +1185,10 @@ Void freac::LayerJoblist::OnJoblistModifyTrack(const Track &track)
 	info_edit_album->SetText(info.album);
 
 	if	(info.track <=  0) info_edit_track->SetText(NIL);
-	else if	(info.track <  10) info_edit_track->SetText(String("0").Append(String::FromInt(info.track)));
-	else			   info_edit_track->SetText(String::FromInt(info.track));
+	else			   info_edit_track->SetText(BoCA::I18n::LocalizeNumber(info.track, 2));
 
 	if (info.year <= 0) info_edit_year->SetText(NIL);
-	else		    info_edit_year->SetText(String::FromInt(info.year));
+	else		    info_edit_year->SetText(BoCA::I18n::LocalizeNumberString(String::FromInt(info.year)));
 
 	dontUpdateInfo = False;
 }
@@ -1483,8 +1501,8 @@ Void freac::LayerJoblist::UpdateTitleInfo()
 
 	info.title	= info_edit_title->GetText();
 	info.album	= info_edit_album->GetText();
-	info.track	= info_edit_track->GetText().ToInt();
-	info.year	= info_edit_year->GetText().ToInt();
+	info.track	= BoCA::I18n::ParseLocalizedInt(info_edit_track->GetText());
+	info.year	= BoCA::I18n::ParseLocalizedInt(info_edit_year->GetText());
 
 	SetFirstValue(info, INFO_GENRES, info_edit_genre->GetText(), otherGenres);
 
@@ -1526,11 +1544,14 @@ Void freac::LayerJoblist::OnEncoderFinishEncoding(Bool success)
 
 	i18n->SetContext("Joblist");
 
-	edb_trackPercent->SetText(i18n->TranslateString("%1%", "Technical").Replace("%1", "0"));
-	edb_trackTime->SetText("00:00");
+	String	 zeroPercent = BoCA::I18n::LocalizeNumberString(i18n->TranslateString("%1%", "Technical").Replace("%1", "0"));
+	String	 zeroTime    = BoCA::I18n::LocalizeNumberString("00:00");
 
-	edb_totalPercent->SetText(i18n->TranslateString("%1%", "Technical").Replace("%1", "0"));
-	edb_totalTime->SetText("00:00");
+	edb_trackPercent->SetText(zeroPercent);
+	edb_trackTime->SetText(zeroTime);
+
+	edb_totalPercent->SetText(zeroPercent);
+	edb_totalTime->SetText(zeroTime);
 
 	if (edb_trackTime->GetWidth() != Math::Max(34, edb_trackTime->GetUnscaledTextWidth() + 6) ||
 	    edb_totalTime->GetWidth() != Math::Max(34, edb_totalTime->GetUnscaledTextWidth() + 6))
@@ -1575,8 +1596,11 @@ Void freac::LayerJoblist::OnEncoderEncodeTrack(const Track &track, const String 
 
 	surface->StartPaint(Rect::EncloseRect(edb_filename->GetVisibleArea(), edb_totalTime->GetVisibleArea()));
 
-	edb_trackPercent->SetText(i18n->TranslateString("%1%", "Technical").Replace("%1", "0"));
-	edb_trackTime->SetText("00:00");
+	String	 zeroPercent = BoCA::I18n::LocalizeNumberString(i18n->TranslateString("%1%", "Technical").Replace("%1", "0"));
+	String	 zeroTime    = BoCA::I18n::LocalizeNumberString("00:00");
+
+	edb_trackPercent->SetText(zeroPercent);
+	edb_trackTime->SetText(zeroTime);
 
 	if (edb_trackTime->GetWidth() != Math::Max(34, edb_trackTime->GetUnscaledTextWidth() + 6))
 	{
@@ -1669,14 +1693,14 @@ Void freac::LayerJoblist::OnEncoderReportProgress(Int trackProgressValue, Int tr
 	 */
 	if (trackProgressValue > progress->GetValue())
 	{
-		edb_trackPercent->SetText(BoCA::I18n::Get()->TranslateString("%1%", "Technical").Replace("%1", String::FromInt(Math::Round(trackProgressValue / 10.0))));
+		edb_trackPercent->SetText(BoCA::I18n::LocalizeNumberString(BoCA::I18n::Get()->TranslateString("%1%", "Technical").Replace("%1", String::FromInt(Math::Round(trackProgressValue / 10.0)))));
 
 		progress->SetValue(trackProgressValue);
 	}
 
 	if (totalProgressValue > progress_total->GetValue())
 	{
-		edb_totalPercent->SetText(BoCA::I18n::Get()->TranslateString("%1%", "Technical").Replace("%1", String::FromInt(Math::Round(totalProgressValue / 10.0))));
+		edb_totalPercent->SetText(BoCA::I18n::LocalizeNumberString(BoCA::I18n::Get()->TranslateString("%1%", "Technical").Replace("%1", String::FromInt(Math::Round(totalProgressValue / 10.0)))));
 
 		progress_total->SetValue(totalProgressValue);
 	}
@@ -2054,7 +2078,7 @@ Void freac::LayerJoblist::UseStringForSelectedTracks()
 			if	(activePopup == menu_edit_artist->GetHandle()) SetFirstValue(info, INFO_ARTISTS, info_edit_artist->GetText(), GetOtherValues(info, INFO_ARTISTS));
 			else if (activePopup == menu_edit_album->GetHandle())  info.album = info_edit_album->GetText();
 			else if (activePopup == menu_edit_genre->GetHandle())  SetFirstValue(info, INFO_GENRES, info_edit_genre->GetText(), GetOtherValues(info, INFO_GENRES));
-			else if (activePopup == menu_edit_year->GetHandle())   info.year = info_edit_year->GetText().ToInt();
+			else if (activePopup == menu_edit_year->GetHandle())   info.year = BoCA::I18n::ParseLocalizedInt(info_edit_year->GetText());
 
 			track.SetInfo(info);
 

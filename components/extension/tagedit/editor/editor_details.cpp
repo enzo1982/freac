@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2022 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -15,6 +15,18 @@
 
 using namespace smooth::IO;
 using namespace smooth::GUI::Dialogs;
+
+/* Convert a localized number entered in an edit field to the form
+ * used in tags. Keep the original value if the field was not changed
+ * to preserve values that are not plain numbers, e.g. full dates.
+ */
+static String GetNumberValue(const String &text, const String &original)
+{
+	if (text == BoCA::I18n::LocalizeNumberString(original)) return original;
+	if (text.Trim() == NIL)					return NIL;
+
+	return String::FromFloat(BoCA::I18n::ParseLocalizedFloat(text));
+}
 
 BoCA::LayerTagDetails::LayerTagDetails() : Editor("Details")
 {
@@ -344,8 +356,8 @@ Void BoCA::LayerTagDetails::OnSelectTrack(const Track &nTrack)
 		String	 key   = pair.Head(pair.Find(":"));
 		String	 value = pair.Tail(pair.Length() - pair.Find(":") - 1);
 
-		if	(key == INFO_ORIG_YEAR)	    edit_oyear->SetText(value);
-		else if	(key == INFO_BPM)	    edit_tempo->SetText(value);
+		if	(key == INFO_ORIG_YEAR)	    edit_oyear->SetText(I18n::LocalizeNumberString(value));
+		else if	(key == INFO_BPM)	    edit_tempo->SetText(I18n::LocalizeNumberString(value));
 	}
 
 	edit_albumartist->SetValues(Info::GetOtherInfoList(&info, INFO_ALBUMARTIST));
@@ -409,7 +421,7 @@ Void BoCA::LayerTagDetails::OnSelectAlbum(const Track &nTrack)
 		String	 key   = pair.Head(pair.Find(":"));
 		String	 value = pair.Tail(pair.Length() - pair.Find(":") - 1);
 
-		if	(key == INFO_ORIG_YEAR)	    edit_oyear->SetText(value);
+		if	(key == INFO_ORIG_YEAR)	    edit_oyear->SetText(I18n::LocalizeNumberString(value));
 	}
 
 	edit_albumartist->SetValues(Info::GetOtherInfoList(&info, INFO_ALBUMARTIST));
@@ -485,10 +497,10 @@ Void BoCA::LayerTagDetails::OnModifyTrack()
 	if (!edit_oartist->IsReadOnly())     info.SetOtherInfo(INFO_ORIG_ARTIST,  edit_oartist->GetText());
 	if (!edit_oalbum->IsReadOnly())	     info.SetOtherInfo(INFO_ORIG_ALBUM,   edit_oalbum->GetText());
 	if (!edit_otextwriter->IsReadOnly()) info.SetOtherInfo(INFO_ORIG_LYRICIST, edit_otextwriter->GetText());
-	info.SetOtherInfo(INFO_ORIG_YEAR,     edit_oyear->GetText());
+	info.SetOtherInfo(INFO_ORIG_YEAR,     GetNumberValue(edit_oyear->GetText(), info.GetOtherInfo(INFO_ORIG_YEAR)));
 
 	if (!edit_initialkey->IsReadOnly())  info.SetOtherInfo(INFO_INITIALKEY,   edit_initialkey->GetText());
-	info.SetOtherInfo(INFO_BPM,	      edit_tempo->GetText());
+	info.SetOtherInfo(INFO_BPM,	      GetNumberValue(edit_tempo->GetText(), info.GetOtherInfo(INFO_BPM)));
 
 	track.SetInfo(info);
 

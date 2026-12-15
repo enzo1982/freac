@@ -22,7 +22,7 @@
     <entry id="201" string="Total installation progress:">インストール全体の進捗:</entry>
     <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">本当にセットアップを終了しますか？&#10;&#10;ここで終了するとプログラムは貴方のPCにインストールされません。&#10;後で再度セットアップを実行すれば、インストールを完了させる事が出来ます。</entry>
     <entry id="203" string="Exit Setup">セットアップを終える</entry>
-    <entry id="204" string="The Setup will be cancelled now!">セットアップは中止されました！</entry>
+    <entry id="204" string="The Setup will be canceled now!">セットアップは中止されました！</entry>
     <entry id="205" string="Info">情報</entry>
 
     <entry id="300" string="Destination directory">インストール・ディレクトリ</entry>

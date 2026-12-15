@@ -117,6 +117,7 @@ mkdir -p appdir/codecs
 
 cp /usr/local/lib/libFLAC.so appdir/codecs/FLAC.so
 cp /usr/local/lib/libMAC.so appdir/codecs/MAC.so
+cp /usr/local/lib/libfaac.so appdir/codecs/faac.so
 cp /usr/local/lib/libfaad.so appdir/codecs/faad.so
 cp /usr/local/lib/libfdk-aac.so appdir/codecs/fdk-aac.so
 cp /usr/local/lib/libmp3lame.so appdir/codecs/mp3lame.so

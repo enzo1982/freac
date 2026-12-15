@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2022 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -193,7 +193,7 @@ Void BoCA::LayerTagRating::OnChangeRating()
 	}
 	else
 	{
-		text_rating_value->SetText(String::FromInt(rating));
+		text_rating_value->SetText(I18n::LocalizeNumber(rating));
 		combo_rating->SelectNthEntry(6 - Math::Round(rating / 20.0));
 	}
 

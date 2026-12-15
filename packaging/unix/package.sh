@@ -66,6 +66,7 @@ cp -R $PREFIX/lib/freac/freac.extension.notifier freac/boca/
 #cp -R $PREFIX/lib/freac/freac.extension.youtube freac/boca/
 
 cp $PREFIX/lib/freac/freac_extension_*.1.0.so freac/boca/
+cp $PREFIX/lib/freac/freac_metadata_*.1.0.so freac/boca/
 cp $PREFIX/lib/freac/freac_verifier_*.1.0.so freac/boca/
 
 cp $PREFIX/lib/libcdio.so.21 freac/libcdio.so.21
@@ -74,6 +75,7 @@ cp $PREFIX/lib/libcdio_paranoia.so.2 freac/libcdio_paranoia.so.2
 
 mkdir -p freac/codecs
 
+cp $PREFIX/lib/libfaac.so freac/codecs/faac.so
 cp $PREFIX/lib/libfaad.so freac/codecs/faad.so
 cp $PREFIX/lib/libfdk-aac.so freac/codecs/fdk-aac.so
 cp $PREFIX/lib/libFLAC.so freac/codecs/FLAC.so

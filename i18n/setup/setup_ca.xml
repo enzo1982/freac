@@ -22,7 +22,7 @@
     <entry id="201" string="Total installation progress:">Progrés total de la instal·lació:</entry>
     <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Esteu segur que voleu sortir de la configuració ara?&#10;&#10;Si sortiu ara, el programa no s'instal·larà a l'ordinador. Podeu&#10;tornar a executar Setup més tard per completar la configuració.</entry>
     <entry id="203" string="Exit Setup">Surt de la configuració</entry>
-    <entry id="204" string="The Setup will be cancelled now!">La configuració es cancel·larà ara.</entry>
+    <entry id="204" string="The Setup will be canceled now!">La configuració es cancel·larà ara.</entry>
     <entry id="205" string="Info">Informació</entry>
 
     <entry id="300" string="Destination directory">Directori de destinació</entry>

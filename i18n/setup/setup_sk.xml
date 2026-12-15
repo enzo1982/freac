@@ -22,7 +22,7 @@
     <entry id="201" string="Total installation progress:">Celkový priebeh:</entry>
     <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Naozaj chcete teraz ukončiť inštaláciu?&#10;&#10;Ak ukončite inštaláciu teraz, program sa nenainštaluje na Váš PC.&#10;Môžete však spustiť inštalátor a dokončiť tak inštaláciu neskôr.</entry>
     <entry id="203" string="Exit Setup">Ukončiť Setup</entry>
-    <entry id="204" string="The Setup will be cancelled now!">Inštalátor bude teraz ukončený!</entry>
+    <entry id="204" string="The Setup will be canceled now!">Inštalátor bude teraz ukončený!</entry>
     <entry id="205" string="Info">Info</entry>
 
     <entry id="300" string="Destination directory">Cieľová zložka</entry>

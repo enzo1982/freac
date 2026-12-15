@@ -22,7 +22,7 @@
     <entry id="201" string="Total installation progress:">कुल स्थापना प्रगति:</entry>
     <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">क्या आप वास्तव में अब सेटअप से बाहर निकलना चाहते हैं?&#10;&#10;यदि आप अब छोड़ देते हैं, तो प्रोग्राम आपके कंप्यूटर पर इंस्टॉल नहीं किया जाएगा।&#10;आप स्थापना को पूरा करने के लिए बाद में फिर से सेटअप चला सकते हैं।</entry>
     <entry id="203" string="Exit Setup">सेटअप बंद करें</entry>
-    <entry id="204" string="The Setup will be cancelled now!">सेटअप अब रद्द हो जाएगा!</entry>
+    <entry id="204" string="The Setup will be canceled now!">सेटअप अब रद्द हो जाएगा!</entry>
     <entry id="205" string="Info">जानकारी</entry>
 
     <entry id="300" string="Destination directory">गन्तव्य निर्देशिका</entry>

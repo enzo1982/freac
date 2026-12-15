@@ -107,17 +107,6 @@
 	<entry id="1109" string="From folder">Из фолдера</entry>
       </section>
 
-      <section name="Database">
-	<entry id="1200" string="Query CDDB database">Упит CDDB бази</entry>
-	<entry id="1201" string="Submit CDDB data">Пријава података CDDB-у</entry>
-	<entry id="1202" string="Query CDDB database later">Упит CDDB бази касније</entry>
-	<entry id="1203" string="Show queued CDDB entries">Прикажи CDDB записе на чекању</entry>
-	<entry id="1204" string="Show queued CDDB queries">Прикажи упите CDDB-у на чекању</entry>
-	<entry id="1205" string="Enable CDDB cache">Омогући CDDB кеш</entry>
-	<entry id="1206" string="Manage CDDB cache entries">Управљај CDDB кеш записима</entry>
-	<entry id="1207" string="Automatic CDDB queries">Аутоматски CDDB упити</entry>
-      </section>
-
       <section name="Options">
 	<entry id="1300" string="General settings">Општа подешења</entry>
 	<entry id="1301" string="Configure signal processing">Подеси обраду сигнала</entry>
@@ -164,8 +153,6 @@
       <entry id="2001" string="Add audio CD contents to the joblist">Додај садржај аудио диска у листу задатака</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">Уклони изабрану ставку са листе задатака</entry>
       <entry id="2003" string="Clear the entire joblist">Очисти целу листу задатака</entry>
-      <entry id="2004" string="Query CDDB database">Упит CDDB бази</entry>
-      <entry id="2005" string="Submit CDDB data">Пријава података CDDB-у</entry>
       <entry id="2006" string="Configure general settings">Уреди општа подешења</entry>
       <entry id="2007" string="Configure signal processing">Подеси обраду сигнала</entry>
       <entry id="2008" string="Configure the selected audio encoder">Подеси изабрани аудио енкодер</entry>
@@ -304,7 +291,7 @@
 	<entry id="3702" string="Checking output file names">Провера излазних назива фајлова</entry>
 	<entry id="3703" string="Converting %1">Конверзија %1</entry>
 	<entry id="3704" string="Verifying %1">Овера %1</entry>
-	<entry id="3705" string="Conversion cancelled">Конверзија отказана</entry>
+	<entry id="3705" string="Conversion canceled">Конверзија отказана</entry>
 	<entry id="3706" string="Conversion finished">Конверзија завршена</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Конверзија завршена са %1 упозорења</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Конверзија завршена са %1 грешака</entry>
@@ -318,79 +305,117 @@
       </section>
     </section>
 
-    <section name="CDDB">
-
-      <section name="Submit">
-	<entry id="4000" string="CDDB data">CDDB подаци</entry>
-	<entry id="4001" string="Submit">Пријави</entry>
-	<entry id="4002" string="No audio CD in drive!">Нема аудио диска у уређају!</entry>
-	<entry id="4003" string="Submitting CD information">Пријава ЦД информација</entry>
-	<entry id="4004" string="Update joblist with this information">Ажурирај листу задатака овом информацијом</entry>
-	<entry id="4005" string="Status">Статус</entry>
-	<entry id="4006" string="Successfully read CD!">ЦД успешно очитан!</entry>
-	<entry id="4007" string="Save entry">Сачувај запис</entry>
-	<entry id="4008" string="Various artists">Разни извођачи</entry>
-	<entry id="4009" string="Data track">Податковни запис</entry>
-	<entry id="4010" string="Submit to online database later">Пријави онлајн бази касније</entry>
-	<entry id="4011" string="Active CD-ROM drive">Активан ЦД РОМ уређај</entry>
-
-	<section name="Errors">
-	  <entry id="4050" string="Some error occurred trying to connect to the freedb server.">Појава грешке приликом повезивања са freedb сервером.</entry>
-	  <entry id="4051" string="Please fill all fields and track titles before submitting.">Молимо, пре пријаве, попуните сва поља и називе.</entry>
-	</section>
-      </section>
+    <section name="Metadata">
 
       <section name="Query">
-	<entry id="4100" string="CDDB query">CDDB упит</entry>
-	<entry id="4101" string="No freedb entry for this disc.">Нема податка у freedb бази за овај диск.</entry>
-	<entry id="4102" string="Connecting to freedb server at">Повезивање са freedb сервером у</entry>
-	<entry id="4103" string="Requesting CD information">Захтевање ЦД информације</entry>
-	<entry id="4104" string="No exact matches found">Нису нађена тачна поклапања</entry>
-	<entry id="4105" string="Multiple matches found">Нађено више поклапања</entry>
-	<entry id="4106" string="Matches">Поклапања</entry>
-	<entry id="4107" string="Select the entry that best fits your CD">Изаберите податак који највише одговара Вашем ЦД-у</entry>
-	<entry id="4108" string="Would you like to perform this query again later?">Желите ли да касније поновите овај упит?</entry>
-	<entry id="4109" string="Would you like to perform the remaining queries again later?">Желите ли да касније поновите преостале упите?</entry>
-	<entry id="4110" string="none">ниједан</entry>
-	<entry id="4111" string="Preview">Преглед</entry>
-	<entry id="4112" string="loading preview">учитавање прегледа</entry>
+	<entry id="4003" string="Would you like to perform this query again later?">Желите ли да касније поновите овај упит?</entry>
+	<entry id="4004" string="Would you like to perform the remaining queries again later?">Желите ли да касније поновите преостале упите?</entry>
+	<entry id="4007" string="Multiple matches found">Нађено више поклапања</entry>
+	<entry id="4008" string="No exact matches found">Нису нађена тачна поклапања</entry>
+	<entry id="4009" string="Matches">Поклапања</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">Изаберите податак који највише одговара Вашем ЦД-у</entry>
+	<entry id="4013" string="none">ниједан</entry>
+	<entry id="4019" string="Preview">Преглед</entry>
+	<entry id="4020" string="loading preview">учитавање прегледа</entry>
+      </section>
+
+      <section name="Queue">
+	<entry id="4104" string="Remove entry">Уклони запис</entry>
+	<entry id="4105" string="Query">Упит</entry>
+	<entry id="4106" string="Query all">Упит свега</entry>
+	<entry id="4107" string="Querying CD information">Упити за информације о ЦД-у</entry>
+      </section>
+
+      <section name="Submit">
+	<entry id="4205" string="Submit">Пријави</entry>
+	<entry id="4206" string="Submitting CD information">Пријава ЦД информација</entry>
+	<entry id="4207" string="Update joblist with this information">Ажурирај листу задатака овом информацијом</entry>
+	<entry id="4208" string="Status">Статус</entry>
+	<entry id="4209" string="No audio CD in drive!">Нема аудио диска у уређају!</entry>
+	<entry id="4210" string="Successfully read CD!">ЦД успешно очитан!</entry>
+	<entry id="4212" string="Data track">Податковни запис</entry>
+	<entry id="4213" string="Active CD-ROM drive">Активан ЦД РОМ уређај</entry>
 
 	<section name="Errors">
-	  <entry id="4150" string="Some error occurred trying to connect to the freedb server.">Појавила се грешка приликом повезивања са freedb сервером.</entry>
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">Молимо, пре пријаве, попуните сва поља и називе.</entry>
 	</section>
       </section>
 
-      <section name="Manage queries">
-	<entry id="4200" string="Remove entry">Уклони запис</entry>
-	<entry id="4201" string="CDDB queries">CDDB упити</entry>
-	<entry id="4202" string="Query">Упит</entry>
-	<entry id="4203" string="Query all">Упит свега</entry>
-	<entry id="4204" string="Query string">Стринг упита</entry>
-	<entry id="4205" string="CDDB queries to perform">CDDB упити за урадити</entry>
-	<entry id="4206" string="Querying CD information">Упити за информације о ЦД-у</entry>
-      </section>
+      <section name="CDDB">
+	<entry id="4500" string="Enable CDDB cache">Омогући CDDB кеш</entry>
+	<entry id="4501" string="Manage CDDB cache entries">Управљај CDDB кеш записима</entry>
+	<entry id="4502" string="Show queued CDDB entries">Прикажи CDDB записе на чекању</entry>
 
-      <section name="Manage submits">
-	<entry id="4300" string="Remove entry">Уклони запис</entry>
-	<entry id="4301" string="CDDB entries to submit">CDDB подаци за пријаву</entry>
-	<entry id="4302" string="Submit all">Пријави све</entry>
-	<entry id="4303" string="CDDB data">CDDB подаци</entry>
-	<entry id="4304" string="Submit">Пријави</entry>
-	<entry id="4305" string="Disc name">Назив диска</entry>
-	<entry id="4306" string="Preview">Преглед</entry>
-	<entry id="4307" string="Category">Категорија</entry>
-	<entry id="4308" string="Submitting CD information">Пријава ЦД информација</entry>
-      </section>
+	<section name="Submit">
+	  <entry id="4520" string="Various artists">Разни извођачи</entry>
 
-      <section name="Manage cache">
-	<entry id="4400" string="CDDB data">CDDB подаци</entry>
-	<entry id="4401" string="Update joblist with this information">Ажурирај листу задатака овом информацијом</entry>
-	<entry id="4402" string="Charset">Сет карактера</entry>
-	<entry id="4403" string="Downloaded CDDB entries">Преузети CDDB подаци</entry>
-	<entry id="4404" string="Disc name">Назив диска</entry>
-	<entry id="4405" string="Preview">Преглед</entry>
-	<entry id="4406" string="Remove entry">Уклони податак</entry>
-	<entry id="4407" string="Save entry">Сачувај податак</entry>
+	  <section name="Errors">
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">Појава грешке приликом повезивања са freedb сервером.</entry>
+	  </section>
+	</section>
+
+	<section name="Query">
+
+	  <section name="Errors">
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Појавила се грешка приликом повезивања са freedb сервером.</entry>
+	  </section>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4550" string="Enable local CDDB database">Омогући локалну CDDB базу</entry>
+	  <entry id="4551" string="Enable remote CDDB database">Омогући удаљену CDDB базу</entry>
+	  <entry id="4552" string="CDDB path">CDDB путања</entry>
+	  <entry id="4553" string="Select">Одабери</entry>
+	  <entry id="4554" string="Select the folder of the CDDB database">Изабери фолдер за CDDB базу</entry>
+	  <entry id="4555" string="CDDB access mode">CDDB режим приступа</entry>
+	  <entry id="4556" string="CDDB server">CDDB сервер</entry>
+	  <entry id="4557" string="Port">Порт</entry>
+	  <entry id="4558" string="eMail address">еМejл адреса</entry>
+	  <entry id="4559" string="HTTP settings">HTTP подешења</entry>
+	  <entry id="4560" string="Proxy settings">Прокси подешења</entry>
+	  <entry id="4561" string="Cache">Кеш</entry>
+	  <entry id="4562" string="Enable CDDB cache">Омогући CDDB кеш</entry>
+
+	  <section name="Extended">
+	    <entry id="4570" string="Extended CDDB settings">Проширена CDDB подешења</entry>
+	    <entry id="4571" string="CGI scripts">CGI скрипте</entry>
+	    <entry id="4572" string="CDDB query script">Скрипта CDDB упита</entry>
+	    <entry id="4573" string="CDDB submit script">Скрипта CDDB пријаве</entry>
+	    <entry id="4574" string="no proxy">без прокси-ја</entry>
+	    <entry id="4575" string="Proxy type">Тип прокси-ја</entry>
+	    <entry id="4576" string="Proxy server">Прокси сервер</entry>
+	    <entry id="4577" string="User name">Корисниково име</entry>
+	    <entry id="4578" string="Password">Лозинка</entry>
+	  </section>
+
+	  <section name="Errors">
+	    <entry id="4580" string="Please enter a valid eMail address.">Молимо унесите исправну еМejл адресу.</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb CDDBP протокол не може се користити&#10;преко HTTP пренаупућених проксија!&#10;&#10;Да ли желите да измените протокол у HTTP?</entry>
+	  </section>
+	</section>
+
+	<section name="Manage submits">
+	  <entry id="4600" string="Remove entry">Уклони запис</entry>
+	  <entry id="4601" string="CDDB entries to submit">CDDB подаци за пријаву</entry>
+	  <entry id="4602" string="Submit all">Пријави све</entry>
+	  <entry id="4603" string="CDDB data">CDDB подаци</entry>
+	  <entry id="4604" string="Submit">Пријави</entry>
+	  <entry id="4605" string="Disc name">Назив диска</entry>
+	  <entry id="4606" string="Preview">Преглед</entry>
+	  <entry id="4607" string="Category">Категорија</entry>
+	  <entry id="4608" string="Submitting CD information">Пријава ЦД информација</entry>
+	</section>
+
+	<section name="Manage cache">
+	  <entry id="4650" string="CDDB data">CDDB подаци</entry>
+	  <entry id="4651" string="Update joblist with this information">Ажурирај листу задатака овом информацијом</entry>
+	  <entry id="4652" string="Charset">Сет карактера</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">Преузети CDDB подаци</entry>
+	  <entry id="4654" string="Disc name">Назив диска</entry>
+	  <entry id="4655" string="Preview">Преглед</entry>
+	  <entry id="4656" string="Remove entry">Уклони податак</entry>
+	  <entry id="4657" string="Save entry">Сачувај податак</entry>
+	</section>
       </section>
     </section>
 
@@ -399,15 +424,9 @@
       <entry id="5001" string="Encoders">Енкодери</entry>
       <entry id="5002" string="Playlists">Листе покретања</entry>
       <entry id="5003" string="Language">Језик</entry>
-      <entry id="5004" string="CDDB">CDDB</entry>
       <entry id="5005" string="Interface">Изглед апликације</entry>
       <entry id="5006" string="Metadata">Метаподаци</entry>
       <entry id="5007" string="Components">Компоненте</entry>
-      <entry id="5008" string="Decoders">Декодери</entry>
-      <entry id="5009" string="Output">Излаз</entry>
-      <entry id="5010" string="DSP">DSP</entry>
-      <entry id="5011" string="Extensions">Екстензије</entry>
-      <entry id="5012" string="Other">Остало</entry>
       <entry id="5013" string="Active configuration">Активна поставка</entry>
       <entry id="5014" string="New">Ново</entry>
       <entry id="5015" string="Delete">Обриши</entry>
@@ -418,11 +437,22 @@
       <entry id="5020" string="Ripper">Рипер</entry>
       <entry id="5021" string="Settings">Подешења</entry>
       <entry id="5022" string="Resources">Извори</entry>
-      <entry id="5023" string="Verifiers">Оверивачи</entry>
-      <entry id="5024" string="Taggers">Тагери</entry>
       <entry id="5025" string="Processing">Обрада</entry>
       <entry id="5026" string="Additional arguments">Додатни аргументи</entry>
       <entry id="5027" string="Output files">Излазни фајлови</entry>
+
+      <section name="Components">
+	<entry id="5050" string="Extensions">Екстензије</entry>
+	<entry id="5051" string="Encoders">Енкодери</entry>
+	<entry id="5052" string="Decoders">Декодери</entry>
+	<entry id="5053" string="Verifiers">Оверивачи</entry>
+	<entry id="5054" string="Metadata">Метаподаци</entry>
+	<entry id="5055" string="Taggers">Тагери</entry>
+	<entry id="5056" string="Playlists">Листе покретања</entry>
+	<entry id="5057" string="DSP">DSP</entry>
+	<entry id="5058" string="Output">Излаз</entry>
+	<entry id="5059" string="Other">Остало</entry>
+      </section>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">Подеси енкодер</entry>
@@ -477,41 +507,11 @@
 	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Излазни фолдер cue листова и уређења назива фајлова су подешени у секцији Листе покретања.</entry>
       </section>
 
-      <section name="CDDB">
-	<entry id="5300" string="Enable local CDDB database">Омогући локалну CDDB базу</entry>
-	<entry id="5301" string="Enable remote CDDB database">Омогући удаљену CDDB базу</entry>
-	<entry id="5302" string="CDDB path">CDDB путања</entry>
-	<entry id="5303" string="Select">Одабери</entry>
-	<entry id="5304" string="Select the folder of the CDDB database">Изабери фолдер за CDDB базу</entry>
-	<entry id="5305" string="CDDB access mode">CDDB режим приступа</entry>
-	<entry id="5306" string="CDDB server">CDDB сервер</entry>
-	<entry id="5307" string="Port">Порт</entry>
-	<entry id="5308" string="eMail address">еМejл адреса</entry>
-	<entry id="5309" string="HTTP settings">HTTP подешења</entry>
-	<entry id="5310" string="Proxy settings">Прокси подешења</entry>
-	<entry id="5311" string="Options">Опције</entry>
-	<entry id="5312" string="Automatic CDDB queries">Аутоматски CDDB упити</entry>
-	<entry id="5313" string="Prefer CDDB over CD-Text">Предност CDDB над ЦД текстом</entry>
-	<entry id="5314" string="Enable CDDB cache">Омогући CDDB кеш</entry>
-	<entry id="5315" string="Automatization">Аутоматизација</entry>
-	<entry id="5316" string="Always select first entry">Увек одабери прву ставку</entry>
-
-	<section name="Extended">
-	  <entry id="5330" string="Extended CDDB settings">Проширена CDDB подешења</entry>
-	  <entry id="5331" string="CGI scripts">CGI скрипте</entry>
-	  <entry id="5332" string="CDDB query script">Скрипта CDDB упита</entry>
-	  <entry id="5333" string="CDDB submit script">Скрипта CDDB пријаве</entry>
-	  <entry id="5334" string="no proxy">без прокси-ја</entry>
-	  <entry id="5335" string="Proxy type">Тип прокси-ја</entry>
-	  <entry id="5336" string="Proxy server">Прокси сервер</entry>
-	  <entry id="5337" string="User name">Корисниково име</entry>
-	  <entry id="5338" string="Password">Лозинка</entry>
-	</section>
-
-	<section name="Errors">
-	  <entry id="5350" string="Please enter a valid eMail address.">Молимо унесите исправну еМejл адресу.</entry>
-	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb CDDBP протокол не може се користити&#10;преко HTTP пренаупућених проксија!&#10;&#10;Да ли желите да измените протокол у HTTP?</entry>
-	</section>
+      <section name="Metadata">
+	<entry id="5301" string="Up">Горе</entry>
+	<entry id="5302" string="Down">Доле</entry>
+	<entry id="5303" string="Options">Опције</entry>
+	<entry id="5305" string="Always select first entry">Увек одабери прву ставку</entry>
       </section>
 
       <section name="Language">
@@ -790,7 +790,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Декодовање</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Омогући 24-битно декодовање</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Омогући %1-битно декодовање</entry>
       </section>
 
       <section name="mpg123">
@@ -876,12 +876,13 @@
 	  <entry id="32205" string="Enable CRC">Омогући CRC</entry>
 	  <entry id="32206" string="Stereo mode">Стерео режим</entry>
 	  <entry id="32207" string="auto">аутоматско</entry>
-	  <entry id="32208" string="Stereo">Стерео</entry>
-	  <entry id="32209" string="Joint Stereo">&quot;Збијени&quot; стерео</entry>
-	  <entry id="32210" string="Force Joint Stereo">Форсирај &quot;збијени&quot; стерео</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">VBR/ABR опсег стопе битове</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Подеси мин. VBR/ABR стопу</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Подеси макс. VBR/ABR стопу</entry>
+	  <entry id="32208" string="Mono">Моно</entry>
+	  <entry id="32209" string="Stereo">Стерео</entry>
+	  <entry id="32210" string="Joint Stereo">&quot;Збијени&quot; стерео</entry>
+	  <entry id="32211" string="Force Joint Stereo">Форсирај &quot;збијени&quot; стерео</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">VBR/ABR опсег стопе битове</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Подеси мин. VBR/ABR стопу</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Подеси макс. VBR/ABR стопу</entry>
 	</section>
 
 	<section name="Expert">
@@ -910,11 +911,11 @@
 
       <section name="AAC">
 	<entry id="33000" string="Codec">Кодек</entry>
-	<entry id="33001" string="Quality">Квалитет</entry>
-	<entry id="33002" string="Format">Формат</entry>
+	<entry id="33001" string="Format">Формат</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">Аудио кодек</entry>
+	  <entry id="33101" string="auto select">самоодабир</entry>
 	</section>
 
 	<section name="Quality">
@@ -1034,9 +1035,9 @@
 	<entry id="39000" string="Profile">Профил</entry>
 	<entry id="39001" string="Select encoding profile">Изаберите профил енкодовања</entry>
 	<entry id="39002" string="auto">аутоматско</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Ускоканално (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Ширококанално (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Крајње-ширококанално (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Ускоканално (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Ширококанално (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Крајње-ширококанално (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">VBR режим</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (не VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1257,15 +1258,12 @@
 	<entry id="80105" string="reduced">умањено</entry>
 	<entry id="80106" string="on">укључено</entry>
 	<entry id="80107" string="decoupled">одвојено</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">побољшање 1.5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">побољшање 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">побољшање 2.5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">побољшање 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">побољшање 3/inf dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Прилагодљив ред обликовања шума</entry>
-	<entry id="80114" string="high">висок</entry>
-	<entry id="80115" string="Clear Voice Detection">Препознавање чистог гласа</entry>
-	<entry id="80116" string="dual">двојно</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">побољшање %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">побољшање %2/inf dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Прилагодљив ред обликовања шума</entry>
+	<entry id="80111" string="high">висок</entry>
+	<entry id="80112" string="Clear Voice Detection">Препознавање чистог гласа</entry>
+	<entry id="80113" string="dual">двојно</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

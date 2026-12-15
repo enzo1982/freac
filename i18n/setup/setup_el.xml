@@ -22,7 +22,7 @@
     <entry id="201" string="Total installation progress:">Συνολική πρόοδος εγκατάστασης:</entry>
     <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Θέλετε πραγματικά να κλείσετε το πρόγραμμα εγκατάστασης τώρα;&#10;&#10;Αν το κάνετε αυτό τώρα, το πρόγραμμα δεν θα εγκατασταθεί στον υπολογιστή σας.&#10;Μπορείτε να εκτελέσετε ξανά το πρόγραμμα εγκατάστασης για να ολοκληρώσετε την εγκατάσταση.</entry>
     <entry id="203" string="Exit Setup">Εξοδος από το πρόγραμμα εγκατάστασης</entry>
-    <entry id="204" string="The Setup will be cancelled now!">Η εγκατάσταση θα ακυρωθεί τώρα!</entry>
+    <entry id="204" string="The Setup will be canceled now!">Η εγκατάσταση θα ακυρωθεί τώρα!</entry>
     <entry id="205" string="Info">Πληροφορίες</entry>
 
     <entry id="300" string="Destination directory">Κατάλογος προορισμού</entry>

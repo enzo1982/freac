@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2021 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -52,8 +52,8 @@ freac::DialogSelectFormat::DialogSelectFormat(const Array<BoCA::Format> &formats
 
 	foreach (const BoCA::Format &format, formats)
 	{
-		String	 formatString = String(i18n->TranslateString("%1 Hz", "Technical").Replace("%1", S::I18n::Number::GetLocalizedNumberString(format.rate))).Append(", ").
-					Append(i18n->TranslateString("%1 bit", "Technical").Replace("%1", String::FromInt(format.bits))).Append(format.fp ? String(" ").Append(i18n->TranslateString("float")) : String()).Append(", ").
+		String	 formatString = String(i18n->TranslateString("%1 Hz", "Technical").Replace("%1", BoCA::I18n::LocalizeNumber(format.rate))).Append(", ").
+					Append(i18n->TranslateString("%1 bit", "Technical").Replace("%1", BoCA::I18n::LocalizeNumber(format.bits))).Append(format.fp ? String(" ").Append(i18n->TranslateString("float")) : String()).Append(", ").
 					Append(format.channels > 2 ? (format.channels != 4 && format.channels != 5 && format.channels <= 8 ? String::FromInt(format.channels - 1).Append(".1") : String::FromInt(format.channels)) : (format.channels == 1 ? i18n->TranslateString("Mono") : i18n->TranslateString("Stereo")));
 
 		if (format.channels < minChannels) minChannels = format.channels;

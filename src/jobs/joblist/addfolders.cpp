@@ -12,8 +12,6 @@
 
 #include <jobs/joblist/addfolders.h>
 
-#include <cddb/cddbremote.h>
-
 #include <config.h>
 #include <utilities.h>
 
@@ -91,7 +89,7 @@ Void freac::JobAddFolders::RemoveReferencedFiles()
 	{
 		const String	&file = files.GetNth(i);
 
-		if (!file.EndsWith(".cue")) continue;
+		if (!file.ToLower().EndsWith(".cue")) continue;
 
 		/* Get decoder for file.
 		 */
@@ -158,9 +156,9 @@ Error freac::JobAddFolders::Perform()
 		SetText(i18n->AddEllipsis(i18n->TranslateString("Filtering duplicates")));
 
 		RemoveReferencedFiles();
-
-		if (!abort) return JobAddFiles::Perform();
 	}
 
-	return Success();
+	/* The base job also releases the joblist lock when aborted.
+	 */
+	return JobAddFiles::Perform();
 }

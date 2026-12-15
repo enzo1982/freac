@@ -1,16 +1,26 @@
 name: freac
-base: core24
-adopt-info: freac
+title: fre:ac
 summary: Audio converter and CD ripper
 description: |
   fre:ac is a free and open source audio converter. It comes with
   an integrated tag editor and converts between various formats.
-
-grade: stable
-confinement: strict
-
 icon: icons/freac.png
 
+license: GPL-2.0
+adopt-info: freac
+
+website:
+  - https://freac.org
+source-code:
+  - https://github.com/enzo1982/freac
+contact:
+  - https://github.com/enzo1982/freac/discussions
+issues:
+  - https://github.com/enzo1982/freac/issues
+
+base: core26
+grade: stable
+confinement: strict
 platforms:
   amd64:
   arm64:
@@ -63,6 +73,16 @@ parts:
     prime:
       - usr/lib/libcdio_*.so*
 
+  libfaac:
+    source: https://github.com/FreewareAdvancedAudio/faac/archive/faac-3.0.1.tar.gz
+    source-checksum: sha256/add89f93bbbbe3b7df3c17124719853b47dc3ae1f07afc35bd57ecc2816044a9
+    plugin: meson
+    meson-parameters: [ --prefix=/usr, -Dfrontend=false, -Ddecoder=false, -Dencoder-ps=true ]
+    build-environment:
+      - CFLAGS: "${CFLAGS-} -O3 -funroll-loops"
+    prime:
+      - usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/libfaac.so*
+
   libfaad:
     after: [ patches ]
     source: https://github.com/FreewareAdvancedAudio/faad2/archive/2.11.4.tar.gz
@@ -111,15 +131,17 @@ parts:
 
   libmp3lame:
     after: [ patches ]
-    source: https://sourceforge.net/projects/lame/files/lame/4.0/lame-4.0.tar.gz
-    source-checksum: sha256/3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb
+    source: https://sourceforge.net/projects/lame/files/lame/4.1/lame-4.1.tar.gz
+    source-checksum: sha256/9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11
     plugin: autotools
-    autotools-configure-parameters: [ --prefix=/usr, --enable-nasm, --disable-frontend ]
+    autotools-configure-parameters: [ --prefix=/usr, --disable-decoder, --disable-frontend ]
     build-environment:
       - CFLAGS: "${CFLAGS-} -O3 -funroll-loops"
     override-build: |
       if [ "$CRAFT_ARCH_BUILD_FOR" = "amd64" ]; then
-        patch -p0 < $CRAFT_STAGE/lame-4.0-sse-20260715.patch
+        patch -p0 < $CRAFT_STAGE/lame-4.1-sse-20261210.patch
+      elif [ "$CRAFT_ARCH_BUILD_FOR" = "arm64" ]; then
+        patch -p0 < $CRAFT_STAGE/lame-4.1-neon-20261210.patch
       fi
       craftctl default
     prime:
@@ -214,7 +236,7 @@ parts:
     plugin: autotools
     autotools-configure-parameters: [ --prefix=/usr ]
     build-environment:
-      - CFLAGS: "${CFLAGS-} -O3"
+      - CFLAGS: "${CFLAGS-} -O3 -Wno-int-conversion -Wno-implicit-int"
     override-build: |
       patch -p1 < $CRAFT_STAGE/libvorbis-1.3.7-aotuv-b6.03.patch
       if [ "$CRAFT_ARCH_BUILD_FOR" = "amd64" ]; then
@@ -290,7 +312,7 @@ parts:
       - libpulse-dev
       - liburiparser-dev
     stage-packages:
-      - librubberband2
+      - librubberband3
       - liburiparser1
       - musepack-tools
       - wavpack

@@ -22,7 +22,7 @@
     <entry id="201" string="Total installation progress:">Ogólny postęp instalacji:</entry>
     <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Czy na pewno chcesz zakończyć teraz instalację?&#10;&#10;Jeżeli wyjdziesz, program nie zostanie zainstalowany na komputerze.&#10;Możesz później uruchomić program instalacyjny, aby dokończyć instalację.</entry>
     <entry id="203" string="Exit Setup">Zakończ instalację</entry>
-    <entry id="204" string="The Setup will be cancelled now!">Instalacja zostanie teraz anulowana!</entry>
+    <entry id="204" string="The Setup will be canceled now!">Instalacja zostanie teraz anulowana!</entry>
     <entry id="205" string="Info">Informacja</entry>
 
     <entry id="300" string="Destination directory">Katalog docelowy</entry>

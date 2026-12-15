@@ -22,7 +22,7 @@ jobs:
             arch: i686
             host: i386-linux-gnu
             pkgarch: i386
-            dependencies: g++-multilib meson nasm wget wine32-tools yasm
+            dependencies: g++-multilib meson nasm qemu-user-static wget wine32-tools yasm
 
           - os: ubuntu-24.04
             arch: armhf
@@ -72,6 +72,10 @@ jobs:
         run: |
           sudo apt update
           sudo apt install -y ${{ matrix.dependencies }}
+          if [ ${{ matrix.arch }} = riscv64 ]; then
+            gccver=14.2.0-4ubuntu2~24.04.1
+            sudo apt install -y --allow-downgrades gcc-14-base=$gccver libgcc-s1=$gccver libstdc++6=$gccver libatomic1=$gccver gcc-14-base:riscv64=$gccver libgcc-s1:riscv64=$gccver libstdc++6:riscv64=$gccver libatomic1:riscv64=$gccver
+          fi
           sudo apt install -y adwaita-icon-theme gnome-icon-theme libasound2-dev:${{ matrix.pkgarch }} libdecor-0-dev:${{ matrix.pkgarch }} libdecor-0-plugin-1-cairo:${{ matrix.pkgarch }} libdecor-0-plugin-1-gtk:${{ matrix.pkgarch }} libgdk-pixbuf-2.0-dev:${{ matrix.pkgarch }} libgtk-3-dev:${{ matrix.pkgarch }} liblzma-dev:${{ matrix.pkgarch }} libpulse-dev:${{ matrix.pkgarch }} libssl-dev:${{ matrix.pkgarch }} libudev-dev:${{ matrix.pkgarch }} libwayland-dev:${{ matrix.pkgarch }} libxkbcommon-dev:${{ matrix.pkgarch }} libzstd-dev:${{ matrix.pkgarch }} wayland-protocols
 
       - name: Prepare toolchain

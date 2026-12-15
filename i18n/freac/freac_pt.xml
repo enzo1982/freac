@@ -107,17 +107,6 @@
 	<entry id="1109" string="From folder">Desde a pasta</entry>
       </section>
 
-      <section name="Database">
-	<entry id="1200" string="Query CDDB database">Pesquisar a base de dados do CDDB</entry>
-	<entry id="1201" string="Submit CDDB data">Enviar dados ao CDDB</entry>
-	<entry id="1202" string="Query CDDB database later">Pesquisar o CDDB mais tarde</entry>
-	<entry id="1203" string="Show queued CDDB entries">Mostrar itens CDDB armazenados</entry>
-	<entry id="1204" string="Show queued CDDB queries">Mostrar pesquisas CDDB na fila</entry>
-	<entry id="1205" string="Enable CDDB cache">Permitir cache do CDDB</entry>
-	<entry id="1206" string="Manage CDDB cache entries">Gerenciar as listas guardadas do CDDB</entry>
-	<entry id="1207" string="Automatic CDDB queries">Pesquisas CDDB automáticas</entry>
-      </section>
-
       <section name="Options">
 	<entry id="1300" string="General settings">Configurações gerais</entry>
 	<entry id="1301" string="Configure signal processing">Configurar processamento de sinal</entry>
@@ -164,8 +153,6 @@
       <entry id="2001" string="Add audio CD contents to the joblist">Adicionar conteúdo do CD à listagem de trabalho</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">Remover os itens selecionados da listagem de trabalho</entry>
       <entry id="2003" string="Clear the entire joblist">Limpar a fila de trabalho</entry>
-      <entry id="2004" string="Query CDDB database">Pesquisar a base de dados do CDDB</entry>
-      <entry id="2005" string="Submit CDDB data">Enviar dados ao CDDB</entry>
       <entry id="2006" string="Configure general settings">Configurar opções gerais</entry>
       <entry id="2007" string="Configure signal processing">Configurar processamento de sinal</entry>
       <entry id="2008" string="Configure the selected audio encoder">Configurar o codificador de áudio selecionado</entry>
@@ -304,7 +291,7 @@
 	<entry id="3702" string="Checking output file names">Verificando os nomes dos ficheiros de saída</entry>
 	<entry id="3703" string="Converting %1">Convertendo %1</entry>
 	<entry id="3704" string="Verifying %1">Verificando %1</entry>
-	<entry id="3705" string="Conversion cancelled">Conversão cancelada</entry>
+	<entry id="3705" string="Conversion canceled">Conversão cancelada</entry>
 	<entry id="3706" string="Conversion finished">Conversão finalizada</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Conversão finalizada com %1 alertas</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Conversão finalizada com %1 erros</entry>
@@ -318,79 +305,117 @@
       </section>
     </section>
 
-    <section name="CDDB">
-
-      <section name="Submit">
-	<entry id="4000" string="CDDB data">Dados do CDDB</entry>
-	<entry id="4001" string="Submit">Enviar</entry>
-	<entry id="4002" string="No audio CD in drive!">Sem CD de áudio na unidade!</entry>
-	<entry id="4003" string="Submitting CD information">Enviando informações do CD</entry>
-	<entry id="4004" string="Update joblist with this information">Atualizar a fila com esta informação</entry>
-	<entry id="4005" string="Status">Estado</entry>
-	<entry id="4006" string="Successfully read CD!">CD lido corretamente!</entry>
-	<entry id="4007" string="Save entry">Guardar entrada</entry>
-	<entry id="4008" string="Various artists">Vários artistas</entry>
-	<entry id="4009" string="Data track">Dados da faixa</entry>
-	<entry id="4010" string="Submit to online database later">Enviar mais tarde para a base de dados online</entry>
-	<entry id="4011" string="Active CD-ROM drive">Unidade de CD-ROM ativa</entry>
-
-	<section name="Errors">
-	  <entry id="4050" string="Some error occurred trying to connect to the freedb server.">Ocorreu um erro ao ligar ao servidor freedb.</entry>
-	  <entry id="4051" string="Please fill all fields and track titles before submitting.">Preencha todos os campos e nomes das faixas antes de enviar.</entry>
-	</section>
-      </section>
+    <section name="Metadata">
 
       <section name="Query">
-	<entry id="4100" string="CDDB query">Pesquisa CDDB</entry>
-	<entry id="4101" string="No freedb entry for this disc.">Sem dados no freedb para este disco.</entry>
-	<entry id="4102" string="Connecting to freedb server at">Ligando ao servidor freedb em</entry>
-	<entry id="4103" string="Requesting CD information">Solicitando informação sobre o CD</entry>
-	<entry id="4104" string="No exact matches found">Nenhuma correspondência exata encontrada</entry>
-	<entry id="4105" string="Multiple matches found">Obtidas múltiplas correspondências</entry>
-	<entry id="4106" string="Matches">Correspondências</entry>
-	<entry id="4107" string="Select the entry that best fits your CD">Selecione a entrada mais adequada ao seu CD</entry>
-	<entry id="4108" string="Would you like to perform this query again later?">Gostaria de fazer esta pesquisa de novo mais tarde?</entry>
-	<entry id="4109" string="Would you like to perform the remaining queries again later?">Deseja realizar as consultas restantes novamente mais tarde?</entry>
-	<entry id="4110" string="none">nenhum</entry>
-	<entry id="4111" string="Preview">Pré-visualizar</entry>
-	<entry id="4112" string="loading preview">carregando a pré-visualização</entry>
+	<entry id="4003" string="Would you like to perform this query again later?">Gostaria de fazer esta pesquisa de novo mais tarde?</entry>
+	<entry id="4004" string="Would you like to perform the remaining queries again later?">Deseja realizar as consultas restantes novamente mais tarde?</entry>
+	<entry id="4007" string="Multiple matches found">Obtidas múltiplas correspondências</entry>
+	<entry id="4008" string="No exact matches found">Nenhuma correspondência exata encontrada</entry>
+	<entry id="4009" string="Matches">Correspondências</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">Selecione a entrada mais adequada ao seu CD</entry>
+	<entry id="4013" string="none">nenhum</entry>
+	<entry id="4019" string="Preview">Pré-visualizar</entry>
+	<entry id="4020" string="loading preview">carregando a pré-visualização</entry>
+      </section>
+
+      <section name="Queue">
+	<entry id="4104" string="Remove entry">Remover entrada</entry>
+	<entry id="4105" string="Query">Consulta</entry>
+	<entry id="4106" string="Query all">Consultar todas</entry>
+	<entry id="4107" string="Querying CD information">Consultando a informação do CD</entry>
+      </section>
+
+      <section name="Submit">
+	<entry id="4205" string="Submit">Enviar</entry>
+	<entry id="4206" string="Submitting CD information">Enviando informações do CD</entry>
+	<entry id="4207" string="Update joblist with this information">Atualizar a fila com esta informação</entry>
+	<entry id="4208" string="Status">Estado</entry>
+	<entry id="4209" string="No audio CD in drive!">Sem CD de áudio na unidade!</entry>
+	<entry id="4210" string="Successfully read CD!">CD lido corretamente!</entry>
+	<entry id="4212" string="Data track">Dados da faixa</entry>
+	<entry id="4213" string="Active CD-ROM drive">Unidade de CD-ROM ativa</entry>
 
 	<section name="Errors">
-	  <entry id="4150" string="Some error occurred trying to connect to the freedb server.">Ocorreu um erro ao tentar ligar ao servidor freedb.</entry>
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">Preencha todos os campos e nomes das faixas antes de enviar.</entry>
 	</section>
       </section>
 
-      <section name="Manage queries">
-	<entry id="4200" string="Remove entry">Remover entrada</entry>
-	<entry id="4201" string="CDDB queries">Consultas CDDB</entry>
-	<entry id="4202" string="Query">Consulta</entry>
-	<entry id="4203" string="Query all">Consultar todas</entry>
-	<entry id="4204" string="Query string">Comando de consulta</entry>
-	<entry id="4205" string="CDDB queries to perform">Consultas CDDB a efetuar</entry>
-	<entry id="4206" string="Querying CD information">Consultando a informação do CD</entry>
-      </section>
+      <section name="CDDB">
+	<entry id="4500" string="Enable CDDB cache">Permitir cache do CDDB</entry>
+	<entry id="4501" string="Manage CDDB cache entries">Gerenciar as listas guardadas do CDDB</entry>
+	<entry id="4502" string="Show queued CDDB entries">Mostrar itens CDDB armazenados</entry>
 
-      <section name="Manage submits">
-	<entry id="4300" string="Remove entry">Remover entrada</entry>
-	<entry id="4301" string="CDDB entries to submit">Itens CDDB para enviar</entry>
-	<entry id="4302" string="Submit all">Enviar tudo</entry>
-	<entry id="4303" string="CDDB data">Dados do CDDB</entry>
-	<entry id="4304" string="Submit">Enviar</entry>
-	<entry id="4305" string="Disc name">Nome do disco</entry>
-	<entry id="4306" string="Preview">Pré-visualizar</entry>
-	<entry id="4307" string="Category">Categoria</entry>
-	<entry id="4308" string="Submitting CD information">Enviando informações do CD</entry>
-      </section>
+	<section name="Submit">
+	  <entry id="4520" string="Various artists">Vários artistas</entry>
 
-      <section name="Manage cache">
-	<entry id="4400" string="CDDB data">Dados do CDDB</entry>
-	<entry id="4401" string="Update joblist with this information">Atualizar a lista de trabalho com esta informação</entry>
-	<entry id="4402" string="Charset">Conjunto de caracteres</entry>
-	<entry id="4403" string="Downloaded CDDB entries">Entradas do CDDB descarregadas</entry>
-	<entry id="4404" string="Disc name">Nome do disco</entry>
-	<entry id="4405" string="Preview">Pré-visualizar</entry>
-	<entry id="4406" string="Remove entry">Remover entrada</entry>
-	<entry id="4407" string="Save entry">Guardar entrada</entry>
+	  <section name="Errors">
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">Ocorreu um erro ao ligar ao servidor freedb.</entry>
+	  </section>
+	</section>
+
+	<section name="Query">
+
+	  <section name="Errors">
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Ocorreu um erro ao tentar ligar ao servidor freedb.</entry>
+	  </section>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4550" string="Enable local CDDB database">Ativar base de dados local do CDDB</entry>
+	  <entry id="4551" string="Enable remote CDDB database">Ativar base de dados remota do CDDB</entry>
+	  <entry id="4552" string="CDDB path">Pasta CDDB</entry>
+	  <entry id="4553" string="Select">Escolher</entry>
+	  <entry id="4554" string="Select the folder of the CDDB database">Selecionar a pasta para o CDDB</entry>
+	  <entry id="4555" string="CDDB access mode">Modo de acesso ao CDDB</entry>
+	  <entry id="4556" string="CDDB server">Servidor CDDB</entry>
+	  <entry id="4557" string="Port">Porta</entry>
+	  <entry id="4558" string="eMail address">Endereço de e-mail</entry>
+	  <entry id="4559" string="HTTP settings">Opções HTTP</entry>
+	  <entry id="4560" string="Proxy settings">Opções de proxy</entry>
+	  <entry id="4561" string="Cache">Cache</entry>
+	  <entry id="4562" string="Enable CDDB cache">Permitir cache do CDDB</entry>
+
+	  <section name="Extended">
+	    <entry id="4570" string="Extended CDDB settings">Opções extras do CDDB</entry>
+	    <entry id="4571" string="CGI scripts">Script CGI</entry>
+	    <entry id="4572" string="CDDB query script">Script de pesquisa no CDDB</entry>
+	    <entry id="4573" string="CDDB submit script">Script de envio ao CDDB</entry>
+	    <entry id="4574" string="no proxy">sem proxy</entry>
+	    <entry id="4575" string="Proxy type">Tipo de proxy</entry>
+	    <entry id="4576" string="Proxy server">Servidor proxy</entry>
+	    <entry id="4577" string="User name">Utilizador</entry>
+	    <entry id="4578" string="Password">Senha</entry>
+	  </section>
+
+	  <section name="Errors">
+	    <entry id="4580" string="Please enter a valid eMail address.">Introduza um endereço de e-amil válido.</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">O protocolo CDDBP náo pode ser usado com proxies de&#10;encaminhamento de HTTP!&#10;&#10;Deseja mudar o protocolo para HTTP?</entry>
+	  </section>
+	</section>
+
+	<section name="Manage submits">
+	  <entry id="4600" string="Remove entry">Remover entrada</entry>
+	  <entry id="4601" string="CDDB entries to submit">Itens CDDB para enviar</entry>
+	  <entry id="4602" string="Submit all">Enviar tudo</entry>
+	  <entry id="4603" string="CDDB data">Dados do CDDB</entry>
+	  <entry id="4604" string="Submit">Enviar</entry>
+	  <entry id="4605" string="Disc name">Nome do disco</entry>
+	  <entry id="4606" string="Preview">Pré-visualizar</entry>
+	  <entry id="4607" string="Category">Categoria</entry>
+	  <entry id="4608" string="Submitting CD information">Enviando informações do CD</entry>
+	</section>
+
+	<section name="Manage cache">
+	  <entry id="4650" string="CDDB data">Dados do CDDB</entry>
+	  <entry id="4651" string="Update joblist with this information">Atualizar a lista de trabalho com esta informação</entry>
+	  <entry id="4652" string="Charset">Conjunto de caracteres</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">Entradas do CDDB descarregadas</entry>
+	  <entry id="4654" string="Disc name">Nome do disco</entry>
+	  <entry id="4655" string="Preview">Pré-visualizar</entry>
+	  <entry id="4656" string="Remove entry">Remover entrada</entry>
+	  <entry id="4657" string="Save entry">Guardar entrada</entry>
+	</section>
       </section>
     </section>
 
@@ -399,15 +424,9 @@
       <entry id="5001" string="Encoders">Codificadores</entry>
       <entry id="5002" string="Playlists">Listas de execução</entry>
       <entry id="5003" string="Language">Idioma</entry>
-      <entry id="5004" string="CDDB">CDDB</entry>
       <entry id="5005" string="Interface">Interface</entry>
       <entry id="5006" string="Metadata">Etiquetas</entry>
       <entry id="5007" string="Components">Componentes</entry>
-      <entry id="5008" string="Decoders">Descodificadores</entry>
-      <entry id="5009" string="Output">Saída</entry>
-      <entry id="5010" string="DSP">DSP</entry>
-      <entry id="5011" string="Extensions">Extensões</entry>
-      <entry id="5012" string="Other">Outro</entry>
       <entry id="5013" string="Active configuration">Configuração ativa</entry>
       <entry id="5014" string="New">Novo</entry>
       <entry id="5015" string="Delete">Apagar</entry>
@@ -418,11 +437,22 @@
       <entry id="5020" string="Ripper">Ripper</entry>
       <entry id="5021" string="Settings">Configurações</entry>
       <entry id="5022" string="Resources">Recursos</entry>
-      <entry id="5023" string="Verifiers">Verificadores</entry>
-      <entry id="5024" string="Taggers">Classificadores</entry>
       <entry id="5025" string="Processing">Processando</entry>
       <entry id="5026" string="Additional arguments">Argumentos adicionais</entry>
       <entry id="5027" string="Output files">Ficheiros de saída</entry>
+
+      <section name="Components">
+	<entry id="5050" string="Extensions">Extensões</entry>
+	<entry id="5051" string="Encoders">Codificadores</entry>
+	<entry id="5052" string="Decoders">Descodificadores</entry>
+	<entry id="5053" string="Verifiers">Verificadores</entry>
+	<entry id="5054" string="Metadata">Etiquetas</entry>
+	<entry id="5055" string="Taggers">Classificadores</entry>
+	<entry id="5056" string="Playlists">Listas de execução</entry>
+	<entry id="5057" string="DSP">DSP</entry>
+	<entry id="5058" string="Output">Saída</entry>
+	<entry id="5059" string="Other">Outro</entry>
+      </section>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">Configurar codificador</entry>
@@ -477,41 +507,11 @@
 	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Pasta de saída da folha de instruções e configurações do nome do ficheiro estão configurados na secção das Listas de Reprodução.</entry>
       </section>
 
-      <section name="CDDB">
-	<entry id="5300" string="Enable local CDDB database">Ativar base de dados local do CDDB</entry>
-	<entry id="5301" string="Enable remote CDDB database">Ativar base de dados remota do CDDB</entry>
-	<entry id="5302" string="CDDB path">Pasta CDDB</entry>
-	<entry id="5303" string="Select">Escolher</entry>
-	<entry id="5304" string="Select the folder of the CDDB database">Selecionar a pasta para o CDDB</entry>
-	<entry id="5305" string="CDDB access mode">Modo de acesso ao CDDB</entry>
-	<entry id="5306" string="CDDB server">Servidor CDDB</entry>
-	<entry id="5307" string="Port">Porta</entry>
-	<entry id="5308" string="eMail address">Endereço de e-mail</entry>
-	<entry id="5309" string="HTTP settings">Opções HTTP</entry>
-	<entry id="5310" string="Proxy settings">Opções de proxy</entry>
-	<entry id="5311" string="Options">Opções</entry>
-	<entry id="5312" string="Automatic CDDB queries">Pesquisas CDDB automáticas</entry>
-	<entry id="5313" string="Prefer CDDB over CD-Text">CDDB preferível ao CD-Text</entry>
-	<entry id="5314" string="Enable CDDB cache">Permitir cache do CDDB</entry>
-	<entry id="5315" string="Automatization">Automatização</entry>
-	<entry id="5316" string="Always select first entry">Selecionar sempre a primeira entrada</entry>
-
-	<section name="Extended">
-	  <entry id="5330" string="Extended CDDB settings">Opções extras do CDDB</entry>
-	  <entry id="5331" string="CGI scripts">Script CGI</entry>
-	  <entry id="5332" string="CDDB query script">Script de pesquisa no CDDB</entry>
-	  <entry id="5333" string="CDDB submit script">Script de envio ao CDDB</entry>
-	  <entry id="5334" string="no proxy">sem proxy</entry>
-	  <entry id="5335" string="Proxy type">Tipo de proxy</entry>
-	  <entry id="5336" string="Proxy server">Servidor proxy</entry>
-	  <entry id="5337" string="User name">Utilizador</entry>
-	  <entry id="5338" string="Password">Senha</entry>
-	</section>
-
-	<section name="Errors">
-	  <entry id="5350" string="Please enter a valid eMail address.">Introduza um endereço de e-amil válido.</entry>
-	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">O protocolo CDDBP náo pode ser usado com proxies de&#10;encaminhamento de HTTP!&#10;&#10;Deseja mudar o protocolo para HTTP?</entry>
-	</section>
+      <section name="Metadata">
+	<entry id="5301" string="Up">Acima</entry>
+	<entry id="5302" string="Down">Abaixo</entry>
+	<entry id="5303" string="Options">Opções</entry>
+	<entry id="5305" string="Always select first entry">Selecionar sempre a primeira entrada</entry>
       </section>
 
       <section name="Language">
@@ -790,7 +790,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Descodificando</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Ativar descodificação de 24 bits</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Ativar descodificação de %1 bits</entry>
       </section>
 
       <section name="mpg123">
@@ -876,12 +876,13 @@
 	  <entry id="32205" string="Enable CRC">Activar CRC</entry>
 	  <entry id="32206" string="Stereo mode">Modo estéreo</entry>
 	  <entry id="32207" string="auto">auto</entry>
-	  <entry id="32208" string="Stereo">Estéreo</entry>
-	  <entry id="32209" string="Joint Stereo">Joint-estéreo</entry>
-	  <entry id="32210" string="Force Joint Stereo">Forçar joint-estéreo</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">Faixa da taxa de bits para VBR/ABR</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Taxa de bits mínima</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Taxa de bits máxima</entry>
+	  <entry id="32208" string="Mono">Mono</entry>
+	  <entry id="32209" string="Stereo">Estéreo</entry>
+	  <entry id="32210" string="Joint Stereo">Joint-estéreo</entry>
+	  <entry id="32211" string="Force Joint Stereo">Forçar joint-estéreo</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">Faixa da taxa de bits para VBR/ABR</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Taxa de bits mínima</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Taxa de bits máxima</entry>
 	</section>
 
 	<section name="Expert">
@@ -910,11 +911,11 @@
 
       <section name="AAC">
 	<entry id="33000" string="Codec">Codec</entry>
-	<entry id="33001" string="Quality">Qualidade</entry>
-	<entry id="33002" string="Format">Formato</entry>
+	<entry id="33001" string="Format">Formato</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">Codec áudio</entry>
+	  <entry id="33101" string="auto select">seleção automática</entry>
 	</section>
 
 	<section name="Quality">
@@ -1034,9 +1035,9 @@
 	<entry id="39000" string="Profile">Perfil</entry>
 	<entry id="39001" string="Select encoding profile">Selecionar perfil de codificação</entry>
 	<entry id="39002" string="auto">auto</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">Banda estreita (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">Banda larga (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">Banda ultra larga (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Banda estreita (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Banda larga (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Banda ultra larga (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">Modo VBR</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (não VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1257,15 +1258,12 @@
 	<entry id="80105" string="reduced">reduzido</entry>
 	<entry id="80106" string="on">on</entry>
 	<entry id="80107" string="decoupled">desacoplado</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">aprimorado 1,5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">aprimorado 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">aprimorado 2,5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">aprimorado 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">aprimorado 3/inf dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Ordem de modelagem de ruído adaptável</entry>
-	<entry id="80114" string="high">alto</entry>
-	<entry id="80115" string="Clear Voice Detection">Limpar Deteção de Voz</entry>
-	<entry id="80116" string="dual">dual</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">aprimorado %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">aprimorado %2/inf dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Ordem de modelagem de ruído adaptável</entry>
+	<entry id="80111" string="high">alto</entry>
+	<entry id="80112" string="Clear Voice Detection">Limpar Deteção de Voz</entry>
+	<entry id="80113" string="dual">dual</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

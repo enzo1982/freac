@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2020 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -13,7 +13,9 @@
 #include <jobs/joblist/addtracks.h>
 #include <jobs/joblist/removeall.h>
 
-#include <dialogs/cddb/query.h>
+#include <dialogs/metadata/query.h>
+
+#include <metadata/metadatalookup.h>
 
 #include <config.h>
 #include <utilities.h>
@@ -21,6 +23,7 @@
 #include <engine/converter.h>
 
 #include <support/autorelease.h>
+#include <metadata/freedbdiscid.h>
 
 using namespace BoCA;
 using namespace BoCA::AS;
@@ -63,8 +66,8 @@ Error freac::JobAddTracks::Perform()
  
 	Array<Track>	 tracks;
 
-	CDDBInfo	 cdInfo;
-	Bool		 cddbQueried = False;
+	RecordData	 record;
+	Bool		 metadataQueried = False;
 
 	for (Int i = 0; i < urls.Length(); i++)
 	{
@@ -114,7 +117,7 @@ Error freac::JobAddTracks::Perform()
 
 		/* Add disc ID to CD tracks.
 		 */
-		track.discid = CDDB::DiscIDFromMCDI(track.GetInfo().mcdi);
+		track.discid = FreedbDiscID::FromMCDI(track.GetInfo().mcdi);
 
 		/* Exit if we are auto-reading a CD that is already loaded in the joblist.
 		 */
@@ -145,17 +148,18 @@ Error freac::JobAddTracks::Perform()
 			track.SetInfo(info);
 		}
 
-		/* Query CDDB and update track info.
+		/* Look up metadata and update track info.
 		 */
-		if (configuration->GetIntValue(Config::CategoryFreedbID, Config::FreedbAutoQueryID, Config::FreedbAutoQueryDefault))
+		if (configuration->GetIntValue(Config::CategoryMetadataID, Config::MetadataAutoQueryID, Config::MetadataAutoQueryDefault))
 		{
-			if (!cddbQueried)
+			if (!metadataQueried)
 			{
-				cdInfo	    = cddbQueryDlg::QueryCDDB(track, True);
-				cddbQueried = True;
+				if (MetadataQueryDlg::QueryDisc(track, True, record) != LOOKUP_FOUND) record = RecordData();
+
+				metadataQueried = True;
 			}
 
-			if (cdInfo != NIL) cdInfo.UpdateTrack(track);
+			if (record.provider != NIL) MetadataLookup::ApplyRecord(track, record);
 		}
 
 		/* Add track to joblist.
@@ -172,7 +176,7 @@ Error freac::JobAddTracks::Perform()
 
 	if (!abort)
 	{
-		SetText(i18n->TranslateString("Added %1 tracks, %2 errors occurred", "Jobs::Joblist").Replace("%1", String::FromInt(urls.Length() - errors.Length())).Replace("%2", String::FromInt(errors.Length())));
+		SetText(i18n->TranslateString("Added %1 tracks, %2 errors occurred", "Jobs::Joblist").Replace("%1", BoCA::I18n::LocalizeNumber(urls.Length() - errors.Length())).Replace("%2", BoCA::I18n::LocalizeNumber(errors.Length())));
 		SetProgress(1000);
 
 		/* Start automatic ripping if enabled.

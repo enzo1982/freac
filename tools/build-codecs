@@ -169,12 +169,12 @@ fi
 
 # Package versions
 exhale_version=1.2.2
-faac_version=1.50
+faac_version=3.0.1
 faad2_version=2.11.4
 fdk_aac_version=3.0.0
 ffmpeg_version=9.1
 flac_version=1.5.0
-lame_version=4.0
+lame_version=4.1
 libcdio_version=2.4.0
 libcdio_paranoia_version=10.2+2.0.2
 libcdrip_version=2.4a
@@ -194,7 +194,7 @@ wavpack_version=5.8.1
 
 # Package locations
 exhale_location=https://gitlab.com/ecodis/exhale/-/archive/v$exhale_version/exhale-v$exhale_version.tar.bz2
-faac_location=https://github.com/knik0/faac/archive/faac-${faac_version}.tar.gz
+faac_location=https://github.com/FreewareAdvancedAudio/faac/archive/faac-${faac_version}.tar.gz
 faad2_location=https://github.com/FreewareAdvancedAudio/faad2/archive/${faad2_version}.tar.gz
 fdk_aac_location=https://sourceforge.net/projects/opencore-amr/files/fdk-aac/fdk-aac-$fdk_aac_version.tar.gz
 ffmpeg_location=https://ffmpeg.org/releases/ffmpeg-$ffmpeg_version.tar.xz
@@ -218,10 +218,13 @@ vorbis_location=https://ftp.osuosl.org/pub/xiph/releases/vorbis/libvorbis-$vorbi
 wavpack_location=https://github.com/dbry/WavPack/releases/download/$wavpack_version/wavpack-$wavpack_version.tar.xz
 
 # Patch locations
-lame_patches=(https://freac.org/patches/lame-$lame_version-sse-20260715.diff)
+lame_patches=(https://freac.org/patches/lame-$lame_version-sse-20261210.diff)
 lame_patch_levels=(0)
 
-lame_patches_ppc=(https://freac.org/patches/lame-$lame_version-altivec-20260715.diff)
+lame_patches_arm=(https://freac.org/patches/lame-$lame_version-neon-20261210.diff)
+lame_patch_levels_arm=(0)
+
+lame_patches_ppc=(https://freac.org/patches/lame-$lame_version-altivec-20261210.diff)
 lame_patch_levels_ppc=(0)
 
 rubberband_patches=(https://freac.org/patches/rubberband-$rubberband_version-fixed.diff)
@@ -337,6 +340,27 @@ build () {
         echo endian=\'little\' >> cross.options
       fi
       meson setup .. $mesonflags $meson_flags --libdir lib --cross-file cross.options
+    elif [[ `uname -m` == x86_64 || `uname -m` == amd64 ]] && [[ $arm == true || $arm64 == true || $riscv64 == true || $ppc64el == true ]]; then
+      echo [host_machine] > cross.options
+      echo system=\'`echo $uname | tr '[:upper:]' '[:lower:]'`\' >> cross.options
+      if [[ $arm64 == true ]]; then
+        echo cpu_family=\'aarch64\' >> cross.options
+        echo cpu=\'aarch64\' >> cross.options
+        echo endian=\'little\' >> cross.options
+      elif [[ $arm == true ]]; then
+        echo cpu_family=\'arm\' >> cross.options
+        echo cpu=\'armv7\' >> cross.options
+        echo endian=\'little\' >> cross.options
+      elif [[ $riscv64 == true ]]; then
+        echo cpu_family=\'riscv64\' >> cross.options
+        echo cpu=\'riscv64\' >> cross.options
+        echo endian=\'little\' >> cross.options
+      elif [[ $ppc64el == true ]]; then
+        echo cpu_family=\'ppc64\' >> cross.options
+        echo cpu=\'ppc64le\' >> cross.options
+        echo endian=\'little\' >> cross.options
+      fi
+      meson setup .. $mesonflags $meson_flags --libdir lib --cross-file cross.options
     else
       meson setup .. $mesonflags $meson_flags --libdir lib
     fi
@@ -445,15 +469,12 @@ for package in ${packages[@]}; do
   elif [ $package == faac ]; then
     # Build FAAC
     folder=faac-faac-${faac_version}
-    if [[ $uname == *MINGW* ]] && [[ $x86 == true ]]; then
-      export LDFLAGS="$ldflags -Wl,--kill-at"
-    fi
     if [[ $x86_64 == true ]]; then
       if [[ $CC != clang ]]; then
         export CFLAGS="$cflags $cflags_unroll -mfpmath=387"
       fi
     fi
-    meson_flags="-Dfrontend=false -Db_lto=false"
+    meson_flags="-Dfrontend=false -Ddecoder=false -Dencoder-ps=true -Db_lto=false"
     build $faac_location libfaac/libfaac$sharedinfix.$sharedext FAAC.$sharedext
 
   elif [ $package == faad2 ]; then
@@ -542,22 +563,23 @@ for package in ${packages[@]}; do
 
   elif [ $package == lame ]; then
     # Build LAME
-    if [[ $ppc == true ]]; then
-      patches=${lame_patches_ppc[@]}
-      patch_levels=(${lame_patch_levels_ppc[@]})
-    elif [[ $x86 == true ]] || [[ $x86_64 == true ]]; then
+    if [[ $x86 == true ]] || [[ $x86_64 == true ]]; then
       patches=${lame_patches[@]}
       patch_levels=(${lame_patch_levels[@]})
+    elif [[ $arm == true ]] || [[ $arm64 == true ]]; then
+      patches=${lame_patches_arm[@]}
+      patch_levels=(${lame_patch_levels_arm[@]})
+    elif [[ $ppc == true ]]; then
+      patches=${lame_patches_ppc[@]}
+      patch_levels=(${lame_patch_levels_ppc[@]})
     fi
-    configure_flags="--disable-decoder --disable-frontend"
+    configure_flags="--disable-decoder --disable-frontend --disable-hardening"
     if [[ $ppc == true ]]; then
         export CFLAGS="$cflags $cflags_unroll -faltivec -DALTIVEC"
     elif [[ $x86 == true ]]; then
       if [[ $uname == *MINGW* ]] || [[ $uname == FreeBSD ]] || [[ $uname == Darwin ]]; then
         export CFLAGS="$cflags $cflags_unroll -mfpmath=sse"
       fi
-
-      configure_flags="$configure_flags --enable-nasm"
     fi
     build $lame_location libmp3lame/.libs/libmp3lame$sharedinfix.$sharedext LAME.$sharedext
 

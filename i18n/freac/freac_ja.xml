@@ -69,6 +69,7 @@
       <entry id="516" string="%1 bytes">%1 bytes</entry>
       <entry id="517" string="%1 kB">%1 kB</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">%1 倍</entry>
     </section>
 
     <section name="Media types">
@@ -105,17 +106,6 @@
 	<entry id="1107" string="Audio CD contents">オーディオ CD コンテンツ</entry>
 	<entry id="1108" string="By pattern">パターンで追加</entry>
 	<entry id="1109" string="From folder">フォルダから追加</entry>
-      </section>
-
-      <section name="Database">
-	<entry id="1200" string="Query CDDB database">CDDB へ問い合わせ</entry>
-	<entry id="1201" string="Submit CDDB data">CDDB にデータを送信</entry>
-	<entry id="1202" string="Query CDDB database later">後で CDDB に問い合わせる</entry>
-	<entry id="1203" string="Show queued CDDB entries">送信予定の CDDB エントリを表示</entry>
-	<entry id="1204" string="Show queued CDDB queries">送信予定の CDDB 問い合わせを表示</entry>
-	<entry id="1205" string="Enable CDDB cache">CDDB キャッシュ有効</entry>
-	<entry id="1206" string="Manage CDDB cache entries">CDDB キャッシュの管理</entry>
-	<entry id="1207" string="Automatic CDDB queries">自動 CDDB 問い合わせ</entry>
       </section>
 
       <section name="Options">
@@ -164,8 +154,6 @@
       <entry id="2001" string="Add audio CD contents to the joblist">CD コンテンツをリストに追加</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">選択項目をリストから削除</entry>
       <entry id="2003" string="Clear the entire joblist">リストをクリア</entry>
-      <entry id="2004" string="Query CDDB database">CDDB へ問い合わせ</entry>
-      <entry id="2005" string="Submit CDDB data">CDDB にデータを送信</entry>
       <entry id="2006" string="Configure general settings">一般設定</entry>
       <entry id="2007" string="Configure signal processing">信号処理を設定する</entry>
       <entry id="2008" string="Configure the selected audio encoder">選択エンコーダの設定</entry>
@@ -303,7 +291,7 @@
 	<entry id="3702" string="Checking output file names">出力ファイル名の確認</entry>
 	<entry id="3703" string="Converting %1">変換中 %1</entry>
 	<entry id="3704" string="Verifying %1">ベリファイ中 %1</entry>
-	<entry id="3705" string="Conversion cancelled">変換を中止しました</entry>
+	<entry id="3705" string="Conversion canceled">変換を中止しました</entry>
 	<entry id="3706" string="Conversion finished">変換が完了しました</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">%1 個の警告で変換が完了しました</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">%1 個のエラーで変換が完了しました</entry>
@@ -317,79 +305,117 @@
       </section>
     </section>
 
-    <section name="CDDB">
-
-      <section name="Submit">
-	<entry id="4000" string="CDDB data">CDDB データ</entry>
-	<entry id="4001" string="Submit">送信</entry>
-	<entry id="4002" string="No audio CD in drive!">オーディオ CD がセットされていません！</entry>
-	<entry id="4003" string="Submitting CD information">CD 情報を送信</entry>
-	<entry id="4004" string="Update joblist with this information">この情報でリストを更新</entry>
-	<entry id="4005" string="Status">状況</entry>
-	<entry id="4006" string="Successfully read CD!">CD の読み取りに成功しました！</entry>
-	<entry id="4007" string="Save entry">項目を保存</entry>
-	<entry id="4008" string="Various artists">Various artists</entry>
-	<entry id="4009" string="Data track">データ トラック</entry>
-	<entry id="4010" string="Submit to online database later">後でオンライン データベースに送信</entry>
-	<entry id="4011" string="Active CD-ROM drive">アクティブな CD-ROM ドライブ</entry>
-
-	<section name="Errors">
-	  <entry id="4050" string="Some error occurred trying to connect to the freedb server.">freedb サーバ接続の試行中に問題が発生しました。</entry>
-	  <entry id="4051" string="Please fill all fields and track titles before submitting.">送信前に全フィールドとタイトルを入力してください。</entry>
-	</section>
-      </section>
+    <section name="Metadata">
 
       <section name="Query">
-	<entry id="4100" string="CDDB query">CDDB 問い合わせ</entry>
-	<entry id="4101" string="No freedb entry for this disc.">このディスクの情報は freedb にありません。</entry>
-	<entry id="4102" string="Connecting to freedb server at">freedb サーバに接続しています</entry>
-	<entry id="4103" string="Requesting CD information">CD 情報をリクエスト中</entry>
-	<entry id="4104" string="No exact matches found">一致する物がありません</entry>
-	<entry id="4105" string="Multiple matches found">複数の物が一致</entry>
-	<entry id="4106" string="Matches">一致</entry>
-	<entry id="4107" string="Select the entry that best fits your CD">この CD に最適な項目を選択</entry>
-	<entry id="4108" string="Would you like to perform this query again later?">この問い合わせを後で再度実行しますか？</entry>
-	<entry id="4109" string="Would you like to perform the remaining queries again later?">残りの問い合わせを後で再度実行しますか？</entry>
-	<entry id="4110" string="none">なし</entry>
-	<entry id="4111" string="Preview">プレビュー</entry>
-	<entry id="4112" string="loading preview">プレビューの読み込み中</entry>
+	<entry id="4003" string="Would you like to perform this query again later?">この問い合わせを後で再度実行しますか？</entry>
+	<entry id="4004" string="Would you like to perform the remaining queries again later?">残りの問い合わせを後で再度実行しますか？</entry>
+	<entry id="4007" string="Multiple matches found">複数の物が一致</entry>
+	<entry id="4008" string="No exact matches found">一致する物がありません</entry>
+	<entry id="4009" string="Matches">一致</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">この CD に最適な項目を選択</entry>
+	<entry id="4013" string="none">なし</entry>
+	<entry id="4019" string="Preview">プレビュー</entry>
+	<entry id="4020" string="loading preview">プレビューの読み込み中</entry>
+      </section>
+
+      <section name="Queue">
+	<entry id="4104" string="Remove entry">項目を削除</entry>
+	<entry id="4105" string="Query">問い合わせ</entry>
+	<entry id="4106" string="Query all">全て問い合わせ</entry>
+	<entry id="4107" string="Querying CD information">CD 情報の問い合わせ</entry>
+      </section>
+
+      <section name="Submit">
+	<entry id="4205" string="Submit">送信</entry>
+	<entry id="4206" string="Submitting CD information">CD 情報を送信</entry>
+	<entry id="4207" string="Update joblist with this information">この情報でリストを更新</entry>
+	<entry id="4208" string="Status">状況</entry>
+	<entry id="4209" string="No audio CD in drive!">オーディオ CD がセットされていません！</entry>
+	<entry id="4210" string="Successfully read CD!">CD の読み取りに成功しました！</entry>
+	<entry id="4212" string="Data track">データ トラック</entry>
+	<entry id="4213" string="Active CD-ROM drive">アクティブな CD-ROM ドライブ</entry>
 
 	<section name="Errors">
-	  <entry id="4150" string="Some error occurred trying to connect to the freedb server.">freedb サーバ接続の試行中に問題が発生しました。</entry>
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">送信前に全フィールドとタイトルを入力してください。</entry>
 	</section>
       </section>
 
-      <section name="Manage queries">
-	<entry id="4200" string="Remove entry">項目を削除</entry>
-	<entry id="4201" string="CDDB queries">CDDB 問い合わせ</entry>
-	<entry id="4202" string="Query">問い合わせ</entry>
-	<entry id="4203" string="Query all">全て問い合わせ</entry>
-	<entry id="4204" string="Query string">問い合わせ文字列</entry>
-	<entry id="4205" string="CDDB queries to perform">実行する CDDB 問い合わせ</entry>
-	<entry id="4206" string="Querying CD information">CD 情報の問い合わせ</entry>
-      </section>
+      <section name="CDDB">
+	<entry id="4500" string="Enable CDDB cache">CDDB キャッシュ有効</entry>
+	<entry id="4501" string="Manage CDDB cache entries">CDDB キャッシュの管理</entry>
+	<entry id="4502" string="Show queued CDDB entries">送信予定の CDDB エントリを表示</entry>
 
-      <section name="Manage submits">
-	<entry id="4300" string="Remove entry">項目を削除</entry>
-	<entry id="4301" string="CDDB entries to submit">送信する CDDB エントリ</entry>
-	<entry id="4302" string="Submit all">すべて送信</entry>
-	<entry id="4303" string="CDDB data">CDDB データ</entry>
-	<entry id="4304" string="Submit">送信</entry>
-	<entry id="4305" string="Disc name">ディスク名</entry>
-	<entry id="4306" string="Preview">プレビュー</entry>
-	<entry id="4307" string="Category">カテゴリ</entry>
-	<entry id="4308" string="Submitting CD information">CD 情報を送信</entry>
-      </section>
+	<section name="Submit">
+	  <entry id="4520" string="Various artists">Various artists</entry>
 
-      <section name="Manage cache">
-	<entry id="4400" string="CDDB data">CDDB データ</entry>
-	<entry id="4401" string="Update joblist with this information">この情報でリストを更新</entry>
-	<entry id="4402" string="Charset">文字コード</entry>
-	<entry id="4403" string="Downloaded CDDB entries">ダウンロード済みの CDDB 項目</entry>
-	<entry id="4404" string="Disc name">ディスク名</entry>
-	<entry id="4405" string="Preview">プレビュー</entry>
-	<entry id="4406" string="Remove entry">項目を削除</entry>
-	<entry id="4407" string="Save entry">項目を保存</entry>
+	  <section name="Errors">
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">freedb サーバ接続の試行中に問題が発生しました。</entry>
+	  </section>
+	</section>
+
+	<section name="Query">
+
+	  <section name="Errors">
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">freedb サーバ接続の試行中に問題が発生しました。</entry>
+	  </section>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4550" string="Enable local CDDB database">ローカル CDDB 有効</entry>
+	  <entry id="4551" string="Enable remote CDDB database">リモート CDDB 有効</entry>
+	  <entry id="4552" string="CDDB path">CDDB ディレクトリ</entry>
+	  <entry id="4553" string="Select">参照</entry>
+	  <entry id="4554" string="Select the folder of the CDDB database">CDDB データベースのディレクトリを選択</entry>
+	  <entry id="4555" string="CDDB access mode">CDDB アクセス モード</entry>
+	  <entry id="4556" string="CDDB server">CDDB サーバ</entry>
+	  <entry id="4557" string="Port">ポート</entry>
+	  <entry id="4558" string="eMail address">メール アドレス</entry>
+	  <entry id="4559" string="HTTP settings">HTTP 設定</entry>
+	  <entry id="4560" string="Proxy settings">プロキシ設定</entry>
+	  <entry id="4561" string="Cache">キャッシュ</entry>
+	  <entry id="4562" string="Enable CDDB cache">CDDB キャッシュ有効</entry>
+
+	  <section name="Extended">
+	    <entry id="4570" string="Extended CDDB settings">拡張 CDDB 設定</entry>
+	    <entry id="4571" string="CGI scripts">CGI スクリプト</entry>
+	    <entry id="4572" string="CDDB query script">CDDB 問い合わせ</entry>
+	    <entry id="4573" string="CDDB submit script">CDDB 送信</entry>
+	    <entry id="4574" string="no proxy">プロキシを使用しない</entry>
+	    <entry id="4575" string="Proxy type">プロキシの種類</entry>
+	    <entry id="4576" string="Proxy server">プロキシ サーバー</entry>
+	    <entry id="4577" string="User name">ユーザ名</entry>
+	    <entry id="4578" string="Password">パスワード</entry>
+	  </section>
+
+	  <section name="Errors">
+	    <entry id="4580" string="Please enter a valid eMail address.">正しいメール アドレスを入力してください。</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb CDDBP プロトコルは HTTP プロキシを用いることはできません！&#10;&#10;HTTP プロトコルを使用するよう変更しますか？</entry>
+	  </section>
+	</section>
+
+	<section name="Manage submits">
+	  <entry id="4600" string="Remove entry">項目を削除</entry>
+	  <entry id="4601" string="CDDB entries to submit">送信する CDDB エントリ</entry>
+	  <entry id="4602" string="Submit all">すべて送信</entry>
+	  <entry id="4603" string="CDDB data">CDDB データ</entry>
+	  <entry id="4604" string="Submit">送信</entry>
+	  <entry id="4605" string="Disc name">ディスク名</entry>
+	  <entry id="4606" string="Preview">プレビュー</entry>
+	  <entry id="4607" string="Category">カテゴリ</entry>
+	  <entry id="4608" string="Submitting CD information">CD 情報を送信</entry>
+	</section>
+
+	<section name="Manage cache">
+	  <entry id="4650" string="CDDB data">CDDB データ</entry>
+	  <entry id="4651" string="Update joblist with this information">この情報でリストを更新</entry>
+	  <entry id="4652" string="Charset">文字コード</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">ダウンロード済みの CDDB 項目</entry>
+	  <entry id="4654" string="Disc name">ディスク名</entry>
+	  <entry id="4655" string="Preview">プレビュー</entry>
+	  <entry id="4656" string="Remove entry">項目を削除</entry>
+	  <entry id="4657" string="Save entry">項目を保存</entry>
+	</section>
       </section>
     </section>
 
@@ -398,14 +424,8 @@
       <entry id="5001" string="Encoders">エンコーダ</entry>
       <entry id="5002" string="Playlists">プレイリスト</entry>
       <entry id="5003" string="Language">言語</entry>
-      <entry id="5004" string="CDDB">CDDB</entry>
       <entry id="5005" string="Interface">インターフェース</entry>
       <entry id="5007" string="Components">構成</entry>
-      <entry id="5008" string="Decoders">デコーダ</entry>
-      <entry id="5009" string="Output">出力</entry>
-      <entry id="5010" string="DSP">DSP</entry>
-      <entry id="5011" string="Extensions">拡張設定</entry>
-      <entry id="5012" string="Other">その他</entry>
       <entry id="5013" string="Active configuration">有効な設定</entry>
       <entry id="5014" string="New">新規設定</entry>
       <entry id="5015" string="Delete">設定削除</entry>
@@ -416,10 +436,20 @@
       <entry id="5020" string="Ripper">リッパー</entry>
       <entry id="5021" string="Settings">設定</entry>
       <entry id="5022" string="Resources">リソース</entry>
-      <entry id="5023" string="Verifiers">ベリファイ</entry>
-      <entry id="5024" string="Taggers">タグ</entry>
       <entry id="5025" string="Processing">処理</entry>
       <entry id="5026" string="Additional arguments">追加のパラメータ</entry>
+
+      <section name="Components">
+	<entry id="5050" string="Extensions">拡張設定</entry>
+	<entry id="5051" string="Encoders">エンコーダ</entry>
+	<entry id="5052" string="Decoders">デコーダ</entry>
+	<entry id="5053" string="Verifiers">ベリファイ</entry>
+	<entry id="5055" string="Taggers">タグ</entry>
+	<entry id="5056" string="Playlists">プレイリスト</entry>
+	<entry id="5057" string="DSP">DSP</entry>
+	<entry id="5058" string="Output">出力</entry>
+	<entry id="5059" string="Other">その他</entry>
+      </section>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">エンコーダ設定</entry>
@@ -469,41 +499,11 @@
 	<entry id="5254" string="Prefer cue sheets over chapter information">チャプター情報よりも cue シートを優先する</entry>
       </section>
 
-      <section name="CDDB">
-	<entry id="5300" string="Enable local CDDB database">ローカル CDDB 有効</entry>
-	<entry id="5301" string="Enable remote CDDB database">リモート CDDB 有効</entry>
-	<entry id="5302" string="CDDB path">CDDB ディレクトリ</entry>
-	<entry id="5303" string="Select">参照</entry>
-	<entry id="5304" string="Select the folder of the CDDB database">CDDB データベースのディレクトリを選択</entry>
-	<entry id="5305" string="CDDB access mode">CDDB アクセス モード</entry>
-	<entry id="5306" string="CDDB server">CDDB サーバ</entry>
-	<entry id="5307" string="Port">ポート</entry>
-	<entry id="5308" string="eMail address">メール アドレス</entry>
-	<entry id="5309" string="HTTP settings">HTTP 設定</entry>
-	<entry id="5310" string="Proxy settings">プロキシ設定</entry>
-	<entry id="5311" string="Options">オプション</entry>
-	<entry id="5312" string="Automatic CDDB queries">自動 CDDB 問い合わせ</entry>
-	<entry id="5313" string="Prefer CDDB over CD-Text">CD-Text より CDDB を優先</entry>
-	<entry id="5314" string="Enable CDDB cache">CDDB キャッシュ有効</entry>
-	<entry id="5315" string="Automatization">自動化</entry>
-	<entry id="5316" string="Always select first entry">常に最初の項目を選択</entry>
-
-	<section name="Extended">
-	  <entry id="5330" string="Extended CDDB settings">拡張 CDDB 設定</entry>
-	  <entry id="5331" string="CGI scripts">CGI スクリプト</entry>
-	  <entry id="5332" string="CDDB query script">CDDB 問い合わせ</entry>
-	  <entry id="5333" string="CDDB submit script">CDDB 送信</entry>
-	  <entry id="5334" string="no proxy">プロキシを使用しない</entry>
-	  <entry id="5335" string="Proxy type">プロキシの種類</entry>
-	  <entry id="5336" string="Proxy server">プロキシ サーバー</entry>
-	  <entry id="5337" string="User name">ユーザ名</entry>
-	  <entry id="5338" string="Password">パスワード</entry>
-	</section>
-
-	<section name="Errors">
-	  <entry id="5350" string="Please enter a valid eMail address.">正しいメール アドレスを入力してください。</entry>
-	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb CDDBP プロトコルは HTTP プロキシを用いることはできません！&#10;&#10;HTTP プロトコルを使用するよう変更しますか？</entry>
-	</section>
+      <section name="Metadata">
+	<entry id="5301" string="Up">上へ移動</entry>
+	<entry id="5302" string="Down">下へ移動</entry>
+	<entry id="5303" string="Options">オプション</entry>
+	<entry id="5305" string="Always select first entry">常に最初の項目を選択</entry>
       </section>
 
       <section name="Language">
@@ -748,7 +748,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">デコード</entry>
-	<entry id="20001" string="Enable 24 bit decoding">24 ビットデコードを有効にする</entry>
+	<entry id="20001" string="Enable %1 bit decoding">%1 ビットデコードを有効にする</entry>
       </section>
 
       <section name="mpg123">
@@ -834,12 +834,13 @@
 	  <entry id="32205" string="Enable CRC">CRC チェック有効</entry>
 	  <entry id="32206" string="Stereo mode">ステレオ モード</entry>
 	  <entry id="32207" string="auto">自動</entry>
-	  <entry id="32208" string="Stereo">シンプル ステレオ</entry>
-	  <entry id="32209" string="Joint Stereo">ジョイント ステレオ</entry>
-	  <entry id="32210" string="Force Joint Stereo">強制 M/S ステレオ</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">VBR/ABR ビットレート範囲</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">VBR/ABR 最小ビットレート</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">VBR/ABR 最大ビットレート</entry>
+	  <entry id="32208" string="Mono">モノラル</entry>
+	  <entry id="32209" string="Stereo">シンプル ステレオ</entry>
+	  <entry id="32210" string="Joint Stereo">ジョイント ステレオ</entry>
+	  <entry id="32211" string="Force Joint Stereo">強制 M/S ステレオ</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">VBR/ABR ビットレート範囲</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">VBR/ABR 最小ビットレート</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">VBR/ABR 最大ビットレート</entry>
 	</section>
 
 	<section name="Expert">
@@ -868,11 +869,11 @@
 
       <section name="AAC">
 	<entry id="33000" string="Codec">コーデック</entry>
-	<entry id="33001" string="Quality">品質</entry>
-	<entry id="33002" string="Format">形式</entry>
+	<entry id="33001" string="Format">形式</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">オーディオコーデック</entry>
+	  <entry id="33101" string="auto select">自動選択</entry>
 	</section>
 
 	<section name="Quality">
@@ -992,9 +993,9 @@
 	<entry id="39000" string="Profile">プロファイル</entry>
 	<entry id="39001" string="Select encoding profile">エンコードプロファイルの選択</entry>
 	<entry id="39002" string="auto">自動</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">狭帯域（8 kHz）</entry>
-	<entry id="39004" string="Wideband (16 kHz)">広帯域（16 kHz）</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">超広帯域（32 kHz）</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">狭帯域（%1 kHz）</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">広帯域（%1 kHz）</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">超広帯域（%1 kHz）</entry>
 	<entry id="39006" string="VBR mode">VBR モード</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR（VBR なし）</entry>
 	<entry id="39008" string="VBR">VBR（可変）</entry>
@@ -1200,15 +1201,12 @@
 	<entry id="80105" string="reduced">削減</entry>
 	<entry id="80106" string="on">オン</entry>
 	<entry id="80107" string="decoupled">分離</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">1.5/3 dB に強化</entry>
-	<entry id="80109" string="enhanced 2/6 dB">2/6 dB に強化</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">2.5/9 dB に強化</entry>
-	<entry id="80111" string="enhanced 3/12 dB">3/12 dB に強化</entry>
-	<entry id="80112" string="enhanced 3/inf dB">3/inf dB に強化</entry>
-	<entry id="80113" string="Adaptive noise shaping order">ノイズシェーピング</entry>
-	<entry id="80114" string="high">高</entry>
-	<entry id="80115" string="Clear Voice Detection">クリアな音声検出</entry>
-	<entry id="80116" string="dual">デュアル</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">%2/%3 dB に強化</entry>
+	<entry id="80109" string="enhanced %2/inf dB">%2/inf dB に強化</entry>
+	<entry id="80110" string="Adaptive noise shaping order">ノイズシェーピング</entry>
+	<entry id="80111" string="high">高</entry>
+	<entry id="80112" string="Clear Voice Detection">クリアな音声検出</entry>
+	<entry id="80113" string="dual">デュアル</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

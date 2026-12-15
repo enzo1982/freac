@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2023 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -11,6 +11,7 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <gui/layer_tooltip.h>
+
 
 using namespace BoCA;
 
@@ -107,22 +108,37 @@ String freac::LayerTooltip::GetTrackInfo(const Track &track)
 	const Format	&format = track.GetFormat();
 	const Info	&info	= track.GetInfo();
 
-	String	 tooltip = String(i18n->AddColon(i18n->TranslateString("File"))).Append(" ").Append(track.fileName.Contains("://") ? track.fileName : File(track.fileName).GetFileName()).Append("\n").
+	/* Embed user data in right to left layouts, so values like
+	 * file names starting with a track number are laid out
+	 * independently of the label in front of them.
+	 */
+	String	 fileName = track.fileName.Contains("://") ? track.fileName : File(track.fileName).GetFileName();
+	String	 artist	  = info.artist.Length() > 0 ? info.artist : i18n->TranslateString("unknown artist");
+	String	 title	  = info.title.Length()  > 0 ? info.title  : i18n->TranslateString("unknown title");
+
+	if (i18n->IsActiveLanguageRightToLeft())
+	{
+		fileName = smooth::I18n::Unicode::IsolateString(fileName);
+		artist	 = smooth::I18n::Unicode::IsolateString(artist);
+		title	 = smooth::I18n::Unicode::IsolateString(title);
+	}
+
+	String	 tooltip = String(i18n->AddColon(i18n->TranslateString("File"))).Append(" ").Append(fileName).Append("\n").
 			   Append(i18n->AddColon(i18n->TranslateString("Size"))).Append(" ").Append(i18n->TranslateString("%1 bytes", "Technical").Replace("%1", track.GetFileSizeString())).Append("\n").
-			   Append(i18n->AddColon(i18n->TranslateString("Artist"))).Append(" ").Append(info.artist.Length() > 0 ? info.artist : i18n->TranslateString("unknown artist")).Append("\n").
-			   Append(i18n->AddColon(i18n->TranslateString("Title"))).Append(" ").Append(info.title.Length() > 0 ? info.title : i18n->TranslateString("unknown title")).Append("\n").
+			   Append(i18n->AddColon(i18n->TranslateString("Artist"))).Append(" ").Append(artist).Append("\n").
+			   Append(i18n->AddColon(i18n->TranslateString("Title"))).Append(" ").Append(title).Append("\n").
 			   Append(track.length > 0 || track.approxLength > 0 ? i18n->AddColon(i18n->TranslateString("Length")).Append(" ").Append(i18n->TranslateString("%1 min", "Technical").Replace("%1", track.GetLengthString())).Append("\n") : String()).
-			   Append(track.length > 0 ? i18n->AddColon(i18n->TranslateString("Number of samples")).Append(" ").Append(S::I18n::Number::GetLocalizedNumberString(track.length)).Append("\n") : String()).
-			   Append(i18n->AddColon(i18n->TranslateString("Sampling rate"))).Append(" ").Append(i18n->TranslateString("%1 Hz", "Technical").Replace("%1", S::I18n::Number::GetLocalizedNumberString(format.rate))).Append("\n").
-			   Append(i18n->AddColon(i18n->TranslateString("Sample resolution"))).Append(" ").Append(i18n->TranslateString("%1 bit", "Technical").Replace("%1", String::FromInt(format.bits))).Append("\n").
+			   Append(track.length > 0 ? i18n->AddColon(i18n->TranslateString("Number of samples")).Append(" ").Append(BoCA::I18n::LocalizeNumber(track.length)).Append("\n") : String()).
+			   Append(i18n->AddColon(i18n->TranslateString("Sampling rate"))).Append(" ").Append(i18n->TranslateString("%1 Hz", "Technical").Replace("%1", BoCA::I18n::LocalizeNumber(format.rate))).Append("\n").
+			   Append(i18n->AddColon(i18n->TranslateString("Sample resolution"))).Append(" ").Append(i18n->TranslateString("%1 bit", "Technical").Replace("%1", BoCA::I18n::LocalizeNumber(format.bits))).Append("\n").
 			   Append(i18n->AddColon(i18n->TranslateString("Channels"))).Append(" ").Append(format.channels > 2 ? (format.channels != 4 && format.channels != 5 && format.channels <= 8 ? String::FromInt(format.channels - 1).Append(".1") : String::FromInt(format.channels)) : (format.channels == 1 ? i18n->TranslateString("Mono") : i18n->TranslateString("Stereo")));
 
 	if (format.rate > 0)
 	{
 		static wchar_t	 sign[2] = { 0x2248, 0 };
 
-		if	(track.length	    > 0) tooltip.Append("\n").Append(i18n->AddColon(i18n->TranslateString("Bitrate"))).Append(" ").Append(i18n->TranslateString("%1 kbps", "Technical").Replace("%1", String::FromInt((Int) Math::Round(Float(track.fileSize) / (Float(track.length) / format.rate) * 8.0 / 1000.0))));
-		else if (track.approxLength > 0) tooltip.Append("\n").Append(i18n->AddColon(i18n->TranslateString("Bitrate"))).Append(" ").Append(sign).Append(" ").Append(i18n->TranslateString("%1 kbps", "Technical").Replace("%1", String::FromInt((Int) Math::Round(Float(track.fileSize) / (Float(track.approxLength) / format.rate) * 8.0 / 1000.0))));
+		if	(track.length	    > 0) tooltip.Append("\n").Append(i18n->AddColon(i18n->TranslateString("Bitrate"))).Append(" ").Append(i18n->TranslateString("%1 kbps", "Technical").Replace("%1", BoCA::I18n::LocalizeNumber((Int) Math::Round(Float(track.fileSize) / (Float(track.length) / format.rate) * 8.0 / 1000.0))));
+		else if (track.approxLength > 0) tooltip.Append("\n").Append(i18n->AddColon(i18n->TranslateString("Bitrate"))).Append(" ").Append(sign).Append(" ").Append(i18n->TranslateString("%1 kbps", "Technical").Replace("%1", BoCA::I18n::LocalizeNumber((Int) Math::Round(Float(track.fileSize) / (Float(track.approxLength) / format.rate) * 8.0 / 1000.0))));
 	}
 
 	return tooltip;

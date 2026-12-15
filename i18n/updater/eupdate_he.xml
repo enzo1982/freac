@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LangFile>
+  <info>
+    <property name="program">easyUpdate</property>
+    <property name="version">0.3</property>
+    <property name="language">Hebrew / עברית</property>
+    <property name="righttoleft">true</property>
+    <property name="encoding">UTF-8</property>
+    <property name="template">eupdate.xml</property>
+    <property name="author">Robert Kausch &lt;robert.kausch@freac.org&gt;</property>
+    <property name="url">http://www.chapter0.net/easyUpdate/</property>
+  </info>
+  <data>
+    <entry id="1" string="Cancel">ביטול</entry>
+    <entry id="2" string="Install">התקן</entry>
+    <entry id="3" string="Show unstable releases">הצג גרסאות לא יציבות</entry>
+    <entry id="4" string="Select the updated program version to be installed:">בחר את גרסת התכנה המעודכנת להתקנה:</entry>
+    <entry id="5" string="You can select optional components to be installed:">ניתן לבחור רכיבים אופציונליים להתקנה:</entry>
+    <entry id="6" string="Version ID">מזהה גרסה</entry>
+    <entry id="7" string="Package">חבילה</entry>
+    <entry id="8" string="Description">תיאור</entry>
+    <entry id="9" string="Latest">האחרונה</entry>
+    <entry id="10" string="Size">גודל</entry>
+    <entry id="11" string="Yes">כן</entry>
+    <entry id="12" string="No">לא</entry>
+    <entry id="13" string="unknown">לא ידוע</entry>
+    <entry id="14" string="Installing files...">מתקין קבצים...</entry>
+    <entry id="15" string="Installing file:">מתקין קובץ:</entry>
+    <entry id="16" string="Downloading file:">מוריד קובץ:</entry>
+    <entry id="17" string="Extracting file:">מחלץ קובץ:</entry>
+    <entry id="18" string="Update complete">העדכון הושלם</entry>
+    <entry id="19" string="Your application has been successfully updated!">היישום שלך עודכן בהצלחה!</entry>
+    <entry id="20" string="Error">שגיאה</entry>
+    <entry id="21" string="Error downloading package!">שגיאה בהורדת החבילה!</entry>
+    <entry id="22" string="Error installing &quot;%1&quot;!&#10;&#10;Access to the application directory was denied.">שגיאה בהתקנת &quot;%1&quot;!&#10;&#10;הגישה לתיקיית היישום נדחתה.</entry>
+  </data>
+</LangFile>

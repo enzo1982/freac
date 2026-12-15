@@ -66,6 +66,7 @@
       <entry id="516" string="%1 bytes">%1 bytes</entry>
       <entry id="517" string="%1 kB">%1 kB</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">%1倍</entry>
     </section>
 
     <section name="Media types">
@@ -102,17 +103,6 @@
 	<entry id="1107" string="Audio CD contents">音訊 CD 內容</entry>
 	<entry id="1108" string="By pattern">依照檔名規則</entry>
 	<entry id="1109" string="From folder">從資料夾</entry>
-      </section>
-
-      <section name="Database">
-	<entry id="1200" string="Query CDDB database">查詢 CDDB 資料庫</entry>
-	<entry id="1201" string="Submit CDDB data">上傳 CDDB 資料</entry>
-	<entry id="1202" string="Query CDDB database later">稍後查詢 CDDB 資料庫</entry>
-	<entry id="1203" string="Show queued CDDB entries">顯示已排程的 CDDB 項目</entry>
-	<entry id="1204" string="Show queued CDDB queries">顯示已排程的 CDDB 查詢</entry>
-	<entry id="1205" string="Enable CDDB cache">啟用 CDDB 快取</entry>
-	<entry id="1206" string="Manage CDDB cache entries">管理 CDDB 快取項目</entry>
-	<entry id="1207" string="Automatic CDDB queries">自動查詢 CDDB</entry>
       </section>
 
       <section name="Options">
@@ -161,8 +151,6 @@
       <entry id="2001" string="Add audio CD contents to the joblist">新增音訊 CD 內容</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">移除選擇的項目</entry>
       <entry id="2003" string="Clear the entire joblist">清除工作清單</entry>
-      <entry id="2004" string="Query CDDB database">查詢 CDDB 資料庫</entry>
-      <entry id="2005" string="Submit CDDB data">上傳 CDDB 資料</entry>
       <entry id="2006" string="Configure general settings">調整一般設定</entry>
       <entry id="2007" string="Configure signal processing">訊號處理組態</entry>
       <entry id="2008" string="Configure the selected audio encoder">調整目前的編碼器組態</entry>
@@ -300,7 +288,7 @@
 	<entry id="3702" string="Checking output file names">正在檢查輸出檔案名稱</entry>
 	<entry id="3703" string="Converting %1">正在轉換 %1</entry>
 	<entry id="3704" string="Verifying %1">正在驗證 %1</entry>
-	<entry id="3705" string="Conversion cancelled">已取消轉換</entry>
+	<entry id="3705" string="Conversion canceled">已取消轉換</entry>
 	<entry id="3706" string="Conversion finished">轉換已完成</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">轉換已完成，有 %1 項警告</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">轉換已完成，有 %1 個錯誤</entry>
@@ -314,79 +302,117 @@
       </section>
     </section>
 
-    <section name="CDDB">
-
-      <section name="Submit">
-	<entry id="4000" string="CDDB data">CDDB 資料</entry>
-	<entry id="4001" string="Submit">上傳</entry>
-	<entry id="4002" string="No audio CD in drive!">光碟機中沒有音訊 CD！</entry>
-	<entry id="4003" string="Submitting CD information">正在上傳 CD 資訊</entry>
-	<entry id="4004" string="Update joblist with this information">使用這項資訊更新工作清單</entry>
-	<entry id="4005" string="Status">狀態</entry>
-	<entry id="4006" string="Successfully read CD!">成功讀取 CD！</entry>
-	<entry id="4007" string="Save entry">儲存項目</entry>
-	<entry id="4008" string="Various artists">多位演出者</entry>
-	<entry id="4009" string="Data track">資料軌道</entry>
-	<entry id="4010" string="Submit to online database later">稍後上傳到網路資料庫</entry>
-	<entry id="4011" string="Active CD-ROM drive">使用中的 CD-ROM 光碟機</entry>
-
-	<section name="Errors">
-	  <entry id="4050" string="Some error occurred trying to connect to the freedb server.">與 freedb 伺服器連線時發生錯誤。</entry>
-	  <entry id="4051" string="Please fill all fields and track titles before submitting.">上傳前請填入所有欄位及音軌標題。</entry>
-	</section>
-      </section>
+    <section name="Metadata">
 
       <section name="Query">
-	<entry id="4100" string="CDDB query">查詢 CDDB</entry>
-	<entry id="4101" string="No freedb entry for this disc.">在 freedb 找不到這片光碟的資料。</entry>
-	<entry id="4102" string="Connecting to freedb server at">正在連線到 freedb 伺服器，位於</entry>
-	<entry id="4103" string="Requesting CD information">正在接收 CD 資訊</entry>
-	<entry id="4104" string="No exact matches found">找不到符合的項目</entry>
-	<entry id="4105" string="Multiple matches found">找到多個符合的項目</entry>
-	<entry id="4106" string="Matches">符合的項目</entry>
-	<entry id="4107" string="Select the entry that best fits your CD">選擇與您的 CD 最相符的資料</entry>
-	<entry id="4108" string="Would you like to perform this query again later?">您想要稍後再查詢一次嗎？</entry>
-	<entry id="4109" string="Would you like to perform the remaining queries again later?">您想要稍後再查詢剩餘的項目嗎？</entry>
-	<entry id="4110" string="none">無</entry>
-	<entry id="4111" string="Preview">預覽</entry>
-	<entry id="4112" string="loading preview">正在讀取預覽</entry>
+	<entry id="4003" string="Would you like to perform this query again later?">您想要稍後再查詢一次嗎？</entry>
+	<entry id="4004" string="Would you like to perform the remaining queries again later?">您想要稍後再查詢剩餘的項目嗎？</entry>
+	<entry id="4007" string="Multiple matches found">找到多個符合的項目</entry>
+	<entry id="4008" string="No exact matches found">找不到符合的項目</entry>
+	<entry id="4009" string="Matches">符合的項目</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">選擇與您的 CD 最相符的資料</entry>
+	<entry id="4013" string="none">無</entry>
+	<entry id="4019" string="Preview">預覽</entry>
+	<entry id="4020" string="loading preview">正在讀取預覽</entry>
+      </section>
+
+      <section name="Queue">
+	<entry id="4104" string="Remove entry">移除項目</entry>
+	<entry id="4105" string="Query">查詢</entry>
+	<entry id="4106" string="Query all">全部查詢</entry>
+	<entry id="4107" string="Querying CD information">正在查詢 CD 資訊</entry>
+      </section>
+
+      <section name="Submit">
+	<entry id="4205" string="Submit">上傳</entry>
+	<entry id="4206" string="Submitting CD information">正在上傳 CD 資訊</entry>
+	<entry id="4207" string="Update joblist with this information">使用這項資訊更新工作清單</entry>
+	<entry id="4208" string="Status">狀態</entry>
+	<entry id="4209" string="No audio CD in drive!">光碟機中沒有音訊 CD！</entry>
+	<entry id="4210" string="Successfully read CD!">成功讀取 CD！</entry>
+	<entry id="4212" string="Data track">資料軌道</entry>
+	<entry id="4213" string="Active CD-ROM drive">使用中的 CD-ROM 光碟機</entry>
 
 	<section name="Errors">
-	  <entry id="4150" string="Some error occurred trying to connect to the freedb server.">與 freedb 伺服器連線時發生錯誤。</entry>
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">上傳前請填入所有欄位及音軌標題。</entry>
 	</section>
       </section>
 
-      <section name="Manage queries">
-	<entry id="4200" string="Remove entry">移除項目</entry>
-	<entry id="4201" string="CDDB queries">CDDB 查詢</entry>
-	<entry id="4202" string="Query">查詢</entry>
-	<entry id="4203" string="Query all">全部查詢</entry>
-	<entry id="4204" string="Query string">查詢字串</entry>
-	<entry id="4205" string="CDDB queries to perform">要執行的 CDDB 查詢</entry>
-	<entry id="4206" string="Querying CD information">正在查詢 CD 資訊</entry>
-      </section>
+      <section name="CDDB">
+	<entry id="4500" string="Enable CDDB cache">啟用 CDDB 快取</entry>
+	<entry id="4501" string="Manage CDDB cache entries">管理 CDDB 快取項目</entry>
+	<entry id="4502" string="Show queued CDDB entries">顯示已排程的 CDDB 項目</entry>
 
-      <section name="Manage submits">
-	<entry id="4300" string="Remove entry">移除項目</entry>
-	<entry id="4301" string="CDDB entries to submit">要上傳到 CDDB 的項目</entry>
-	<entry id="4302" string="Submit all">全部上傳</entry>
-	<entry id="4303" string="CDDB data">CDDB 資料</entry>
-	<entry id="4304" string="Submit">上傳</entry>
-	<entry id="4305" string="Disc name">光碟名稱</entry>
-	<entry id="4306" string="Preview">預覽</entry>
-	<entry id="4307" string="Category">類別</entry>
-	<entry id="4308" string="Submitting CD information">正在上傳 CD 資訊</entry>
-      </section>
+	<section name="Submit">
+	  <entry id="4520" string="Various artists">多位演出者</entry>
 
-      <section name="Manage cache">
-	<entry id="4400" string="CDDB data">CDDB 資料</entry>
-	<entry id="4401" string="Update joblist with this information">使用這項資訊更新工作清單</entry>
-	<entry id="4402" string="Charset">字元集</entry>
-	<entry id="4403" string="Downloaded CDDB entries">已下載的 CDDB 項目</entry>
-	<entry id="4404" string="Disc name">光碟名稱</entry>
-	<entry id="4405" string="Preview">預覽</entry>
-	<entry id="4406" string="Remove entry">移除項目</entry>
-	<entry id="4407" string="Save entry">儲存項目</entry>
+	  <section name="Errors">
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">與 freedb 伺服器連線時發生錯誤。</entry>
+	  </section>
+	</section>
+
+	<section name="Query">
+
+	  <section name="Errors">
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">與 freedb 伺服器連線時發生錯誤。</entry>
+	  </section>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4550" string="Enable local CDDB database">啟用本機 CDDB 資料庫</entry>
+	  <entry id="4551" string="Enable remote CDDB database">啟用遠端 CDDB 資料庫</entry>
+	  <entry id="4552" string="CDDB path">CDDB 路徑</entry>
+	  <entry id="4553" string="Select">瀏覽</entry>
+	  <entry id="4554" string="Select the folder of the CDDB database">選擇儲存 CDDB 資料庫的資料夾</entry>
+	  <entry id="4555" string="CDDB access mode">CDDB 存取模式</entry>
+	  <entry id="4556" string="CDDB server">CDDB 伺服器</entry>
+	  <entry id="4557" string="Port">連接埠</entry>
+	  <entry id="4558" string="eMail address">電子郵件地址</entry>
+	  <entry id="4559" string="HTTP settings">HTTP 設定</entry>
+	  <entry id="4560" string="Proxy settings">Proxy 設定</entry>
+	  <entry id="4561" string="Cache">快取</entry>
+	  <entry id="4562" string="Enable CDDB cache">啟用 CDDB 快取</entry>
+
+	  <section name="Extended">
+	    <entry id="4570" string="Extended CDDB settings">CDDB 延伸設定</entry>
+	    <entry id="4571" string="CGI scripts">CGI 腳本</entry>
+	    <entry id="4572" string="CDDB query script">CDDB 查詢腳本</entry>
+	    <entry id="4573" string="CDDB submit script">CDDB 上傳腳本</entry>
+	    <entry id="4574" string="no proxy">不使用 Proxy</entry>
+	    <entry id="4575" string="Proxy type">Proxy 類型</entry>
+	    <entry id="4576" string="Proxy server">Proxy 伺服器</entry>
+	    <entry id="4577" string="User name">使用者名稱</entry>
+	    <entry id="4578" string="Password">密碼</entry>
+	  </section>
+
+	  <section name="Errors">
+	    <entry id="4580" string="Please enter a valid eMail address.">請輸入有效的電子郵件地址。</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb CDDBP 通訊協定無法在&#10;HTTP Forward Proxy 伺服器上使用！&#10;&#10;您想要變更通訊協定為 HTTP 嗎？</entry>
+	  </section>
+	</section>
+
+	<section name="Manage submits">
+	  <entry id="4600" string="Remove entry">移除項目</entry>
+	  <entry id="4601" string="CDDB entries to submit">要上傳到 CDDB 的項目</entry>
+	  <entry id="4602" string="Submit all">全部上傳</entry>
+	  <entry id="4603" string="CDDB data">CDDB 資料</entry>
+	  <entry id="4604" string="Submit">上傳</entry>
+	  <entry id="4605" string="Disc name">光碟名稱</entry>
+	  <entry id="4606" string="Preview">預覽</entry>
+	  <entry id="4607" string="Category">類別</entry>
+	  <entry id="4608" string="Submitting CD information">正在上傳 CD 資訊</entry>
+	</section>
+
+	<section name="Manage cache">
+	  <entry id="4650" string="CDDB data">CDDB 資料</entry>
+	  <entry id="4651" string="Update joblist with this information">使用這項資訊更新工作清單</entry>
+	  <entry id="4652" string="Charset">字元集</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">已下載的 CDDB 項目</entry>
+	  <entry id="4654" string="Disc name">光碟名稱</entry>
+	  <entry id="4655" string="Preview">預覽</entry>
+	  <entry id="4656" string="Remove entry">移除項目</entry>
+	  <entry id="4657" string="Save entry">儲存項目</entry>
+	</section>
       </section>
     </section>
 
@@ -395,14 +421,8 @@
       <entry id="5001" string="Encoders">編碼器</entry>
       <entry id="5002" string="Playlists">播放清單</entry>
       <entry id="5003" string="Language">語言</entry>
-      <entry id="5004" string="CDDB">CDDB</entry>
       <entry id="5005" string="Interface">介面</entry>
       <entry id="5007" string="Components">元件</entry>
-      <entry id="5008" string="Decoders">解碼器</entry>
-      <entry id="5009" string="Output">輸出</entry>
-      <entry id="5010" string="DSP">數位訊號處理</entry>
-      <entry id="5011" string="Extensions">擴充套件</entry>
-      <entry id="5012" string="Other">其他</entry>
       <entry id="5013" string="Active configuration">使用中的組態</entry>
       <entry id="5014" string="New">新增</entry>
       <entry id="5015" string="Delete">刪除</entry>
@@ -413,10 +433,20 @@
       <entry id="5020" string="Ripper">轉檔</entry>
       <entry id="5021" string="Settings">設定</entry>
       <entry id="5022" string="Resources">資源</entry>
-      <entry id="5023" string="Verifiers">驗證</entry>
-      <entry id="5024" string="Taggers">標籤</entry>
       <entry id="5025" string="Processing">處理</entry>
       <entry id="5026" string="Additional arguments">額外引數</entry>
+
+      <section name="Components">
+	<entry id="5050" string="Extensions">擴充套件</entry>
+	<entry id="5051" string="Encoders">編碼器</entry>
+	<entry id="5052" string="Decoders">解碼器</entry>
+	<entry id="5053" string="Verifiers">驗證</entry>
+	<entry id="5055" string="Taggers">標籤</entry>
+	<entry id="5056" string="Playlists">播放清單</entry>
+	<entry id="5057" string="DSP">數位訊號處理</entry>
+	<entry id="5058" string="Output">輸出</entry>
+	<entry id="5059" string="Other">其他</entry>
+      </section>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">編碼器組態</entry>
@@ -466,41 +496,11 @@
 	<entry id="5254" string="Prefer cue sheets over chapter information">cue 描述檔優先於章節資訊</entry>
       </section>
 
-      <section name="CDDB">
-	<entry id="5300" string="Enable local CDDB database">啟用本機 CDDB 資料庫</entry>
-	<entry id="5301" string="Enable remote CDDB database">啟用遠端 CDDB 資料庫</entry>
-	<entry id="5302" string="CDDB path">CDDB 路徑</entry>
-	<entry id="5303" string="Select">瀏覽</entry>
-	<entry id="5304" string="Select the folder of the CDDB database">選擇儲存 CDDB 資料庫的資料夾</entry>
-	<entry id="5305" string="CDDB access mode">CDDB 存取模式</entry>
-	<entry id="5306" string="CDDB server">CDDB 伺服器</entry>
-	<entry id="5307" string="Port">連接埠</entry>
-	<entry id="5308" string="eMail address">電子郵件地址</entry>
-	<entry id="5309" string="HTTP settings">HTTP 設定</entry>
-	<entry id="5310" string="Proxy settings">Proxy 設定</entry>
-	<entry id="5311" string="Options">選項</entry>
-	<entry id="5312" string="Automatic CDDB queries">自動查詢 CDDB</entry>
-	<entry id="5313" string="Prefer CDDB over CD-Text">CDDB 資訊優先於 CD 資訊</entry>
-	<entry id="5314" string="Enable CDDB cache">啟用 CDDB 快取</entry>
-	<entry id="5315" string="Automatization">自動化</entry>
-	<entry id="5316" string="Always select first entry">總是選擇第一個項目</entry>
-
-	<section name="Extended">
-	  <entry id="5330" string="Extended CDDB settings">CDDB 延伸設定</entry>
-	  <entry id="5331" string="CGI scripts">CGI 腳本</entry>
-	  <entry id="5332" string="CDDB query script">CDDB 查詢腳本</entry>
-	  <entry id="5333" string="CDDB submit script">CDDB 上傳腳本</entry>
-	  <entry id="5334" string="no proxy">不使用 Proxy</entry>
-	  <entry id="5335" string="Proxy type">Proxy 類型</entry>
-	  <entry id="5336" string="Proxy server">Proxy 伺服器</entry>
-	  <entry id="5337" string="User name">使用者名稱</entry>
-	  <entry id="5338" string="Password">密碼</entry>
-	</section>
-
-	<section name="Errors">
-	  <entry id="5350" string="Please enter a valid eMail address.">請輸入有效的電子郵件地址。</entry>
-	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb CDDBP 通訊協定無法在&#10;HTTP Forward Proxy 伺服器上使用！&#10;&#10;您想要變更通訊協定為 HTTP 嗎？</entry>
-	</section>
+      <section name="Metadata">
+	<entry id="5301" string="Up">上移</entry>
+	<entry id="5302" string="Down">下移</entry>
+	<entry id="5303" string="Options">選項</entry>
+	<entry id="5305" string="Always select first entry">總是選擇第一個項目</entry>
       </section>
 
       <section name="Language">
@@ -745,7 +745,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">解碼</entry>
-	<entry id="20001" string="Enable 24 bit decoding">啟用 24 位元解碼</entry>
+	<entry id="20001" string="Enable %1 bit decoding">啟用 %1 位元解碼</entry>
       </section>
 
       <section name="mpg123">
@@ -831,12 +831,13 @@
 	  <entry id="32205" string="Enable CRC">啟用 CRC</entry>
 	  <entry id="32206" string="Stereo mode">立體聲模式</entry>
 	  <entry id="32207" string="auto">自動</entry>
-	  <entry id="32208" string="Stereo">立體聲</entry>
-	  <entry id="32209" string="Joint Stereo">聯合立體聲</entry>
-	  <entry id="32210" string="Force Joint Stereo">強制聯合立體聲</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">VBR/ABR 位元率範圍</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">設定最小 VBR/ABR 位元率</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">設定最大 VBR/ABR 位元率</entry>
+	  <entry id="32208" string="Mono">單聲道</entry>
+	  <entry id="32209" string="Stereo">立體聲</entry>
+	  <entry id="32210" string="Joint Stereo">聯合立體聲</entry>
+	  <entry id="32211" string="Force Joint Stereo">強制聯合立體聲</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">VBR/ABR 位元率範圍</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">設定最小 VBR/ABR 位元率</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">設定最大 VBR/ABR 位元率</entry>
 	</section>
 
 	<section name="Expert">
@@ -865,11 +866,11 @@
 
       <section name="AAC">
 	<entry id="33000" string="Codec">編解碼器</entry>
-	<entry id="33001" string="Quality">品質</entry>
-	<entry id="33002" string="Format">格式</entry>
+	<entry id="33001" string="Format">格式</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">音訊編解碼器</entry>
+	  <entry id="33101" string="auto select">自動選擇</entry>
 	</section>
 
 	<section name="Quality">
@@ -989,9 +990,9 @@
 	<entry id="39000" string="Profile">設定檔</entry>
 	<entry id="39001" string="Select encoding profile">選擇編碼設定檔</entry>
 	<entry id="39002" string="auto">自動</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">窄頻 (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">寬頻 (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">超寬頻 (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">窄頻 (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">寬頻 (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">超寬頻 (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">VBR 模式</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (固定位元率)</entry>
 	<entry id="39008" string="VBR">VBR (可變位元率)</entry>
@@ -1197,15 +1198,12 @@
 	<entry id="80105" string="reduced">降低</entry>
 	<entry id="80106" string="on">開</entry>
 	<entry id="80107" string="decoupled">解耦</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">增強 1.5/3 分貝</entry>
-	<entry id="80109" string="enhanced 2/6 dB">增強 2/6 分貝</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">增強 2.5/9 分貝</entry>
-	<entry id="80111" string="enhanced 3/12 dB">增強 3/12 分貝</entry>
-	<entry id="80112" string="enhanced 3/inf dB">增強 3/inf 分貝</entry>
-	<entry id="80113" string="Adaptive noise shaping order">自適應噪音修整階層</entry>
-	<entry id="80114" string="high">高</entry>
-	<entry id="80115" string="Clear Voice Detection">聲音清晰度偵測</entry>
-	<entry id="80116" string="dual">雙重</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">增強 %2/%3 分貝</entry>
+	<entry id="80109" string="enhanced %2/inf dB">增強 %2/inf 分貝</entry>
+	<entry id="80110" string="Adaptive noise shaping order">自適應噪音修整階層</entry>
+	<entry id="80111" string="high">高</entry>
+	<entry id="80112" string="Clear Voice Detection">聲音清晰度偵測</entry>
+	<entry id="80113" string="dual">雙重</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">

@@ -108,14 +108,11 @@
       </section>
 
       <section name="Database">
-	<entry id="1200" string="Query CDDB database">Wyszukaj w bazie danych CDDB</entry>
-	<entry id="1201" string="Submit CDDB data">Wyślij dane do CDDB</entry>
-	<entry id="1202" string="Query CDDB database later">Wyszukaj w bazie CDDB później</entry>
-	<entry id="1203" string="Show queued CDDB entries">Pokaż oczekujące wpisy CDDB</entry>
-	<entry id="1204" string="Show queued CDDB queries">Pokaż oczekujące zapytania CDDB</entry>
-	<entry id="1205" string="Enable CDDB cache">Włącz bufor CDDB</entry>
-	<entry id="1206" string="Manage CDDB cache entries">Zarządzaj wpisami bufora CDDB</entry>
-	<entry id="1207" string="Automatic CDDB queries">Automatyczne zapytania CDDB</entry>
+	<entry id="1200" string="Query online databases">Zapytaj bazy danych online</entry>
+	<entry id="1201" string="Submit disc data">Prześlij dane płyty</entry>
+	<entry id="1202" string="Query online databases later">Zapytaj bazy danych online później</entry>
+	<entry id="1204" string="Show queued database queries">Pokaż zapytania do baz danych w kolejce</entry>
+	<entry id="1207" string="Automatic online database queries">Automatyczne zapytania do baz danych online</entry>
       </section>
 
       <section name="Options">
@@ -164,8 +161,8 @@
       <entry id="2001" string="Add audio CD contents to the joblist">Dodaj zawartość płyty CD do listy zadań</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">Usuń zaznaczony element z listy zadań</entry>
       <entry id="2003" string="Clear the entire joblist">Usuń wszystkie elementy z listy zadań</entry>
-      <entry id="2004" string="Query CDDB database">Wyszukaj w bazie danych CDDB</entry>
-      <entry id="2005" string="Submit CDDB data">Wyślij dane do CDDB</entry>
+      <entry id="2004" string="Query online databases">Zapytaj bazy danych online</entry>
+      <entry id="2005" string="Submit disc data">Prześlij dane płyty</entry>
       <entry id="2006" string="Configure general settings">Zmień ustawienia ogólne</entry>
       <entry id="2007" string="Configure signal processing">Konfiguruj przetwarzanie sygnału</entry>
       <entry id="2008" string="Configure the selected audio encoder">Konfiguruj bieżący konwerter</entry>
@@ -304,7 +301,7 @@
 	<entry id="3702" string="Checking output file names">Sprawdzanie nazw plików wynikowych</entry>
 	<entry id="3703" string="Converting %1">Konwertowanie %1</entry>
 	<entry id="3704" string="Verifying %1">Weryfikowanie %1</entry>
-	<entry id="3705" string="Conversion cancelled">Konwersja anulowana</entry>
+	<entry id="3705" string="Conversion canceled">Konwersja anulowana</entry>
 	<entry id="3706" string="Conversion finished">Konwersja zakończona</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Konwersja zakończona. Ostrzeżenia: %1</entry>
 	<entry id="3708" string="Conversion finished with %1 errors">Konwersja zakończona. Błędy: %1</entry>
@@ -318,79 +315,178 @@
       </section>
     </section>
 
-    <section name="CDDB">
-
-      <section name="Submit">
-	<entry id="4000" string="CDDB data">Dane CDDB</entry>
-	<entry id="4001" string="Submit">Wyślij</entry>
-	<entry id="4002" string="No audio CD in drive!">Brak płyty audio CD w stacji!</entry>
-	<entry id="4003" string="Submitting CD information">Wysyłanie danych płyty CD</entry>
-	<entry id="4004" string="Update joblist with this information">Uaktualnij listę zadań tymi danymi</entry>
-	<entry id="4005" string="Status">Stan</entry>
-	<entry id="4006" string="Successfully read CD!">Odczyt CD powiódł się!</entry>
-	<entry id="4007" string="Save entry">Zapisz wpis</entry>
-	<entry id="4008" string="Various artists">Różni wykonawcy</entry>
-	<entry id="4009" string="Data track">Ścieżka danych</entry>
-	<entry id="4010" string="Submit to online database later">Wyślij do bazy online później</entry>
-	<entry id="4011" string="Active CD-ROM drive">Bieżąca stacja CD-ROM</entry>
-
-	<section name="Errors">
-	  <entry id="4050" string="Some error occurred trying to connect to the freedb server.">Podczas łączenia z serwerem freedb wystąpił błąd.</entry>
-	  <entry id="4051" string="Please fill all fields and track titles before submitting.">Przed wysłaniem wypełnij wszystkie pola i tytuły utworów.</entry>
-	</section>
-      </section>
+    <section name="Metadata">
 
       <section name="Query">
-	<entry id="4100" string="CDDB query">Zapytanie CDDB</entry>
-	<entry id="4101" string="No freedb entry for this disc.">Baza freedb nie zawiera danych tej płyty CD.</entry>
-	<entry id="4102" string="Connecting to freedb server at">Łączenie z serwerem freedb</entry>
-	<entry id="4103" string="Requesting CD information">Wysyłanie zapytania o dane płyty CD</entry>
-	<entry id="4104" string="No exact matches found">Brak danych pasujących do wzorca</entry>
-	<entry id="4105" string="Multiple matches found">Znaleziono kilka wpisów pasujących do wzorca</entry>
-	<entry id="4106" string="Matches">Znalezione wpisy</entry>
-	<entry id="4107" string="Select the entry that best fits your CD">Wybierz wpis najlepiej odpowiadający płycie CD</entry>
-	<entry id="4108" string="Would you like to perform this query again later?">Chcesz ponowić wysłanie tych zapytań później?</entry>
-	<entry id="4109" string="Would you like to perform the remaining queries again later?">Chcesz ponowić wysłanie pozostałych zapytań później?</entry>
-	<entry id="4110" string="none">brak</entry>
-	<entry id="4111" string="Preview">Podgląd</entry>
-	<entry id="4112" string="loading preview">ładowanie podglądu</entry>
+	<entry id="4000" string="Online database query">Zapytanie do bazy danych online</entry>
+	<entry id="4001" string="Querying %1">Wysyłanie zapytania %1</entry>
+	<entry id="4002" string="No record for this disc was found in the online databases.">Nie znaleziono rekordu dla tej płyty w bazach danych online.</entry>
+	<entry id="4003" string="Would you like to perform this query again later?">Chcesz ponowić wysłanie tego zapytania później?</entry>
+	<entry id="4004" string="Would you like to perform the remaining queries again later?">Chcesz ponowić wysłanie pozostałych zapytań później?</entry>
+	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">Dostawca metadanych nie jest włączony. Włącz go na stronie wyszukiwania metadanych w oknie konfiguracji.</entry>
+	<entry id="4007" string="Multiple matches found">Znaleziono kilka wpisów pasujących do wzorca</entry>
+	<entry id="4008" string="No exact matches found">Brak danych pasujących do wzorca</entry>
+	<entry id="4009" string="Matches">Znalezione wpisy</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">Wybierz wpis najlepiej odpowiadający płycie CD</entry>
+	<entry id="4011" string="Provider">Dostawca</entry>
+	<entry id="4012" string="Match">Dopasowanie</entry>
+	<entry id="4013" string="none">brak</entry>
+	<entry id="4017" string="No matches found">Nie znaleziono pasujących wpisów</entry>
+	<entry id="4018" string="No record was found for %1.">Nie znaleziono rekordu dla %1.</entry>
+	<entry id="4019" string="Preview">Podgląd</entry>
+	<entry id="4020" string="loading preview">ładowanie podglądu</entry>
+	<entry id="4021" string="Unable to load preview.">Nie można załadować podglądu.</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">Lub wyszukaj wpis używając jego ID wydania lub URL</entry>
+	<entry id="4023" string="ID or URL">ID lub URL</entry>
+	<entry id="4024" string="Look up">Wyszukaj</entry>
+	<entry id="4025" string="Looking up">Wyszukiwanie</entry>
+	<entry id="4026" string="No provider accepts this ID or URL.">Brak dostawcy akceptującego ten ID lub URL.</entry>
+	<entry id="4027" string="No release with a disc like this one was found for this ID.">Nie znaleziono wydania z płytą podobną do tej dla podanego ID.</entry>
+	<entry id="4028" string="Unable to look up this ID: %1">Nie można wyszukać tego ID: %1</entry>
+	<entry id="4029" string="Look up a release">Wyszukaj wydanie</entry>
+	<entry id="4030" string="The online databases could not be queried for %1.">Nie można przeprowadzić zapytania do baz danych online dla %1.</entry>
+	<entry id="4031" string="No provider can look up %1 automatically.">Brak dostawcy, który mógłby automatycznie wyszukać %1.</entry>
+      </section>
+
+      <section name="Queue">
+	<entry id="4100" string="%1 tracks, disc ID %2"> %1 ścieżek, ID płyty %2</entry>
+	<entry id="4101" string="Queued queries">Zapytania w kolejce</entry>
+	<entry id="4102" string="Discs to look up">Płyty do wyszukania</entry>
+	<entry id="4104" string="Remove entry">Usuń wpis</entry>
+	<entry id="4105" string="Query">Wyślij</entry>
+	<entry id="4106" string="Query all">Wyślij wszystkie</entry>
+	<entry id="4107" string="Querying CD information">Wysyłanie zapytania o płytę CD</entry>
+	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">Brak ścieżki tej płyty na liście zadań. Dodaj płytę lub jej pliki i wyślij zapytanie ponownie.</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">Brak ścieżki %1 oczekujących płyt na liście zadań. Dodaj płyty lub ich pliki i wyślij zapytanie ponownie.</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">Nie znaleziono rekordu dla %1 oczekujących płyt w bazach danych online.</entry>
+	<entry id="4112" string="Unable to save the queue of metadata queries.">Nie można zapisać kolejki zapytań dotyczących metadanych.</entry>
+      </section>
+
+      <section name="Submit">
+	<entry id="4200" string="Disc data">Dane płyty</entry>
+	<entry id="4201" string="Online database">Baza danych online</entry>
+	<entry id="4202" string="No enabled online database takes submits.">Żadna z włączonych baz danych online nie akceptuje przesyłanych danych.</entry>
+	<entry id="4203" string="You finish the submit on the web site.">Zakończ przesyłanie na stronie internetowej.</entry>
+	<entry id="4205" string="Submit">Wyślij</entry>
+	<entry id="4206" string="Submitting CD information">Wysyłanie danych płyty CD</entry>
+	<entry id="4207" string="Update joblist with this information">Uaktualnij listę zadań tymi danymi</entry>
+	<entry id="4208" string="Status">Stan</entry>
+	<entry id="4209" string="No audio CD in drive!">Brak płyty audio CD w stacji!</entry>
+	<entry id="4210" string="Successfully read CD!">Odczyt CD powiódł się!</entry>
+	<entry id="4212" string="Data track">Ścieżka danych</entry>
+	<entry id="4213" string="Active CD-ROM drive">Bieżąca stacja CD-ROM</entry>
 
 	<section name="Errors">
-	  <entry id="4150" string="Some error occurred trying to connect to the freedb server.">Przy połączeniu z serwerem freedb wystąpił błąd.</entry>
+	  <entry id="4220" string="Please fill all fields and track titles before submitting.">Przed wysłaniem wypełnij wszystkie pola i tytuły utworów.</entry>
+	  <entry id="4221" string="The web browser could not be opened.">Nie można otworzyć przeglądarki internetowej.</entry>
+	  <entry id="4222" string="Unable to submit CD information.">Nie można przesłać informacji o płycie CD.</entry>
 	</section>
       </section>
 
-      <section name="Manage queries">
-	<entry id="4200" string="Remove entry">Usuń wpis</entry>
-	<entry id="4201" string="CDDB queries">Zapytania do bazy CDDB</entry>
-	<entry id="4202" string="Query">Wyślij</entry>
-	<entry id="4203" string="Query all">Wyślij wszystkie</entry>
-	<entry id="4204" string="Query string">Treść zapytania</entry>
-	<entry id="4205" string="CDDB queries to perform">Oczekujące zapytania do bazy CDDB</entry>
-	<entry id="4206" string="Querying CD information">Wysyłanie zapytania o płytę CD</entry>
+      <section name="CDDB">
+	<entry id="4500" string="Enable CDDB cache">Włącz bufor CDDB</entry>
+	<entry id="4501" string="Manage CDDB cache entries">Zarządzaj wpisami bufora CDDB</entry>
+	<entry id="4502" string="Show queued CDDB entries">Pokaż oczekujące wpisy CDDB</entry>
+
+	<section name="Submit">
+	  <entry id="4520" string="Various artists">Różni wykonawcy</entry>
+
+	  <section name="Errors">
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">Podczas łączenia z serwerem freedb wystąpił błąd.</entry>
+	    <entry id="4531" string="The disc has no table of contents.">Płyta nie ma spisu zawartości.</entry>
+	    <entry id="4532" string="Unable to write to the local CDDB database.">Nie można zapisać do lokalnej bazy danych CDDB.</entry>
+	    <entry id="4533" string="Unable to add the record to the submit queue.">Nie można dodać rekordu do kolejki przesyłania.</entry>
+	  </section>
+	</section>
+
+	<section name="Query">
+	  <section name="Errors">
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Przy połączeniu z serwerem freedb wystąpił błąd.</entry>
+	    <entry id="4541" string="Unable to read the local CDDB database.">Nie można odczytać z lokalnej bazy danych CDDB.</entry>
+	    <entry id="4542" string="The record ID %1 is not valid.">ID rekordu %1 jest nieprawidłowy.</entry>
+	    <entry id="4543" string="The record %1 is not in the result of the last query.">Rekord %1 nie znajduje się w wyniku ostatniego zapytania.</entry>
+	  </section>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4550" string="Enable local CDDB database">Włącz lokalną bazę CDDB</entry>
+	  <entry id="4551" string="Enable remote CDDB database">Włącz zdalną bazę CDDB</entry>
+	  <entry id="4552" string="CDDB path">Katalog bazy CDDB</entry>
+	  <entry id="4553" string="Select">Przeglądaj</entry>
+	  <entry id="4554" string="Select the folder of the CDDB database">Wybierz folder dla bazy CDDB</entry>
+	  <entry id="4555" string="CDDB access mode">Tryb dostępu do CDDB</entry>
+	  <entry id="4556" string="CDDB server">Serwer CDDB</entry>
+	  <entry id="4557" string="Port">Port</entry>
+	  <entry id="4558" string="eMail address">Adres e-mail</entry>
+	  <entry id="4559" string="HTTP settings">Ustawienia HTTP</entry>
+	  <entry id="4560" string="Proxy settings">Ustawienia serwera proxy</entry>
+	  <entry id="4561" string="Cache">Pamięć podręczna</entry>
+	  <entry id="4562" string="Enable CDDB cache">Włącz bufor CDDB</entry>
+	  <entry id="4564" string="Submits">Wysyłanie</entry>
+	  <entry id="4565" string="Queue submits and send them later">Kolejkuj dane do wysłania i wyślij później</entry>
+
+	  <section name="Extended">
+	    <entry id="4570" string="Extended CDDB settings">Rozszerzone ustawienia CDDB</entry>
+	    <entry id="4571" string="CGI scripts">Skrypty CGI</entry>
+	    <entry id="4572" string="CDDB query script">Skrypt zapytania CDDB</entry>
+	    <entry id="4573" string="CDDB submit script">Skrypt wysyłania danych do CDDB</entry>
+	    <entry id="4574" string="no proxy">bez serwera proxy</entry>
+	    <entry id="4575" string="Proxy type">Typ serwera proxy</entry>
+	    <entry id="4576" string="Proxy server">Serwer proxy</entry>
+	    <entry id="4577" string="User name">Użytkownik</entry>
+	    <entry id="4578" string="Password">Hasło</entry>
+	  </section>
+
+	  <section name="Errors">
+	    <entry id="4580" string="Please enter a valid eMail address.">Wprowadź poprawny adres email.</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">Protokół CDDBP freedb nie może być zastosowany na&#10;serwerach proxy HTTP!&#10;&#10;Zmienić protokół na HTTP?</entry>
+	  </section>
+	</section>
+
+	<section name="Manage submits">
+	  <entry id="4600" string="Remove entry">Usuń wpis</entry>
+	  <entry id="4601" string="CDDB entries to submit">Wpisy CDDB do wysłania</entry>
+	  <entry id="4602" string="Submit all">Wyślij wszystko</entry>
+	  <entry id="4603" string="CDDB data">Dane CDDB</entry>
+	  <entry id="4604" string="Submit">Wyślij</entry>
+	  <entry id="4605" string="Disc name">Nazwa płyty</entry>
+	  <entry id="4606" string="Preview">Podgląd</entry>
+	  <entry id="4607" string="Category">Kategoria</entry>
+	  <entry id="4608" string="Submitting CD information">Wysyłanie danych płyty CD</entry>
+	</section>
+
+	<section name="Manage cache">
+	  <entry id="4650" string="CDDB data">Dane CDDB</entry>
+	  <entry id="4651" string="Update joblist with this information">Uaktualnij listę zadań tymi danymi</entry>
+	  <entry id="4652" string="Charset">Zestaw znaków</entry>
+	  <entry id="4653" string="Downloaded CDDB entries">Pobrane wpisy CDDB</entry>
+	  <entry id="4654" string="Disc name">Nazwa płyty</entry>
+	  <entry id="4655" string="Preview">Podgląd</entry>
+	  <entry id="4656" string="Remove entry">Usuń wpis</entry>
+	  <entry id="4657" string="Save entry">Zapisz wpis</entry>
+	</section>
       </section>
 
-      <section name="Manage submits">
-	<entry id="4300" string="Remove entry">Usuń wpis</entry>
-	<entry id="4301" string="CDDB entries to submit">Wpisy CDDB do wysłania</entry>
-	<entry id="4302" string="Submit all">Wyślij wszystko</entry>
-	<entry id="4303" string="CDDB data">Dane CDDB</entry>
-	<entry id="4304" string="Submit">Wyślij</entry>
-	<entry id="4305" string="Disc name">Nazwa płyty</entry>
-	<entry id="4306" string="Preview">Podgląd</entry>
-	<entry id="4307" string="Category">Kategoria</entry>
-	<entry id="4308" string="Submitting CD information">Wysyłanie danych płyty CD</entry>
-      </section>
+      <section name="MusicBrainz">
 
-      <section name="Manage cache">
-	<entry id="4400" string="CDDB data">Dane CDDB</entry>
-	<entry id="4401" string="Update joblist with this information">Uaktualnij listę zadań tymi danymi</entry>
-	<entry id="4402" string="Charset">Zestaw znaków</entry>
-	<entry id="4403" string="Downloaded CDDB entries">Pobrane wpisy CDDB</entry>
-	<entry id="4404" string="Disc name">Nazwa płyty</entry>
-	<entry id="4405" string="Preview">Podgląd</entry>
-	<entry id="4406" string="Remove entry">Usuń wpis</entry>
-	<entry id="4407" string="Save entry">Zapisz wpis</entry>
+	<section name="Errors">
+	  <entry id="4700" string="Unable to connect to %1.">Nie można połączyć się z %1.</entry>
+	  <entry id="4701" string="The server %1 returned the HTTP status %2.">Serwer %1 zwrócił status HTTP %2.</entry>
+	  <entry id="4702" string="The answer of %1 could not be read.">Odpowiedź od %1 nie mogła być odczytana.</entry>
+	  <entry id="4703" string="The record %1 is not in the answer of the server.">Rekord %1 nie znajduje się w odpowiedzi serwera.</entry>
+	  <entry id="4704" string="The disc has no table of contents.">Płyta nie ma spisu zawartości.</entry>
+	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 nie jest poprawnym ID wydania w MusicBrainz.</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4750" string="Server">Serwer</entry>
+	  <entry id="4751" string="Server URL">Adres serwera</entry>
+	  <entry id="4752" string="Enter the address of a mirror to use it instead of musicbrainz.org.">Wprowadź adres lustrzanego serwera, który ma być używany zamiast musicbrainz.org.</entry>
+
+	  <section name="Errors">
+	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">Wprowadź adres serwera zaczynający się od http:// lub https://.</entry>
+	  </section>
+	</section>
       </section>
     </section>
 
@@ -399,15 +495,9 @@
       <entry id="5001" string="Encoders">Konwertery</entry>
       <entry id="5002" string="Playlists">Listy odtwarzania</entry>
       <entry id="5003" string="Language">Język</entry>
-      <entry id="5004" string="CDDB">CDDB</entry>
       <entry id="5005" string="Interface">Interfejs</entry>
       <entry id="5006" string="Metadata">Metadane</entry>
       <entry id="5007" string="Components">Komponenty</entry>
-      <entry id="5008" string="Decoders">Dekodery</entry>
-      <entry id="5009" string="Output">Wyjście</entry>
-      <entry id="5010" string="DSP">Procesor sygnału DSP</entry>
-      <entry id="5011" string="Extensions">Rozszerzenia</entry>
-      <entry id="5012" string="Other">Inne</entry>
       <entry id="5013" string="Active configuration">Bieżąca konfiguracja</entry>
       <entry id="5014" string="New">Nowa</entry>
       <entry id="5015" string="Delete">Usuń</entry>
@@ -418,11 +508,23 @@
       <entry id="5020" string="Ripper">Zgrywanie CD</entry>
       <entry id="5021" string="Settings">Ustawienia</entry>
       <entry id="5022" string="Resources">Zasoby</entry>
-      <entry id="5023" string="Verifiers">Weryfikatory</entry>
-      <entry id="5024" string="Taggers">Edytory znaczników</entry>
       <entry id="5025" string="Processing">Przetwarzanie</entry>
       <entry id="5026" string="Additional arguments">Parametry dodatkowe</entry>
       <entry id="5027" string="Output files">Pliki wyjściowe</entry>
+      <entry id="5028" string="Metadata lookup">Wyszukiwanie metadanych</entry>
+
+      <section name="Components">
+	<entry id="5050" string="Extensions">Rozszerzenia</entry>
+	<entry id="5051" string="Encoders">Konwertery</entry>
+	<entry id="5052" string="Decoders">Dekodery</entry>
+	<entry id="5053" string="Verifiers">Weryfikatory</entry>
+	<entry id="5054" string="Metadata">Metadane</entry>
+	<entry id="5055" string="Taggers">Edytory znaczników</entry>
+	<entry id="5056" string="Playlists">Listy odtwarzania</entry>
+	<entry id="5057" string="DSP">Procesor sygnału DSP</entry>
+	<entry id="5058" string="Output">Wyjście</entry>
+	<entry id="5059" string="Other">Inne</entry>
+      </section>
 
       <section name="Encoders">
 	<entry id="5100" string="Configure encoder">Ustawienia konwersji</entry>
@@ -477,41 +579,16 @@
 	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Ustawienia folderu wyjściowego i nazw plików cue są dostępne w sekcji List odtwarzania.</entry>
       </section>
 
-      <section name="CDDB">
-	<entry id="5300" string="Enable local CDDB database">Uaktywnij lokalną bazę CDDB</entry>
-	<entry id="5301" string="Enable remote CDDB database">Uaktywnij zdalną bazę CDDB</entry>
-	<entry id="5302" string="CDDB path">Katalog bazy CDDB</entry>
-	<entry id="5303" string="Select">Przeglądaj</entry>
-	<entry id="5304" string="Select the folder of the CDDB database">Wybierz folder dla bazy CDDB</entry>
-	<entry id="5305" string="CDDB access mode">Tryb dostępu do CDDB</entry>
-	<entry id="5306" string="CDDB server">Serwer CDDB</entry>
-	<entry id="5307" string="Port">Port</entry>
-	<entry id="5308" string="eMail address">Adres e-mail</entry>
-	<entry id="5309" string="HTTP settings">Ustawienia HTTP</entry>
-	<entry id="5310" string="Proxy settings">Ustawienia serwera proxy</entry>
-	<entry id="5311" string="Options">Ustawienia</entry>
-	<entry id="5312" string="Automatic CDDB queries">Automatyczne zapytania CDDB</entry>
-	<entry id="5313" string="Prefer CDDB over CD-Text">CDDB ważniejsze od CD-Text</entry>
-	<entry id="5314" string="Enable CDDB cache">Włącz bufor CDDB</entry>
-	<entry id="5315" string="Automatization">Automatyzacja</entry>
-	<entry id="5316" string="Always select first entry">Zawsze wybieraj pierwszą pozycję</entry>
-
-	<section name="Extended">
-	  <entry id="5330" string="Extended CDDB settings">Rozszerzone ustawienia CDDB</entry>
-	  <entry id="5331" string="CGI scripts">Skrypty CGI</entry>
-	  <entry id="5332" string="CDDB query script">Skrypt zapytania CDDB</entry>
-	  <entry id="5333" string="CDDB submit script">Skrypt wysyłania danych do CDDB</entry>
-	  <entry id="5334" string="no proxy">bez serwera proxy</entry>
-	  <entry id="5335" string="Proxy type">Typ serwera proxy</entry>
-	  <entry id="5336" string="Proxy server">Serwer proxy</entry>
-	  <entry id="5337" string="User name">Użytkownik</entry>
-	  <entry id="5338" string="Password">Hasło</entry>
-	</section>
-
-	<section name="Errors">
-	  <entry id="5350" string="Please enter a valid eMail address.">Wprowadź poprawny adres e-mail.</entry>
-	  <entry id="5351" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">Protokół CDDBP freedb nie może być zastosowany na&#10;serwerach proxy HTTP!&#10;&#10;Zmienić protokół na HTTP?</entry>
-	</section>
+      <section name="Metadata">
+	<entry id="5300" string="Metadata providers">Dostawcy metadanych</entry>
+	<entry id="5301" string="Up">Wyżej</entry>
+	<entry id="5302" string="Down">Niżej</entry>
+	<entry id="5303" string="Options">Ustawienia</entry>
+    <entry id="5304" string="Query online databases automatically">Automatycznie wyszukuj w bazach danych online</entry>
+	<entry id="5305" string="Always select first entry">Zawsze wybieraj pierwszą pozycję</entry>
+	<entry id="5306" string="Prefer online data over CD-Text">Preferuj dane online nad CD-Text</entry>
+	<entry id="5307" string="Show a note when no record is found">Pokaż informację, gdy nie znaleziono rekordu</entry>
+	<entry id="5309" string="Configure provider">Skonfiguruj dostawcę</entry>
       </section>
 
       <section name="Language">
@@ -542,7 +619,7 @@
 	<entry id="5517" string="Read chapters from files">Odczytaj rozdziały z plików</entry>
 	<entry id="5518" string="Write chapters to files">Zapisz rozdziały do plików</entry>
 	<entry id="5519" string="Special fields">Pola specjalne</entry>
-	<entry id="5520" string="Write CD table of contents">Zapisz spis treści CD</entry>
+	<entry id="5520" string="Write CD table of contents">Zapisz spis zawartości CD</entry>
 	<entry id="5521" string="Preserve Replay Gain information">Zachowaj informacje Replay Gain</entry>
 	<entry id="5525" string="Prepend zero to track numbers below 10">Dołączaj zero wiodące do numerów ścieżek poniżej 10</entry>
 	<entry id="5526" string="File size limit">Limit rozmiaru pliku</entry>
@@ -790,7 +867,7 @@
 
       <section name="MAD">
 	<entry id="20000" string="Decoding">Dekodowanie</entry>
-	<entry id="20001" string="Enable 24 bit decoding">Włącz dekodowanie 24-bitowe</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Włącz dekodowanie %1-bitowe</entry>
       </section>
 
       <section name="mpg123">
@@ -815,8 +892,8 @@
 	<entry id="23002" string="Enable Speech Bandwidth Extension">Włącz rozszerzenie pasma mowy</entry>
 	<entry id="23003" string="Format">Format</entry>
 	<entry id="23004" string="Sample format">Format próbki</entry>
-	<entry id="23005" string="16 bit integer">16-bitowa całkowita</entry>
-	<entry id="23006" string="32 bit float">32-bitowa zmiennoprzecinkowa</entry>
+	<entry id="23005" string="%1 bit integer">%1-bitowa całkowita</entry>
+	<entry id="23006" string="%1 bit float">%1-bitowa zmiennoprzecinkowa</entry>
       </section>
     </section>
 
@@ -881,12 +958,13 @@
 	  <entry id="32205" string="Enable CRC">Włącz CRC</entry>
 	  <entry id="32206" string="Stereo mode">Tryb stereo</entry>
 	  <entry id="32207" string="auto">automatycznie</entry>
-	  <entry id="32208" string="Stereo">stereo</entry>
-	  <entry id="32209" string="Joint Stereo">wspólne stereo</entry>
-	  <entry id="32210" string="Force Joint Stereo">wymuś wspólne</entry>
-	  <entry id="32211" string="VBR/ABR bitrate range">Zakres przepływności VBR/ABR</entry>
-	  <entry id="32212" string="Set minimum VBR/ABR bitrate">Ustaw minimalną na</entry>
-	  <entry id="32213" string="Set maximum VBR/ABR bitrate">Ustaw maksymalną na</entry>
+	  <entry id="32208" string="Mono">mono</entry>
+	  <entry id="32209" string="Stereo">stereo</entry>
+	  <entry id="32210" string="Joint Stereo">wspólne stereo</entry>
+	  <entry id="32211" string="Force Joint Stereo">wymuś wspólne</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">Zakres przepływności VBR/ABR</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Ustaw minimalną na</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Ustaw maksymalną na</entry>
 	</section>
 
 	<section name="Expert">
@@ -915,11 +993,11 @@
 
       <section name="AAC">
 	<entry id="33000" string="Codec">Kodek</entry>
-	<entry id="33001" string="Quality">Jakość</entry>
-	<entry id="33002" string="Format">Format</entry>
+	<entry id="33001" string="Format">Format</entry>
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">Kodek audio</entry>
+	  <entry id="33101" string="auto select">wybór automatyczny</entry>
 	</section>
 
 	<section name="Quality">
@@ -1040,9 +1118,9 @@
 	<entry id="39000" string="Profile">Profil</entry>
 	<entry id="39001" string="Select encoding profile">Wybierz profil konwersji</entry>
 	<entry id="39002" string="auto">automatyczny</entry>
-	<entry id="39003" string="Narrowband (8 kHz)">wąskopasmowy (8 kHz)</entry>
-	<entry id="39004" string="Wideband (16 kHz)">szerokopasmowy (16 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (32 kHz)">ultraszerokopasmowy (32 kHz)</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">wąskopasmowy (%1 kHz)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">szerokopasmowy (%1 kHz)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">ultraszerokopasmowy (%1 kHz)</entry>
 	<entry id="39006" string="VBR mode">Tryb VBR</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (brak VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
@@ -1268,15 +1346,12 @@
 	<entry id="80105" string="reduced">zredukowany</entry>
 	<entry id="80106" string="on">włączony</entry>
 	<entry id="80107" string="decoupled">rozdzielony</entry>
-	<entry id="80108" string="enhanced 1.5/3 dB">rozszerzony 1,5/3 dB</entry>
-	<entry id="80109" string="enhanced 2/6 dB">rozszerzony 2/6 dB</entry>
-	<entry id="80110" string="enhanced 2.5/9 dB">rozszerzony 2,5/9 dB</entry>
-	<entry id="80111" string="enhanced 3/12 dB">rozszerzony 3/12 dB</entry>
-	<entry id="80112" string="enhanced 3/inf dB">rozszerzony 3/niesk. dB</entry>
-	<entry id="80113" string="Adaptive noise shaping order">Rząd adaptacyjnego kształtowania szumu</entry>
-	<entry id="80114" string="high">wysoki</entry>
-	<entry id="80115" string="Clear Voice Detection">Wykrywanie czystego głosu</entry>
-	<entry id="80116" string="dual">podwójne</entry>
+	<entry id="80108" string="enhanced %2/%3 dB">rozszerzony %2/%3 dB</entry>
+	<entry id="80109" string="enhanced %2/inf dB">rozszerzony %2/niesk. dB</entry>
+	<entry id="80110" string="Adaptive noise shaping order">Rząd adaptacyjnego kształtowania szumu</entry>
+	<entry id="80111" string="high">wysoki</entry>
+	<entry id="80112" string="Clear Voice Detection">Wykrywanie czystego głosu</entry>
+	<entry id="80113" string="dual">podwójne</entry>
       </section>
 
       <section name="OptimFROG Lossless Encoder">
@@ -1499,6 +1574,16 @@
 	<section name="Errors">
 	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">Nie można otworzyć pliku %1&#10;&#10;Błąd %2</entry>
 	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">Nie można zaktualizować znacznika %1&#10;&#10;Błąd %2</entry>
+	</section>
+
+	<section name="Value list">
+	  <entry id="103600" string="Edit values">Edytuj wartości</entry>
+	  <entry id="103601" string="Double-click to edit values">Kliknij dwukrotnie, aby edytować wartości</entry>
+	  <entry id="103602" string="Add">Dodaj</entry>
+	  <entry id="103603" string="Remove">Usuń</entry>
+	  <entry id="103604" string="Move up">Przenieś w górę</entry>
+	  <entry id="103605" string="Move down">Przenieś w dół</entry>
+	  <entry id="103606" string="Close">Zamknij</entry>
 	</section>
       </section>
 

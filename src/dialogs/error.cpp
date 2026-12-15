@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2021 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -36,7 +36,7 @@ freac::ErrorDialog::ErrorDialog(const Array<String> &errors)
 	btn_ok->onAction.Connect(&ErrorDialog::OK, this);
 	btn_ok->SetOrientation(OR_LOWERRIGHT);
 
-	text_errors	= new Text(i18n->AddColon(i18n->TranslateString("%1 errors while processing job").Replace("%1", String::FromInt(errors.Length()))), Point(7, 5));
+	text_errors	= new Text(i18n->AddColon(i18n->TranslateString("%1 errors while processing job").Replace("%1", BoCA::I18n::LocalizeNumber(errors.Length()))), Point(7, 5));
 
 	list_errors	= new ListBox(Point(7, 24), Size(378, 157));
 	list_errors->onSelectEntry.Connect(&ErrorDialog::OnSelectError, this);

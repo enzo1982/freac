@@ -22,7 +22,7 @@
     <entry id="201" string="Total installation progress:">Tổng tiến độ:</entry>
     <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Bạn muốn hủy bỏ phần Cài Đặt?&#10;&#10;Nếu hủy bỏ,chương trình sẽ không được cài đặt vào máy tính&#10;Bạn sẽ phải cài đặt lại một lần nữa để hoàn tất Quá Trình Cài Đặt.</entry>
     <entry id="203" string="Exit Setup">Thoát Cài đặt</entry>
-    <entry id="204" string="The Setup will be cancelled now!">Phần Cài Đặt sẽ bị hủy bỏ ngay bây giờ!</entry>
+    <entry id="204" string="The Setup will be canceled now!">Phần Cài Đặt sẽ bị hủy bỏ ngay bây giờ!</entry>
     <entry id="205" string="Info">Thông tin</entry>
 
     <entry id="300" string="Destination directory">Thư mục Cài Đặt</entry>

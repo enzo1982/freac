@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LangFile>
+  <info>
+    <property name="program">easyUpdate</property>
+    <property name="version">0.3</property>
+    <property name="language">Arabic / العربية</property>
+    <property name="righttoleft">true</property>
+    <property name="encoding">UTF-8</property>
+    <property name="template">eupdate.xml</property>
+    <property name="author">Robert Kausch &lt;robert.kausch@freac.org&gt;</property>
+    <property name="url">http://www.chapter0.net/easyUpdate/</property>
+  </info>
+  <data>
+    <entry id="1" string="Cancel">إلغاء</entry>
+    <entry id="2" string="Install">تثبيت</entry>
+    <entry id="3" string="Show unstable releases">إظهار الإصدارات غير المستقرة</entry>
+    <entry id="4" string="Select the updated program version to be installed:">اختر إصدار البرنامج المحدَّث المراد تثبيته:</entry>
+    <entry id="5" string="You can select optional components to be installed:">يمكنك اختيار مكونات اختيارية لتثبيتها:</entry>
+    <entry id="6" string="Version ID">معرّف الإصدار</entry>
+    <entry id="7" string="Package">الحزمة</entry>
+    <entry id="8" string="Description">الوصف</entry>
+    <entry id="9" string="Latest">الأحدث</entry>
+    <entry id="10" string="Size">الحجم</entry>
+    <entry id="11" string="Yes">نعم</entry>
+    <entry id="12" string="No">لا</entry>
+    <entry id="13" string="unknown">غير معروف</entry>
+    <entry id="14" string="Installing files...">جارٍ تثبيت الملفات...</entry>
+    <entry id="15" string="Installing file:">جارٍ تثبيت الملف:</entry>
+    <entry id="16" string="Downloading file:">جارٍ تنزيل الملف:</entry>
+    <entry id="17" string="Extracting file:">جارٍ استخراج الملف:</entry>
+    <entry id="18" string="Update complete">اكتمل التحديث</entry>
+    <entry id="19" string="Your application has been successfully updated!">تم تحديث تطبيقك بنجاح!</entry>
+    <entry id="20" string="Error">خطأ</entry>
+    <entry id="21" string="Error downloading package!">خطأ أثناء تنزيل الحزمة!</entry>
+    <entry id="22" string="Error installing &quot;%1&quot;!&#10;&#10;Access to the application directory was denied.">خطأ أثناء تثبيت &quot;%1&quot;!&#10;&#10;تم رفض الوصول إلى مجلد التطبيق.</entry>
+  </data>
+</LangFile>

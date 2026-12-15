@@ -51,6 +51,7 @@ REQUIRES="
 	lib:libcdio$secondaryArchSuffix
 	lib:libcdio_cdda$secondaryArchSuffix
 	lib:libcdio_paranoia$secondaryArchSuffix
+	lib:libfaac$secondaryArchSuffix >= 3
 	lib:libfaad$secondaryArchSuffix
 	lib:libfdk_aac$secondaryArchSuffix
 	lib:libFLAC$secondaryArchSuffix

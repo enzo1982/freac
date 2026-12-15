@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LangFile>
+  <info>
+    <property name="program">easyUpdate</property>
+    <property name="version">0.3</property>
+    <property name="language">Persian / فارسی</property>
+    <property name="righttoleft">true</property>
+    <property name="encoding">UTF-8</property>
+    <property name="template">eupdate.xml</property>
+    <property name="author">Robert Kausch &lt;robert.kausch@freac.org&gt;</property>
+    <property name="url">http://www.chapter0.net/easyUpdate/</property>
+  </info>
+  <data>
+    <entry id="1" string="Cancel">لغو</entry>
+    <entry id="2" string="Install">نصب</entry>
+    <entry id="3" string="Show unstable releases">نمایش نسخه‌های ناپایدار</entry>
+    <entry id="4" string="Select the updated program version to be installed:">نسخه به‌روزشده برنامه را برای نصب انتخاب کنید:</entry>
+    <entry id="5" string="You can select optional components to be installed:">می‌توانید اجزای اختیاری را برای نصب انتخاب کنید:</entry>
+    <entry id="6" string="Version ID">شناسه نسخه</entry>
+    <entry id="7" string="Package">بسته</entry>
+    <entry id="8" string="Description">توضیحات</entry>
+    <entry id="9" string="Latest">آخرین</entry>
+    <entry id="10" string="Size">اندازه</entry>
+    <entry id="11" string="Yes">بله</entry>
+    <entry id="12" string="No">خیر</entry>
+    <entry id="13" string="unknown">نامشخص</entry>
+    <entry id="14" string="Installing files...">در حال نصب فایل‌ها...</entry>
+    <entry id="15" string="Installing file:">در حال نصب فایل:</entry>
+    <entry id="16" string="Downloading file:">در حال دانلود فایل:</entry>
+    <entry id="17" string="Extracting file:">در حال استخراج فایل:</entry>
+    <entry id="18" string="Update complete">بروزرسانی کامل شد</entry>
+    <entry id="19" string="Your application has been successfully updated!">برنامه شما با موفقیت بروزرسانی شد!</entry>
+    <entry id="20" string="Error">خطا</entry>
+    <entry id="21" string="Error downloading package!">خطا در دانلود بسته!</entry>
+    <entry id="22" string="Error installing &quot;%1&quot;!&#10;&#10;Access to the application directory was denied.">خطا در نصب &quot;%1&quot;!&#10;&#10;دسترسی به پوشه برنامه رد شد.</entry>
+  </data>
+</LangFile>

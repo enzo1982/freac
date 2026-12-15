@@ -82,7 +82,7 @@ cd tools
 PREVIOUS_PATH=$PATH
 export PATH=/usr/bin
 
-./build-codecs faad2 fdk-aac mp4v2
+./build-codecs faac faad2 fdk-aac mp4v2
 ./build-codecs lame mpg123
 ./build-codecs libogg opus speex vorbis
 ./build-codecs flac mac musepack wavpack

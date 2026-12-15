@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2023 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -153,13 +153,11 @@ namespace freac
 			Void						 ReadCD()				{ ReadCD(False); }
 			Void						 ReadCD(Bool);
 
-			Void						 QueryCDDB();
-			Void						 QueryCDDBLater();
-			Void						 SubmitCDDBData();
+			Void						 QueryMetadata();
+			Void						 QueryMetadataLater();
+			Void						 SubmitMetadata();
 
-			Void						 ManageCDDBData();
-			Void						 ManageCDDBBatchData();
-			Void						 ManageCDDBBatchQueries();
+			Void						 ManageMetadataQueries();
 
 			Void						 AddFilesFromDirectory();
 			Void						 AddFilesByPattern();

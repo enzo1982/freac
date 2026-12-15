@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2023 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -292,6 +292,19 @@ Void BoCA::LayerTagBasic::OnChangeLanguageSettings()
 	text_disc->SetX(maxTextSize2 + 68);
 	text_year->SetX(maxTextSize2 + 68);
 
+	/* Keep track and disc numbers in left to right order in right to left
+	 * layouts, as number sequences like 3/12 are read from left to right.
+	 */
+	Bool	 rightToLeft = i18n->IsActiveLanguageRightToLeft();
+	Int	 innerX	     = Math::Min(edit_track->GetX(), edit_ntracks->GetX());
+	Int	 outerX	     = Math::Max(edit_track->GetX(), edit_ntracks->GetX());
+
+	edit_track->SetX(rightToLeft ? innerX : outerX);
+	edit_ntracks->SetX(rightToLeft ? outerX : innerX);
+
+	edit_disc->SetX(rightToLeft ? innerX : outerX);
+	edit_ndiscs->SetX(rightToLeft ? outerX : innerX);
+
 	group_albumart->SetText(i18n->TranslateString("Album art"));
 
 	text_albumart->SetText(i18n->AddColon(i18n->TranslateString("Artwork")));
@@ -555,13 +568,13 @@ Void BoCA::LayerTagBasic::OnSelectTrack(const Track &nTrack)
 	edit_genre->SetValues(Info::GetInfoList(&info, INFO_GENRES));
 	edit_comment->SetText(info.comment);
 
-	edit_year->SetText(info.year > 0 ? String::FromInt(info.year) : String());
+	edit_year->SetText(info.year > 0 ? I18n::LocalizeNumberString(String::FromInt(info.year)) : String());
 
-	edit_track->SetText(info.track > 0 ? String(info.track < 10 ? "0" : NIL).Append(String::FromInt(info.track)) : String());
-	edit_ntracks->SetText(info.numTracks > 0 ? String(info.numTracks < 10 ? "0" : NIL).Append(String::FromInt(info.numTracks)) : String());
+	edit_track->SetText(info.track > 0 ? I18n::LocalizeNumber(info.track, 2) : String());
+	edit_ntracks->SetText(info.numTracks > 0 ? I18n::LocalizeNumber(info.numTracks, 2) : String());
 
-	edit_disc->SetText(info.disc > 0 ? String(info.disc < 10 ? "0" : NIL).Append(String::FromInt(info.disc)) : String());
-	edit_ndiscs->SetText(info.numDiscs > 0 ? String(info.numDiscs < 10 ? "0" : NIL).Append(String::FromInt(info.numDiscs)) : String());
+	edit_disc->SetText(info.disc > 0 ? I18n::LocalizeNumber(info.disc, 2) : String());
+	edit_ndiscs->SetText(info.numDiscs > 0 ? I18n::LocalizeNumber(info.numDiscs, 2) : String());
 
 	EditBox	*activeEditBox = GetActiveEditBox();
 
@@ -630,13 +643,13 @@ Void BoCA::LayerTagBasic::OnSelectAlbum(const Track &nTrack)
 	edit_genre->SetValues(Info::GetInfoList(&info, INFO_GENRES));
 	edit_comment->SetText(info.comment);
 
-	edit_year->SetText(info.year > 0 ? String::FromInt(info.year) : String());
+	edit_year->SetText(info.year > 0 ? I18n::LocalizeNumberString(String::FromInt(info.year)) : String());
 
 	edit_track->SetText(NIL);
-	edit_ntracks->SetText(info.numTracks > 0 ? String(info.numTracks < 10 ? "0" : NIL).Append(String::FromInt(info.numTracks)) : String());
+	edit_ntracks->SetText(info.numTracks > 0 ? I18n::LocalizeNumber(info.numTracks, 2) : String());
 
-	edit_disc->SetText(info.disc > 0 ? String(info.disc < 10 ? "0" : NIL).Append(String::FromInt(info.disc)) : String());
-	edit_ndiscs->SetText(info.numDiscs > 0 ? String(info.numDiscs < 10 ? "0" : NIL).Append(String::FromInt(info.numDiscs)) : String());
+	edit_disc->SetText(info.disc > 0 ? I18n::LocalizeNumber(info.disc, 2) : String());
+	edit_ndiscs->SetText(info.numDiscs > 0 ? I18n::LocalizeNumber(info.numDiscs, 2) : String());
 
 	EditBox	*activeEditBox = GetActiveEditBox();
 
@@ -710,14 +723,14 @@ Void BoCA::LayerTagBasic::OnModifyTrack()
 
 	if (!edit_genre->IsReadOnly())	TagUtilities::SetSingleInfo(info, INFO_GENRES,	edit_genre->GetText());
 
-	info.year	= edit_year->GetText().ToInt();
+	info.year	= I18n::ParseLocalizedInt(edit_year->GetText());
 	info.comment	= edit_comment->GetText();
 
-	info.track	= edit_track->GetText().ToInt();
-	info.numTracks	= edit_ntracks->GetText().ToInt();
+	info.track	= I18n::ParseLocalizedInt(edit_track->GetText());
+	info.numTracks	= I18n::ParseLocalizedInt(edit_ntracks->GetText());
 
-	info.disc	= edit_disc->GetText().ToInt();
-	info.numDiscs	= edit_ndiscs->GetText().ToInt();
+	info.disc	= I18n::ParseLocalizedInt(edit_disc->GetText());
+	info.numDiscs	= I18n::ParseLocalizedInt(edit_ndiscs->GetText());
 
 	track.SetInfo(info);
 
