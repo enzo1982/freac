@@ -38,10 +38,10 @@
     <entry id="313" string="Composer">Композитор</entry>
     <entry id="314" string="Tempo">Темпо</entry>
     <entry id="315" string="ISRC">ISRC</entry>
-    <entry id="316" string="Musical key">Музичка нота</entry>
+    <entry id="316" string="Musical key">Тоналитет</entry>
 
     <entry id="350" string="unknown artist">непознат извођач</entry>
-    <entry id="351" string="unknown title">напознат назив</entry>
+    <entry id="351" string="unknown title">непознат назив</entry>
     <entry id="352" string="unknown album">непознат албум</entry>
     <entry id="353" string="unknown genre">непознат жанр</entry>
     <entry id="354" string="unknown year">непозната година</entry>
@@ -49,7 +49,7 @@
     <entry id="356" string="unknown composer">непознат композитор</entry>
     <entry id="357" string="unknown album artist">непознат извођач на албуму</entry>
     <entry id="358" string="unknown tempo">непознат темпо</entry>
-    <entry id="359" string="unknown key">непозната нота</entry>
+    <entry id="359" string="unknown key">непознат тоналитет</entry>
 
     <entry id="380" string="hidden track">скривена песма</entry>
 
@@ -69,6 +69,7 @@
       <entry id="516" string="%1 bytes">%1 бајт/а/ова</entry>
       <entry id="517" string="%1 kB">%1 кБ</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">%1x</entry>
     </section>
 
     <section name="Media types">
@@ -97,7 +98,7 @@
       <section name="File">
 	<entry id="1100" string="Add">Додај</entry>
 	<entry id="1101" string="Remove">Уклони</entry>
-	<entry id="1102" string="Load joblist">Учитавање листе задатака</entry>
+	<entry id="1102" string="Load joblist">Учитај листу задатака</entry>
 	<entry id="1103" string="Save joblist">Сачувај листу задатака</entry>
 	<entry id="1104" string="Clear joblist">Очисти листу задатака</entry>
 	<entry id="1105" string="Exit">Излаз</entry>
@@ -107,13 +108,21 @@
 	<entry id="1109" string="From folder">Из фолдера</entry>
       </section>
 
+      <section name="Database">
+	<entry id="1200" string="Query online databases">Претражи онлајн базе података</entry>
+	<entry id="1201" string="Submit disc data">Пошаљи податке о диску</entry>
+	<entry id="1202" string="Query online databases later">Претражи онлајн базе података касније</entry>
+	<entry id="1204" string="Show queued database queries">Прикажи упите на чекању</entry>
+	<entry id="1207" string="Automatic online database queries">Аутоматски упити онлајн базама података</entry>
+      </section>
+
       <section name="Options">
 	<entry id="1300" string="General settings">Општа подешења</entry>
 	<entry id="1301" string="Configure signal processing">Подеси обраду сигнала</entry>
 	<entry id="1302" string="Configure selected encoder">Подеси изабрани енкодер</entry>
 	<entry id="1303" string="Active CD-ROM drive">Активан ЦД РОМ уређај</entry>
 	<entry id="1304" string="Active configuration">Активна поставка</entry>
-	<entry id="1305" string="Default configuration">Усађена поставка</entry>
+	<entry id="1305" string="Default configuration">Подразумевана поставка</entry>
       </section>
 
       <section name="Processing">
@@ -139,12 +148,12 @@
       <section name="Help">
 	<entry id="1600" string="Help topics">Теме помоћи</entry>
 	<entry id="1601" string="Show Tip of the Day">Прикажи Савет дана</entry>
-	<entry id="1602" string="Check for updates now">Провери сада за надоградње</entry>
+	<entry id="1602" string="Check for updates now">Провери надоградње сада</entry>
 	<entry id="1603" string="Check for updates at startup">Провери надоградње при покретању</entry>
 	<entry id="1604" string="About %1">О %1-у</entry>
 	<entry id="1605" string="index_en.html">index.html</entry>
-	<entry id="1606" string="Report an issue">Извести о проблему</entry>
-	<entry id="1607" string="Suggest a feature">Предложи нову опцију</entry>
+	<entry id="1606" string="Report an issue">Пријави проблем</entry>
+	<entry id="1607" string="Suggest a feature">Предложи нову функцију</entry>
       </section>
     </section>
 
@@ -153,19 +162,21 @@
       <entry id="2001" string="Add audio CD contents to the joblist">Додај садржај аудио диска у листу задатака</entry>
       <entry id="2002" string="Remove the selected entry from the joblist">Уклони изабрану ставку са листе задатака</entry>
       <entry id="2003" string="Clear the entire joblist">Очисти целу листу задатака</entry>
+      <entry id="2004" string="Query online databases">Претражи онлајн базе података</entry>
+      <entry id="2005" string="Submit disc data">Пошаљи податке о диску</entry>
       <entry id="2006" string="Configure general settings">Уреди општа подешења</entry>
       <entry id="2007" string="Configure signal processing">Подеси обраду сигнала</entry>
       <entry id="2008" string="Configure the selected audio encoder">Подеси изабрани аудио енкодер</entry>
       <entry id="2009" string="Start the encoding process">Покрени енкодовање</entry>
       <entry id="2010" string="Start the encoding process (deleting original files)">Започни енкодовање (обриши изворне фајлове)</entry>
       <entry id="2011" string="Pause/resume encoding">Паузирај/настави енкодовање</entry>
-      <entry id="2012" string="Stop encoding">Прекид енкодовања</entry>
-      <entry id="2013" string="Open the output splitting tool">Отвори алат за излазно раздвајање</entry>
+      <entry id="2012" string="Stop encoding">Прекини енкодовање</entry>
+      <entry id="2013" string="Open the output splitting tool">Отвори алат за раздвајање излаза</entry>
     </section>
 
     <section name="Joblist">
       <entry id="3000" string="Time left">Преостало време</entry>
-      <entry id="3001" string="File progress">Напредовање фајла/посла</entry>
+      <entry id="3001" string="File progress">Напредовање фајла</entry>
       <entry id="3002" string="Output folder">Излазни фолдер</entry>
       <entry id="3003" string="%1 file(s) in joblist">%1 фајл/а/ова у листи задатака</entry>
       <entry id="3004" string="Show title info">Прикажи инфо о називу</entry>
@@ -176,15 +187,15 @@
       <entry id="3009" string="Toggle selection">Обрни избор</entry>
       <entry id="3010" string="ripping/decoding">риповање/декодовање</entry>
       <entry id="3011" string="encoding">енкодовање</entry>
-      <entry id="3012" string="Create playlist">Креирај листу</entry>
+      <entry id="3012" string="Create playlist">Креирај листу за репродукцију</entry>
       <entry id="3013" string="Create cue sheet">Креирај cue лист</entry>
-      <entry id="3014" string="Select">Претражи</entry>
+      <entry id="3014" string="Select">Одабери</entry>
       <entry id="3015" string="Encode to a single file">Енкодуј у један фајл</entry>
       <entry id="3016" string="Remove">Уклони</entry>
       <entry id="3017" string="Clear joblist">Очисти листу задатака</entry>
-      <entry id="3018" string="Use for all selected tracks">Користи за све изабране ставке</entry>
-      <entry id="3019" string="Interpret string as">Преведи стринг као</entry>
-      <entry id="3020" string="selected tracks">одабрана/е ставка/е</entry>
+      <entry id="3018" string="Use for all selected tracks">Користи за све изабране песме</entry>
+      <entry id="3019" string="Interpret string as">Тумачи низ као</entry>
+      <entry id="3020" string="selected tracks">изабране песме</entry>
       <entry id="3021" string="Adjust upper/lower case">Подеси ВЕЛИКА/мала слова</entry>
       <entry id="3022" string="all words upper case">све речи ВЕЛИКИМ словима</entry>
       <entry id="3023" string="long words upper case">дугачке речи ВЕЛИКИМ словима</entry>
@@ -202,26 +213,26 @@
       <entry id="3035" string="File">Фајл</entry>
       <entry id="3036" string="Size">Величина</entry>
       <entry id="3037" string="Bitrate">Стопа битова</entry>
-      <entry id="3038" string="Audio Files">Аудио фајл/ови</entry>
+      <entry id="3038" string="Audio Files">Аудио фајлови</entry>
       <entry id="3039" string="All Files">Сви фајлови</entry>
-      <entry id="3040" string="Playlist Files">Фајлови са листе</entry>
+      <entry id="3040" string="Playlist Files">Фајлови листа за репродукцију</entry>
       <entry id="3041" string="Joblist">Листа задатака</entry>
       <entry id="3042" string="Other">Остало</entry>
       <entry id="3043" string="Output file name">Излазни назив фајла</entry>
-      <entry id="3044" string="verifying">овера</entry>
+      <entry id="3044" string="verifying">провера</entry>
       <entry id="3045" string="Open">Отвори</entry>
       <entry id="3046" string="CD drive">ЦД уређај</entry>
       <entry id="3047" string="Disc ID">ИД диска</entry>
 
       <section name="File">
-	<entry id="3050" string="Current file">Енкодовање фајла</entry>
+	<entry id="3050" string="Current file">Тренутни фајл</entry>
 	<entry id="3051" string="none">ниједан</entry>
 	<entry id="3052" string="Skip current file">Прескочи тренутни фајл</entry>
       </section>
 
       <section name="Decoder">
 	<entry id="3060" string="Active decoder">Активни декодер</entry>
-	<entry id="3061" string="none">непознато</entry>
+	<entry id="3061" string="none">ниједан</entry>
       </section>
 
       <section name="Filters">
@@ -246,15 +257,15 @@
       <section name="Add by pattern">
 	<entry id="3200" string="Add files by pattern">Додај фајлове по шаблону</entry>
 	<entry id="3201" string="Pattern">Шаблон</entry>
-	<entry id="3202" string="Start folder">Покрени фолдер</entry>
-	<entry id="3203" string="Filename pattern">Шаблон назива</entry>
+	<entry id="3202" string="Start folder">Почетни фолдер</entry>
+	<entry id="3203" string="Filename pattern">Шаблон назива фајла</entry>
 	<entry id="3204" string="Search subfolders">Претражи подфолдере</entry>
 	<entry id="3205" string="Select the folder to add to the joblist">Изабери фолдер за додавање на листу задатака</entry>
       </section>
 
       <section name="Character set">
-	<entry id="3300" string="Character set">Подешење карактера</entry>
-	<entry id="3301" string="Choose character set">Одабери подешење карактера</entry>
+	<entry id="3300" string="Character set">Скуп карактера</entry>
+	<entry id="3301" string="Choose character set">Одабери скуп карактера</entry>
       </section>
 
       <section name="Errors">
@@ -287,10 +298,10 @@
 
       <section name="Convert">
 	<entry id="3700" string="Checking sample formats">Провера формата семпла</entry>
-	<entry id="3701" string="Checking for lossy to lossless conversion">Провера конверзије са губицима у конвезију без губитака</entry>
+	<entry id="3701" string="Checking for lossy to lossless conversion">Провера конверзије са губицима у конверзију без губитака</entry>
 	<entry id="3702" string="Checking output file names">Провера излазних назива фајлова</entry>
 	<entry id="3703" string="Converting %1">Конверзија %1</entry>
-	<entry id="3704" string="Verifying %1">Овера %1</entry>
+	<entry id="3704" string="Verifying %1">Провера %1</entry>
 	<entry id="3705" string="Conversion canceled">Конверзија отказана</entry>
 	<entry id="3706" string="Conversion finished">Конверзија завршена</entry>
 	<entry id="3707" string="Conversion finished with %1 warnings">Конверзија завршена са %1 упозорења</entry>
@@ -308,36 +319,70 @@
     <section name="Metadata">
 
       <section name="Query">
+	<entry id="4000" string="Online database query">Упит онлајн бази података</entry>
+	<entry id="4001" string="Querying %1">Упит за %1</entry>
+	<entry id="4002" string="No record for this disc was found in the online databases.">За овај диск није пронађен запис у онлајн базама података.</entry>
 	<entry id="4003" string="Would you like to perform this query again later?">Желите ли да касније поновите овај упит?</entry>
 	<entry id="4004" string="Would you like to perform the remaining queries again later?">Желите ли да касније поновите преостале упите?</entry>
+	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">Ниједан добављач метаподатака није омогућен. Молимо омогућите једног на страници Претрага метаподатака у поставкама.</entry>
 	<entry id="4007" string="Multiple matches found">Нађено више поклапања</entry>
 	<entry id="4008" string="No exact matches found">Нису нађена тачна поклапања</entry>
 	<entry id="4009" string="Matches">Поклапања</entry>
 	<entry id="4010" string="Select the entry that best fits your CD">Изаберите податак који највише одговара Вашем ЦД-у</entry>
-	<entry id="4013" string="none">ниједан</entry>
+	<entry id="4011" string="Provider">Добављач</entry>
+	<entry id="4012" string="Match">Поклапање</entry>
+	<entry id="4013" string="none">ниједно</entry>
+	<entry id="4017" string="No matches found">Нису нађена поклапања</entry>
+	<entry id="4018" string="No record was found for %1.">Није пронађен запис за %1.</entry>
 	<entry id="4019" string="Preview">Преглед</entry>
 	<entry id="4020" string="loading preview">учитавање прегледа</entry>
+	<entry id="4021" string="Unable to load preview.">Није могуће учитати преглед.</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">Или потражите запис према ИД-у или URL-у издања</entry>
+	<entry id="4023" string="ID or URL">ИД или URL</entry>
+	<entry id="4024" string="Look up">Потражи</entry>
+	<entry id="4025" string="Looking up">Претрага у току</entry>
+	<entry id="4026" string="No provider accepts this ID or URL.">Ниједан добављач не прихвата овај ИД или URL.</entry>
+	<entry id="4027" string="No release with a disc like this one was found for this ID.">За овај ИД није пронађено издање са оваквим диском.</entry>
+	<entry id="4028" string="Unable to look up this ID: %1">Није могуће потражити овај ИД: %1</entry>
+	<entry id="4029" string="Look up a release">Потражи издање</entry>
+	<entry id="4030" string="The online databases could not be queried for %1.">Није било могуће послати упит онлајн базама података за %1.</entry>
+	<entry id="4031" string="No provider can look up %1 automatically.">Ниједан добављач не може аутоматски да потражи %1.</entry>
+	<entry id="4032" string="Downloading album art">Преузимање слике омота</entry>
+	<entry id="4033" string="loading album art">учитавање слике омота</entry>
       </section>
 
       <section name="Queue">
+	<entry id="4100" string="%1 tracks, disc ID %2">Песама: %1, ИД диска %2</entry>
+	<entry id="4101" string="Queued queries">Упити на чекању</entry>
+	<entry id="4102" string="Discs to look up">Дискови за претрагу</entry>
 	<entry id="4104" string="Remove entry">Уклони запис</entry>
 	<entry id="4105" string="Query">Упит</entry>
-	<entry id="4106" string="Query all">Упит свега</entry>
-	<entry id="4107" string="Querying CD information">Упити за информације о ЦД-у</entry>
+	<entry id="4106" string="Query all">Упит за све</entry>
+	<entry id="4107" string="Querying CD information">Упит за информације о ЦД-у</entry>
+	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">Ниједна песма са овог диска није на листи задатака. Додајте диск или његове фајлове и поновите упит.</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">Ниједна песма са дискова на чекању (%1) није на листи задатака. Додајте дискове или њихове фајлове и поновите упит.</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">У онлајн базама података није пронађен запис за дискове на чекању (%1).</entry>
+	<entry id="4112" string="Unable to save the queue of metadata queries.">Није могуће сачувати ред упита за метаподатке.</entry>
       </section>
 
       <section name="Submit">
+	<entry id="4200" string="Disc data">Подаци о диску</entry>
+	<entry id="4201" string="Online database">Онлајн база података</entry>
+	<entry id="4202" string="No enabled online database takes submits.">Ниједна омогућена онлајн база података не прихвата пријаве.</entry>
+	<entry id="4203" string="You finish the submit on the web site.">Пријаву завршавате на веб сајту.</entry>
 	<entry id="4205" string="Submit">Пријави</entry>
 	<entry id="4206" string="Submitting CD information">Пријава ЦД информација</entry>
 	<entry id="4207" string="Update joblist with this information">Ажурирај листу задатака овом информацијом</entry>
 	<entry id="4208" string="Status">Статус</entry>
 	<entry id="4209" string="No audio CD in drive!">Нема аудио диска у уређају!</entry>
 	<entry id="4210" string="Successfully read CD!">ЦД успешно очитан!</entry>
-	<entry id="4212" string="Data track">Податковни запис</entry>
+	<entry id="4212" string="Data track">Песма са подацима</entry>
 	<entry id="4213" string="Active CD-ROM drive">Активан ЦД РОМ уређај</entry>
 
 	<section name="Errors">
 	  <entry id="4220" string="Please fill all fields and track titles before submitting.">Молимо, пре пријаве, попуните сва поља и називе.</entry>
+	  <entry id="4221" string="The web browser could not be opened.">Није могуће отворити веб прегледач.</entry>
+	  <entry id="4222" string="Unable to submit CD information.">Није могуће пријавити информације о ЦД-у</entry>
 	</section>
       </section>
 
@@ -350,14 +395,20 @@
 	  <entry id="4520" string="Various artists">Разни извођачи</entry>
 
 	  <section name="Errors">
-	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">Појава грешке приликом повезивања са freedb сервером.</entry>
+	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">Дошло је до грешке приликом повезивања са freedb сервером.</entry>
+	    <entry id="4531" string="The disc has no table of contents.">Диск нема табелу садржаја.</entry>
+	    <entry id="4532" string="Unable to write to the local CDDB database.">Није могуће писати у локалну CDDB базу.</entry>
+	    <entry id="4533" string="Unable to add the record to the submit queue.">Није могуће додати запис у ред за пријаву.</entry>
 	  </section>
 	</section>
 
 	<section name="Query">
-
 	  <section name="Errors">
-	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Појавила се грешка приликом повезивања са freedb сервером.</entry>
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Дошло је до грешке приликом повезивања са freedb сервером.</entry>
+	    <entry id="4541" string="Unable to read the local CDDB database.">Није могуће читати локалну CDDB базу.</entry>
+	    <entry id="4542" string="The record ID %1 is not valid.">ИД записа %1 није исправан.</entry>
+	    <entry id="4543" string="The record %1 is not in the result of the last query.">Запис %1 није у резултату последњег упита.</entry>
+	    <entry id="4544" string="Unable to download album art.">Није могуће преузети слику омота.</entry>
 	  </section>
 	</section>
 
@@ -370,26 +421,28 @@
 	  <entry id="4555" string="CDDB access mode">CDDB режим приступа</entry>
 	  <entry id="4556" string="CDDB server">CDDB сервер</entry>
 	  <entry id="4557" string="Port">Порт</entry>
-	  <entry id="4558" string="eMail address">еМejл адреса</entry>
+	  <entry id="4558" string="eMail address">еМејл адреса</entry>
 	  <entry id="4559" string="HTTP settings">HTTP подешења</entry>
 	  <entry id="4560" string="Proxy settings">Прокси подешења</entry>
 	  <entry id="4561" string="Cache">Кеш</entry>
 	  <entry id="4562" string="Enable CDDB cache">Омогући CDDB кеш</entry>
+	  <entry id="4564" string="Submits">Пријаве</entry>
+	  <entry id="4565" string="Queue submits and send them later">Стави пријаве на чекање и пошаљи их касније</entry>
 
 	  <section name="Extended">
 	    <entry id="4570" string="Extended CDDB settings">Проширена CDDB подешења</entry>
 	    <entry id="4571" string="CGI scripts">CGI скрипте</entry>
 	    <entry id="4572" string="CDDB query script">Скрипта CDDB упита</entry>
 	    <entry id="4573" string="CDDB submit script">Скрипта CDDB пријаве</entry>
-	    <entry id="4574" string="no proxy">без прокси-ја</entry>
-	    <entry id="4575" string="Proxy type">Тип прокси-ја</entry>
+	    <entry id="4574" string="no proxy">без проксија</entry>
+	    <entry id="4575" string="Proxy type">Тип проксија</entry>
 	    <entry id="4576" string="Proxy server">Прокси сервер</entry>
-	    <entry id="4577" string="User name">Корисниково име</entry>
+	    <entry id="4577" string="User name">Корисничко име</entry>
 	    <entry id="4578" string="Password">Лозинка</entry>
 	  </section>
 
 	  <section name="Errors">
-	    <entry id="4580" string="Please enter a valid eMail address.">Молимо унесите исправну еМejл адресу.</entry>
+	    <entry id="4580" string="Please enter a valid eMail address.">Молимо унесите исправну еМејл адресу.</entry>
 	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">freedb CDDBP протокол не може се користити&#10;преко HTTP пренаупућених проксија!&#10;&#10;Да ли желите да измените протокол у HTTP?</entry>
 	  </section>
 	</section>
@@ -409,12 +462,69 @@
 	<section name="Manage cache">
 	  <entry id="4650" string="CDDB data">CDDB подаци</entry>
 	  <entry id="4651" string="Update joblist with this information">Ажурирај листу задатака овом информацијом</entry>
-	  <entry id="4652" string="Charset">Сет карактера</entry>
+	  <entry id="4652" string="Charset">Скуп карактера</entry>
 	  <entry id="4653" string="Downloaded CDDB entries">Преузети CDDB подаци</entry>
 	  <entry id="4654" string="Disc name">Назив диска</entry>
 	  <entry id="4655" string="Preview">Преглед</entry>
-	  <entry id="4656" string="Remove entry">Уклони податак</entry>
-	  <entry id="4657" string="Save entry">Сачувај податак</entry>
+	  <entry id="4656" string="Remove entry">Уклони запис</entry>
+	  <entry id="4657" string="Save entry">Сачувај запис</entry>
+	</section>
+      </section>
+
+      <section name="MusicBrainz">
+
+	<section name="Errors">
+	  <entry id="4700" string="Unable to connect to %1.">Није могуће повезивање са %1.</entry>
+	  <entry id="4701" string="The server %1 returned the HTTP status %2.">Сервер %1 је вратио HTTP статус %2.</entry>
+	  <entry id="4702" string="The answer of %1 could not be read.">Није могуће прочитати одговор од %1.</entry>
+	  <entry id="4703" string="The record %1 is not in the answer of the server.">Запис %1 није у одговору сервера.</entry>
+	  <entry id="4704" string="The disc has no table of contents.">Диск нема табелу садржаја.</entry>
+	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 није исправан ИД издања на MusicBrainz-у</entry>
+	  <entry id="4706" string="Unable to download album art.">Није могуће преузети слику омота.</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4750" string="Server">Сервер</entry>
+	  <entry id="4751" string="Server URL">URL сервера</entry>
+	  <entry id="4752" string="Enter the address of a mirror to use it instead of musicbrainz.org.">Унесите адресу сервера-огледала да бисте га користили уместо musicbrainz.org.</entry>
+
+	  <section name="Errors">
+	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">Молимо унесите URL сервера који почиње са http:// или https://.</entry>
+	  </section>
+	</section>
+      </section>
+
+      <section name="Album art">
+
+	<section name="Configuration">
+	  <entry id="4800" string="Album art">Слика омота</entry>
+	  <entry id="4801" string="Enable Cover Art Archive lookup">Омогући претрагу Cover Art Archive-а</entry>
+	  <entry id="4802" string="Cover Art Archive URL">URL Cover Art Archive-а</entry>
+	  <entry id="4803" string="Album art size">Величина слике омота</entry>
+	  <entry id="4804" string="%1 pixels">%1 пиксела</entry>
+	  <entry id="4805" string="Original size">Изворна величина</entry>
+	  <entry id="4806" string="Album art types">Врсте слика омота</entry>
+
+	  <section name="Types">
+	    <entry id="4810" string="Front">Предња страна</entry>
+	    <entry id="4811" string="Back">Задња страна</entry>
+	    <entry id="4812" string="Booklet">Књижица</entry>
+	    <entry id="4813" string="Medium">Медијум</entry>
+	    <entry id="4814" string="Tray">Лежиште</entry>
+	    <entry id="4815" string="Obi">Оби</entry>
+	    <entry id="4816" string="Spine">Хрбат</entry>
+	    <entry id="4817" string="Track">Песма</entry>
+	    <entry id="4818" string="Liner">Унутрашњи омот</entry>
+	    <entry id="4819" string="Sticker">Налепница</entry>
+	    <entry id="4820" string="Poster">Постер</entry>
+	    <entry id="4821" string="Matrix/Runout">Број матрице</entry>
+	    <entry id="4822" string="Top">Горња страна</entry>
+	    <entry id="4823" string="Bottom">Доња страна</entry>
+	    <entry id="4824" string="Panel">Панел</entry>
+	    <entry id="4825" string="Watermark">Водени жиг</entry>
+	    <entry id="4826" string="Raw/Unedited">Необрађено</entry>
+	    <entry id="4827" string="Other">Остало</entry>
+	  </section>
 	</section>
       </section>
     </section>
@@ -422,33 +532,34 @@
     <section name="Configuration">
       <entry id="5000" string="General settings setup">Општа подешења</entry>
       <entry id="5001" string="Encoders">Енкодери</entry>
-      <entry id="5002" string="Playlists">Листе покретања</entry>
+      <entry id="5002" string="Playlists">Листе за репродукцију</entry>
       <entry id="5003" string="Language">Језик</entry>
-      <entry id="5005" string="Interface">Изглед апликације</entry>
+      <entry id="5005" string="Interface">Интерфејс</entry>
       <entry id="5006" string="Metadata">Метаподаци</entry>
       <entry id="5007" string="Components">Компоненте</entry>
       <entry id="5013" string="Active configuration">Активна поставка</entry>
       <entry id="5014" string="New">Ново</entry>
       <entry id="5015" string="Delete">Обриши</entry>
       <entry id="5016" string="Command line arguments">Аргументи командне линије</entry>
-      <entry id="5017" string="Resulting arguments string">Резултат низа аргумената</entry>
-      <entry id="5018" string="Default configuration">Усађена поставка</entry>
+      <entry id="5017" string="Resulting arguments string">Резултујући низ аргумената</entry>
+      <entry id="5018" string="Default configuration">Подразумевана поставка</entry>
       <entry id="5019" string="New configuration">Нова поставка</entry>
       <entry id="5020" string="Ripper">Рипер</entry>
       <entry id="5021" string="Settings">Подешења</entry>
-      <entry id="5022" string="Resources">Извори</entry>
+      <entry id="5022" string="Resources">Ресурси</entry>
       <entry id="5025" string="Processing">Обрада</entry>
       <entry id="5026" string="Additional arguments">Додатни аргументи</entry>
       <entry id="5027" string="Output files">Излазни фајлови</entry>
+      <entry id="5028" string="Metadata lookup">Претрага метаподатака</entry>
 
       <section name="Components">
 	<entry id="5050" string="Extensions">Екстензије</entry>
 	<entry id="5051" string="Encoders">Енкодери</entry>
 	<entry id="5052" string="Decoders">Декодери</entry>
-	<entry id="5053" string="Verifiers">Оверивачи</entry>
+	<entry id="5053" string="Verifiers">Проверавачи</entry>
 	<entry id="5054" string="Metadata">Метаподаци</entry>
 	<entry id="5055" string="Taggers">Тагери</entry>
-	<entry id="5056" string="Playlists">Листе покретања</entry>
+	<entry id="5056" string="Playlists">Листе за репродукцију</entry>
 	<entry id="5057" string="DSP">DSP</entry>
 	<entry id="5058" string="Output">Излаз</entry>
 	<entry id="5059" string="Other">Остало</entry>
@@ -469,11 +580,11 @@
 	<entry id="5150" string="Output folder">Излазни фолдер</entry>
 	<entry id="5151" string="Use input file folder if possible">Ако је могуће користи улазни фолдер</entry>
 	<entry id="5152" string="Allow overwriting input file">Дозволи преписивање улазних фајлова</entry>
-	<entry id="5153" string="Select">Претражи</entry>
+	<entry id="5153" string="Select">Одабери</entry>
 	<entry id="5154" string="Select the folder in which the encoded files will be placed">Одабери фолдер за смештај енкодованих фајлова</entry>
 	<entry id="5155" string="Output filenames">Излазни називи фајлова</entry>
-	<entry id="5156" string="Filename pattern">Шаблон назива</entry>
-	<entry id="5157" string="Allow Unicode characters">Дозволи Unikod карактере</entry>
+	<entry id="5156" string="Filename pattern">Шаблон назива фајла</entry>
+	<entry id="5157" string="Allow Unicode characters">Дозволи Уникод карактере</entry>
 	<entry id="5158" string="Replace spaces with underscores">Замени размаке доњим цртама</entry>
 	<entry id="5159" string="Append sequential numbers to otherwise identical filenames">Додај секвенцијалне бројеве у иначе исте називе фајлова</entry>
 	<entry id="5160" string="Keep time stamps of source files">Задржи временски отисак изворних фајлова</entry>
@@ -485,51 +596,56 @@
       </section>
 
       <section name="Playlists">
-	<entry id="5200" string="Create playlists">Креирај листе покретања</entry>
+	<entry id="5200" string="Create playlists">Креирај листе за репродукцију</entry>
 	<entry id="5202" string="Output folder">Излазни фолдер</entry>
-	<entry id="5203" string="Select">Претражи</entry>
+	<entry id="5203" string="Select">Одабери</entry>
 	<entry id="5204" string="Use encoder output folder">Користи излазни фолдер за енкодер</entry>
-	<entry id="5205" string="Filename pattern">Шаблон назива</entry>
-	<entry id="5206" string="Select the folder in which the playlist files will be placed">Изабери фолдер у који ће се смештати фајлови са листе</entry>
+	<entry id="5205" string="Filename pattern">Шаблон назива фајла</entry>
+	<entry id="5206" string="Select the folder in which the playlist files will be placed">Изабери фолдер у који ће се смештати листе за репродукцију</entry>
 	<entry id="5207" string="Output filenames">Излазни називи фајлова</entry>
-	<entry id="5208" string="Configure plugin">Поставка плагин-а</entry>
-	<entry id="5209" string="Create only a single playlist and/or cue sheet file per conversion">Направи само једну листу покретања и/или cue лист по једној конверзији</entry>
+	<entry id="5208" string="Configure plugin">Подеси додатак</entry>
+	<entry id="5209" string="Create only a single playlist and/or cue sheet file per conversion">Направи само једну листу за репродукцију и/или цуе лист по конверзији</entry>
       </section>
 
       <section name="Cue Sheets">
 	<entry id="5250" string="Cue sheets">Cue листови</entry>
 	<entry id="5251" string="Create cue sheets">Креирај cue листове</entry>
-	<entry id="5252" string="Embedded cue sheets">Усађени cue листови</entry>
-	<entry id="5253" string="Read cue sheets embedded in metadata">Очитај cue листове усађене у подацима</entry>
-	<entry id="5254" string="Prefer cue sheets over chapter information">Дај предност cue листовa над информацијама о поглављима</entry>
+	<entry id="5252" string="Embedded cue sheets">Уграђени цуе листови</entry>
+	<entry id="5253" string="Read cue sheets embedded in metadata">Очитај цуе листове уграђене у метаподатке</entry>
+	<entry id="5254" string="Prefer cue sheets over chapter information">Дај предност цуе листовима над информацијама о поглављима</entry>
 	<entry id="5255" string="Output folder and filenames">Излазни фолдер и називи фајлова</entry>
 	<entry id="5256" string="Note">Напомена</entry>
-	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Излазни фолдер cue листова и уређења назива фајлова су подешени у секцији Листе покретања.</entry>
+	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Излазни фолдер и називи фајлова цуе листова подешавају се у секцији Листе за репродукцију.</entry>
       </section>
 
       <section name="Metadata">
+	<entry id="5300" string="Metadata providers">Добављачи метаподатака</entry>
 	<entry id="5301" string="Up">Горе</entry>
 	<entry id="5302" string="Down">Доле</entry>
 	<entry id="5303" string="Options">Опције</entry>
+	<entry id="5304" string="Query online databases automatically">Аутоматски претражи онлајн базе података</entry>
 	<entry id="5305" string="Always select first entry">Увек одабери прву ставку</entry>
+	<entry id="5306" string="Prefer online data over CD-Text">Дај предност онлајн подацима над CD-Text-ом</entry>
+	<entry id="5307" string="Show a note when no record is found">Прикажи напомену када запис није пронађен</entry>
+	<entry id="5309" string="Configure provider">Подеси добављача</entry>
       </section>
 
       <section name="Language">
 	<entry id="5400" string="Select language">Избор језика</entry>
-	<entry id="5401" string="Edit language file">Уређивање</entry>
+	<entry id="5401" string="Edit language file">Уреди језички фајл</entry>
 	<entry id="5402" string="Information">Инфо</entry>
-	<entry id="5403" string="Encoding">Енкодовање</entry>
+	<entry id="5403" string="Encoding">Кодирање</entry>
 	<entry id="5404" string="Author(s)">Аутор(и)</entry>
 	<entry id="5405" string="URL">URL</entry>
       </section>
 
       <section name="Tags">
-	<entry id="5500" string="Tag formats">Формати тага</entry>
+	<entry id="5500" string="Tag formats">Формати тагова</entry>
 	<entry id="5501" string="Tag fields">Поља за тагове</entry>
-	<entry id="5502" string="Default comment string">Усађен коментар</entry>
-	<entry id="5503" string="Replace existing comments with default comment">Замени постојеће коментаре усађеним коментаром</entry>
-	<entry id="5504" string="Filename pattern">Шаблон назива</entry>
-	<entry id="5505" string="Encoding">Енкодовање</entry>
+	<entry id="5502" string="Default comment string">Подразумевани коментар</entry>
+	<entry id="5503" string="Replace existing comments with default comment">Замени постојеће коментаре подразумеваним коментаром</entry>
+	<entry id="5504" string="Filename pattern">Шаблон назива фајла</entry>
+	<entry id="5505" string="Encoding">Кодирање</entry>
 	<entry id="5506" string="Comments">Коментари</entry>
 	<entry id="5507" string="Album art">Слика омота</entry>
 	<entry id="5509" string="Read album art from tags">Очитај слику омота из тагова</entry>
@@ -562,7 +678,7 @@
 	<entry id="5604" string="Up">Горе</entry>
 	<entry id="5605" string="Down">Доле</entry>
 	<entry id="5606" string="Jobs">Задаци</entry>
-	<entry id="5607" string="Show Jobs tab">Прикажи листу задатака</entry>
+	<entry id="5607" string="Show Jobs tab">Прикажи картицу Задаци</entry>
 
 	<section name="Columns">
 	  <entry id="5650" string="Track artist">Извођач песме</entry>
@@ -589,8 +705,8 @@
       <section name="Resources">
 	<entry id="5700" string="Parallel processing">Упоредна обрада</entry>
 	<entry id="5701" string="Enable parallel processing">Омогући упоредну обраду</entry>
-	<entry id="5702" string="Enable SuperFast mode">Омогући СуперБрз режим</entry>
-	<entry id="5703" string="Number of conversion threads">Број конверзија</entry>
+	<entry id="5702" string="Enable SuperFast mode">Омогући SuperFast режим</entry>
+	<entry id="5703" string="Number of conversion threads">Број нити за конверзију</entry>
 	<entry id="5704" string="auto">аутоматски</entry>
 	<entry id="5705" string="Process priority">Приоритет процеса</entry>
 	<entry id="5706" string="lowest">најнижи</entry>
@@ -601,11 +717,11 @@
       </section>
 
       <section name="Verification">
-	<entry id="5800" string="Verification">Овера</entry>
-	<entry id="5801" string="Enable input verification">Омогући улазну оверу</entry>
-	<entry id="5802" string="Verify that lossless inputs decode to exactly the data&#10;they were originally created from.">Овери да су улази без губитака тачно декодовани у фајлове&#10;из којих су првобитно настали</entry>
-	<entry id="5803" string="Enable output verification">Омогући излазну оверу</entry>
-	<entry id="5804" string="Verify that lossless outputs decode to exactly the data&#10;used when encoding them.">Овери да су излази без губитака тачно декодовани у фајлове&#10;који су коришћени када су енкодовани</entry>
+	<entry id="5800" string="Verification">Провера</entry>
+	<entry id="5801" string="Enable input verification">Омогући проверу улаза</entry>
+	<entry id="5802" string="Verify that lossless inputs decode to exactly the data&#10;they were originally created from.">Провери да ли се улази без губитака декодују тачно у податке&#10;из којих су првобитно настали.</entry>
+	<entry id="5803" string="Enable output verification">Омогући проверу излаза</entry>
+	<entry id="5804" string="Verify that lossless outputs decode to exactly the data&#10;used when encoding them.">Провери да ли се излази без губитака декодују тачно у податке&#10;коришћене приликом њиховог енкодовања.</entry>
       </section>
 
       <section name="Processing">
@@ -636,8 +752,8 @@
     </section>
 
     <section name="Messages">
-      <entry id="7000" string="Currently converting">Енкодовање у току</entry>
-      <entry id="7001" string="A conversion process is still active! Do you really want to quit?">Енкодовање у току! Да ли заиста желите да га откажете?</entry>
+      <entry id="7000" string="Currently converting">Конверзија у току</entry>
+      <entry id="7001" string="A conversion process is still active! Do you really want to quit?">Конверзија је још у току! Да ли заиста желите да изађете?</entry>
       <entry id="7002" string="Delete original files after encoding">Обриши изворни фајл након енкодовања</entry>
       <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">Ова опција уклања изворне фајлове са рачунара након енкодовања!&#10;&#10;Да ли сте сигурни да желите да омогућите ову функцију?</entry>
       <entry id="7004" string="Keep this option enabled even after restarting %1">Задржи ову опцију омогућеном и након поновног покретања %1</entry>
@@ -653,23 +769,23 @@
       <entry id="7102" string="Could not set up decoder for input file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">Није могуће подешење декодера за улазни фајл: %1&#10;&#10;Фајл: %1&#10;Путања: %2&#10;&#10;Грешка: %3</entry>
       <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">Није могуће подешење енкодера за излазни фајл: %1&#10;&#10;Фајл: %1&#10;Путања: %2&#10;&#10;Грешка: %3</entry>
       <entry id="7104" string="Could not set up DSP processor: %1&#10;&#10;Error: %2">Није могуће подешење DSP процесора: %1&#10;&#10;Грешка: %2</entry>
-      <entry id="7105" string="Unable to access input file: %1&#10;&#10;File: %1&#10;Path: %2">Није могућ приступ улазном фајлу: %1&#10;&#10;Фајл: %1&#10;Фолдер: %2</entry>
-      <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">Није могуће креирање излазног фајла: %1&#10;&#10;Фајл: %1&#10;Фолдер: %2</entry>
-      <entry id="7107" string="Failed to verify input file: %1">Овера улазног фајла није успела: %1</entry>
-      <entry id="7108" string="Failed to verify input track: %1">Овера улазног фајла није успела: %1</entry>
-      <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">Checksum се не поклапа приликом овере излазног фајла: %1&#10;&#10;Енкодовање chеcksum-a: %2&#10;Овера checksum-a: %3</entry>
+      <entry id="7105" string="Unable to access input file: %1&#10;&#10;File: %1&#10;Path: %2">Није могућ приступ улазном фајлу: %1&#10;&#10;Фајл: %1&#10;Путања: %2</entry>
+      <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">Није могуће креирање излазног фајла: %1&#10;&#10;Фајл: %1&#10;Путања: %2</entry>
+      <entry id="7107" string="Failed to verify input file: %1">Провера улазног фајла није успела: %1</entry>
+      <entry id="7108" string="Failed to verify input track: %1">Провера улазне песме није успела: %1</entry>
+      <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">Контролни збир се не поклапа приликом провере излазног фајла: %1&#10;&#10;Контролни збир енкодовања: %2&#10;Контролни збир провере: %3</entry>
       <entry id="7110" string="File not found">Фајл није нађен</entry>
       <entry id="7111" string="Unknown file type">Непозната врста фајла</entry>
       <entry id="7112" string="Invalid file format">Погрешан формат фајла</entry>
       <entry id="7113" string="Unsupported audio format">Овај аудио формат није подржан</entry>
       <entry id="7114" string="Unknown error">Непозната грешка</entry>
-      <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">Није могуће учитати NT SCSI драјвере! Риповање ЦД-а отказано!</entry>
-      <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">Немогуће отворити фајл: %1&#10;&#10;%2</entry>
-      <entry id="7117" string="Cannot play a CD track while ripping from the same drive!">Није могућa репродукција ЦД-а у току риповања истог!</entry>
-      <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">Није могуће започети риповање у току репродукције!</entry>
+      <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">Није могуће учитати NT SCSI драјвере! Риповање ЦД-а је онемогућено!</entry>
+      <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">Немогуће отворити фајл: %1&#10;&#10;Грешка: %2</entry>
+      <entry id="7117" string="Cannot play a CD track while ripping from the same drive!">Није могуће репродуковати песму са ЦД-а у току риповања са истог уређаја!</entry>
+      <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">Није могуће започети риповање у току репродукције песме са истог уређаја!</entry>
       <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">CDDB подршка је онемогућена! Молимо омогућите&#10;локалну или удаљену CDDB подршку у поставкама.</entry>
-      <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">Удаљена CDDB подршка онемогућена! Молимо&#10;омогућите CDDB подршку у поставкама подешења.</entry>
-      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">Приступ ЦД РОМ уређају одбијен од стране Windowsа.&#10;&#10;Молимо обратите се администратору система&#10;да Вам одобри приступ ЦД РОМ уређају.</entry>
+      <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">Удаљена CDDB подршка је онемогућена! Молимо&#10;омогућите удаљену CDDB подршку у поставкама.</entry>
+      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">Приступ ЦД РОМ уређају одбијен од стране Windows-а.&#10;&#10;Молимо обратите се администратору система&#10;да Вам одобри приступ ЦД РОМ уређају.</entry>
       <entry id="7122" string="No configuration dialog available for:&#10;&#10;%1">Није расположив дијалог за поставке:&#10;&#10;%1</entry>
       <entry id="7123" string="The selected folder does not exist anymore!">Одабрани фолдер више не постоји!</entry>
       <entry id="7124" string="Access denied">Приступ одбијен</entry>
@@ -695,15 +811,15 @@
 
       <section name="Errors">
 	<entry id="8200" string="Errors">Грешке</entry>
-	<entry id="8201" string="%1 errors while processing job">%1 грешака у току обраде</entry>
-	<entry id="8202" string="select an entry for details">одабери поље за детаље</entry>
+	<entry id="8201" string="%1 errors while processing job">%1 грешака у току обраде задатка</entry>
+	<entry id="8202" string="select an entry for details">одабери ставку за детаље</entry>
       </section>
 
       <section name="Splitter">
-	<entry id="8300" string="Output splitting tool">Алат за излазно раздвајање</entry>
+	<entry id="8300" string="Output splitting tool">Алат за раздвајање излаза</entry>
 	<entry id="8301" string="%1 track(s) in joblist">%1 песме/песама у листи задатака</entry>
 	<entry id="8302" string="Split mode">Режим раздвајања</entry>
-	<entry id="8303" string="Split by duration">Подели према трајању песме</entry>
+	<entry id="8303" string="Split by duration">Подели према трајању</entry>
 	<entry id="8304" string="Duration per part">Трајање по једном делу</entry>
 	<entry id="8305" string="at least">најмање</entry>
 	<entry id="8306" string="approximately">оквирно</entry>
@@ -714,38 +830,38 @@
 	<entry id="8311" string="hour(s)">сат(а/и)</entry>
 	<entry id="8312" string="Fixed number of parts">Тачан број делова</entry>
 	<entry id="8313" string="Number of parts">Број делова</entry>
-	<entry id="8314" string="Split upon metadata change">Подели након измене података</entry>
-	<entry id="8315" string="Metadata pattern to compare">Шаблон података за поређење</entry>
-	<entry id="8316" string="Split at track boundaries">Подели на почецима/крајевима песме</entry>
+	<entry id="8314" string="Split upon metadata change">Подели при измени метаподатака</entry>
+	<entry id="8315" string="Metadata pattern to compare">Шаблон метаподатака за поређење</entry>
+	<entry id="8316" string="Split at track boundaries">Подели на границама песама</entry>
 	<entry id="8317" string="Repeat end of previous part at beginning of each part">Понови крај претходног дела на почетку сваког дела</entry>
-	<entry id="8318" string="Repeat duration">Понови трајање</entry>
+	<entry id="8318" string="Repeat duration">Трајање понављања</entry>
 	<entry id="8319" string="Output filenames">Излазни називи фајлова</entry>
-	<entry id="8320" string="Filename pattern">Шаблон назива</entry>
-	<entry id="8321" string="Convert">Претвори</entry>
+	<entry id="8320" string="Filename pattern">Шаблон назива фајла</entry>
+	<entry id="8321" string="Convert">Конвертуј</entry>
 	<entry id="8322" string="Save">Сачувај</entry>
       </section>
     </section>
 
     <section name="Ripper">
       <entry id="9000" string="Active CD-ROM drive">Активан ЦД РОМ уређај</entry>
-      <entry id="9001" string="Set drive speed limit">Подеси брзину драјв уређаја</entry>
+      <entry id="9001" string="Set drive speed limit">Подеси ограничење брзине уређаја</entry>
       <entry id="9002" string="CD information">ЦД инфо</entry>
-      <entry id="9003" string="Read CD-Text">Читај ЦД текст</entry>
+      <entry id="9003" string="Read CD-Text">Читај CD-Text</entry>
       <entry id="9004" string="Read cdplayer.ini">Читај из cdplayer.ini</entry>
       <entry id="9005" string="Ripper settings">Подешења рипера</entry>
-      <entry id="9006" string="Activate cdparanoia mode">Покрени cdparanoia режим</entry>
-      <entry id="9007" string="Overlap only">Само за пребачаје</entry>
-      <entry id="9008" string="No verify">Без овере</entry>
+      <entry id="9006" string="Activate cdparanoia mode">Омогући cdparanoia режим</entry>
+      <entry id="9007" string="Overlap only">Само преклапање</entry>
+      <entry id="9008" string="No verify">Без провере</entry>
       <entry id="9009" string="No scratch repair">Без поправки огреботина</entry>
       <entry id="9010" string="Full cdparanoia mode">Пун cdparanoia режим</entry>
-      <entry id="9011" string="Activate jitter correction">Корекција преклапања (jittering)</entry>
-      <entry id="9012" string="Switch stereo channels">Замени леви/десни канал</entry>
+      <entry id="9011" string="Activate jitter correction">Омогући корекцију подрхтавања (jitter)</entry>
+      <entry id="9012" string="Switch stereo channels">Замени стерео канале</entry>
       <entry id="9013" string="Automatization">Аутоматизација</entry>
       <entry id="9014" string="Read CD contents on insert">При убацивању ЦД-а очитај садржај</entry>
       <entry id="9015" string="Start ripping automatically">Аутоматски започни риповање</entry>
       <entry id="9016" string="Eject disc after ripping">Избаци диск након риповања</entry>
       <entry id="9017" string="CD options">ЦД опције</entry>
-      <entry id="9018" string="Use read offset">Користи читање непоклапања</entry>
+      <entry id="9018" string="Use read offset">Користи помак читања</entry>
       <entry id="9019" string="samples">семплови</entry>
       <entry id="9020" string="Read ISRC when adding tracks to joblist">Читај ISRC када додајеш песме на листу задатака</entry>
       <entry id="9021" string="Spin up before ripping">Заврти диск пре риповања</entry>
@@ -755,34 +871,34 @@
     <section name="Components">
 
       <section name="Decoders">
-	<entry id="10000" string="Cue Sheet Reader">Читач &quot;Cue&quot; Листа</entry>
+	<entry id="10000" string="Cue Sheet Reader">Читач цуе листова</entry>
       </section>
 
       <section name="Encoders">
-	<entry id="11000" string="meh! - multi encoder hub">meh! - мулти енкодер хаб</entry>
-	<entry id="11001" string="SndFile Output Component">SndFile Излазна Компонента</entry>
+	<entry id="11000" string="meh! - multi encoder hub">meh! - multi encoder hub</entry>
+	<entry id="11001" string="SndFile Output Component">SndFile излазна компонента</entry>
       </section>
 
       <section name="DSP">
-	<entry id="12000" string="Channel Converter">Конвертер Канала</entry>
-	<entry id="12001" string="Sample Format Converter">Конвертер Формата Семпла</entry>
-	<entry id="12002" string="Sample Rate Converter">Конвертер Стопе Семпла</entry>
-	<entry id="12003" string="RNNoise Noise Reduction">RNNoise Редукција Шума</entry>
-	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">Rubber Band Промена Темпа/Тона</entry>
-	<entry id="12005" string="HDCD Decoder">HDCD Декодер</entry>
-	<entry id="12006" string="Matrix Surround Decoder">Matrix Surround Декодер</entry>
-	<entry id="12007" string="Volume Adjustment">Подешење Гласноће</entry>
+	<entry id="12000" string="Channel Converter">Конвертер канала</entry>
+	<entry id="12001" string="Sample Format Converter">Конвертер формата семпла</entry>
+	<entry id="12002" string="Sample Rate Converter">Конвертер стопе семпловања</entry>
+	<entry id="12003" string="RNNoise Noise Reduction">RNNoise редукција шума</entry>
+	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">Rubber Band промена темпа/висине тона</entry>
+	<entry id="12005" string="HDCD Decoder">HDCD декодер</entry>
+	<entry id="12006" string="Matrix Surround Decoder">Matrix сурроунд декодер</entry>
+	<entry id="12007" string="Volume Adjustment">Подешење гласноће</entry>
       </section>
 
       <section name="Verifiers">
-	<entry id="14000" string="AccurateRip Verifier">AccurateRip Оверивач</entry>
+	<entry id="14000" string="AccurateRip Verifier">AccurateRip проверавач</entry>
       </section>
 
       <section name="Extensions">
 	<entry id="15000" string="Notifications">Обавештења</entry>
-	<entry id="15001" string="Logging">Дневник Догађаја</entry>
-	<entry id="15002" string="Video Downloader">Видео Преузимач</entry>
-	<entry id="15003" string="Tag Editor">Уређивач Тагова</entry>
+	<entry id="15001" string="Logging">Дневник догађаја</entry>
+	<entry id="15002" string="Video Downloader">Преузимач видеа</entry>
+	<entry id="15003" string="Tag Editor">Уређивач тагова</entry>
       </section>
     </section>
 
@@ -796,22 +912,27 @@
       <section name="mpg123">
 	<entry id="21000" string="Decoder">Декодер</entry>
 	<entry id="21001" string="Active decoder">Активни декодер</entry>
-	<entry id="21002" string="auto select">самоодабир</entry>
+	<entry id="21002" string="auto select">аутоматски избор</entry>
       </section>
 
       <section name="CueSheet">
-	<entry id="22000" string="Title information">Инфо о називу</entry>
-	<entry id="22001" string="Read tags from referenced files">Читај тагове из припадајућих фајлова</entry>
-	<entry id="22002" string="Prefer cue sheet metadata over referenced files' tags">Преферирај cue лист податке над таговима референтних фајлова</entry>
+	<entry id="22000" string="Title information">Информације о називу</entry>
+	<entry id="22001" string="Read tags from referenced files">Читај тагове из референцираних фајлова</entry>
+	<entry id="22002" string="Prefer cue sheet metadata over referenced files' tags">Дај предност метаподацима цуе листа над таговима референцираних фајлова</entry>
 	<entry id="22003" string="Alternative files">Алтернативни фајлови</entry>
-	<entry id="22004" string="Look for compressed alternatives if referenced Wave files cannot be located">Потражи спаковане алтернативне фајлове ако није могуће лоцирање односних фајлова</entry>
-	<entry id="22005" string="Error handling">Грешка у управљању</entry>
-	<entry id="22006" string="Ignore errors during cue sheet processing">Игнориши грешке у току обраде &quot;cue&quot; листова</entry>
+	<entry id="22004" string="Look for compressed alternatives if referenced Wave files cannot be located">Потражи компримоване алтернативе ако референцирани Wave фајлови не могу бити пронађени</entry>
+	<entry id="22005" string="Error handling">Руковање грешкама</entry>
+	<entry id="22006" string="Ignore errors during cue sheet processing">Игнориши грешке у току обраде цуе листова</entry>
       </section>
 
       <section name="Opus">
 	<entry id="23000" string="Quality">Квалитет</entry>
 	<entry id="23001" string="Complexity">Сложеност</entry>
+	<entry id="23002" string="Enable Speech Bandwidth Extension">Омогући Speech Bandwidth Extension</entry>
+	<entry id="23003" string="Format">Формат</entry>
+	<entry id="23004" string="Sample format">Формат семпла</entry>
+	<entry id="23005" string="%1 bit integer">%1-битни цео број</entry>
+	<entry id="23006" string="%1 bit float">%1-битни покретни зарез</entry>
       </section>
     </section>
 
@@ -823,20 +944,20 @@
 	<entry id="30002" string="CRC">CRC</entry>
 	<entry id="30003" string="Original bit">Изворни бит</entry>
 	<entry id="30004" string="Channels">Канали</entry>
-	<entry id="30005" string="Private bit">Лични бит</entry>
-	<entry id="30006" string="Set Copyright bit">Подеси бит права копирања©</entry>
+	<entry id="30005" string="Private bit">Приватни бит</entry>
+	<entry id="30006" string="Set Copyright bit">Подеси бит права копирања</entry>
 	<entry id="30007" string="Enable CRC">Омогући CRC</entry>
 	<entry id="30008" string="Set Original bit">Подеси изворни бит</entry>
 	<entry id="30009" string="Dual channel encoding">Двоканално енкодовање</entry>
-	<entry id="30010" string="Set Private bit">Подеси лични бит</entry>
+	<entry id="30010" string="Set Private bit">Подеси приватни бит</entry>
       </section>
 
       <section name="Bonk">
 	<entry id="31000" string="Encoder mode">Режим енкодера</entry>
 	<entry id="31001" string="Stereo mode">Стерео режим</entry>
 	<entry id="31002" string="Quantization">Квантизација</entry>
-	<entry id="31003" string="Downsampling ratio">Сразмера умањеног семпловања</entry>
-	<entry id="31004" string="Predictor size">Предвиђач величина</entry>
+	<entry id="31003" string="Downsampling ratio">Однос смањења семпловања</entry>
+	<entry id="31004" string="Predictor size">Величина предиктора</entry>
 	<entry id="31005" string="Enable lossless encoding">Омогући енкодовање без губитака</entry>
 	<entry id="31006" string="Enable Joint Stereo">Омогући &quot;збијени&quot; стерео</entry>
       </section>
@@ -848,9 +969,9 @@
 	<entry id="32003" string="Audio processing">Аудио обрада</entry>
 
 	<section name="Basic">
-	  <entry id="32100" string="Presets">Предподешења</entry>
-	  <entry id="32101" string="Use preset">Користи предподешења</entry>
-	  <entry id="32102" string="Custom settings">Корисникова подешења</entry>
+	  <entry id="32100" string="Presets">Предефинисана подешења</entry>
+	  <entry id="32101" string="Use preset">Користи предефинисано подешење</entry>
+	  <entry id="32102" string="Custom settings">Прилагођена подешења</entry>
 	  <entry id="32103" string="Medium">Средње</entry>
 	  <entry id="32104" string="Standard">Стандардно</entry>
 	  <entry id="32105" string="Extreme">Крајње</entry>
@@ -864,23 +985,23 @@
 	  <entry id="32113" string="VBR mode">VBR режим</entry>
 	  <entry id="32114" string="no VBR">без VBR-а</entry>
 	  <entry id="32115" string="VBR quality">VBR квалитет</entry>
-	  <entry id="32116" string="ABR target bitrate">жељена ABR ст.битова</entry>
+	  <entry id="32116" string="ABR target bitrate">Циљна ABR стопа битова</entry>
 	</section>
 
 	<section name="Misc">
 	  <entry id="32200" string="Control bits">Контролни битови</entry>
-	  <entry id="32201" string="Set Copyright bit">Подеси бит права копирања©</entry>
+	  <entry id="32201" string="Set Copyright bit">Подеси бит права копирања</entry>
 	  <entry id="32202" string="Set Original bit">Подеси изворни бит</entry>
-	  <entry id="32203" string="Set Private bit">Подеси лични бит</entry>
+	  <entry id="32203" string="Set Private bit">Подеси приватни бит</entry>
 	  <entry id="32204" string="CRC">CRC</entry>
 	  <entry id="32205" string="Enable CRC">Омогући CRC</entry>
 	  <entry id="32206" string="Stereo mode">Стерео режим</entry>
-	  <entry id="32207" string="auto">аутоматско</entry>
+	  <entry id="32207" string="auto">аутоматски</entry>
 	  <entry id="32208" string="Mono">Моно</entry>
 	  <entry id="32209" string="Stereo">Стерео</entry>
 	  <entry id="32210" string="Joint Stereo">&quot;Збијени&quot; стерео</entry>
 	  <entry id="32211" string="Force Joint Stereo">Форсирај &quot;збијени&quot; стерео</entry>
-	  <entry id="32212" string="VBR/ABR bitrate range">VBR/ABR опсег стопе битове</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">VBR/ABR опсег стопе битова</entry>
 	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Подеси мин. VBR/ABR стопу</entry>
 	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Подеси макс. VBR/ABR стопу</entry>
 	</section>
@@ -888,9 +1009,9 @@
 	<section name="Expert">
 	  <entry id="32300" string="ATH">ATH</entry>
 	  <entry id="32301" string="Enable ATH">Омогући ATH</entry>
-	  <entry id="32302" string="Use default setting">Користи усађена подешења</entry>
+	  <entry id="32302" string="Use default setting">Користи подразумевана подешења</entry>
 	  <entry id="32303" string="Psycho acoustic model">Психо акустични модел</entry>
-	  <entry id="32304" string="Use Temporal Masking Effect">Користи привремен ефекат маскирања</entry>
+	  <entry id="32304" string="Use Temporal Masking Effect">Користи ефекат временског маскирања</entry>
 	  <entry id="32305" string="Stream format">Формат протока</entry>
 	  <entry id="32306" string="Enforce strict ISO compliance">Форсирај стриктну ISO примену</entry>
 	  <entry id="32307" string="automatic">аутоматско</entry>
@@ -898,12 +1019,12 @@
 	</section>
 
 	<section name="Audio processing">
-	  <entry id="32400" string="Highpass filter">Филтер високих тонова</entry>
-	  <entry id="32401" string="Set Highpass frequency (Hz)">Високопролазна фреквенција (Hz)</entry>
-	  <entry id="32402" string="Set Highpass width (Hz)">Високопролазна ширина (Hz)</entry>
-	  <entry id="32403" string="Lowpass filter">Филтер ниских тонова</entry>
-	  <entry id="32404" string="Set Lowpass frequency (Hz)">Нископролазна фреквенција (Hz)</entry>
-	  <entry id="32405" string="Set Lowpass width (Hz)">Нископролазна ширина (Hz)</entry>
+	  <entry id="32400" string="Highpass filter">Високопропусни филтер</entry>
+	  <entry id="32401" string="Set Highpass frequency (Hz)">Подеси фреквенцију високопропусног филтера (Хз)</entry>
+	  <entry id="32402" string="Set Highpass width (Hz)">Подеси ширину високопропусног филтера (Хз)</entry>
+	  <entry id="32403" string="Lowpass filter">Нископропусни филтер</entry>
+	  <entry id="32404" string="Set Lowpass frequency (Hz)">Подеси фреквенцију нископропусног филтера (Хз)</entry>
+	  <entry id="32405" string="Set Lowpass width (Hz)">Подеси ширину нископропусног филтера (Хз)</entry>
 	  <entry id="32406" string="Misc settings">Разна подешења</entry>
 	  <entry id="32407" string="Disable all filtering">Онемогући све филтере</entry>
 	</section>
@@ -915,7 +1036,7 @@
 
 	<section name="Codec">
 	  <entry id="33100" string="Audio codec">Аудио кодек</entry>
-	  <entry id="33101" string="auto select">самоодабир</entry>
+	  <entry id="33101" string="auto select">аутоматски избор</entry>
 	</section>
 
 	<section name="Quality">
@@ -925,13 +1046,14 @@
 	  <entry id="33203" string="Set quality">Подеси квалитет</entry>
 	  <entry id="33204" string="Stereo mode">Стерео режим</entry>
 	  <entry id="33205" string="Allow Joint Stereo">Дозволи &quot;збијени&quot; стерео</entry>
-	  <entry id="33206" string="Temporal Noise Shaping">Привремено обликовање шума</entry>
-	  <entry id="33207" string="Use Temporal Noise Shaping">Користи привр. обл. шума</entry>
-	  <entry id="33208" string="Maximum bandwidth">Максималан проток</entry>
-	  <entry id="33209" string="Maximum AAC frequency bandwidth to use (Hz)">Максимална AAC фреквенција протока (Hz)</entry>
+	  <entry id="33206" string="Temporal Noise Shaping">Временско обликовање шума</entry>
+	  <entry id="33207" string="Use Temporal Noise Shaping">Користи временско обликовање шума</entry>
+	  <entry id="33208" string="Maximum bandwidth">Максимална ширина опсега</entry>
+	  <entry id="33209" string="Maximum AAC frequency bandwidth to use (Hz)">Максимална ширина фреквенцијског опсега AAC-а (Хз)</entry>
 	  <entry id="33210" string="worse">лошије</entry>
 	  <entry id="33211" string="better">боље</entry>
-	  <entry id="33212" string="auto">аутоматско</entry>
+	  <entry id="33212" string="auto">аутоматска</entry>
+	  <entry id="33213" string="Enable Afterburner processing">Омогући Afterburner обраду</entry>
 	</section>
 
 	<section name="Format">
@@ -939,10 +1061,10 @@
 	  <entry id="33301" string="AAC object type">Тип AAC објекта</entry>
 	  <entry id="33302" string="File format">Формат фајла</entry>
 	  <entry id="33303" string="File extension">Екстензија фајла</entry>
-	  <entry id="33304" string="Tags">Инфо тагови</entry>
+	  <entry id="33304" string="Tags">Тагови</entry>
 	  <entry id="33305" string="Allow ID3v2 tags in AAC files">Дозволи ID3v2 тагове у AAC фајловима</entry>
 	  <entry id="33306" string="Note">Напомена</entry>
-	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">Неки плејери имају проблеме са покретањем AAC&#10;фајлова са ID3 таговима. Молимо користите ову опцију&#10;само ако сте сигурни да Ваш плејер то може.</entry>
+	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">Неки плејери имају проблеме са покретањем AAC фајлова&#10;са ID3 таговима. Молимо користите ову опцију само ако сте&#10;сигурни да Ваш плејер то може.</entry>
 	</section>
       </section>
 
@@ -952,20 +1074,20 @@
 	<entry id="34002" string="Expert">Стручно</entry>
 
 	<section name="Basic">
-	  <entry id="34100" string="Presets">Предподешења</entry>
-	  <entry id="34101" string="Use preset">Користи предподешења</entry>
-	  <entry id="34102" string="Custom settings">Корисникова подешења</entry>
+	  <entry id="34100" string="Presets">Предефинисана подешења</entry>
+	  <entry id="34101" string="Use preset">Користи предефинисано подешење</entry>
+	  <entry id="34102" string="Custom settings">Прилагођена подешења</entry>
 	  <entry id="34103" string="Fastest encoding">Најбрже енкодовање</entry>
 	  <entry id="34104" string="Best compression">Најбоља компресија</entry>
 	  <entry id="34105" string="Stereo mode">Стерео режим</entry>
 	  <entry id="34106" string="Joint Stereo">&quot;Збијени&quot; стерео</entry>
-	  <entry id="34107" string="Adaptive Joint Stereo">Прилагођени Збијени Стерео</entry>
+	  <entry id="34107" string="Adaptive Joint Stereo">Прилагодљиви &quot;збијени&quot; стерео</entry>
 	  <entry id="34108" string="File format">Формат фајла</entry>
-	  <entry id="34109" string="Default">Усађено</entry>
+	  <entry id="34109" string="Default">Подразумевано</entry>
 	</section>
 
 	<section name="Format">
-	  <entry id="34200" string="Use streamable subset">Користи проточно подподешење</entry>
+	  <entry id="34200" string="Use streamable subset">Користи проточни подскуп</entry>
 	  <entry id="34201" string="Blocksize">Величина блока</entry>
 	  <entry id="34202" string="%1 samples">%1 семпла/ова</entry>
 	</section>
@@ -976,22 +1098,22 @@
 	  <entry id="34302" string="Note">Напомена</entry>
 	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">Можете задати више функција одвајајући их тачка-зарезом.</entry>
 	  <entry id="34304" string="Linear predictor">Линеарни предвиђач</entry>
-	  <entry id="34305" string="Maximum LPC order">Максималан LPC редослед</entry>
-	  <entry id="34306" string="disabled">онемогућено</entry>
-	  <entry id="34307" string="Exhaustive model search">Избацивачки модел претраге</entry>
+	  <entry id="34305" string="Maximum LPC order">Максимални LPC ред</entry>
+	  <entry id="34306" string="disabled">онемогућен</entry>
+	  <entry id="34307" string="Exhaustive model search">Исцрпна претрага модела</entry>
 	  <entry id="34308" string="Quantized LPC precision">Квантизована LPC тачност</entry>
 	  <entry id="34309" string="auto">аутоматски</entry>
 	  <entry id="34310" string="Optimize LPC quantization">Оптимизуј LPC квантизацију</entry>
 	  <entry id="34311" string="Residual coding">Кодовање остатка</entry>
-	  <entry id="34312" string="Minimum partition order">Минималан редослед партиције</entry>
-	  <entry id="34313" string="Maximum partition order">Максималан редослед партиције</entry>
+	  <entry id="34312" string="Minimum partition order">Минимални ред партиције</entry>
+	  <entry id="34313" string="Maximum partition order">Максимални ред партиције</entry>
 	</section>
       </section>
 
       <section name="Vorbis">
 	<entry id="35000" string="Encoding Mode">Режим енкодовања</entry>
-	<entry id="35001" string="Variable Bitrate">Променљива ст.битова (VBR)</entry>
-	<entry id="35002" string="Average Bitrate">Просечна ст.битова</entry>
+	<entry id="35001" string="Variable Bitrate">Променљива стопа битова (VBR)</entry>
+	<entry id="35002" string="Average Bitrate">Просечна стопа битова</entry>
 	<entry id="35003" string="Quality">Квалитет</entry>
 	<entry id="35004" string="Bitrate">Стопа битова</entry>
 	<entry id="35005" string="Minimum bitrate">Најнижа стопа битова</entry>
@@ -1007,10 +1129,10 @@
 	<entry id="36003" string="Use codec">Користи кодек</entry>
 	<entry id="36004" string="Use format">Користи формат</entry>
 	<entry id="36005" string="Write uncompressed WMA files">Пиши некомпресоване WMA фајлове</entry>
-	<entry id="36006" string="Automatically select format based on settings and input format">Аутоматски одабери формат базиран на подешењима и улазном формату</entry>
+	<entry id="36006" string="Automatically select format based on settings and input format">Аутоматски одабери формат на основу подешења и улазног формата</entry>
 	<entry id="36007" string="Use VBR encoding">Користи VBR енкодовање</entry>
 	<entry id="36008" string="Quality">Квалитет</entry>
-	<entry id="36009" string="Target bitrate">Жељена стопа битова</entry>
+	<entry id="36009" string="Target bitrate">Циљна стопа битова</entry>
 	<entry id="36010" string="Use 2-pass encoding">Користи 2-пролазно енкодовање</entry>
       </section>
 
@@ -1018,7 +1140,7 @@
 	<entry id="37000" string="Bitrate">Стопа битова</entry>
 	<entry id="37001" string="Bitrate per channel">Стопа битова по каналу</entry>
 	<entry id="37002" string="Preselection">Предизбор</entry>
-	<entry id="37003" string="Number of preselection candidates">Број предизабраних кандидата</entry>
+	<entry id="37003" string="Number of preselection candidates">Број кандидата за предизбор</entry>
       </section>
 
       <section name="Monkey's Audio">
@@ -1034,22 +1156,22 @@
       <section name="Speex">
 	<entry id="39000" string="Profile">Профил</entry>
 	<entry id="39001" string="Select encoding profile">Изаберите профил енкодовања</entry>
-	<entry id="39002" string="auto">аутоматско</entry>
-	<entry id="39003" string="Narrowband (%1 kHz)">Ускоканално (%1 kHz)</entry>
-	<entry id="39004" string="Wideband (%1 kHz)">Ширококанално (%1 kHz)</entry>
-	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Крајње-ширококанално (%1 kHz)</entry>
+	<entry id="39002" string="auto">аутоматски</entry>
+	<entry id="39003" string="Narrowband (%1 kHz)">Уски опсег (%1 кХз)</entry>
+	<entry id="39004" string="Wideband (%1 kHz)">Широки опсег (%1 кХз)</entry>
+	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Ултра широки опсег (%1 кХз)</entry>
 	<entry id="39006" string="VBR mode">VBR режим</entry>
 	<entry id="39007" string="CBR (no VBR)">CBR (не VBR)</entry>
 	<entry id="39008" string="VBR">VBR</entry>
 	<entry id="39009" string="ABR">ABR</entry>
 	<entry id="39010" string="Options">Опције</entry>
 	<entry id="39011" string="Voice Activity Detection">Препознавање активности гласа</entry>
-	<entry id="39012" string="Discontinuous Transmission">Прекинут пренос</entry>
+	<entry id="39012" string="Discontinuous Transmission">Испрекидан пренос</entry>
 	<entry id="39013" string="Algorithm complexity">Сложеност алгоритма</entry>
 	<entry id="39014" string="Complexity">Сложеност</entry>
 	<entry id="39015" string="CBR quality">CBR квалитет</entry>
 	<entry id="39016" string="VBR quality">VBR квалитет</entry>
-	<entry id="39017" string="ABR target bitrate">жељена ABR ст.битова</entry>
+	<entry id="39017" string="ABR target bitrate">Циљна ABR стопа битова</entry>
 	<entry id="39018" string="Bitrate">Стопа битова</entry>
 	<entry id="39019" string="Quality">Квалитет</entry>
 	<entry id="39020" string="Max. bitrate">Највиша стопа битова</entry>
@@ -1058,15 +1180,15 @@
       <section name="Opus">
 	<entry id="40000" string="Basic settings">Основна подешења</entry>
 	<entry id="40001" string="Encoding mode">Режим енкодовања</entry>
-	<entry id="40002" string="auto">аутоматско</entry>
+	<entry id="40002" string="auto">аутоматски</entry>
 	<entry id="40003" string="Voice">Глас</entry>
 	<entry id="40004" string="Music">Музика</entry>
-	<entry id="40005" string="Bandwidth">Ширина канала</entry>
-	<entry id="40006" string="Narrowband">Ускоканално</entry>
-	<entry id="40007" string="Mediumband">Средњеканално</entry>
-	<entry id="40008" string="Wideband">Ширококанално</entry>
-	<entry id="40009" string="Superwideband">Веома ширококанално</entry>
-	<entry id="40010" string="Fullband">Пуноканално</entry>
+	<entry id="40005" string="Bandwidth">Ширина опсега</entry>
+	<entry id="40006" string="Narrowband">Уски опсег</entry>
+	<entry id="40007" string="Mediumband">Средњи опсег</entry>
+	<entry id="40008" string="Wideband">Широки опсег</entry>
+	<entry id="40009" string="Superwideband">Супер широки опсег</entry>
+	<entry id="40010" string="Fullband">Пун опсег</entry>
 	<entry id="40011" string="File extension">Екстензија фајла</entry>
 	<entry id="40012" string="Variable bitrate">Променљива стопа битова</entry>
 	<entry id="40013" string="Enable variable bitrate encoding">Омогући енкодовање са променљивом стопом битова</entry>
@@ -1077,9 +1199,9 @@
 	<entry id="40018" string="Stream">Ток</entry>
 	<entry id="40019" string="Frame length">Дужина фрејма</entry>
 	<entry id="40020" string="Options">Опције</entry>
-	<entry id="40021" string="Enable discontinuous transmission">Омогући несталан пренос</entry>
-	<entry id="40022" string="Expected packet loss">Очекивани губитак</entry>
-	<entry id="40023" string="Disable intensity stereo phase inversion">Онемогући интензитет стерео инверзије</entry>
+	<entry id="40021" string="Enable discontinuous transmission">Омогући испрекидан пренос</entry>
+	<entry id="40022" string="Expected packet loss">Очекивани губитак пакета</entry>
+	<entry id="40023" string="Disable intensity stereo phase inversion">Онемогући инверзију фазе за интензитетски стерео</entry>
       </section>
 
       <section name="SndFile">
@@ -1087,7 +1209,7 @@
 	<entry id="41001" string="File format">Формат фајла</entry>
 	<entry id="41002" string="Audio format">Аудио формат</entry>
 	<entry id="41003" string="mono">моно</entry>
-	<entry id="41004" string="auto select">самобирајуће</entry>
+	<entry id="41004" string="auto select">аутоматски избор</entry>
 
 	<section name="Errors">
 	  <entry id="41100" string="Could not find suitable audio format.">Није пронађен одговарајући аудио формат.</entry>
@@ -1109,15 +1231,15 @@
 
       <section name="Format">
 	<entry id="50000" string="Sample format">Формат семпла</entry>
-	<entry id="50001" string="Number format">Број формата</entry>
+	<entry id="50001" string="Number format">Формат броја</entry>
 	<entry id="50002" string="Sample resolution">Резолуција семпла</entry>
 	<entry id="50003" string="bit">бит</entry>
-	<entry id="50004" string="unsigned">непотписано</entry>
+	<entry id="50004" string="unsigned">неозначено</entry>
 	<entry id="50005" string="Integer">Цео број</entry>
-	<entry id="50006" string="Float">Пливајући</entry>
-	<entry id="50007" string="Dithering">Дрхтаји</entry>
-	<entry id="50008" string="Apply dither when reducing sample resolution">Примени филтер дрхтаја када се смањује резолуција фајла</entry>
-	<entry id="50009" string="Dither type">Тип дрхтаја</entry>
+	<entry id="50006" string="Float">Покретни зарез</entry>
+	<entry id="50007" string="Dithering">Дитеровање</entry>
+	<entry id="50008" string="Apply dither when reducing sample resolution">Примени дитеровање при смањењу резолуције семпла</entry>
+	<entry id="50009" string="Dither type">Тип дитеровања</entry>
       </section>
 
       <section name="Channels">
@@ -1137,35 +1259,40 @@
       <section name="RubberBand">
 	<entry id="50300" string="Basic controls">Основне контроле</entry>
 	<entry id="50301" string="Tempo">Темпо</entry>
-	<entry id="50302" string="Pitch">Пич</entry>
+	<entry id="50302" string="Pitch">Висина тона</entry>
 	<entry id="50303" string="Semitones">Полутонови</entry>
 	<entry id="50304" string="Advanced options">Напредне опције</entry>
-	<entry id="50305" string="Transient detection">Препознавање пролазног времена</entry>
-	<entry id="50306" string="Compound">Сједињено</entry>
+	<entry id="50305" string="Transient detection">Препознавање транзијената</entry>
+	<entry id="50306" string="Compound">Сложено</entry>
 	<entry id="50307" string="Percussive">Ударно</entry>
 	<entry id="50308" string="Soft">Меко</entry>
-	<entry id="50309" string="Transient handling">Руковање пролазним временом</entry>
-	<entry id="50310" string="Crisp">Храпаво</entry>
+	<entry id="50309" string="Transient handling">Руковање транзијентима</entry>
+	<entry id="50310" string="Crisp">Оштро</entry>
 	<entry id="50311" string="Mixed">Помешано</entry>
 	<entry id="50312" string="Smooth">Глатко</entry>
 	<entry id="50313" string="Transformation window">Прозор трансформације</entry>
 	<entry id="50314" string="Standard">Стандардно</entry>
 	<entry id="50315" string="Short">Кратко</entry>
 	<entry id="50316" string="Long">Дуго</entry>
-	<entry id="50317" string="Use time-domain smoothing">Користи временско-домејн подешење</entry>
-	<entry id="50318" string="Phase handling">Фазно руковање</entry>
-	<entry id="50319" string="Laminar">Плочасто</entry>
+	<entry id="50317" string="Use time-domain smoothing">Користи углађивање у временском домену</entry>
+	<entry id="50318" string="Phase handling">Руковање фазом</entry>
+	<entry id="50319" string="Laminar">Ламинарно</entry>
 	<entry id="50320" string="Independent">Независно</entry>
-	<entry id="50321" string="Formant handling">Управљање форматом</entry>
-	<entry id="50322" string="Shift">Сменско</entry>
-	<entry id="50323" string="Preserve">Сачувати</entry>
-	<entry id="50324" string="Pitch processing">Обрада пича</entry>
+	<entry id="50321" string="Formant handling">Руковање формантима</entry>
+	<entry id="50322" string="Shift">Померање</entry>
+	<entry id="50323" string="Preserve">Очувај</entry>
+	<entry id="50324" string="Pitch processing">Обрада висине тона</entry>
 	<entry id="50325" string="High quality">Висок квалитет</entry>
 	<entry id="50326" string="High speed">Велика брзина</entry>
 	<entry id="50327" string="High consistency">Висока конзистентност</entry>
 	<entry id="50328" string="Stereo processing">Стерео обрада</entry>
 	<entry id="50329" string="Separate">Одвојено</entry>
 	<entry id="50330" string="Combined">Комбиновано</entry>
+	<entry id="50331" string="Frequency ratio">Однос фреквенција</entry>
+	<entry id="50332" string="Hz">Хз</entry>
+	<entry id="50333" string=":">:</entry>
+	<entry id="50334" string="=">=</entry>
+	<entry id="50335" string="invalid">неисправан</entry>
       </section>
 
       <section name="RNNoise">
@@ -1173,7 +1300,7 @@
 	<entry id="50401" string="Signal type">Тип сигнала</entry>
 	<entry id="50402" string="Noise type">Тип шума</entry>
 	<entry id="50403" string="General">Уопштено</entry>
-	<entry id="50404" string="Recording">Снимање</entry>
+	<entry id="50404" string="Recording">Снимак</entry>
 	<entry id="50405" string="Voice (incl. laughter etc.)">Глас (укљ. смех и сл.)</entry>
 	<entry id="50406" string="Speech">Говор</entry>
       </section>
@@ -1195,14 +1322,14 @@
 
       <section name="MP4">
 	<entry id="60000" string="Chapter format">Формат поглавља</entry>
-	<entry id="60001" string="both">Оба</entry>
+	<entry id="60001" string="both">оба</entry>
       </section>
     </section>
 
     <section name="Verifiers">
 
       <section name="AccurateRip">
-	<entry id="70000" string="Configure AccurateRip">Подешења AccurateRip-а</entry>
+	<entry id="70000" string="Configure AccurateRip">Подеси AccurateRip</entry>
 	<entry id="70001" string="General settings">Општа подешења</entry>
 	<entry id="70002" string="Enable AccurateRip">Омогући AccurateRip</entry>
 	<entry id="70003" string="Database URL">URL базе</entry>
@@ -1216,43 +1343,43 @@
 	<entry id="70011" string="never">никад</entry>
 	<entry id="70012" string="Drives">Драјвови</entry>
 	<entry id="70013" string="Drive">ЦД уређај</entry>
-	<entry id="70014" string="Offset configuration">Подешења офсета</entry>
-	<entry id="70015" string="Offset in drive database">Офсет у бази цд уређаја</entry>
+	<entry id="70014" string="Offset configuration">Подешење офсета</entry>
+	<entry id="70015" string="Offset in drive database">Офсет у бази уређаја</entry>
 	<entry id="70016" string="Detected offset">Детектован офсет</entry>
 	<entry id="70017" string="Configured offset">Подешен офсет</entry>
 	<entry id="70018" string="Detect offset now">Детектуј офсет сада</entry>
 	<entry id="70019" string="not configured">није подешено</entry>
 	<entry id="70020" string="automatically configured">самоподешено</entry>
-	<entry id="70021" string="configured by offset detection">подешено од стране офсет детекције</entry>
+	<entry id="70021" string="configured by offset detection">подешено детекцијом офсета</entry>
 	<entry id="70022" string="manually configured">ручно подешено</entry>
-	<entry id="70023" string="not present">није присутно</entry>
-	<entry id="70024" string="not detected">није детектовано</entry>
-	<entry id="70025" string="disabled">онемогућено</entry>
+	<entry id="70023" string="not present">није присутан</entry>
+	<entry id="70024" string="not detected">није детектован</entry>
+	<entry id="70025" string="disabled">онемогућен</entry>
 	<entry id="70026" string="Options">Опције</entry>
 	<entry id="70027" string="Notify when a disc is not found in the database">Обавести када диск није нађен у бази података</entry>
-	<entry id="70028" string="Notify when all tracks have been successfully verified">Обавести када су све песме успешно оверене</entry>
+	<entry id="70028" string="Notify when all tracks have been successfully verified">Обавести када су све песме успешно проверене</entry>
 
 	<section name="Messages">
 	  <entry id="70050" string="AccurateRip configuration">AccurateRip подешења</entry>
-	  <entry id="70051" string="Your CD drive could not be found in the AccurateRip database.&#10;&#10;Drive name: %1&#10;&#10;Would you like to run an automatic drive offset detection now?">Ваш ЦД уређај није пронађен у AccurateRip бази.&#10;&#10;Назив уређаја: %1&#10;&#10;Да ли желите да покренете аутоматску детекцију офсета драјва сада?</entry>
+	  <entry id="70051" string="Your CD drive could not be found in the AccurateRip database.&#10;&#10;Drive name: %1&#10;&#10;Would you like to run an automatic drive offset detection now?">Ваш ЦД уређај није нађен у AccurateRip бази.&#10;&#10;Назив уређаја: %1&#10;&#10;Да ли желите да сада покренете аутоматску детекцију офсета уређаја?</entry>
 	  <entry id="70052" string="Do not ask again">Не питај поново</entry>
 	  <entry id="70053" string="AccurateRip offset detection">AccurateRip детекција офсета</entry>
 	  <entry id="70054" string="The inserted disc could not be found in the AccurateRip database.">Убачени диск није пронађен у AccurateRip бази.</entry>
-	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">Молимо убаците други диск у ЦД уређај и кликните ОК.&#10;&#10;Диск мора бити у AccurateRip бази. Вероватноћа за ово  је&#10;виша је за популарне дискове који су вероватно већ риповани раније од стране других корисника.</entry>
+	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">Молимо убаците други диск у ЦД уређај и кликните OK.&#10;&#10;Диск се мора налазити у AccurateRip бази. Вероватноћа за ово је највећа&#10;код популарних дискова које су други корисници вероватно већ риповали.</entry>
 	  <entry id="70056" string="Offset detection needs to check another disc.">Офсет детекција захтева проверу другог диска.</entry>
-	  <entry id="70057" string="The drive offset has been successfully detected and configured to %1 samples.">Офсет драјва је успешно детектован и подешен на %1 семплова.</entry>
-	  <entry id="70058" string="All tracks successfully verified with AccurateRip.">Све песме успешно оверене са AccurateRip-ом.</entry>
+	  <entry id="70057" string="The drive offset has been successfully detected and configured to %1 samples.">Офсет уређаја је успешно детектован и подешен на %1 семпла.</entry>
+	  <entry id="70058" string="All tracks successfully verified with AccurateRip.">Све песме су успешно проверене помоћу AccurateRip-а</entry>
 	</section>
       </section>
     </section>
 
     <section name="External">
-      <entry id="80000" string="Downmix multi-channel audio to stereo">Снизи мултиканални аудио на стерео</entry>
+      <entry id="80000" string="Downmix multi-channel audio to stereo">Миксуј вишеканални аудио у стерео</entry>
 
       <section name="Musepack Audio Encoder">
 	<entry id="80100" string="Quality">Квалитет</entry>
-	<entry id="80101" string="poor">слабо</entry>
-	<entry id="80102" string="excellent">одлично</entry>
+	<entry id="80101" string="poor">слаб</entry>
+	<entry id="80102" string="excellent">одличан</entry>
 	<entry id="80103" string="Mid/Side stereo mode">Средина-стране стерео режим</entry>
 	<entry id="80104" string="off">искључено</entry>
 	<entry id="80105" string="reduced">умањено</entry>
@@ -1270,13 +1397,13 @@
 	<entry id="80200" string="Encoding mode">Режим енкодовања</entry>
 	<entry id="80201" string="fast">брзо</entry>
 	<entry id="80202" string="normal">нормално</entry>
-	<entry id="80203" string="high">висока</entry>
+	<entry id="80203" string="high">висок</entry>
 	<entry id="80204" string="extra">екстра</entry>
-	<entry id="80205" string="best">најбоља</entry>
+	<entry id="80205" string="best">најбољи</entry>
 	<entry id="80206" string="high, new">висок, нов</entry>
 	<entry id="80207" string="extra, new">екстра, нов</entry>
 	<entry id="80208" string="best, new">најбољи, нов</entry>
-	<entry id="80209" string="Add MD5 checksum">Додати MD5 проверу</entry>
+	<entry id="80209" string="Add MD5 checksum">Додај MD5 контролни збир</entry>
 	<entry id="80210" string="Seeking">Тражење</entry>
 	<entry id="80211" string="slow">споро</entry>
 	<entry id="80212" string="minimum">најмање</entry>
@@ -1286,11 +1413,11 @@
       </section>
 
       <section name="Tom's Audiokompressor">
-	<entry id="80300" string="Encoder preset">Подешења енкодера</entry>
+	<entry id="80300" string="Encoder preset">Предефинисано подешење енкодера</entry>
 	<entry id="80301" string="fastest">најбрже</entry>
 	<entry id="80302" string="strongest">најјаче</entry>
-	<entry id="80303" string="Frame size limit">Органичење величине фрејма</entry>
-	<entry id="80304" string="Add MD5 checksum">Додати MD5 проверу</entry>
+	<entry id="80303" string="Frame size limit">Ограничење величине фрејма</entry>
+	<entry id="80304" string="Add MD5 checksum">Додај MD5 контролни збир</entry>
       </section>
 
       <section name="WavPack Audio Encoder">
@@ -1299,7 +1426,7 @@
 	<entry id="80402" string="fast">брзо</entry>
 	<entry id="80403" string="high quality">висок квалитет</entry>
 	<entry id="80404" string="very high quality">веома висок квалитет</entry>
-	<entry id="80405" string="Extra encode processing">Екстра енкодовање</entry>
+	<entry id="80405" string="Extra encode processing">Додатна обрада при енкодовању</entry>
 	<entry id="80406" string="faster">брже</entry>
 	<entry id="80407" string="better">боље</entry>
 	<entry id="80408" string="%1 kbps">%1 кбпс</entry>
@@ -1329,24 +1456,24 @@
 	<entry id="100000" string="Support this project">Подржите овај пројекат</entry>
 	<entry id="100001" string="Please support this project!">Молимо подржите овај пројекат!</entry>
 	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">Молимо помозите да овај програм остане бесплатан подржавајући %1&#10;пројекат донацијом.</entry>
-	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Молимо пишите на %1 ако желите да донирате путем електронског&#10;трансфера, пошаљете чек поштом, или да пошаљете новац поштом.</entry>
+	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Молимо пишите на %1 ако желите да пошаљете чек или новац&#10;поштом.</entry>
 	<entry id="100004" string="Thank you very much!">Хвала Вам пуно!</entry>
 	<entry id="100005" string="Remind me later">Подсети ме касније</entry>
 	<entry id="100006" string="paypal,donorbox,bitcoin,ethereum">paypal,donorbox,bitcoin,ethereum</entry>
 	<entry id="100007" string="Donate to the %1 project">Донирајте %1 пројекту</entry>
 
 	<section name="PayPal">
-	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">Кликните на једно од дугмића испод за донацију преко PayPal-а:</entry>
+	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">Одаберите износ и кликните на дугме да донирате путем PayPal-а</entry>
 	  <entry id="100101" string="You can also send money directly to %1 with PayPal.">Такође, можете изравно послати новац %1-у путем PayPal-а.</entry>
-	  <entry id="100102" string="usd">rsd</entry>
-	  <entry id="100103" string="$%1">%1 дин.</entry>
-	  <entry id="100104" string="10,15,20,other amount">1000,1500,2000,други износ</entry>
+	  <entry id="100102" string="usd">usd</entry>
+	  <entry id="100103" string="$%1">$%1</entry>
+	  <entry id="100104" string="10,15,20,other amount">10,15,20,други износ</entry>
 	  <entry id="100105" string="monthly recurring">месечно обнављање</entry>
 	  <entry id="100106" string="Donate">Донирајте</entry>
 	</section>
 
 	<section name="Donorbox">
-	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox омогућава брзе и једноставне донације кредитном картицом.&#10;Кликните на ово дугме да донирате путем Donorbox-а:</entry>
+	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox омогућава брзе и једноставне донације кредитном картицом.&#10;Кликните на ово дугме да донирате путем Donorbox-а</entry>
 	  <entry id="100201" string="Donate">Донирајте</entry>
 	  <entry id="100202" string="usd">usd</entry>
 	</section>
@@ -1362,7 +1489,7 @@
 
 	<section name="SEPA">
 	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">Можете донирати путем електронског трансфера&#10;на следећи рачун:</entry>
-	  <entry id="100501" string="Account holder:">Држалац рачуна:</entry>
+	  <entry id="100501" string="Account holder:">Власник рачуна:</entry>
 	  <entry id="100502" string="IBAN:">IBAN:</entry>
 	  <entry id="100503" string="BIC:">BIC:</entry>
 	</section>
@@ -1370,14 +1497,14 @@
 
       <section name="Winamp Adapter">
 	<entry id="101000" string="Configure">Подеси</entry>
-	<entry id="101001" string="About">Нешто о ...</entry>
+	<entry id="101001" string="About">О програму</entry>
       </section>
 
       <section name="Video Downloader">
 	<entry id="102000" string="Video">Видео</entry>
 	<entry id="102001" string="Enter video URL here">Унеси видео URL овде</entry>
-	<entry id="102002" string="Download">Преузимање</entry>
-	<entry id="102003" string="Automatically download URLs copied to clipboard">Аутоматски преузми URL-ове који су сачувани у клипборду</entry>
+	<entry id="102002" string="Download">Преузми</entry>
+	<entry id="102003" string="Automatically download URLs copied to clipboard">Аутоматски преузми URL-ове копиране у клипборд</entry>
 	<entry id="102004" string="Save downloaded video files">Сачувај преузете видео фајлове</entry>
 	<entry id="102005" string="Video downloads">Преузета видеа</entry>
 	<entry id="102006" string="Downloaded tracks">Преузете песме</entry>
@@ -1385,7 +1512,7 @@
 	<entry id="102008" string="Video URL">Видео URL</entry>
 	<entry id="102009" string="Video title">Назив видеа</entry>
 	<entry id="102010" string="Video description">Опис видеа</entry>
-	<entry id="102011" string="Site name">Назив интернет стране</entry>
+	<entry id="102011" string="Site name">Назив сајта</entry>
 	<entry id="102012" string="Uploaded by">Аплоадовао</entry>
 	<entry id="102013" string="Uploaded on">Аплоадовано дана</entry>
 	<entry id="102014" string="Length">Дужина</entry>
@@ -1414,7 +1541,7 @@
       </section>
 
       <section name="Tag Editor">
-	<entry id="103000" string="Tags">Инфо тагови</entry>
+	<entry id="103000" string="Tags">Тагови</entry>
 	<entry id="103001" string="Length">Дужина</entry>
 	<entry id="103002" string="Size">Величина</entry>
 	<entry id="103003" string="Albums">Албуми</entry>
@@ -1427,7 +1554,7 @@
 
 	<section name="Basic">
 	  <entry id="103100" string="Basic">Основно</entry>
-	  <entry id="103101" string="Title information">Инфо о називу</entry>
+	  <entry id="103101" string="Title information">Информације о називу</entry>
 	  <entry id="103102" string="Disc">Диск</entry>
 	  <entry id="103103" string="Album art">Слика омота</entry>
 	  <entry id="103104" string="Artwork">Омоти</entry>
@@ -1448,15 +1575,15 @@
 	  <entry id="103209" string="Original album">Изворни албум</entry>
 	  <entry id="103210" string="Original lyrics writer">Изворни писац текста</entry>
 	  <entry id="103211" string="Original release year">Изворна година издања</entry>
-	  <entry id="103212" string="Musical key/tempo">Музичка нота/темпо</entry>
+	  <entry id="103212" string="Musical key/tempo">Тоналитет/темпо</entry>
 	  <entry id="103213" string="BPM">BPM</entry>
-	  <entry id="103214" string="Initial key">Почетна нота</entry>
+	  <entry id="103214" string="Initial key">Почетни тоналитет</entry>
 	</section>
 
 	<section name="Publisher">
 	  <entry id="103300" string="Publisher">Издавач</entry>
 	  <entry id="103301" string="Publisher information">Инфо о издавачу</entry>
-	  <entry id="103302" string="Publisher / label">Издавач / фирма</entry>
+	  <entry id="103302" string="Publisher / label">Издавач / издавачка кућа</entry>
 	  <entry id="103303" string="Media type">Врста медије</entry>
 	  <entry id="103304" string="Catalog number">Каталошки број</entry>
 	  <entry id="103305" string="Barcode">Бар-код</entry>
@@ -1475,17 +1602,27 @@
 
 	<section name="Rating">
 	  <entry id="103360" string="Rating">Оцена</entry>
-	  <entry id="103361" string="none">ниједан</entry>
+	  <entry id="103361" string="none">нема</entry>
 	</section>
 
 	<section name="Configuration">
 	  <entry id="103400" string="Behavior">Понашање</entry>
-	  <entry id="103401" string="Clear album artist field if it matches track artist">Уклоните податак из поља "Извођач" када се поклопи извођач песме</entry>
+	  <entry id="103401" string="Clear album artist field if it matches track artist">Очисти поље извођача на албуму ако се поклапа са извођачем песме</entry>
 	</section>
 
 	<section name="Errors">
-	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">Није могуће отворити фајл: %1&#10;&#10;%2</entry>
+	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">Није могуће отворити фајл: %1&#10;&#10;Грешка: %2</entry>
 	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">Није могуће ажурирати таг: %1&#10;&#10;Грешка: %2</entry>
+	</section>
+
+	<section name="Value list">
+	  <entry id="103600" string="Edit values">Уреди вредности</entry>
+	  <entry id="103601" string="Double-click to edit values">Двапут кликните да уредите вредности</entry>
+	  <entry id="103602" string="Add">Додај</entry>
+	  <entry id="103603" string="Remove">Уклони</entry>
+	  <entry id="103604" string="Move up">Помери горе</entry>
+	  <entry id="103605" string="Move down">Помери доле</entry>
+	  <entry id="103606" string="Close">Затвори</entry>
 	</section>
       </section>
 
@@ -1493,25 +1630,25 @@
 	<entry id="104000" string="Logs">Дневници</entry>
 	<entry id="104001" string="Log">Дневник</entry>
 	<entry id="104002" string="Save as">Сачувај као...</entry>
-	<entry id="104003" string="Log Files">Дневник догађаја</entry>
+	<entry id="104003" string="Log Files">Фајлови дневника</entry>
 	<entry id="104004" string="Time">Време</entry>
 	<entry id="104005" string="Message">Порука</entry>
 
 	<section name="Configuration">
-	  <entry id="104100" string="User interface">Корисников интерфејс</entry>
-	  <entry id="104101" string="Show Logs tab in main window">Прикажи дневник догађаја у главном прозору</entry>
-	  <entry id="104102" string="Log files">Дневник догађаја</entry>
-	  <entry id="104103" string="Archive log files">Архива дневника догађаја</entry>
-	  <entry id="104104" string="Log file folder">Фолдер дневника фајлова</entry>
-	  <entry id="104105" string="Select">Претражи</entry>
-	  <entry id="104106" string="Select the folder for saving log files">Изаберите фолдер за чување фајлова дневника догађаја</entry>
-	  <entry id="104107" string="Delete old log files after">Избришите старе фајлове дневника догађаја након</entry>
+	  <entry id="104100" string="User interface">Кориснички интерфејс</entry>
+	  <entry id="104101" string="Show Logs tab in main window">Прикажи картицу Дневници у главном прозору</entry>
+	  <entry id="104102" string="Log files">Фајлови дневника</entry>
+	  <entry id="104103" string="Archive log files">Архивирај фајлове дневника</entry>
+	  <entry id="104104" string="Log file folder">Фолдер фајлова дневника</entry>
+	  <entry id="104105" string="Select">Одабери</entry>
+	  <entry id="104106" string="Select the folder for saving log files">Изабери фолдер за чување фајлова дневника</entry>
+	  <entry id="104107" string="Delete old log files after">Избриши старе фајлове дневника након</entry>
 	  <entry id="104108" string="days">дана</entry>
 	  <entry id="104109" string="Conversion logs">Дневници конверзија</entry>
-	  <entry id="104110" string="Save conversion logs with audio files">Сачувајте дневнике конверзија са аудио фајловима</entry>
+	  <entry id="104110" string="Save conversion logs with audio files">Сачувај дневнике конверзија уз аудио фајлове</entry>
 	  <entry id="104111" string="Audio CD ripping logs only">Само дневник риповања аудио ЦД-ова</entry>
 	  <entry id="104112" string="Filename pattern">Шаблон назива фајла</entry>
-	  <entry id="104113" string="Log complete file paths">Запиши комплетне путање фајлова</entry>
+	  <entry id="104113" string="Log complete file paths">Бележи комплетне путање фајлова</entry>
 	</section>
       </section>
 
@@ -1523,7 +1660,7 @@
 	  <entry id="105101" string="Notify on finished conversion">Јави када се конверзија заврши</entry>
 	  <entry id="105102" string="Play sound">Репродукуј звук</entry>
 	  <entry id="105103" string="Display message">Приказ поруке</entry>
-	  <entry id="105104" string="Select">Претражи</entry>
+	  <entry id="105104" string="Select">Одабери</entry>
 	  <entry id="105105" string="Only for conversions running longer than">Само за конверзију дужу од</entry>
 	  <entry id="105106" string="second(s)">секунде/и</entry>
 	  <entry id="105107" string="minute(s)">минут/а</entry>

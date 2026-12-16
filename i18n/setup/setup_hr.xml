@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LangFile>
+  <info>
+    <property name="program">fre:ac Setup</property>
+    <property name="version">1.1</property>
+    <property name="language">Croatian / Hrvatski</property>
+    <property name="righttoleft">false</property>
+    <property name="encoding">UTF-8</property>
+    <property name="template">setup.xml</property>
+    <property name="author">Robert Kausch &lt;robert.kausch@freac.org&gt;</property>
+    <property name="url">https://www.freac.org/</property>
+  </info>
+  <data>
+    <entry id="100" string="&lt;- Back">&lt;- Natrag</entry>
+    <entry id="101" string="Next -&gt;">Dalje -&gt;</entry>
+    <entry id="102" string="Cancel">Odustani</entry>
+    <entry id="103" string="Finish">Završi</entry>
+    <entry id="104" string="Yes">Da</entry>
+    <entry id="105" string="No">Ne</entry>
+
+    <entry id="200" string="Current file progress:">Napredak trenutne datoteke:</entry>
+    <entry id="201" string="Total installation progress:">Ukupan napredak instalacije:</entry>
+    <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Želite li zaista sada izaći iz instalacije?&#10;&#10;Ako sada izađete, program neće biti instaliran na vaše računalo.&#10;Instalaciju možete kasnije ponovno pokrenuti kako biste je dovršili.</entry>
+    <entry id="203" string="Exit Setup">Izlaz iz instalacije</entry>
+    <entry id="204" string="The Setup will be canceled now!">Instalacija će sada biti otkazana!</entry>
+    <entry id="205" string="Info">Info</entry>
+
+    <entry id="300" string="Destination directory">Odredišna mapa</entry>
+    <entry id="301" string="Select">Pregledaj</entry>
+    <entry id="302" string="Select the folder in which the program will be installed:">Odaberite mapu u koju će program biti instaliran:</entry>
+    <entry id="303" string="Available components">Dostupne komponente</entry>
+    <entry id="304" string="Description">Opis</entry>
+    <entry id="305" string="Move the mouse over a&#10;component entry to&#10;show a description">Postavite pokazivač miša&#10;iznad komponente kako&#10;biste vidjeli njezin opis</entry>
+    <entry id="306" string="Create Start Menu group">Kreiraj grupu u izborniku Start</entry>
+    <entry id="307" string="Create Desktop icon">Kreiraj ikonu na radnoj površini</entry>
+    <entry id="308" string="Create Quick Launch icon">Kreiraj ikonu za brzo pokretanje</entry>
+
+    <entry id="1" string="%LONGNAME% Setup">Instalacija programa %LONGNAME%</entry>
+    <entry id="2" string="Welcome to the %NAME% Setup Wizard&#10;&#10;&#10;This will install %NAME% %VERSION% on your computer.&#10;&#10;It is recommended that you close all other applications you have running&#10;before continuing. This will help avoiding possible conflicts during the&#10;installation process.&#10;&#10;Click Next to continue, or Cancel to exit Setup.">Dobro došli u čarobnjak za instalaciju programa %NAME%&#10;&#10;&#10;Na vaše računalo bit će instaliran %NAME% %VERSION%.&#10;&#10;Preporučuje se da prije nastavka zatvorite sve ostale pokrenute aplikacije.&#10;To će pomoći da se izbjegnu mogući sukobi tijekom&#10;instalacije.&#10;&#10;Kliknite Dalje za nastavak ili Odustani za izlaz iz instalacije.</entry>
+    <entry id="3" string="Setup - License Agreement">Instalacija - Licencni ugovor</entry>
+    <entry id="4" string="Please read the following license agreement. Click Yes to accept&#10;the agreement, or No to cancel the Setup.">Molimo pročitajte sljedeći licencni ugovor. Kliknite Da za prihvaćanje&#10;ugovora ili Ne za otkazivanje instalacije.</entry>
+    <entry id="5" string="Setup - Destination Directory">Instalacija - Odredišna mapa</entry>
+    <entry id="6" string="Setup will install %NAME% in the following folder.&#10;&#10;To install into a different folder, click Browse, and select another folder.">Instalacija će instalirati %NAME% u sljedeću mapu.&#10;&#10;Za instalaciju u drugu mapu kliknite Pregledaj i odaberite drugu mapu.</entry>
+    <entry id="7" string="Setup - Components to install">Instalacija - Komponente za instalaciju</entry>
+    <entry id="8" string="Select the components you want to install.">Odaberite komponente koje želite instalirati.</entry>
+    <entry id="9" string="Setup - Start Menu and Desktop Shortcuts">Instalacija - Prečaci u izborniku Start i na radnoj površini</entry>
+    <entry id="10" string="Setup can create shortcuts to the installed program.&#10;Please select which shortcuts shall be created.">Instalacija može kreirati prečace za instalirani program.&#10;Molimo odaberite koje prečace treba kreirati.</entry>
+    <entry id="11" string="Setup - Ready to install">Instalacija - Spremno za instalaciju</entry>
+    <entry id="12" string="Setup is now ready to install %NAME% on your computer.&#10;&#10;Click Next to install the program files on your computer, or Cancel&#10;to exit Setup.">Instalacija je sada spremna instalirati %NAME% na vaše računalo.&#10;&#10;Kliknite Dalje za instalaciju programskih datoteka na vaše računalo ili Odustani&#10;za izlaz iz instalacije.</entry>
+    <entry id="13" string="Setup - Copying files">Instalacija - Kopiranje datoteka</entry>
+    <entry id="14" string="Setup is copying the program files to your computer.&#10;&#10;Please wait until the installation process has finished. You can then&#10;start working with the installed program.">Instalacija kopira programske datoteke na vaše računalo.&#10;&#10;Molimo pričekajte dok se instalacija ne završi. Nakon toga možete&#10;početi raditi s instaliranim programom.</entry>
+    <entry id="15" string="Setup - Installation finished">Instalacija - Instalacija završena</entry>
+    <entry id="16" string="Congratulations! %NAME% %VERSION% has been successfully installed&#10;on your computer.&#10;&#10;You can now start %NAME% from the Windows Start menu.&#10;&#10;Click Finish to close the setup wizard.">Čestitamo! %NAME% %VERSION% uspješno je instaliran&#10;na vaše računalo.&#10;&#10;%NAME% sada možete pokrenuti iz izbornika Start sustava Windows.&#10;&#10;Kliknite Završi za zatvaranje čarobnjaka za instalaciju.</entry>
+    <entry id="17" string="%NAME% %VERSION% program files (required)">Programske datoteke %NAME% %VERSION% (obavezno)</entry>
+    <entry id="18" string="easyUpdate online updater">easyUpdate mrežno ažuriranje</entry>
+    <entry id="19" string="Install an online update&#10;component that will notify&#10;you about new software&#10;versions">Instaliraj komponentu&#10;za mrežno ažuriranje koja&#10;će vas obavještavati o&#10;novim verzijama softvera</entry>
+    <entry id="20" string="%NAME% command line interface">%NAME% sučelje naredbenog retka</entry>
+    <entry id="21" string="Install a command line&#10;interface useful for use&#10;in batch scripts">Instaliraj sučelje&#10;naredbenog retka korisno&#10;za upotrebu u batch&#10;skriptama</entry>
+    <entry id="22" string="smooth Translator utility">smooth Translator alat</entry>
+    <entry id="23" string="Install an easy to use&#10;application for editing&#10;%NAME% XML language&#10;files">Instaliraj jednostavnu&#10;aplikaciju za uređivanje&#10;%NAME% XML jezičnih&#10;datoteka</entry>
+    <entry id="24" string="%NAME% source code">%NAME% izvorni kod</entry>
+    <entry id="25" string="Install the complete C++&#10;source code to %NAME%">Instaliraj potpuni C++&#10;izvorni kod programa %NAME%</entry>
+    <entry id="26" string="%NAME% User Guide">%NAME% korisnički priručnik</entry>
+    <entry id="27" string="Uninstall %NAME%">Deinstaliraj %NAME%</entry>
+  </data>
+</LangFile>
