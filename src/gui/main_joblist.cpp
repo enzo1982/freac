@@ -410,7 +410,7 @@ freac::LayerJoblist::LayerJoblist() : Layer("Joblist")
 	{
 		if (boca.GetComponentType(i) != BoCA::COMPONENT_TYPE_ENCODER) continue;
 
-		combo_encoder->AddEntry(boca.GetComponentName(i));
+		combo_encoder->AddEntry(Registry::TranslateComponentName(boca.GetComponentName(i), boca.GetComponentType(i)));
 	}
 
 	UpdateEncoderText();
@@ -882,7 +882,7 @@ Void freac::LayerJoblist::OnChangeConfigurationSettings()
 
 				if (dsp == NIL) continue;
 
-				componentNames.Append(componentNames != NIL ? ", " : NIL).Append(dsp->GetName());
+				componentNames.Append(componentNames != NIL ? ", " : NIL).Append(Registry::TranslateComponentName(dsp->GetName(), dsp->GetType()));
 
 				boca.DeleteComponent(dsp);
 			}
@@ -924,6 +924,26 @@ Void freac::LayerJoblist::OnChangeLanguageSettings()
 
 	btn_configure_dsp->SetTooltipText(i18n->TranslateString("Configure signal processing", "Joblist::Filters"));
 	btn_configure_encoder->SetTooltipText(i18n->TranslateString("Configure selected encoder", "Joblist::Encoder"));
+
+	/* Update encoder names.
+	 */
+	Registry	&boca	    = Registry::Get();
+	Bool		 prevActive = combo_encoder->IsActive();
+
+	combo_encoder->RemoveAllEntries();
+
+	for (Int i = 0; i < boca.GetNumberOfComponents(); i++)
+	{
+		if (boca.GetComponentType(i) != BoCA::COMPONENT_TYPE_ENCODER) continue;
+
+		combo_encoder->AddEntry(Registry::TranslateComponentName(boca.GetComponentName(i), boca.GetComponentType(i)));
+	}
+
+	if (!prevActive) combo_encoder->Activate();
+
+	UpdateEncoderText();
+
+	if (!prevActive) combo_encoder->Deactivate();
 
 	btn_open->SetText(i18n->TranslateString("Open"));
 	btn_browse->SetText(i18n->TranslateString("Select"));
@@ -1118,7 +1138,7 @@ Void freac::LayerJoblist::UpdateEncoderText()
 
 	if (component != NIL)
 	{
-		combo_encoder->SelectEntry(component->GetName());
+		combo_encoder->SelectEntry(Registry::TranslateComponentName(component->GetName(), component->GetType()));
 
 		boca.DeleteComponent(component);
 	}
@@ -1637,9 +1657,9 @@ Void freac::LayerJoblist::OnEncoderEncodeTrack(const Track &track, const String 
 	}
 
 	edb_filename->SetText(fileInfo);
-	edb_format->SetText(decoderName);
+	edb_format->SetText(Registry::TranslateComponentName(decoderName, BoCA::COMPONENT_TYPE_DECODER));
 
-	combo_encoder->SelectEntry(encoderName);
+	combo_encoder->SelectEntry(Registry::TranslateComponentName(encoderName, BoCA::COMPONENT_TYPE_ENCODER));
 
 	surface->EndPaint();
 }

@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2022 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -136,7 +136,7 @@ Void freac::ConfigureDSP::AddComponents()
 	{
 		if (boca.GetComponentType(i) != BoCA::COMPONENT_TYPE_DSP) continue;
 
-		list_available->AddEntry(boca.GetComponentName(i));
+		componentIDs.Add(boca.GetComponentID(i), list_available->AddEntry(Registry::TranslateComponentName(boca.GetComponentName(i), boca.GetComponentType(i)))->GetHandle());
 	}
 
 	foreach (const String &dspID, dspIDs)
@@ -154,7 +154,7 @@ Void freac::ConfigureDSP::AddComponents()
 			if (boca.GetComponentID(i) != dspID) continue;
 
 			list_available->GetNthEntry(entryNumber)->SetHeight(0);
-			list_selected->AddEntry(boca.GetComponentName(i));
+			componentIDs.Add(boca.GetComponentID(i), list_selected->AddEntry(Registry::TranslateComponentName(boca.GetComponentName(i), boca.GetComponentType(i)))->GetHandle());
 
 			break;
 		}
@@ -163,14 +163,9 @@ Void freac::ConfigureDSP::AddComponents()
 
 String freac::ConfigureDSP::GetSelectedComponent() const
 {
-	Registry	&boca = Registry::Get();
+	ListEntry	*entry = list_selected->GetSelectedEntry();
 
-	for (Int i = 0; i < boca.GetNumberOfComponents(); i++)
-	{
-		if (boca.GetComponentType(i) != BoCA::COMPONENT_TYPE_DSP) continue;
-
-		if (list_selected->GetSelectedEntry()->GetText() == boca.GetComponentName(i)) return boca.GetComponentID(i);
-	}
+	if (entry != NIL) return componentIDs.Get(entry->GetHandle());
 
 	return NIL;
 }
@@ -228,7 +223,7 @@ Void freac::ConfigureDSP::OnAddComponent()
 
 	surface->EndPaint();
 
-	list_selected->AddEntry(entry->GetText());
+	componentIDs.Add(componentIDs.Get(entry->GetHandle()), list_selected->AddEntry(entry->GetText())->GetHandle());
 
 	btn_add->Deactivate();
 }
@@ -245,7 +240,7 @@ Void freac::ConfigureDSP::OnRemoveComponent()
 		ListEntry	*nthEntry = list_available->GetNthEntry(i);
 
 		if (nthEntry->GetHeight() != 0)		     continue;
-		if (nthEntry->GetText() != entry->GetText()) continue;
+		if (componentIDs.Get(nthEntry->GetHandle()) != componentIDs.Get(entry->GetHandle())) continue;
 
 		nthEntry->SetHeight(16);
 
@@ -279,20 +274,11 @@ Int freac::ConfigureDSP::SaveSettings()
 
 	/* Save component list.
 	 */
-	Registry	&boca = Registry::Get();
-	String		 components;
+	String	 components;
 
 	for (Int i = 0; i < list_selected->Length(); i++)
 	{
-		String	name = list_selected->GetNthEntry(i)->GetText();
-
-		for (Int i = 0; i < boca.GetNumberOfComponents(); i++)
-		{
-			if (boca.GetComponentType(i) != BoCA::COMPONENT_TYPE_DSP) continue;
-			if (boca.GetComponentName(i) != name)			  continue;
-
-			components.Append(components.Length() > 0 ? "," : NIL).Append(boca.GetComponentID(i));
-		}
+		components.Append(components.Length() > 0 ? "," : NIL).Append(componentIDs.Get(list_selected->GetNthEntry(i)->GetHandle()));
 	}
 
 	config->SetStringValue(Config::CategoryProcessingID, Config::ProcessingComponentsID, components);

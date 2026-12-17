@@ -384,7 +384,7 @@ Void freac::ConfigDialog::AddLayers()
 		{
 			components.Add(component);
 			layers.Add(component->GetConfigurationLayer());
-			entries.Add(new ConfigEntry(component->GetName(), layers.GetLast()));
+			entries.Add(new ConfigEntry(Registry::TranslateComponentName(component->GetName(), component->GetType()), layers.GetLast()));
 			entries.GetLast()->onChangeLayer.Connect(&ConfigDialog::OnSelectEntry, this);
 
 			Tree	*tree = NIL;

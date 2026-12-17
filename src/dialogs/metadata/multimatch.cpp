@@ -256,7 +256,7 @@ freac::MetadataMatchDlg::MatchEntry *freac::MetadataMatchDlg::CreateEntry(Metada
 	entry->providerID = providerID;
 	entry->recordID	  = match.recordID;
 	entry->state	  = ReadNone;
-	entry->listEntry  = list_match->AddEntry(String(provider->GetName()).Append(ListEntry::tabDelimiter).Append(match.title));
+	entry->listEntry  = list_match->AddEntry(String(Registry::TranslateComponentName(provider->GetName(), provider->GetType())).Append(ListEntry::tabDelimiter).Append(match.title));
 
 	return entry;
 }
@@ -442,7 +442,7 @@ Void freac::MetadataMatchDlg::PreviewThread()
 
 			success = provider->Read(recordID, data);
 
-			if (!success) error = String(provider->GetName()).Append(": ").Append(provider->GetErrorString());
+			if (!success) error = String(Registry::TranslateComponentName(provider->GetName(), provider->GetType())).Append(": ").Append(provider->GetErrorString());
 
 			Threads::Lock	 stateLock(stateMutex);
 
@@ -691,7 +691,7 @@ Void freac::MetadataMatchDlg::LookUpID(String text)
 
 		/* The error as the lookup records it, for Cancel.
 		 */
-		if (outcome == IDError) providerError = String(provider->GetName()).Append(": ").Append(error);
+		if (outcome == IDError) providerError = String(Registry::TranslateComponentName(provider->GetName(), provider->GetType())).Append(": ").Append(error);
 	}
 
 	/* Change the list and the widgets only under the application lock,

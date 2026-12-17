@@ -129,7 +129,7 @@ Void freac::ConfigureMetadata::FillProviderList()
 		{
 			if (boca.GetComponentType(i) != BoCA::COMPONENT_TYPE_METADATA || boca.GetComponentID(i) != id || listed.GetNth(i)) continue;
 
-			providerIDs.Add(id, list_providers->AddEntry(boca.GetComponentName(i), True)->GetHandle());
+			providerIDs.Add(id, list_providers->AddEntry(Registry::TranslateComponentName(boca.GetComponentName(i), boca.GetComponentType(i)), True)->GetHandle());
 			listed.SetNth(i, True);
 		}
 	}
@@ -138,7 +138,7 @@ Void freac::ConfigureMetadata::FillProviderList()
 	{
 		if (boca.GetComponentType(i) != BoCA::COMPONENT_TYPE_METADATA || listed.GetNth(i)) continue;
 
-		providerIDs.Add(boca.GetComponentID(i), list_providers->AddEntry(boca.GetComponentName(i), False)->GetHandle());
+		providerIDs.Add(boca.GetComponentID(i), list_providers->AddEntry(Registry::TranslateComponentName(boca.GetComponentName(i), boca.GetComponentType(i)), False)->GetHandle());
 	}
 }
 

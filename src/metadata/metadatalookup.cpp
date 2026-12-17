@@ -694,7 +694,7 @@ Void freac::MetadataLookup::RecordProviderError(MetadataComponent *provider, con
 	 */
 	if (IsCanceled()) return;
 
-	RecordError(String(provider->GetName()).Append(": ").Append(provider->GetErrorString()), providerID, protocol);
+	RecordError(String(Registry::TranslateComponentName(provider->GetName(), provider->GetType())).Append(": ").Append(provider->GetErrorString()), providerID, protocol);
 }
 
 /* Record an error text of a provider, for example one that the match
@@ -879,7 +879,7 @@ Int freac::MetadataLookup::QueryProvider(MetadataComponent *provider, const Stri
 {
 	provider->SetConfiguration(BoCA::Config::Get());
 
-	onQueryProvider.Emit(provider->GetName());
+	onQueryProvider.Emit(Registry::TranslateComponentName(provider->GetName(), provider->GetType()));
 
 	Int	 result = provider->Query(known, matches);
 

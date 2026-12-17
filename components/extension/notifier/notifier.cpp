@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2020 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -19,20 +19,16 @@ using namespace smooth::GUI::Dialogs;
 
 const String &BoCA::Notifier::GetComponentSpecs()
 {
-	I18n	*i18n = I18n::Get();
-
-	i18n->SetContext("Components::Extensions");
-
-	static String	 componentSpecs = String("					\
-											\
-	  <?xml version=\"1.0\" encoding=\"UTF-8\"?>					\
-	  <component>									\
-	    <name>").Append(i18n->TranslateString("Notifications")).Append("</name>	\
-	    <version>1.0</version>							\
-	    <id>notifier-ext</id>							\
-	    <type>extension</type>							\
-	  </component>									\
-											\
+	static String	 componentSpecs = String("	\
+							\
+	  <?xml version=\"1.0\" encoding=\"UTF-8\"?>	\
+	  <component>					\
+	    <name>Notifications</name>			\
+	    <version>1.0</version>			\
+	    <id>notifier-ext</id>			\
+	    <type>extension</type>			\
+	  </component>					\
+							\
 	");
 
 	return componentSpecs;

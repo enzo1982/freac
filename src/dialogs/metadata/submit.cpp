@@ -103,7 +103,7 @@ freac::MetadataSubmitDlg::MetadataSubmitDlg()
 			providerSubmitData.Add(provider->GetSubmitData());
 			providerSubmitMethods.Add(provider->GetSubmitMethod());
 
-			combo_provider->AddEntry(provider->GetName());
+			combo_provider->AddEntry(Registry::TranslateComponentName(provider->GetName(), provider->GetType()));
 		}
 
 		boca.DeleteComponent(provider);

@@ -530,7 +530,7 @@ Void freac::freacGUI::ConfigureComponent(const String &id)
 
 		dlg.SetParentWindow(mainWnd);
 
-		if (dlg.ShowDialog() == Error()) BoCA::Utilities::InfoMessage("No configuration dialog available for:\n\n%1", component->GetName());
+		if (dlg.ShowDialog() == Error()) BoCA::Utilities::InfoMessage("No configuration dialog available for:\n\n%1", Registry::TranslateComponentName(component->GetName(), component->GetType()));
 
 		boca.DeleteComponent(component);
 	}
@@ -1149,7 +1149,7 @@ Void freac::freacGUI::FillMenus()
 
 		if (dsp == NIL) continue;
 
-		menu_processors->AddEntry(dsp->GetName(), &clicked_processor, foreachindex)->onAction.Connect(&freacGUI::ConfigureProcessor, this);
+		menu_processors->AddEntry(Registry::TranslateComponentName(dsp->GetName(), dsp->GetType()), &clicked_processor, foreachindex)->onAction.Connect(&freacGUI::ConfigureProcessor, this);
 
 		boca.DeleteComponent(dsp);
 	}
@@ -1201,13 +1201,13 @@ Void freac::freacGUI::FillMenus()
 				menu_formats->AddEntry(name, &clicked_encoder, 100 * i + j)->onAction.Connect(&freacGUI::Convert, this);
 			}
 
-			menu_encoders->AddEntry(boca.GetComponentName(i), menu_formats);
+			menu_encoders->AddEntry(Registry::TranslateComponentName(boca.GetComponentName(i), boca.GetComponentType(i)), menu_formats);
 
 			formatMenus.Add(menu_formats);
 		}
 		else
 		{
-			menu_encoders->AddEntry(boca.GetComponentName(i), &clicked_encoder, 100 * i)->onAction.Connect(&freacGUI::Convert, this);
+			menu_encoders->AddEntry(Registry::TranslateComponentName(boca.GetComponentName(i), boca.GetComponentType(i)), &clicked_encoder, 100 * i)->onAction.Connect(&freacGUI::Convert, this);
 		}
 	}
 

@@ -1,5 +1,5 @@
  /* fre:ac - free audio converter
-  * Copyright (C) 2001-2021 Robert Kausch <robert.kausch@freac.org>
+  * Copyright (C) 2001-2026 Robert Kausch <robert.kausch@freac.org>
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
@@ -15,20 +15,16 @@
 
 const String &BoCA::TagEdit::GetComponentSpecs()
 {
-	I18n	*i18n = I18n::Get();
-
-	i18n->SetContext("Components::Extensions");
-
-	static String	 componentSpecs = String("					\
-											\
-	  <?xml version=\"1.0\" encoding=\"UTF-8\"?>					\
-	  <component>									\
-	    <name>").Append(i18n->TranslateString("Tag Editor")).Append("</name>	\
-	    <version>1.0</version>							\
-	    <id>tagedit-ext</id>							\
-	    <type>extension</type>							\
-	  </component>									\
-											\
+	static String	 componentSpecs = String("	\
+							\
+	  <?xml version=\"1.0\" encoding=\"UTF-8\"?>	\
+	  <component>					\
+	    <name>Tag Editor</name>			\
+	    <version>1.0</version>			\
+	    <id>tagedit-ext</id>			\
+	    <type>extension</type>			\
+	  </component>					\
+							\
 	");
 
 	return componentSpecs;
