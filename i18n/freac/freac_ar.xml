@@ -226,19 +226,19 @@
 
       <section name="File">
 	<entry id="3050" string="Current file">الملف الحالي</entry>
-	<entry id="3051" string="none">لاشيء</entry>
+	<entry id="3051" string="none">لا يوجد</entry>
 	<entry id="3052" string="Skip current file">تخطي</entry>
       </section>
 
       <section name="Decoder">
 	<entry id="3060" string="Active decoder">مفكك الترميز النشط</entry>
-	<entry id="3061" string="none">لاشيء</entry>
+	<entry id="3061" string="none">لا يوجد</entry>
       </section>
 
       <section name="Filters">
 	<entry id="3070" string="Selected filters">المرشحات المحددة</entry>
-	<entry id="3071" string="none">لاشيء</entry>
-	<entry id="3072" string="disabled">معطل</entry>
+	<entry id="3071" string="none">لا يوجد</entry>
+	<entry id="3072" string="disabled">معطلة</entry>
 	<entry id="3073" string="Configure signal processing">تكوين معالجة الإشارات</entry>
       </section>
 
@@ -331,7 +331,7 @@
 	<entry id="4010" string="Select the entry that best fits your CD">حدد الإدخال الذي يناسب قرصك المضغوط</entry>
 	<entry id="4011" string="Provider">المزوِّد</entry>
 	<entry id="4012" string="Match">التطابق</entry>
-	<entry id="4013" string="none">لاشيء</entry>
+	<entry id="4013" string="none">لا يوجد</entry>
 	<entry id="4017" string="No matches found">لم يتم العثور على تطابقات</entry>
 	<entry id="4018" string="No record was found for %1.">لم يُعثر على سجل لـ %1.</entry>
 	<entry id="4019" string="Preview">معاينة</entry>
@@ -1061,10 +1061,10 @@
 	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">يمكنك تحديد وظائف متعددة مفصولة بفواصل منقوطة</entry>
 	  <entry id="34304" string="Linear predictor">توقع خطي</entry>
 	  <entry id="34305" string="Maximum LPC order">أقصى رتبة LPC</entry>
-	  <entry id="34306" string="disabled">معطل</entry>
+	  <entry id="34306" string="disabled">معطلة</entry>
 	  <entry id="34307" string="Exhaustive model search">نموذج بحث شامل</entry>
 	  <entry id="34308" string="Quantized LPC precision">دقة تكميم LPC</entry>
-	  <entry id="34309" string="auto">تلقائي</entry>
+	  <entry id="34309" string="auto">تلقائية</entry>
 	  <entry id="34310" string="Optimize LPC quantization">تحسين تكميم LPC</entry>
 	  <entry id="34311" string="Residual coding">ترميز البواقي</entry>
 	  <entry id="34312" string="Minimum partition order">أدنى رتبة تقسيم</entry>
@@ -1254,7 +1254,7 @@
 	<entry id="50332" string="Hz">هرتز</entry>
 	<entry id="50333" string=":">:</entry>
 	<entry id="50334" string="=">=</entry>
-	<entry id="50335" string="invalid">غير صالح</entry>
+	<entry id="50335" string="invalid">غير صالحة</entry>
       </section>
 
       <section name="RNNoise">
@@ -1350,7 +1350,7 @@
 	<entry id="80108" string="enhanced %2/%3 dB">محسّن %2/%3 ديسيبل</entry>
 	<entry id="80109" string="enhanced %2/inf dB">محسّن %2/لانهائي ديسيبل</entry>
 	<entry id="80110" string="Adaptive noise shaping order">رتبة تشكيل الضوضاء التكيفي</entry>
-	<entry id="80111" string="high">عالٍ</entry>
+	<entry id="80111" string="high">عالية</entry>
 	<entry id="80112" string="Clear Voice Detection">كشف الصوت الواضح</entry>
 	<entry id="80113" string="dual">مزدوج</entry>
       </section>
@@ -1418,7 +1418,7 @@
 	<entry id="100000" string="Support this project">دعم هذا المشروع</entry>
 	<entry id="100001" string="Please support this project!">يرجى دعم هذا المشروع!</entry>
 	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">الرجاء المساعدة على جعل هذا البرنامج مجانا من خلال دعم المشروع %1 بتبرع.</entry>
-	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">يرجى الكتابة إلى %1 إذا كنت ترغب في إرسال شيك أو&#10;إرسال المال عن طريق البريد.</entry>
+	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">يرجى الكتابة إلى %1 إذا كنت ترغب في إرسال شيك أو إرسال المال&#10;عن طريق البريد.</entry>
 	<entry id="100004" string="Thank you very much!">شكرا جزيلا لكم!</entry>
 	<entry id="100005" string="Remind me later">ذكرني لاحقا</entry>
 	<entry id="100006" string="paypal,donorbox,bitcoin,ethereum">paypal,donorbox,bitcoin,ethereum</entry>
@@ -1435,17 +1435,17 @@
 	</section>
 
 	<section name="Donorbox">
-	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">يتيح Donorbox التبرع بسرعة وسهولة باستخدام بطاقة الائتمان. انقر على هذا&#10;الزر للتبرع عبر Donorbox:</entry>
+	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">يتيح Donorbox التبرع بسرعة وسهولة باستخدام بطاقة الائتمان. انقر على هذا الزر&#10;للتبرع عبر Donorbox:</entry>
 	  <entry id="100201" string="Donate">تبرع</entry>
 	  <entry id="100202" string="usd">usd</entry>
 	</section>
 
 	<section name="Bitcoin">
-	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">يرجى مسح رمز QR أو النقر عليه أو نسخ العنوان&#10;التالي للتبرع بعملة البيتكوين:</entry>
+	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">يرجى مسح رمز QR أو النقر عليه أو نسخ العنوان التالي للتبرع&#10;بعملة البيتكوين:</entry>
 	</section>
 
 	<section name="Ethereum">
-	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">يرجى مسح رمز QR أو النقر عليه أو نسخ العنوان&#10;التالي للتبرع بعملة الإيثيريوم:</entry>
+	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">يرجى مسح رمز QR أو النقر عليه أو نسخ العنوان التالي للتبرع&#10;بعملة الإيثيريوم:</entry>
 	  <entry id="100401" string="This address also accepts Ether Classic and ERC20 tokens.">يقبل هذا العنوان أيضًا Ether Classic ورموز ERC20.</entry>
 	</section>
 
@@ -1564,7 +1564,7 @@
 
 	<section name="Rating">
 	  <entry id="103360" string="Rating">التقييم</entry>
-	  <entry id="103361" string="none">لا شيء</entry>
+	  <entry id="103361" string="none">لا يوجد</entry>
 	</section>
 
 	<section name="Configuration">

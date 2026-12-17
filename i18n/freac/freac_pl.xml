@@ -69,6 +69,7 @@
       <entry id="516" string="%1 bytes">%1 B</entry>
       <entry id="517" string="%1 kB">%1 kB</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">%1x</entry>
     </section>
 
     <section name="Media types">
@@ -349,7 +350,7 @@
       </section>
 
       <section name="Queue">
-	<entry id="4100" string="%1 tracks, disc ID %2"> %1 ścieżek, ID płyty %2</entry>
+	<entry id="4100" string="%1 tracks, disc ID %2">%1 ścieżek, ID płyty %2</entry>
 	<entry id="4101" string="Queued queries">Zapytania w kolejce</entry>
 	<entry id="4102" string="Discs to look up">Płyty do wyszukania</entry>
 	<entry id="4104" string="Remove entry">Usuń wpis</entry>
@@ -584,7 +585,7 @@
 	<entry id="5301" string="Up">Wyżej</entry>
 	<entry id="5302" string="Down">Niżej</entry>
 	<entry id="5303" string="Options">Ustawienia</entry>
-    <entry id="5304" string="Query online databases automatically">Automatycznie wyszukuj w bazach danych online</entry>
+	<entry id="5304" string="Query online databases automatically">Automatycznie wyszukuj w bazach danych online</entry>
 	<entry id="5305" string="Always select first entry">Zawsze wybieraj pierwszą pozycję</entry>
 	<entry id="5306" string="Prefer online data over CD-Text">Preferuj dane online nad CD-Text</entry>
 	<entry id="5307" string="Show a note when no record is found">Pokaż informację, gdy nie znaleziono rekordu</entry>
@@ -727,8 +728,8 @@
     <section name="Errors">
       <entry id="7100" string="Could not create decoder component: %1&#10;&#10;File: %1&#10;Path: %2">Nie można utworzyć komponentu dekodera: %1&#10;&#10;Plik: %1&#10;Katalog: %2</entry>
       <entry id="7101" string="Could not create encoder component: %1">Nie można utworzyć komponentu konwertera: %1</entry>
-      <entry id="7102" string="Could not set up decoder for input file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">Nie można ustawić dekodera dla pliku źródłowego: %1&#10;&#10;Plik: %1&#10;Katalog: %2</entry>
-      <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">Nie można ustawić konwertera dla pliku wyjściowego: %1&#10;&#10;Plik: %1&#10;Katalog: %2</entry>
+      <entry id="7102" string="Could not set up decoder for input file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">Nie można ustawić dekodera dla pliku źródłowego: %1&#10;&#10;Plik: %1&#10;Katalog: %2&#10;&#10;Błąd: %3</entry>
+      <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">Nie można ustawić konwertera dla pliku wyjściowego: %1&#10;&#10;Plik: %1&#10;Katalog: %2&#10;&#10;Błąd: %3</entry>
       <entry id="7104" string="Could not set up DSP processor: %1&#10;&#10;Error: %2">Nie można ustawić procesora DSP: %1&#10;&#10;Błąd: %2</entry>
       <entry id="7105" string="Unable to access input file: %1&#10;&#10;File: %1&#10;Path: %2">Brak dostępu do pliku źródłowego: %1&#10;&#10;Plik: %1&#10;Katalog: %2</entry>
       <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">Nie można utworzyć pliku wyjściowego: %1&#10;&#10;Plik: %1&#10;Katalog: %2</entry>
@@ -1449,7 +1450,7 @@
 	</section>
 
 	<section name="SEPA">
-	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">Możesz także wesprzeć projekt przelewem bankowym&#10;na poniższy rachunek:</entry>
+	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">Możesz także wesprzeć projekt przelewem bankowym na&#10;poniższy rachunek:</entry>
 	  <entry id="100501" string="Account holder:">Posiadacz rachunku:</entry>
 	  <entry id="100502" string="IBAN:">IBAN:</entry>
 	  <entry id="100503" string="BIC:">BIC:</entry>

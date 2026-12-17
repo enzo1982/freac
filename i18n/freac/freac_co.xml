@@ -310,8 +310,8 @@ Information about Corsican localization:
 	<entry id="3601" string="Filtering duplicates">Filtratura di i duplicazioni</entry>
 	<entry id="3602" string="Adding files">Aghjuntu di schedarii</entry>
 	<entry id="3603" string="Adding tracks">Aghjuntu di traccie</entry>
-	<entry id="3604" string="Added %1 files, %2 errors occurred">%1schedarii aghjunti, %2 sbaglii scuntrati</entry>
-	<entry id="3605" string="Added %1 tracks, %2 errors occurred">%traccie aghjunte, %2 sbaglii scuntrati</entry>
+	<entry id="3604" string="Added %1 files, %2 errors occurred">%1 schedarii aghjunti, %2 sbaglii scuntrati</entry>
+	<entry id="3605" string="Added %1 tracks, %2 errors occurred">%1 traccie aghjunte, %2 sbaglii scuntrati</entry>
 	<entry id="3606" string="Removing all tracks">Cacciatura di tutte e traccie</entry>
 	<entry id="3607" string="Removing tracks of disc in drive %1">Cacciatura di e traccie di u discu in u lettore %1</entry>
 	<entry id="3608" string="Removed all tracks from joblist">Tutte e traccie sò state cacciate nant’à a lista di travagliu</entry>
@@ -342,9 +342,8 @@ Information about Corsican localization:
 
       <section name="Query">
 	<entry id="4000" string="Online database query">Richiesta in linea di basa di dati</entry>
-	<entry id="4001" string="Querying %1">Interrugazione di  %1</entry>
+	<entry id="4001" string="Querying %1">Interrugazione di %1</entry>
 	<entry id="4002" string="No record for this disc was found in the online databases.">Ùn si trova alcunu arregistramentu per stu discu in e base di dati in linea.</entry>
-
 	<entry id="4003" string="Would you like to perform this query again later?">Vulete eseguisce sta richiesta un altra volta più tardi ?</entry>
 	<entry id="4004" string="Would you like to perform the remaining queries again later?">Vulete eseguisce e richieste rimanente un altra volta più tardi ?</entry>
 	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">Nisunu furnidore di metadati hè attivatu. Ci vole à attivane unu nant’à a pagina di ricerca di metadati di u dialogu di cunfigurazione.</entry>
@@ -424,7 +423,6 @@ Information about Corsican localization:
 	</section>
 
 	<section name="Query">
-
 	  <section name="Errors">
 	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Qualchì sbagliu hè accadutu pruvendu di cunnettassi à u servitore freedb.</entry>
 	    <entry id="4541" string="Unable to read the local CDDB database.">Impussibule di leghje in a basa di dati CDDB lucale.</entry>
@@ -470,7 +468,7 @@ Information about Corsican localization:
 
 	<section name="Manage submits">
 	  <entry id="4600" string="Remove entry">Caccià l’elementu</entry>
-	  <entry id="4601" string="CDDB entries to submit">Elementi CCDB à sottumette</entry>
+	  <entry id="4601" string="CDDB entries to submit">Elementi CDDB à sottumette</entry>
 	  <entry id="4602" string="Submit all">Tuttu sottumette</entry>
 	  <entry id="4603" string="CDDB data">Dati CDDB</entry>
 	  <entry id="4604" string="Submit">Sottumette</entry>
@@ -501,7 +499,7 @@ Information about Corsican localization:
 	  <entry id="4703" string="The record %1 is not in the answer of the server.">L’arregistramentu %1 ùn hè micca in a risposta di u servitore.</entry>
 	  <entry id="4704" string="The disc has no table of contents.">U discu ùn hà alcuna tavula di cuntenutu.</entry>
 	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 ùn hè micca un’identificazione di versione accettevule di MusicBrainz.</entry>
-    </section>
+	</section>
 
 	<section name="Configuration">
 	  <entry id="4750" string="Server">Servitore</entry>
@@ -746,7 +744,7 @@ Information about Corsican localization:
       <entry id="7005" string="File already exists">U schedariu esiste dighjà</entry>
       <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">U schedariu di destinazione %1&#10;esiste dighjà ! Vulete rimpiazzallu ?</entry>
       <entry id="7007" string="Overwrite all further files">Rimpiazzà tutti l’altri schedarii</entry>
-      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">Site prontu(a) à cunvertisce un furmatu cù perdita d’infurmazione&#10;in un furmatu senza perdita. Ci vole à sapè chì ùn si pò riacquistà&#10;una perdita di qualità, dunque stu trattamentu ùn migliorerà micca&#10;a qualità, è increscerà a dimensione di u schedariu.&#10;&#10;Vulete cuntinuà quantunque ?</entry>
+      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">Site prontu(a) à cunvertisce un furmatu cù perdita d’infurmazione&#10;in un furmatu senza perdita.&#10;&#10;Ci vole à sapè chì ùn si pò riacquistà una perdita di qualità,&#10;dunque stu trattamentu ùn migliorerà micca a qualità, è&#10;increscerà a dimensione di u schedariu.&#10;&#10;Vulete cuntinuà quantunque ?</entry>
     </section>
 
     <section name="Errors">
@@ -1347,7 +1345,7 @@ Information about Corsican localization:
 
 	<section name="Messages">
 	  <entry id="70050" string="AccurateRip configuration">Cunfigurazione d’AccurateRip</entry>
-	  <entry id="70051" string="Your CD drive could not be found in the AccurateRip database.&#10;&#10;Drive name: %1&#10;&#10;Would you like to run an automatic drive offset detection now?">Ùn si pò truvà u vostru lettore CD in a basa di dati AccurateRip.&#10;Nome di u lettore : %1&#10;&#10;Vulete lancià subitu una scuperta autumatica di u spustime&#10;nant’à u lettore ?</entry>
+	  <entry id="70051" string="Your CD drive could not be found in the AccurateRip database.&#10;&#10;Drive name: %1&#10;&#10;Would you like to run an automatic drive offset detection now?">Ùn si pò truvà u vostru lettore CD in a basa di dati AccurateRip.&#10;&#10;Nome di u lettore : %1&#10;&#10;Vulete lancià subitu una scuperta autumatica di u spustime&#10;nant’à u lettore ?</entry>
 	  <entry id="70052" string="Do not ask again">Ùn mi dumandà più</entry>
 	  <entry id="70053" string="AccurateRip offset detection">Scuperta di u spustime AccurateRip</entry>
 	  <entry id="70054" string="The inserted disc could not be found in the AccurateRip database.">U discu framessu ùn si trova micca in a basa di dati AccurateRip.</entry>
@@ -1441,7 +1439,7 @@ Information about Corsican localization:
       <section name="Donate">
 	<entry id="100000" string="Support this project">Aiutà stu prughjettu</entry>
 	<entry id="100001" string="Please support this project!">Per piacè aiutate stu prughjettu !</entry>
-	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">Aiutateci a cunservà stu prugramma di rigalu sustenendu u prughjettu %1 cù una&#10;dunazione.</entry>
+	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">Aiutateci a cunservà stu prugramma di rigalu sustenendu u prughjettu %1 cù&#10;una dunazione.</entry>
 	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Per piacè scrivite à %1 s’è voi vulete mandà un sceccu o trasmette&#10;soldi da messaghju elettronicu.</entry>
 	<entry id="100004" string="Thank you very much!">Vi ringraziemu assai !</entry>
 	<entry id="100005" string="Remind me later">Rammintatemi un altra volta</entry>
@@ -1459,7 +1457,7 @@ Information about Corsican localization:
 	</section>
 
 	<section name="Donorbox">
-	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox permette e dunazioni rapide è simplice impieghendu una carta bancaria.&#10;Impiegà stu buttone per fà una dunazione via Donorbox :</entry>
+	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox permette e dunazioni rapide è simplice impieghendu una carta&#10;bancaria. Impiegà stu buttone per fà una dunazione via Donorbox :</entry>
 	  <entry id="100201" string="Donate">Dunazione</entry>
 	  <entry id="100202" string="usd">eur</entry>
 	</section>
@@ -1474,7 +1472,7 @@ Information about Corsican localization:
 	</section>
 
 	<section name="SEPA">
-	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">Pudete fà una dunazione facendu un trasferimentu elettronicu&#10;di soldi nant’à stu contu :</entry>
+	  <entry id="100500" string="You can donate by making an electronic transfer to the&#10;following account:">Pudete fà una dunazione facendu un trasferimentu&#10;elettronicu di soldi nant’à stu contu :</entry>
 	  <entry id="100501" string="Account holder:">Titulare di u contu :</entry>
 	  <entry id="100502" string="IBAN:">IBAN :</entry>
 	  <entry id="100503" string="BIC:">BIC :</entry>
@@ -1522,7 +1520,7 @@ Information about Corsican localization:
 	  <entry id="102201" string="This URL is not supported or not a video page URL!">St’indirizzu web ùn hè micca accettatu o ùn currisponde micca à una pagina di video.</entry>
 	  <entry id="102202" string="Error downloading video!">Sbagliu durante u scaricamentu di a video !</entry>
 	  <entry id="102203" string="You are already downloading this video!">Site dighjà in treccia di scaricà sta video !</entry>
-	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">Ùn si pò truvà certi discudificatori video chì sò richiesti.&#10;I schedarii video ùn ponu micca esse aghjunti à a lista di&#10;travagliu per una cunversione audio. Ci vole à installà&#10;FFmpeg o avconv per currege stu penseru !</entry>
+	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">Ùn si pò truvà certi discudificatori video chì sò richiesti. I schedarii&#10;video ùn ponu micca esse aghjunti à a lista di travagliu per una&#10;cunversione audio.&#10;&#10;Ci vole à installà FFmpeg o avconv per currege stu penseru !</entry>
 	</section>
       </section>
 

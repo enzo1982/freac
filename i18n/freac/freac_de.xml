@@ -387,7 +387,7 @@
       <section name="CDDB">
 	<entry id="4500" string="Enable CDDB cache">CDDB-Cache aktivieren</entry>
 	<entry id="4501" string="Manage CDDB cache entries">CDDB-Cache-Einträge verwalten</entry>
-	<entry id="4502" string="Show queued CDDB entries">Gespeicherte CDDB-Einträge anzeigen</entry>
+	<entry id="4502" string="Show queued CDDB entries">Wartende CDDB-Einträge anzeigen</entry>
 
 	<section name="Submit">
 	  <entry id="4520" string="Various artists">Verschiedene Künstler</entry>
@@ -1062,7 +1062,7 @@
 	  <entry id="34304" string="Linear predictor">Linearer Predictor</entry>
 	  <entry id="34305" string="Maximum LPC order">Maximaler LPC-Grad</entry>
 	  <entry id="34306" string="disabled">deaktiviert</entry>
-	  <entry id="34307" string="Exhaustive model search">LPC-Grad optimieren</entry>
+	  <entry id="34307" string="Exhaustive model search">Erschöpfende Modellsuche</entry>
 	  <entry id="34308" string="Quantized LPC precision">Quant. LPC-Genauigkeit</entry>
 	  <entry id="34309" string="auto">automatisch</entry>
 	  <entry id="34310" string="Optimize LPC quantization">LPC-Quant. optimieren</entry>
@@ -1117,7 +1117,7 @@
 
       <section name="Speex">
 	<entry id="39000" string="Profile">Profil</entry>
-	<entry id="39001" string="Select encoding profile">Kodiererprofil</entry>
+	<entry id="39001" string="Select encoding profile">Kodierprofil auswählen</entry>
 	<entry id="39002" string="auto">automatisch</entry>
 	<entry id="39003" string="Narrowband (%1 kHz)">Schmalband (%1 kHz)</entry>
 	<entry id="39004" string="Wideband (%1 kHz)">Breitband (%1 kHz)</entry>
@@ -1417,8 +1417,8 @@
       <section name="Donate">
 	<entry id="100000" string="Support this project">Unterstütze dieses Projekt</entry>
 	<entry id="100001" string="Please support this project!">Bitte unterstütze dieses Projekt!</entry>
-	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">Bitte hilf, diese Software weiterhin frei und kostenlos zu erhalten, indem du das&#10;%1-Projekt mit einer Spende unterstützt.</entry>
-	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Bitte schreibe an %1, wenn du per Scheck spenden oder Geld per&#10;Post senden möchtest.</entry>
+	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">Bitte hilf, diese Software weiterhin frei und kostenlos zu erhalten, indem du das %1-&#10;Projekt mit einer Spende unterstützt.</entry>
+	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Bitte schreibe an %1, wenn du per Scheck spenden oder Geld per Post&#10;senden möchtest.</entry>
 	<entry id="100004" string="Thank you very much!">Vielen Dank!</entry>
 	<entry id="100005" string="Remind me later">Später erneut erinnern</entry>
 	<entry id="100006" string="paypal,donorbox,bitcoin,ethereum">paypal,donorbox,sepa,bitcoin,ethereum</entry>

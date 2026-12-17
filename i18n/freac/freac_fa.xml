@@ -311,7 +311,7 @@
       <section name="Update">
 	<entry id="3800" string="Preparing update check">درحال آماده‌سازی برای بررسی بروزرسانی</entry>
 	<entry id="3801" string="Contacting update server">درحال ارتباط با مرکز بروز رسانی</entry>
-	<entry id="3802" string="Updates found">بروزرسانی یافت شد !</entry>
+	<entry id="3802" string="Updates found">بروزرسانی‌هایی یافت شد</entry>
 	<entry id="3803" string="No updates found">هیچ بروزرسانی یافت نگردید</entry>
       </section>
     </section>
@@ -387,7 +387,7 @@
       <section name="CDDB">
 	<entry id="4500" string="Enable CDDB cache">کش پایگاه داده دیسک ها فعال باشد</entry>
 	<entry id="4501" string="Manage CDDB cache entries">مدیریت کش محتوای پایگاه داده ی دیسک های صوتی</entry>
-	<entry id="4502" string="Show queued CDDB entries">نمایش محتوای پایگاه داده دیسک ها بصورت لیست</entry>
+	<entry id="4502" string="Show queued CDDB entries">نمایش ورودی‌های CDDB در صف</entry>
 
 	<section name="Submit">
 	  <entry id="4520" string="Various artists">هنرمندان مختلف</entry>
@@ -440,7 +440,7 @@
 
 	  <section name="Errors">
 	    <entry id="4580" string="Please enter a valid eMail address.">لطفا یک ایمیل معتبر وارد کنید</entry>
-	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">پروتکل freedb CDDBP با پروکسی های اختصاص یافته از طریق HTTP قابل دسترسی نیست!&#10;تمایل دارید پروتکل به HTTP تغییر یابد ؟</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">پروتکل CDDBP در freedb را نمی‌توان از طریق پروکسی‌های HTTP&#10;Forward استفاده کرد!&#10;&#10;آیا مایلید پروتکل به HTTP تغییر یابد؟</entry>
 	  </section>
 	</section>
 
@@ -717,12 +717,12 @@
       <entry id="7000" string="Currently converting">در حال تبدیل فرمت</entry>
       <entry id="7001" string="A conversion process is still active! Do you really want to quit?">هم اکنون یک عملیات تبدیل فرمت در حال اجراست! آیا واقعا مایل به خروج از برنامه هستید ؟</entry>
       <entry id="7002" string="Delete original files after encoding">فایل اصلی پس از تبدیل حذف شود</entry>
-      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">این گزینه فایل های اصلی را پس از عملیات تبدیل از کامپیوتر حذف می کند!&#10;آیا مایل هستید این قابلیت فعال شود ؟</entry>
+      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">این گزینه فایل‌های اصلی را پس از عملیات تبدیل از کامپیوتر شما حذف می‌کند!&#10;&#10;آیا مطمئن هستید که می‌خواهید این قابلیت را فعال کنید؟</entry>
       <entry id="7004" string="Keep this option enabled even after restarting %1">این تنظیم را حتی پس از راه اندازی مجدد %1 فعال نگه دار</entry>
       <entry id="7005" string="File already exists">فایل پیش از این ساخته شده</entry>
       <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">فایل خروجی %1 پیش از این ساخته شده&#10;آیا مایل به بازنویسی آن هستید ؟</entry>
       <entry id="7007" string="Overwrite all further files">همه فایل های باقی مانده را باز نویسی کن</entry>
-      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">شما در حال تبدیل به فرمت Lossy به Lossless هستید.&#10;درنظر داشته باشید کیفیت از دست رفته قابل بازیابی نیست بنابراین این عملیات گرچه حجم فایل خروجی را بالا می‌برد&#10;اما بر کیفیت آن نمی افزاید.&#10;&#10;مایل به ادامه هستید ؟</entry>
+      <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">به نظر می‌رسد در حال تبدیل از یک فرمت Lossy به یک فرمت Lossless هستید.&#10;&#10;توجه داشته باشید که کیفیت از دست رفته قابل بازیابی نیست، بنابراین این عملیات&#10;کیفیت را به هیچ وجه بهبود نمی‌دهد و به احتمال زیاد حجم فایل را افزایش می‌دهد.&#10;&#10;آیا با این حال مایل به ادامه هستید؟</entry>
     </section>
 
     <section name="Errors">
@@ -742,7 +742,7 @@
       <entry id="7113" string="Unsupported audio format">فرمت صوتی موردنظر پشتیبانی نمی‌شود</entry>
       <entry id="7114" string="Unknown error">خطای ناشناخته</entry>
       <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">بارگذاری درایور های NT SCSI ممکن نیست! تبدیل از روی دیسک غیرفعال شد!</entry>
-      <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">فایل مورد نظر قابل دسترسی نیست: %1&#10;خطا: %2</entry>
+      <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">فایل مورد نظر قابل دسترسی نیست: %1&#10;&#10;خطا: %2</entry>
       <entry id="7117" string="Cannot play a CD track while ripping from the same drive!">پخش قطعه از روی دیسک در حالی که تبدیل از روی همان درایو انجام می‌شود ممکن نیست!</entry>
       <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">هنگام پخش قطعه‌ای از همان درایو، شروع تبدیل از روی دیسک ممکن نیست!</entry>
       <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">پشتیبانی پایگاه داده دیسک غیرفعال شده!&#10;لطفا از بخش تنظیمات پشتیبانی آنلاین یا آفلاین پایگاه را فعال کنید.</entry>
@@ -767,7 +767,7 @@
 
       <section name="Format">
 	<entry id="8100" string="Select sample format">فرمت نمونه را انتخاب کن</entry>
-	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">قطعه های انتخاب شده نمونه فرمت های متفاوتی دارند.&#10;لطفا نمونه فرمت مدنظر برای فایل خروجی را انتخاب کنید:&#10;</entry>
+	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">قطعه های انتخاب شده نمونه فرمت های متفاوتی دارند.&#10;لطفا نمونه فرمت مدنظر برای فایل خروجی را انتخاب کنید:</entry>
 	<entry id="8102" string="Select">انتخاب</entry>
       </section>
 
@@ -1241,7 +1241,7 @@
 	<entry id="50319" string="Laminar">لایه دار</entry>
 	<entry id="50320" string="Independent">مستقل</entry>
 	<entry id="50321" string="Formant handling">رسیدگی به سازند</entry>
-	<entry id="50322" string="Shift">Shift</entry>
+	<entry id="50322" string="Shift">جابه‌جایی</entry>
 	<entry id="50323" string="Preserve">حفظ کردن</entry>
 	<entry id="50324" string="Pitch processing">پردازش زیر و بم صدا</entry>
 	<entry id="50325" string="High quality">کیفیت بالا</entry>
@@ -1435,17 +1435,17 @@
 	</section>
 
 	<section name="Donorbox">
-	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">با استفاده از Donorbox میتوانید از طریق کارت اعتباری از ما حمایت کنید.&#10;لطفا بروی این دکمه کلیک کنید:</entry>
+	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">با استفاده از Donorbox میتوانید از طریق کارت اعتباری از ما حمایت کنید. لطفا بروی&#10;این دکمه کلیک کنید:</entry>
 	  <entry id="100201" string="Donate">حمایت مالی</entry>
 	  <entry id="100202" string="usd">usd</entry>
 	</section>
 
 	<section name="Bitcoin">
-	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">با اسکن یا کلیک بروی کد می توانید به&#10;شکل بیت کوین از برنامه نویس حمایت کنید:</entry>
+	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">با اسکن یا کلیک بروی کد می توانید به شکل بیت کوین از برنامه&#10;نویس حمایت کنید:</entry>
 	</section>
 
 	<section name="Ethereum">
-	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">با اسکن یا کلیک روی کد QR یا کپی کردن آدرس زیر&#10;می‌توانید به شکل اتریوم از برنامه حمایت کنید:</entry>
+	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">با اسکن یا کلیک روی کد QR یا کپی کردن آدرس زیر می‌توانید به&#10;شکل اتریوم از برنامه حمایت کنید:</entry>
 	  <entry id="100401" string="This address also accepts Ether Classic and ERC20 tokens.">این آدرس Ether Classic و توکن‌های ERC20 را نیز می‌پذیرد.</entry>
 	</section>
 
@@ -1573,7 +1573,7 @@
 	</section>
 
 	<section name="Errors">
-	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">فایل مورد نظر قابل دسترسی نیست: %1&#10;خطا: %2</entry>
+	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">فایل مورد نظر قابل دسترسی نیست: %1&#10;&#10;خطا: %2</entry>
 	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">بروز رسانی این تگ ممکن نشد: %1&#10;&#10;خطا: %2</entry>
 	</section>
 
