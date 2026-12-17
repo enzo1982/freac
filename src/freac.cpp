@@ -111,8 +111,7 @@ freac::freac::freac() : Application(appName)
 	 */
 	String	 language = config->GetStringValue(Config::CategorySettingsID, Config::SettingsLanguageID, Config::SettingsLanguageDefault);
 
-	if (language != NIL) i18n->ActivateLanguage(language);
-	else		     i18n->SelectUserDefaultLanguage();
+	if (language == NIL || i18n->ActivateLanguage(language) != Success()) i18n->SelectUserDefaultLanguage();
 
 	config->SetStringValue(Config::CategorySettingsID, Config::SettingsLanguageID, i18n->GetActiveLanguageID());
 
