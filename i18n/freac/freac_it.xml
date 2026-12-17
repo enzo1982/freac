@@ -17,7 +17,7 @@
 
     <entry id="200" string="Error">Errore</entry>
     <entry id="201" string="Warning">Avviso</entry>
-    <entry id="202" string="Info">Info</entry>
+    <entry id="202" string="Info">Informazioni</entry>
 
     <entry id="210" string="Do not display this warning again">Non mostrare questo avviso in futuro</entry>
     <entry id="211" string="Do not display this note again">Non mostrare questa nota in futuro</entry>
@@ -38,7 +38,7 @@
     <entry id="313" string="Composer">Compositore</entry>
     <entry id="314" string="Tempo">Tempo</entry>
     <entry id="315" string="ISRC">ISRC</entry>
-    <entry id="316" string="Musical key">Nota musicale</entry>
+    <entry id="316" string="Musical key">Tonalità</entry>
 
     <entry id="350" string="unknown artist">artista sconosciuto</entry>
     <entry id="351" string="unknown title">titolo sconosciuto</entry>
@@ -49,7 +49,7 @@
     <entry id="356" string="unknown composer">compositore sconosciuto</entry>
     <entry id="357" string="unknown album artist">artista album sconosciuto</entry>
     <entry id="358" string="unknown tempo">tempo sconosciuto</entry>
-    <entry id="359" string="unknown key">nota sconosciuta</entry>
+    <entry id="359" string="unknown key">tonalità sconosciuta</entry>
 
     <entry id="380" string="hidden track">traccia nascosta</entry>
 
@@ -69,6 +69,7 @@
       <entry id="516" string="%1 bytes">%1 byte</entry>
       <entry id="517" string="%1 kB">%1 kB</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">%1x</entry>
     </section>
 
     <section name="Media types">
@@ -89,17 +90,17 @@
     <section name="Menu">
       <entry id="1000" string="File">File</entry>
       <entry id="1001" string="Options">Opzioni</entry>
-      <entry id="1002" string="Database">CDDB</entry>
+      <entry id="1002" string="Database">Database</entry>
       <entry id="1003" string="Processing">Elaborazione</entry>
       <entry id="1004" string="Encode">Codifica</entry>
-      <entry id="1005" string="Help">?</entry>
+      <entry id="1005" string="Help">Guida</entry>
 
       <section name="File">
 	<entry id="1100" string="Add">Aggiungi</entry>
 	<entry id="1101" string="Remove">Rimuovi</entry>
-	<entry id="1102" string="Load joblist">Carica elenco</entry>
-	<entry id="1103" string="Save joblist">Salva elenco</entry>
-	<entry id="1104" string="Clear joblist">Reimposta elenco</entry>
+	<entry id="1102" string="Load joblist">Carica elenco lavori</entry>
+	<entry id="1103" string="Save joblist">Salva elenco lavori</entry>
+	<entry id="1104" string="Clear joblist">Svuota elenco lavori</entry>
 	<entry id="1105" string="Exit">Esci</entry>
 	<entry id="1106" string="Audio file(s)">File audio</entry>
 	<entry id="1107" string="Audio CD contents">Brani da CD audio</entry>
@@ -107,11 +108,19 @@
 	<entry id="1109" string="From folder">Dalla cartella</entry>
       </section>
 
+      <section name="Database">
+	<entry id="1200" string="Query online databases">Interroga i database online</entry>
+	<entry id="1201" string="Submit disc data">Invia i dati del disco</entry>
+	<entry id="1202" string="Query online databases later">Interroga i database online più tardi</entry>
+	<entry id="1204" string="Show queued database queries">Mostra le interrogazioni del database in coda</entry>
+	<entry id="1207" string="Automatic online database queries">Interrogazioni automatiche dei database online</entry>
+      </section>
+
       <section name="Options">
 	<entry id="1300" string="General settings">Impostazioni generali</entry>
 	<entry id="1301" string="Configure signal processing">Configura elaborazione segnale</entry>
-	<entry id="1302" string="Configure selected encoder">Imposta codec selezionato</entry>
-	<entry id="1303" string="Active CD-ROM drive">Unità CD predefinita</entry>
+	<entry id="1302" string="Configure selected encoder">Configura il codificatore selezionato</entry>
+	<entry id="1303" string="Active CD-ROM drive">Unità CD-ROM attiva</entry>
 	<entry id="1304" string="Active configuration">Configurazione attiva</entry>
 	<entry id="1305" string="Default configuration">Configurazione predefinita</entry>
       </section>
@@ -128,7 +137,7 @@
 	<entry id="1502" string="Start encoding with">Avvia codifica con</entry>
 	<entry id="1503" string="Pause/resume encoding">Sospendi/riprendi codifica</entry>
 	<entry id="1504" string="Stop encoding">Interrompi codifica</entry>
-	<entry id="1505" string="Encoder options">Opzioni codec</entry>
+	<entry id="1505" string="Encoder options">Opzioni codificatore</entry>
 	<entry id="1506" string="Encode to a single file">Codifica in un file singolo</entry>
 	<entry id="1507" string="Encode to input file folder if possible">Codifica se possibile nella cartella dei file sorgente</entry>
 	<entry id="1508" string="Allow overwriting input file">Consenti sovrascrittura file sorgente</entry>
@@ -137,9 +146,9 @@
       </section>
 
       <section name="Help">
-	<entry id="1600" string="Help topics">Guida in linea</entry>
+	<entry id="1600" string="Help topics">Argomenti della guida</entry>
 	<entry id="1601" string="Show Tip of the Day">Visualizza suggerimenti</entry>
-	<entry id="1602" string="Check for updates now">Controlla disponibilità di aggiornamenti</entry>
+	<entry id="1602" string="Check for updates now">Controlla ora la disponibilità di aggiornamenti</entry>
 	<entry id="1603" string="Check for updates at startup">Verifica disponibilità di aggiornamenti all'avvio</entry>
 	<entry id="1604" string="About %1">Informazioni su %1</entry>
 	<entry id="1605" string="index_en.html">index_it.html</entry>
@@ -149,13 +158,15 @@
     </section>
 
     <section name="Toolbar">
-      <entry id="2000" string="Add audio file(s) to the joblist">Aggiungi file audio all'elenco</entry>
-      <entry id="2001" string="Add audio CD contents to the joblist">Aggiungi brani da CD audio all'elenco</entry>
-      <entry id="2002" string="Remove the selected entry from the joblist">Rimuovi le voci selezionate in elenco</entry>
-      <entry id="2003" string="Clear the entire joblist">Reimposta l'elenco dei brani</entry>
+      <entry id="2000" string="Add audio file(s) to the joblist">Aggiungi file audio all'elenco lavori</entry>
+      <entry id="2001" string="Add audio CD contents to the joblist">Aggiungi il contenuto di un CD audio all'elenco lavori</entry>
+      <entry id="2002" string="Remove the selected entry from the joblist">Rimuovi la voce selezionata dall'elenco lavori</entry>
+      <entry id="2003" string="Clear the entire joblist">Svuota l'elenco lavori</entry>
+      <entry id="2004" string="Query online databases">Interroga i database online</entry>
+      <entry id="2005" string="Submit disc data">Invia i dati del disco</entry>
       <entry id="2006" string="Configure general settings">Imposta le opzioni generali del programma</entry>
       <entry id="2007" string="Configure signal processing">Configura elaborazione segnale</entry>
-      <entry id="2008" string="Configure the selected audio encoder">Imposta il codec selezionato</entry>
+      <entry id="2008" string="Configure the selected audio encoder">Configura il codificatore audio selezionato</entry>
       <entry id="2009" string="Start the encoding process">Avvia il processo di codifica</entry>
       <entry id="2010" string="Start the encoding process (deleting original files)">Avvia il processo di codifica (eliminando i file originali)</entry>
       <entry id="2011" string="Pause/resume encoding">Sospendi/riprendi codifica</entry>
@@ -165,7 +176,7 @@
 
     <section name="Joblist">
       <entry id="3000" string="Time left">Tempo residuo</entry>
-      <entry id="3001" string="File progress">Avanzamento</entry>
+      <entry id="3001" string="File progress">Avanzamento file</entry>
       <entry id="3002" string="Output folder">Cartella di destinazione</entry>
       <entry id="3003" string="%1 file(s) in joblist">%1 file da elaborare</entry>
       <entry id="3004" string="Show title info">Visualizza informazioni brano</entry>
@@ -181,18 +192,18 @@
       <entry id="3014" string="Select">Sfoglia...</entry>
       <entry id="3015" string="Encode to a single file">Codifica in un file singolo</entry>
       <entry id="3016" string="Remove">Rimuovi</entry>
-      <entry id="3017" string="Clear joblist">Reimposta elenco</entry>
+      <entry id="3017" string="Clear joblist">Svuota elenco lavori</entry>
       <entry id="3018" string="Use for all selected tracks">Applica a tutte le tracce selezionate</entry>
       <entry id="3019" string="Interpret string as">Interpreta stringa come</entry>
       <entry id="3020" string="selected tracks">tracce selezionate</entry>
       <entry id="3021" string="Adjust upper/lower case">Correggi maiuscole/minuscole</entry>
-      <entry id="3022" string="all words upper case">tutte parole maiuscole</entry>
-      <entry id="3023" string="long words upper case">parole lunghe tutte maiuscole</entry>
-      <entry id="3024" string="first letter upper case">Prima lettera in maiuscolo</entry>
-      <entry id="3025" string="all lower case">tutte minuscole</entry>
-      <entry id="3026" string="all upper case">tutte maiuscole</entry>
-      <entry id="3027" string="Select the folder in which the encoded files will be placed">Seleziona la cartella in cui memorizzare i file elaborati</entry>
-      <entry id="3028" string="Sampling rate">Frequenza</entry>
+      <entry id="3022" string="all words upper case">Tutte Le Parole Maiuscole</entry>
+      <entry id="3023" string="long words upper case">Parole Lunghe Maiuscole</entry>
+      <entry id="3024" string="first letter upper case">Prima lettera maiuscola</entry>
+      <entry id="3025" string="all lower case">tutto minuscolo</entry>
+      <entry id="3026" string="all upper case">TUTTO MAIUSCOLO</entry>
+      <entry id="3027" string="Select the folder in which the encoded files will be placed">Seleziona la cartella in cui salvare i file codificati</entry>
+      <entry id="3028" string="Sampling rate">Frequenza di campionamento</entry>
       <entry id="3029" string="Sample resolution">Risoluzione</entry>
       <entry id="3030" string="Number of samples">Numero campioni</entry>
       <entry id="3031" string="Channels">Canali</entry>
@@ -205,7 +216,7 @@
       <entry id="3038" string="Audio Files">Tutti i tipi di file audio supportati</entry>
       <entry id="3039" string="All Files">Tutti i file (*.*)</entry>
       <entry id="3040" string="Playlist Files">File della playlist</entry>
-      <entry id="3041" string="Joblist">Joblist</entry>
+      <entry id="3041" string="Joblist">Elenco lavori</entry>
       <entry id="3042" string="Other">Altro</entry>
       <entry id="3043" string="Output file name">File di destinazione</entry>
       <entry id="3044" string="verifying">verifica</entry>
@@ -221,26 +232,26 @@
 
       <section name="Decoder">
 	<entry id="3060" string="Active decoder">Decodificatore attivo</entry>
-	<entry id="3061" string="none">sconosciuto</entry>
+	<entry id="3061" string="none">nessuno</entry>
       </section>
 
       <section name="Filters">
 	<entry id="3070" string="Selected filters">Filtri selezionati</entry>
 	<entry id="3071" string="none">nessuno</entry>
-	<entry id="3072" string="disabled">disattivato</entry>
+	<entry id="3072" string="disabled">disattivati</entry>
 	<entry id="3073" string="Configure signal processing">Configura elaborazione segnale</entry>
       </section>
 
       <section name="Encoder">
-	<entry id="3080" string="Selected encoder">Codifica selezionata</entry>
-	<entry id="3081" string="Configure selected encoder">Imposta codec selezionato</entry>
+	<entry id="3080" string="Selected encoder">Codificatore selezionato</entry>
+	<entry id="3081" string="Configure selected encoder">Configura il codificatore selezionato</entry>
       </section>
 
       <section name="Add folder">
 	<entry id="3100" string="Folder">Cartella</entry>
 	<entry id="3101" string="Add folder">Aggiungi cartella</entry>
 	<entry id="3102" string="Choose folder">Scegli cartella</entry>
-	<entry id="3103" string="Select the folder to add to the joblist">Cartella da aggiungere alle attività</entry>
+	<entry id="3103" string="Select the folder to add to the joblist">Seleziona la cartella da aggiungere all'elenco lavori</entry>
       </section>
 
       <section name="Add by pattern">
@@ -249,7 +260,7 @@
 	<entry id="3202" string="Start folder">Cartella iniziale</entry>
 	<entry id="3203" string="Filename pattern">Modello nome file</entry>
 	<entry id="3204" string="Search subfolders">Cerca sottocartelle</entry>
-	<entry id="3205" string="Select the folder to add to the joblist">Cartella da aggiungere alle attività</entry>
+	<entry id="3205" string="Select the folder to add to the joblist">Seleziona la cartella da aggiungere all'elenco lavori</entry>
       </section>
 
       <section name="Character set">
@@ -258,7 +269,7 @@
       </section>
 
       <section name="Errors">
-	<entry id="3400" string="You did not select a track!">Nessun file selezionato.</entry>
+	<entry id="3400" string="You did not select a track!">Nessuna traccia selezionata!</entry>
 	<entry id="3401" string="No files found matching pattern: %1">Nessun file corrisponde al modello: %1</entry>
       </section>
     </section>
@@ -281,8 +292,8 @@
 	<entry id="3605" string="Added %1 tracks, %2 errors occurred">Aggiunte %1 tracce, si sono verificati %2 errori</entry>
 	<entry id="3606" string="Removing all tracks">Rimozione di tutte le tracce</entry>
 	<entry id="3607" string="Removing tracks of disc in drive %1">Rimozione delle tracce del disco nell'unità %1</entry>
-	<entry id="3608" string="Removed all tracks from joblist">Rimosse tutte le tracce dalla joblist</entry>
-	<entry id="3609" string="Removed tracks of disc in drive %1 from joblist">Tracce del disco nell'unità %1 rimosse</entry>
+	<entry id="3608" string="Removed all tracks from joblist">Rimosse tutte le tracce dall'elenco lavori</entry>
+	<entry id="3609" string="Removed tracks of disc in drive %1 from joblist">Rimosse dall'elenco lavori tutte le tracce del disco nell'unità %1</entry>
       </section>
 
       <section name="Convert">
@@ -308,36 +319,68 @@
     <section name="Metadata">
 
       <section name="Query">
+	<entry id="4000" string="Online database query">Interrogazione database online</entry>
+	<entry id="4001" string="Querying %1">Interrogazione di %1 in corso</entry>
+	<entry id="4002" string="No record for this disc was found in the online databases.">Nessuna voce trovata per questo disco nei database online.</entry>
 	<entry id="4003" string="Would you like to perform this query again later?">Vuoi eseguire nuovamente questa interrogazione in seguito?</entry>
 	<entry id="4004" string="Would you like to perform the remaining queries again later?">Vuoi eseguire nuovamente le interrogazioni rimanenti in seguito?</entry>
+	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">Nessun fornitore di metadati è attivo. Attivane almeno uno nella pagina Ricerca metadati della finestra delle impostazioni.</entry>
 	<entry id="4007" string="Multiple matches found">Trovate corrispondenze multiple</entry>
-	<entry id="4008" string="No exact matches found">Nessuna corrispondenza trovata</entry>
+	<entry id="4008" string="No exact matches found">Nessuna corrispondenza esatta trovata</entry>
 	<entry id="4009" string="Matches">Corrispondenze</entry>
 	<entry id="4010" string="Select the entry that best fits your CD">Scegli la voce corretta per il CD</entry>
-	<entry id="4013" string="none">nessuno</entry>
+	<entry id="4011" string="Provider">Fornitore</entry>
+	<entry id="4012" string="Match">Corrispondenza</entry>
+	<entry id="4013" string="none">nessuna</entry>
+	<entry id="4017" string="No matches found">Nessuna corrispondenza trovata</entry>
+	<entry id="4018" string="No record was found for %1.">Nessuna voce trovata per %1.</entry>
 	<entry id="4019" string="Preview">Anteprima</entry>
 	<entry id="4020" string="loading preview">caricamento anteprima</entry>
+	<entry id="4021" string="Unable to load preview.">Impossibile caricare l'anteprima.</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">Oppure cerca una voce tramite l'ID o l'URL della pubblicazione</entry>
+	<entry id="4023" string="ID or URL">ID o URL</entry>
+	<entry id="4024" string="Look up">Cerca</entry>
+	<entry id="4025" string="Looking up">Ricerca in corso</entry>
+	<entry id="4026" string="No provider accepts this ID or URL.">Nessun fornitore accetta questo ID o URL.</entry>
+	<entry id="4027" string="No release with a disc like this one was found for this ID.">Nessuna pubblicazione con questo disco trovata per questo ID.</entry>
+	<entry id="4028" string="Unable to look up this ID: %1">Impossibile cercare questo ID: %1</entry>
+	<entry id="4029" string="Look up a release">Cerca pubblicazione</entry>
+	<entry id="4030" string="The online databases could not be queried for %1.">Interrogazione dei database online non riuscita per %1.</entry>
+	<entry id="4031" string="No provider can look up %1 automatically.">Nessun fornitore può cercare automaticamente %1.</entry>
       </section>
 
       <section name="Queue">
+	<entry id="4100" string="%1 tracks, disc ID %2">%1 tracce, ID disco %2</entry>
+	<entry id="4101" string="Queued queries">Interrogazioni in coda</entry>
+	<entry id="4102" string="Discs to look up">Dischi da cercare</entry>
 	<entry id="4104" string="Remove entry">Rimuovi elemento</entry>
 	<entry id="4105" string="Query">Interroga</entry>
 	<entry id="4106" string="Query all">Interroga tutti</entry>
 	<entry id="4107" string="Querying CD information">Richiesta informazioni sul CD</entry>
+	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">Nessuna traccia di questo disco è presente nell'elenco lavori. Aggiungi il disco o i suoi file e riprova l'interrogazione.</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">Nessuna traccia dei %1 dischi in coda è presente nell'elenco lavori. Aggiungi i dischi o i loro file e riprova l'interrogazione.</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">Nessuna voce trovata nei database online per %1 dischi in coda.</entry>
+	<entry id="4112" string="Unable to save the queue of metadata queries.">Impossibile salvare la coda delle interrogazioni dei metadati.</entry>
       </section>
 
       <section name="Submit">
+	<entry id="4200" string="Disc data">Dati del disco</entry>
+	<entry id="4201" string="Online database">Database online</entry>
+	<entry id="4202" string="No enabled online database takes submits.">Nessuno dei database online attivi accetta invii.</entry>
+	<entry id="4203" string="You finish the submit on the web site.">Completerai l'invio sul sito web.</entry>
 	<entry id="4205" string="Submit">Invia</entry>
 	<entry id="4206" string="Submitting CD information">Invio informazioni sul CD...</entry>
-	<entry id="4207" string="Update joblist with this information">Aggiorna elenco con questa informazione</entry>
+	<entry id="4207" string="Update joblist with this information">Aggiorna l'elenco lavori con queste informazioni</entry>
 	<entry id="4208" string="Status">Stato</entry>
 	<entry id="4209" string="No audio CD in drive!">Nessun CD audio nell'unità.</entry>
 	<entry id="4210" string="Successfully read CD!">Lettura CD completata</entry>
 	<entry id="4212" string="Data track">Dati traccia</entry>
-	<entry id="4213" string="Active CD-ROM drive">Unità CD predefinita</entry>
+	<entry id="4213" string="Active CD-ROM drive">Unità CD-ROM attiva</entry>
 
 	<section name="Errors">
 	  <entry id="4220" string="Please fill all fields and track titles before submitting.">Prima di inviare le informazioni, è necessario compilare tutti i campi e immettere i titoli delle tracce.</entry>
+	  <entry id="4221" string="The web browser could not be opened.">Impossibile aprire il browser web.</entry>
+	  <entry id="4222" string="Unable to submit CD information.">Impossibile inviare le informazioni sul CD.</entry>
 	</section>
       </section>
 
@@ -351,13 +394,18 @@
 
 	  <section name="Errors">
 	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">Si sono verificati errori durante la connessione al server freedb.</entry>
+	    <entry id="4531" string="The disc has no table of contents.">Il disco non ha un indice (TOC).</entry>
+	    <entry id="4532" string="Unable to write to the local CDDB database.">Impossibile scrivere nel database CDDB locale.</entry>
+	    <entry id="4533" string="Unable to add the record to the submit queue.">Impossibile aggiungere la voce alla coda di invio.</entry>
 	  </section>
 	</section>
 
 	<section name="Query">
-
 	  <section name="Errors">
 	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Si sono verificati errori durante la connessione al server freedb.</entry>
+	    <entry id="4541" string="Unable to read the local CDDB database.">Impossibile leggere il database CDDB locale.</entry>
+	    <entry id="4542" string="The record ID %1 is not valid.">L'ID voce %1 non è valido.</entry>
+	    <entry id="4543" string="The record %1 is not in the result of the last query.">La voce %1 non è presente nel risultato dell'ultima interrogazione.</entry>
 	  </section>
 	</section>
 
@@ -375,6 +423,8 @@
 	  <entry id="4560" string="Proxy settings">Impostazioni proxy</entry>
 	  <entry id="4561" string="Cache">Cache</entry>
 	  <entry id="4562" string="Enable CDDB cache">Attiva cache CDDB</entry>
+	  <entry id="4564" string="Submits">Invii</entry>
+	  <entry id="4565" string="Queue submits and send them later">Metti in coda gli invii e inviali più tardi</entry>
 
 	  <section name="Extended">
 	    <entry id="4570" string="Extended CDDB settings">Opzioni avanzate CDDB</entry>
@@ -408,13 +458,35 @@
 
 	<section name="Manage cache">
 	  <entry id="4650" string="CDDB data">Dati CDDB</entry>
-	  <entry id="4651" string="Update joblist with this information">Aggiorna elenco con questa informazione</entry>
+	  <entry id="4651" string="Update joblist with this information">Aggiorna l'elenco lavori con queste informazioni</entry>
 	  <entry id="4652" string="Charset">Set caratteri</entry>
 	  <entry id="4653" string="Downloaded CDDB entries">Elementi CDDB scaricati</entry>
 	  <entry id="4654" string="Disc name">Nome disco</entry>
 	  <entry id="4655" string="Preview">Anteprima</entry>
 	  <entry id="4656" string="Remove entry">Rimuovi elemento</entry>
 	  <entry id="4657" string="Save entry">Salva elemento</entry>
+	</section>
+      </section>
+
+      <section name="MusicBrainz">
+
+	<section name="Errors">
+	  <entry id="4700" string="Unable to connect to %1.">Impossibile connettersi a %1.</entry>
+	  <entry id="4701" string="The server %1 returned the HTTP status %2.">Il server %1 ha restituito lo stato HTTP %2.</entry>
+	  <entry id="4702" string="The answer of %1 could not be read.">Impossibile leggere la risposta di %1.</entry>
+	  <entry id="4703" string="The record %1 is not in the answer of the server.">La voce %1 non è presente nella risposta del server.</entry>
+	  <entry id="4704" string="The disc has no table of contents.">Il disco non ha un indice (TOC).</entry>
+	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 non è un ID pubblicazione MusicBrainz valido.</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4750" string="Server">Server</entry>
+	  <entry id="4751" string="Server URL">URL server</entry>
+	  <entry id="4752" string="Enter the address of a mirror to use it instead of musicbrainz.org.">Inserisci l'indirizzo di un server mirror da usare al posto di musicbrainz.org.</entry>
+
+	  <section name="Errors">
+	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">Inserisci un URL del server che inizi con http:// o https://.</entry>
+	  </section>
 	</section>
       </section>
     </section>
@@ -425,7 +497,7 @@
       <entry id="5002" string="Playlists">Playlist</entry>
       <entry id="5003" string="Language">Lingua</entry>
       <entry id="5005" string="Interface">Interfaccia</entry>
-      <entry id="5006" string="Metadata">Tag</entry>
+      <entry id="5006" string="Metadata">Metadati</entry>
       <entry id="5007" string="Components">Componenti</entry>
       <entry id="5013" string="Active configuration">Configurazione attiva</entry>
       <entry id="5014" string="New">Nuovo</entry>
@@ -440,14 +512,15 @@
       <entry id="5025" string="Processing">Elaborazione</entry>
       <entry id="5026" string="Additional arguments">Parametri addizionali</entry>
       <entry id="5027" string="Output files">File di output</entry>
+      <entry id="5028" string="Metadata lookup">Ricerca metadati</entry>
 
       <section name="Components">
 	<entry id="5050" string="Extensions">Estensioni</entry>
 	<entry id="5051" string="Encoders">Codificatori</entry>
 	<entry id="5052" string="Decoders">Decodificatori</entry>
-	<entry id="5053" string="Verifiers">Parametri di controllo</entry>
-	<entry id="5054" string="Metadata">Tag</entry>
-	<entry id="5055" string="Taggers">Creatori di tag</entry>
+	<entry id="5053" string="Verifiers">Verificatori</entry>
+	<entry id="5054" string="Metadata">Metadati</entry>
+	<entry id="5055" string="Taggers">Tagger</entry>
 	<entry id="5056" string="Playlists">Playlist</entry>
 	<entry id="5057" string="DSP">DSP</entry>
 	<entry id="5058" string="Output">Destinazione</entry>
@@ -455,14 +528,14 @@
       </section>
 
       <section name="Encoders">
-	<entry id="5100" string="Configure encoder">Imposta...</entry>
+	<entry id="5100" string="Configure encoder">Configura codificatore</entry>
 	<entry id="5101" string="Encoder">Codificatore</entry>
 	<entry id="5102" string="Options">Opzioni</entry>
 	<entry id="5103" string="Encode 'On-The-Fly'">Codifica 'al volo'</entry>
 	<entry id="5104" string="Keep ripped Wave files">Non eliminare file wave estratti</entry>
 	<entry id="5105" string="Encode to a single file">Codifica in un file singolo</entry>
-	<entry id="5106" string="Remove processed tracks from joblist">Rimuovi dalla joblist le tracce elaborate</entry>
-	<entry id="5107" string="Add output files to joblist">Aggiungi file codificati alla joblist</entry>
+	<entry id="5106" string="Remove processed tracks from joblist">Rimuovi dall'elenco lavori le tracce elaborate</entry>
+	<entry id="5107" string="Add output files to joblist">Aggiungi i file codificati all'elenco lavori</entry>
       </section>
 
       <section name="Files">
@@ -488,30 +561,35 @@
 	<entry id="5200" string="Create playlists">Crea playlist</entry>
 	<entry id="5202" string="Output folder">Cartella di destinazione</entry>
 	<entry id="5203" string="Select">Sfoglia...</entry>
-	<entry id="5204" string="Use encoder output folder">Usa cartella di destinazione del codec</entry>
+	<entry id="5204" string="Use encoder output folder">Usa la cartella di destinazione del codificatore</entry>
 	<entry id="5205" string="Filename pattern">Modello nome file</entry>
 	<entry id="5206" string="Select the folder in which the playlist files will be placed">Seleziona la cartella in cui salvare la playlist</entry>
 	<entry id="5207" string="Output filenames">File di destinazione</entry>
 	<entry id="5208" string="Configure plugin">Configura plugin</entry>
-	<entry id="5209" string="Create only a single playlist and/or cue sheet file per conversion">Crea una singola playlist e/o file cue sheet per conversione</entry>
+	<entry id="5209" string="Create only a single playlist and/or cue sheet file per conversion">Crea una sola playlist e/o un solo cue sheet per conversione in un file singolo</entry>
       </section>
 
       <section name="Cue Sheets">
 	<entry id="5250" string="Cue sheets">Cue sheet</entry>
 	<entry id="5251" string="Create cue sheets">Crea cue sheet</entry>
-	<entry id="5252" string="Embedded cue sheets">Fogli cue incorporati</entry>
+	<entry id="5252" string="Embedded cue sheets">Cue sheet incorporati</entry>
 	<entry id="5253" string="Read cue sheets embedded in metadata">Leggi cue sheet incorporato nei metadati</entry>
 	<entry id="5254" string="Prefer cue sheets over chapter information">Preferisci i file cue sheet anziché le informazioni sui capitoli</entry>
 	<entry id="5255" string="Output folder and filenames">Cartella di output e nomi di file</entry>
 	<entry id="5256" string="Note">Nota</entry>
-	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Cartella di output del foglio e impostazioni del nome del file sono configurate nella sezione Playlist.</entry>
+	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">La cartella di output e i nomi dei file dei cue sheet si configurano nella sezione Playlist.</entry>
       </section>
 
       <section name="Metadata">
+	<entry id="5300" string="Metadata providers">Fornitori di metadati</entry>
 	<entry id="5301" string="Up">Sposta su</entry>
 	<entry id="5302" string="Down">Sposta giù</entry>
 	<entry id="5303" string="Options">Opzioni</entry>
+	<entry id="5304" string="Query online databases automatically">Interroga automaticamente i database online</entry>
 	<entry id="5305" string="Always select first entry">Seleziona sempre la prima voce</entry>
+	<entry id="5306" string="Prefer online data over CD-Text">Preferisci i dati online al CD-Text</entry>
+	<entry id="5307" string="Show a note when no record is found">Mostra una nota se non viene trovata alcuna voce</entry>
+	<entry id="5309" string="Configure provider">Configura fornitore</entry>
       </section>
 
       <section name="Language">
@@ -519,7 +597,7 @@
 	<entry id="5401" string="Edit language file">Modifica file della lingua</entry>
 	<entry id="5402" string="Information">Informazioni</entry>
 	<entry id="5403" string="Encoding">Codifica</entry>
-	<entry id="5404" string="Author(s)">Autore</entry>
+	<entry id="5404" string="Author(s)">Autore/i</entry>
 	<entry id="5405" string="URL">URL</entry>
       </section>
 
@@ -550,12 +628,12 @@
 	<entry id="5528" string="Miscellaneous">Varie</entry>
 	<entry id="5529" string="Fill missing fields with information obtained from file names">Riempire i campi mancanti con le informazioni ottenute dai nomi dei file</entry>
 	<entry id="5530" string="Restrict file names">Limita nomi file</entry>
-	<entry id="5531" string="Album art tags">Etichette copertina</entry>
+	<entry id="5531" string="Album art tags">Tag copertina</entry>
 	<entry id="5532" string="Album art files">File copertina</entry>
       </section>
 
       <section name="Joblist">
-	<entry id="5600" string="Joblist">Joblist</entry>
+	<entry id="5600" string="Joblist">Elenco lavori</entry>
 	<entry id="5601" string="Columns">Colonne</entry>
 	<entry id="5602" string="Name">Nome</entry>
 	<entry id="5603" string="Description">Descrizione</entry>
@@ -578,7 +656,7 @@
 	  <entry id="5660" string="File type">Tipo file</entry>
 	  <entry id="5661" string="Output file name">File di destinazione</entry>
 	  <entry id="5662" string="Bitrate">Bitrate</entry>
-	  <entry id="5663" string="Sampling rate">Frequenza</entry>
+	  <entry id="5663" string="Sampling rate">Frequenza di campionamento</entry>
 	  <entry id="5664" string="Channels">Canali</entry>
 	  <entry id="5665" string="Sample resolution">Risoluzione</entry>
 	  <entry id="5666" string="CD drive">Unità CD</entry>
@@ -591,7 +669,7 @@
 	<entry id="5701" string="Enable parallel processing">Abilita elaborazione parallela</entry>
 	<entry id="5702" string="Enable SuperFast mode">Attiva modalità SuperFast</entry>
 	<entry id="5703" string="Number of conversion threads">Numero di thread di conversione</entry>
-	<entry id="5704" string="auto">automatica</entry>
+	<entry id="5704" string="auto">automatico</entry>
 	<entry id="5705" string="Process priority">Priorità processo</entry>
 	<entry id="5706" string="lowest">bassa</entry>
 	<entry id="5707" string="lower">inferiore a normale</entry>
@@ -629,8 +707,8 @@
     </section>
 
     <section name="Updates">
-      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">È disponibile una nuova versione di %1.&#10;Vuoi effettuare il download ed installare la nuova versione?</entry>
-      <entry id="6101" string="There are no updates available at the moment!">La versione installata è aggiornata.</entry>
+      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">Sono disponibili nuovi aggiornamenti per %1!&#10;Vuoi visualizzare ora l'elenco degli aggiornamenti disponibili?</entry>
+      <entry id="6101" string="There are no updates available at the moment!">Al momento non sono disponibili aggiornamenti!</entry>
       <entry id="6102" string="Check for updates at startup">Verifica disponibilità aggiornamenti all'avvio</entry>
       <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">All'avvio, è possibile verificare automaticamente la&#10;disponibilità di aggiornamenti di %1.&#10;&#10;Vuoi verificare la disponibilità di aggiornamenti all'avvio?</entry>
     </section>
@@ -639,11 +717,11 @@
       <entry id="7000" string="Currently converting">Elaborazione in corso</entry>
       <entry id="7001" string="A conversion process is still active! Do you really want to quit?">Elaborazione ancora in corso. Vuoi uscire comunque?</entry>
       <entry id="7002" string="Delete original files after encoding">Elimina file originali a codifica completata</entry>
-      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">Se si seleziona questa opzione, i file originali saranno&#10;eliminati una volta codificati. Vuoi continuare?</entry>
+      <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">Questa opzione eliminerà i file originali dal computer&#10;al termine della codifica!&#10;&#10;Vuoi davvero attivare questa funzione?</entry>
       <entry id="7004" string="Keep this option enabled even after restarting %1">Mantieni questa opzione attiva anche dopo il riavvio di %1</entry>
       <entry id="7005" string="File already exists">Il file esiste già</entry>
       <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">Il file di destinazione %1&#10;esiste già. Vuoi sovrascriverlo?</entry>
-      <entry id="7007" string="Overwrite all further files">Sovrascrivi tutti i file</entry>
+      <entry id="7007" string="Overwrite all further files">Sovrascrivi tutti i file successivi</entry>
       <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">Stai per convertire un formato con perdita di informazioni in un&#10;formato senza perdita di informazioni.&#10;&#10;Devi sapere che la perdita di qualità non può essere recuperata, quindi&#10;questo processo non migliorerà in alcun modo la qualità, ma molto&#10;probabilmente aumenterà le dimensioni del file.&#10;&#10;Vuoi continuare comunque?</entry>
     </section>
 
@@ -660,7 +738,7 @@
       <entry id="7109" string="Checksum mismatch verifying output file: %1&#10;&#10;Encode checksum: %2&#10;Verify checksum: %3">Errore checksum durante la verifica del file di destinazione: %1&#10;&#10;Checksum codifica: %2&#10;Checksum verifica: %3</entry>
       <entry id="7110" string="File not found">File non trovato</entry>
       <entry id="7111" string="Unknown file type">Tipo di file sconosciuto</entry>
-      <entry id="7112" string="Invalid file format">formato file non valido</entry>
+      <entry id="7112" string="Invalid file format">Formato file non valido</entry>
       <entry id="7113" string="Unsupported audio format">Formato audio non supportato</entry>
       <entry id="7114" string="Unknown error">Errore sconosciuto</entry>
       <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">Impossibile caricare i driver NT SCSI! Estrazione dati audio da CD disattivata!</entry>
@@ -690,7 +768,7 @@
       <section name="Format">
 	<entry id="8100" string="Select sample format">Selezionare il formato del campione</entry>
 	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">Le tracce selezionate presentano formati di campioni differenti.&#10;Selezionare il formato del campione di destinazione:</entry>
-	<entry id="8102" string="Select">Sfoglia...</entry>
+	<entry id="8102" string="Select">Seleziona</entry>
       </section>
 
       <section name="Errors">
@@ -701,7 +779,7 @@
 
       <section name="Splitter">
 	<entry id="8300" string="Output splitting tool">Strumento di divisione output</entry>
-	<entry id="8301" string="%1 track(s) in joblist">%1 traccia(e) in joblist</entry>
+	<entry id="8301" string="%1 track(s) in joblist">Tracce nell'elenco lavori: %1</entry>
 	<entry id="8302" string="Split mode">Modalità di divisione</entry>
 	<entry id="8303" string="Split by duration">Dividere per durata</entry>
 	<entry id="8304" string="Duration per part">Durata per parte</entry>
@@ -727,7 +805,7 @@
     </section>
 
     <section name="Ripper">
-      <entry id="9000" string="Active CD-ROM drive">Unità CD predefinita</entry>
+      <entry id="9000" string="Active CD-ROM drive">Unità CD-ROM attiva</entry>
       <entry id="9001" string="Set drive speed limit">Limita velocità dell'unità a</entry>
       <entry id="9002" string="CD information">Informazioni CD</entry>
       <entry id="9003" string="Read CD-Text">Leggi CD-Text</entry>
@@ -736,7 +814,7 @@
       <entry id="9006" string="Activate cdparanoia mode">Attiva modalità cdparanoia</entry>
       <entry id="9007" string="Overlap only">Solo overlap</entry>
       <entry id="9008" string="No verify">Nessuna verifica</entry>
-      <entry id="9009" string="No scratch repair">Nessuna correzione audio</entry>
+      <entry id="9009" string="No scratch repair">Nessuna riparazione dei graffi</entry>
       <entry id="9010" string="Full cdparanoia mode">Modalità cdparanoia completa</entry>
       <entry id="9011" string="Activate jitter correction">Attiva correzione Jitter</entry>
       <entry id="9012" string="Switch stereo channels">Inverti canali destro e sinistro</entry>
@@ -747,7 +825,7 @@
       <entry id="9017" string="CD options">Opzioni CD</entry>
       <entry id="9018" string="Use read offset">Usa offset lettura</entry>
       <entry id="9019" string="samples">campioni</entry>
-      <entry id="9020" string="Read ISRC when adding tracks to joblist">Leggi ISRC quando aggiungi tracce alla joblist</entry>
+      <entry id="9020" string="Read ISRC when adding tracks to joblist">Leggi gli ISRC quando aggiungi tracce all'elenco lavori</entry>
       <entry id="9021" string="Spin up before ripping">Avvia il motore prima dell'estrazione</entry>
       <entry id="9022" string="%1 seconds">%1 secondi</entry>
     </section>
@@ -765,12 +843,12 @@
 
       <section name="DSP">
 	<entry id="12000" string="Channel Converter">Convertitore di canali</entry>
-	<entry id="12001" string="Sample Format Converter">Convertitore di campioni</entry>
-	<entry id="12002" string="Sample Rate Converter">Convertitore frequenza campione</entry>
-	<entry id="12003" string="RNNoise Noise Reduction">RNNoise Noise Reduction</entry>
-	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">Cambio tonalità/tempo di Rubber Band</entry>
+	<entry id="12001" string="Sample Format Converter">Convertitore formato campioni</entry>
+	<entry id="12002" string="Sample Rate Converter">Convertitore frequenza di campionamento</entry>
+	<entry id="12003" string="RNNoise Noise Reduction">Riduzione del rumore RNNoise</entry>
+	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">Modifica tempo/tonalità Rubber Band</entry>
 	<entry id="12005" string="HDCD Decoder">Decodificatore HDCD</entry>
-	<entry id="12006" string="Matrix Surround Decoder">Decoder Surround Matrix</entry>
+	<entry id="12006" string="Matrix Surround Decoder">Decodificatore Matrix Surround</entry>
 	<entry id="12007" string="Volume Adjustment">Regolazione del volume</entry>
       </section>
 
@@ -780,8 +858,8 @@
 
       <section name="Extensions">
 	<entry id="15000" string="Notifications">Notifiche</entry>
-	<entry id="15001" string="Logging">Eventi</entry>
-	<entry id="15002" string="Video Downloader">Video Downloader</entry>
+	<entry id="15001" string="Logging">Registro</entry>
+	<entry id="15002" string="Video Downloader">Downloader video</entry>
 	<entry id="15003" string="Tag Editor">Editor dei tag</entry>
       </section>
     </section>
@@ -812,6 +890,11 @@
       <section name="Opus">
 	<entry id="23000" string="Quality">Qualità</entry>
 	<entry id="23001" string="Complexity">Complessità</entry>
+	<entry id="23002" string="Enable Speech Bandwidth Extension">Abilita Speech Bandwidth Extension</entry>
+	<entry id="23003" string="Format">Formato</entry>
+	<entry id="23004" string="Sample format">Formato campione</entry>
+	<entry id="23005" string="%1 bit integer">Intero a %1 bit</entry>
+	<entry id="23006" string="%1 bit float">Virgola mobile a %1 bit</entry>
       </section>
     </section>
 
@@ -827,7 +910,7 @@
 	<entry id="30006" string="Set Copyright bit">Imposta bit copyright</entry>
 	<entry id="30007" string="Enable CRC">Attiva CRC</entry>
 	<entry id="30008" string="Set Original bit">Imposta bit originale</entry>
-	<entry id="30009" string="Dual channel encoding">Codifica canali stereo</entry>
+	<entry id="30009" string="Dual channel encoding">Codifica a doppio canale</entry>
 	<entry id="30010" string="Set Private bit">Imposta bit privato</entry>
       </section>
 
@@ -836,7 +919,7 @@
 	<entry id="31001" string="Stereo mode">Modalità stereo</entry>
 	<entry id="31002" string="Quantization">Quantizzazione</entry>
 	<entry id="31003" string="Downsampling ratio">Rapporto downsampling</entry>
-	<entry id="31004" string="Predictor size">Dim. predictor</entry>
+	<entry id="31004" string="Predictor size">Dimensione predittore</entry>
 	<entry id="31005" string="Enable lossless encoding">Codifica senza perdite</entry>
 	<entry id="31006" string="Enable Joint Stereo">Attiva Joint Stereo</entry>
       </section>
@@ -849,22 +932,22 @@
 
 	<section name="Basic">
 	  <entry id="32100" string="Presets">Preimpostazioni</entry>
-	  <entry id="32101" string="Use preset">Usa</entry>
+	  <entry id="32101" string="Use preset">Usa preimpostazione</entry>
 	  <entry id="32102" string="Custom settings">Impostazioni personalizzate</entry>
 	  <entry id="32103" string="Medium">Medio</entry>
 	  <entry id="32104" string="Standard">Standard</entry>
 	  <entry id="32105" string="Extreme">Estremo</entry>
 	  <entry id="32106" string="Bitrate">Bitrate</entry>
 	  <entry id="32107" string="Quality">Qualità</entry>
-	  <entry id="32108" string="Set bitrate">Bitrate</entry>
-	  <entry id="32109" string="Set ratio">Rapporto</entry>
-	  <entry id="32110" string="Set quality">Qualità</entry>
+	  <entry id="32108" string="Set bitrate">Imposta bitrate</entry>
+	  <entry id="32109" string="Set ratio">Imposta rapporto</entry>
+	  <entry id="32110" string="Set quality">Imposta qualità</entry>
 	  <entry id="32111" string="worse">peggiore</entry>
 	  <entry id="32112" string="better">migliore</entry>
 	  <entry id="32113" string="VBR mode">Modalità VBR</entry>
 	  <entry id="32114" string="no VBR">no VBR</entry>
 	  <entry id="32115" string="VBR quality">Qualità VBR</entry>
-	  <entry id="32116" string="ABR target bitrate">Bitrate ABR</entry>
+	  <entry id="32116" string="ABR target bitrate">Bitrate di destinazione ABR</entry>
 	</section>
 
 	<section name="Misc">
@@ -880,16 +963,16 @@
 	  <entry id="32209" string="Stereo">Stereo</entry>
 	  <entry id="32210" string="Joint Stereo">Joint Stereo</entry>
 	  <entry id="32211" string="Force Joint Stereo">Forza Joint Stereo</entry>
-	  <entry id="32212" string="VBR/ABR bitrate range">Bitrate variabile</entry>
-	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Imposta VBR/ABR minimo</entry>
-	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Imposta VBR/ABR massimo</entry>
+	  <entry id="32212" string="VBR/ABR bitrate range">Intervallo bitrate VBR/ABR</entry>
+	  <entry id="32213" string="Set minimum VBR/ABR bitrate">Imposta bitrate VBR/ABR minimo</entry>
+	  <entry id="32214" string="Set maximum VBR/ABR bitrate">Imposta bitrate VBR/ABR massimo</entry>
 	</section>
 
 	<section name="Expert">
 	  <entry id="32300" string="ATH">ATH</entry>
 	  <entry id="32301" string="Enable ATH">Attiva ATH</entry>
 	  <entry id="32302" string="Use default setting">Usa impostazione predefinita</entry>
-	  <entry id="32303" string="Psycho acoustic model">Modello psico acustico</entry>
+	  <entry id="32303" string="Psycho acoustic model">Modello psicoacustico</entry>
 	  <entry id="32304" string="Use Temporal Masking Effect">Usa effetto di mascheramento temporale</entry>
 	  <entry id="32305" string="Stream format">Formato flusso audio</entry>
 	  <entry id="32306" string="Enforce strict ISO compliance">Forza conformità ISO</entry>
@@ -927,11 +1010,12 @@
 	  <entry id="33205" string="Allow Joint Stereo">Attiva Joint Stereo</entry>
 	  <entry id="33206" string="Temporal Noise Shaping">Temporal Noise Shaping</entry>
 	  <entry id="33207" string="Use Temporal Noise Shaping">Usa Temporal Noise Shaping</entry>
-	  <entry id="33208" string="Maximum bandwidth">Ampiezza massima</entry>
-	  <entry id="33209" string="Maximum AAC frequency bandwidth to use (Hz)">Frequenza AAC massima da usare (in Hz)</entry>
+	  <entry id="33208" string="Maximum bandwidth">Larghezza di banda massima</entry>
+	  <entry id="33209" string="Maximum AAC frequency bandwidth to use (Hz)">Larghezza di banda AAC massima da usare (Hz)</entry>
 	  <entry id="33210" string="worse">peggiore</entry>
 	  <entry id="33211" string="better">migliore</entry>
 	  <entry id="33212" string="auto">automatica</entry>
+	  <entry id="33213" string="Enable Afterburner processing">Abilita elaborazione Afterburner</entry>
 	</section>
 
 	<section name="Format">
@@ -953,7 +1037,7 @@
 
 	<section name="Basic">
 	  <entry id="34100" string="Presets">Preimpostazioni</entry>
-	  <entry id="34101" string="Use preset">Usa</entry>
+	  <entry id="34101" string="Use preset">Usa preimpostazione</entry>
 	  <entry id="34102" string="Custom settings">Impostazioni personalizzate</entry>
 	  <entry id="34103" string="Fastest encoding">Codifica più rapida</entry>
 	  <entry id="34104" string="Best compression">Compressione migliore</entry>
@@ -965,26 +1049,26 @@
 	</section>
 
 	<section name="Format">
-	  <entry id="34200" string="Use streamable subset">Usa sotto-set usabile come flusso</entry>
+	  <entry id="34200" string="Use streamable subset">Usa sottoinsieme adatto allo streaming</entry>
 	  <entry id="34201" string="Blocksize">Dim. blocco</entry>
 	  <entry id="34202" string="%1 samples">%1 campioni</entry>
 	</section>
 
 	<section name="Expert">
-	  <entry id="34300" string="Signal processing">Apodizzazione</entry>
-	  <entry id="34301" string="Window function(s)">Funzioni di apodizzazione</entry>
+	  <entry id="34300" string="Signal processing">Elaborazione del segnale</entry>
+	  <entry id="34301" string="Window function(s)">Funzioni finestra</entry>
 	  <entry id="34302" string="Note">Nota</entry>
 	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">È possibile specificare più funzioni separate da punto e&#10;virgola.</entry>
-	  <entry id="34304" string="Linear predictor">Predictor lineare</entry>
+	  <entry id="34304" string="Linear predictor">Predittore lineare</entry>
 	  <entry id="34305" string="Maximum LPC order">Ordine LPC massimo</entry>
 	  <entry id="34306" string="disabled">disattivato</entry>
-	  <entry id="34307" string="Exhaustive model search">Ricerca esaustiva</entry>
+	  <entry id="34307" string="Exhaustive model search">Ricerca esaustiva del modello</entry>
 	  <entry id="34308" string="Quantized LPC precision">Precisione LPC quantizzata</entry>
-	  <entry id="34309" string="auto">automatico</entry>
-	  <entry id="34310" string="Optimize LPC quantization">Ottimizza quantizz. LPC</entry>
-	  <entry id="34311" string="Residual coding">Codifica residua</entry>
-	  <entry id="34312" string="Minimum partition order">Ordine partizione minima</entry>
-	  <entry id="34313" string="Maximum partition order">Ordine partizione massima</entry>
+	  <entry id="34309" string="auto">automatica</entry>
+	  <entry id="34310" string="Optimize LPC quantization">Ottimizza quantizzazione LPC</entry>
+	  <entry id="34311" string="Residual coding">Codifica del residuo</entry>
+	  <entry id="34312" string="Minimum partition order">Ordine minimo delle partizioni</entry>
+	  <entry id="34313" string="Maximum partition order">Ordine massimo delle partizioni</entry>
 	</section>
       </section>
 
@@ -1003,14 +1087,14 @@
       <section name="WMA">
 	<entry id="36000" string="Select codec">Seleziona codificatore</entry>
 	<entry id="36001" string="Select codec format">Seleziona formato codec</entry>
-	<entry id="36002" string="Codec settings">Opzioni codec</entry>
+	<entry id="36002" string="Codec settings">Impostazioni codec</entry>
 	<entry id="36003" string="Use codec">Usa codec</entry>
 	<entry id="36004" string="Use format">Usa formato</entry>
 	<entry id="36005" string="Write uncompressed WMA files">Scrivi i file WMA non compressi</entry>
 	<entry id="36006" string="Automatically select format based on settings and input format">Seleziona il formato in base alle opzioni ed al formato di origine</entry>
 	<entry id="36007" string="Use VBR encoding">Usa codifica VBR</entry>
 	<entry id="36008" string="Quality">Qualità</entry>
-	<entry id="36009" string="Target bitrate">Bitrate</entry>
+	<entry id="36009" string="Target bitrate">Bitrate di destinazione</entry>
 	<entry id="36010" string="Use 2-pass encoding">Usa codifica a 2 passaggi</entry>
       </section>
 
@@ -1018,7 +1102,7 @@
 	<entry id="37000" string="Bitrate">Bitrate</entry>
 	<entry id="37001" string="Bitrate per channel">Bitrate per canale</entry>
 	<entry id="37002" string="Preselection">Preselezione</entry>
-	<entry id="37003" string="Number of preselection candidates">Numero preselezioni</entry>
+	<entry id="37003" string="Number of preselection candidates">Numero di candidati preselezionati</entry>
       </section>
 
       <section name="Monkey's Audio">
@@ -1034,7 +1118,7 @@
       <section name="Speex">
 	<entry id="39000" string="Profile">Profilo</entry>
 	<entry id="39001" string="Select encoding profile">Seleziona profilo di codifica</entry>
-	<entry id="39002" string="auto">automatica</entry>
+	<entry id="39002" string="auto">automatico</entry>
 	<entry id="39003" string="Narrowband (%1 kHz)">Banda stretta (%1 kHz)</entry>
 	<entry id="39004" string="Wideband (%1 kHz)">Banda larga (%1 kHz)</entry>
 	<entry id="39005" string="Ultra-Wideband (%1 kHz)">Banda ultra larga (%1 kHz)</entry>
@@ -1049,7 +1133,7 @@
 	<entry id="39014" string="Complexity">Complessità</entry>
 	<entry id="39015" string="CBR quality">Qualità CBR</entry>
 	<entry id="39016" string="VBR quality">Qualità VBR</entry>
-	<entry id="39017" string="ABR target bitrate">Bitrate ABR</entry>
+	<entry id="39017" string="ABR target bitrate">Bitrate di destinazione ABR</entry>
 	<entry id="39018" string="Bitrate">Bitrate</entry>
 	<entry id="39019" string="Quality">Qualità</entry>
 	<entry id="39020" string="Max. bitrate">Bitrate max.</entry>
@@ -1099,7 +1183,7 @@
 	<entry id="42000" string="Encoders">Codificatori</entry>
 	<entry id="42001" string="Available">Disponibili</entry>
 	<entry id="42002" string="Selected">Selezionati</entry>
-	<entry id="42003" string="Configure encoder">Configura</entry>
+	<entry id="42003" string="Configure encoder">Configura codificatore</entry>
 	<entry id="42004" string="Options">Opzioni</entry>
 	<entry id="42005" string="Create a separate folder for each output format">Crea una cartella differente per ogni formato di destinazione</entry>
       </section>
@@ -1114,7 +1198,7 @@
 	<entry id="50003" string="bit">bit</entry>
 	<entry id="50004" string="unsigned">senza segno</entry>
 	<entry id="50005" string="Integer">Intero</entry>
-	<entry id="50006" string="Float">Decimale</entry>
+	<entry id="50006" string="Float">Virgola mobile</entry>
 	<entry id="50007" string="Dithering">Dithering</entry>
 	<entry id="50008" string="Apply dither when reducing sample resolution">Applica il dither quando si riduce la risoluzione del campione</entry>
 	<entry id="50009" string="Dither type">Tipo di dither</entry>
@@ -1130,8 +1214,8 @@
 
       <section name="Resample">
 	<entry id="50200" string="Converter">Convertitore</entry>
-	<entry id="50201" string="Sampling rate">Frequenza</entry>
-	<entry id="50202" string="Output sampling rate">Frequenza di destinazione</entry>
+	<entry id="50201" string="Sampling rate">Frequenza di campionamento</entry>
+	<entry id="50202" string="Output sampling rate">Frequenza di campionamento di destinazione</entry>
       </section>
 
       <section name="RubberBand">
@@ -1143,7 +1227,7 @@
 	<entry id="50305" string="Transient detection">Rilevamento transiente</entry>
 	<entry id="50306" string="Compound">Composto</entry>
 	<entry id="50307" string="Percussive">Percussivo</entry>
-	<entry id="50308" string="Soft">Soft</entry>
+	<entry id="50308" string="Soft">Morbido</entry>
 	<entry id="50309" string="Transient handling">Gestione transiente</entry>
 	<entry id="50310" string="Crisp">Nitido</entry>
 	<entry id="50311" string="Mixed">Misto</entry>
@@ -1152,7 +1236,7 @@
 	<entry id="50314" string="Standard">Standard</entry>
 	<entry id="50315" string="Short">Breve</entry>
 	<entry id="50316" string="Long">Lunga</entry>
-	<entry id="50317" string="Use time-domain smoothing">Usa elaborazione nel dominio del tempo</entry>
+	<entry id="50317" string="Use time-domain smoothing">Usa levigatura nel dominio del tempo</entry>
 	<entry id="50318" string="Phase handling">Gestione fase</entry>
 	<entry id="50319" string="Laminar">Laminare</entry>
 	<entry id="50320" string="Independent">Indipendente</entry>
@@ -1166,6 +1250,11 @@
 	<entry id="50328" string="Stereo processing">Elaborazione stereo</entry>
 	<entry id="50329" string="Separate">Separato</entry>
 	<entry id="50330" string="Combined">Combinato</entry>
+	<entry id="50331" string="Frequency ratio">Rapporto di frequenza</entry>
+	<entry id="50332" string="Hz">Hz</entry>
+	<entry id="50333" string=":">:</entry>
+	<entry id="50334" string="=">=</entry>
+	<entry id="50335" string="invalid">non valido</entry>
       </section>
 
       <section name="RNNoise">
@@ -1186,7 +1275,7 @@
 
       <section name="Volume">
 	<entry id="50600" string="Volume adjustment">Regolazione del volume</entry>
-	<entry id="50601" string="Adjustment">Regolazioni</entry>
+	<entry id="50601" string="Adjustment">Regolazione</entry>
 	<entry id="50602" string="%1 dB">%1 dB</entry>
       </section>
     </section>
@@ -1213,7 +1302,7 @@
 	<entry id="70008" string="%1 week(s)">%1 settimana/e</entry>
 	<entry id="70009" string="%1 month(s)">%1 mese/i</entry>
 	<entry id="70010" string="%1 year(s)">%1 anno/i</entry>
-	<entry id="70011" string="never">sempre</entry>
+	<entry id="70011" string="never">mai</entry>
 	<entry id="70012" string="Drives">Unità</entry>
 	<entry id="70013" string="Drive">Unità</entry>
 	<entry id="70014" string="Offset configuration">Configurazione offset</entry>
@@ -1236,7 +1325,7 @@
 	  <entry id="70050" string="AccurateRip configuration">Configurazione di AccurateRip</entry>
 	  <entry id="70051" string="Your CD drive could not be found in the AccurateRip database.&#10;&#10;Drive name: %1&#10;&#10;Would you like to run an automatic drive offset detection now?">Non è stato possibile trovare l'unità CD nel database di AccurateRip.&#10;&#10;Nome dell'unita: %1&#10;&#10;Desideri eseguire l'identificazione automatica dell'offset dell'unità adesso?</entry>
 	  <entry id="70052" string="Do not ask again">Non chiederlo in futuro</entry>
-	  <entry id="70053" string="AccurateRip offset detection">Identificazione offset di AccurateRip </entry>
+	  <entry id="70053" string="AccurateRip offset detection">Identificazione offset di AccurateRip</entry>
 	  <entry id="70054" string="The inserted disc could not be found in the AccurateRip database.">Il disco inserito non è stato trovato nel database di AccurateRip.</entry>
 	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">Inserisci un disco differente nell'unità CD e fai clic su OK.&#10;&#10;Il disco deve essere presente nel database di AccurateRip. La probabilità che questo si verifichi&#10;è maggiore per i CD più popolari che sono stati copiati in precedenza da altri utenti.</entry>
 	  <entry id="70056" string="Offset detection needs to check another disc.">La rilevazione dell'offset richiede la verifica di un altro disco.</entry>
@@ -1247,7 +1336,7 @@
     </section>
 
     <section name="External">
-      <entry id="80000" string="Downmix multi-channel audio to stereo">Converti in stereo i canali audio multipli</entry>
+      <entry id="80000" string="Downmix multi-channel audio to stereo">Converti l'audio multicanale in stereo</entry>
 
       <section name="Musepack Audio Encoder">
 	<entry id="80100" string="Quality">Qualità</entry>
@@ -1262,7 +1351,7 @@
 	<entry id="80109" string="enhanced %2/inf dB">aumentato %2/inf dB</entry>
 	<entry id="80110" string="Adaptive noise shaping order">Ordine noise shaping adattivo</entry>
 	<entry id="80111" string="high">alto</entry>
-	<entry id="80112" string="Clear Voice Detection">Rilevamento voce chiara</entry>
+	<entry id="80112" string="Clear Voice Detection">Rilevamento Clear Voice</entry>
 	<entry id="80113" string="dual">duale</entry>
       </section>
 
@@ -1281,7 +1370,7 @@
 	<entry id="80211" string="slow">lenta</entry>
 	<entry id="80212" string="minimum">minima</entry>
 	<entry id="80213" string="Optimization">Ottimizzazione</entry>
-	<entry id="80214" string="disabled">disattivato</entry>
+	<entry id="80214" string="disabled">disattivata</entry>
 	<entry id="80215" string="low">bassa</entry>
       </section>
 
@@ -1300,7 +1389,7 @@
 	<entry id="80403" string="high quality">alta qualità</entry>
 	<entry id="80404" string="very high quality">qualità massima</entry>
 	<entry id="80405" string="Extra encode processing">Elaborazione extra codifica</entry>
-	<entry id="80406" string="faster">velocità massima</entry>
+	<entry id="80406" string="faster">più veloce</entry>
 	<entry id="80407" string="better">migliore</entry>
 	<entry id="80408" string="%1 kbps">%1 kbps</entry>
 	<entry id="80409" string="Create correction file">Crea file di correzione</entry>
@@ -1327,9 +1416,9 @@
 
       <section name="Donate">
 	<entry id="100000" string="Support this project">Supporta questo progetto</entry>
-	<entry id="100001" string="Please support this project!">Per favore supporta questo progetto!</entry>
-	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">Aiutaci a mantenere questo software gratuito supportando il progetto %1 con una&#10;donazione.</entry>
-	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Per favore scrivi a %1 se vuoi donare usando un pagamento elettronico,&#10;inviarci un cheque o inviarci denaro via mail.</entry>
+	<entry id="100001" string="Please support this project!">Supporta questo progetto!</entry>
+	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">Aiutaci a mantenere questo software gratuito supportando il progetto %1 con&#10;una donazione.</entry>
+	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Scrivi a %1 se vuoi inviare un assegno o del denaro per posta.</entry>
 	<entry id="100004" string="Thank you very much!">Molte grazie!</entry>
 	<entry id="100005" string="Remind me later">Ricordamelo più tardi</entry>
 	<entry id="100006" string="paypal,donorbox,bitcoin,ethereum">paypal,donorbox,sepa,bitcoin,ethereum</entry>
@@ -1339,14 +1428,14 @@
 	  <entry id="100100" string="Choose an amount and click the button to make a donation with PayPal:">Fai clic su uno dei pulsanti sottostanti per fare una donazione con PayPal:</entry>
 	  <entry id="100101" string="You can also send money directly to %1 with PayPal.">Puoi inviare anche direttamente del denaro a %1 usando PayPal.</entry>
 	  <entry id="100102" string="usd">eur</entry>
-	  <entry id="100103" string="$%1">%1€</entry>
+	  <entry id="100103" string="$%1">%1 €</entry>
 	  <entry id="100104" string="10,15,20,other amount">10,15,20,altra somma</entry>
 	  <entry id="100105" string="monthly recurring">accredito mensile</entry>
 	  <entry id="100106" string="Donate">Dona</entry>
 	</section>
 
 	<section name="Donorbox">
-	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox consente di effettuare donazioni rapide e semplici con carta di credito.&#10;Fai clic sul seguente pulsante per donare con Donorbox:</entry>
+	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox consente di effettuare donazioni rapide e semplici con carta di&#10;credito. Fai clic sul seguente pulsante per donare con Donorbox:</entry>
 	  <entry id="100201" string="Donate">Dona</entry>
 	  <entry id="100202" string="usd">eur</entry>
 	</section>
@@ -1370,18 +1459,18 @@
 
       <section name="Winamp Adapter">
 	<entry id="101000" string="Configure">Imposta</entry>
-	<entry id="101001" string="About">Informazioni...</entry>
+	<entry id="101001" string="About">Informazioni</entry>
       </section>
 
       <section name="Video Downloader">
 	<entry id="102000" string="Video">Video</entry>
 	<entry id="102001" string="Enter video URL here">Inserire qui l'URL video</entry>
-	<entry id="102002" string="Download">Download</entry>
+	<entry id="102002" string="Download">Scarica</entry>
 	<entry id="102003" string="Automatically download URLs copied to clipboard">Scarica automaticamente gli URL copiati negli Appunti</entry>
 	<entry id="102004" string="Save downloaded video files">Salva i file video scaricati</entry>
 	<entry id="102005" string="Video downloads">Download video</entry>
 	<entry id="102006" string="Downloaded tracks">Tracce scaricate</entry>
-	<entry id="102007" string="Uploader">Uploader</entry>
+	<entry id="102007" string="Uploader">Autore del caricamento</entry>
 	<entry id="102008" string="Video URL">URL video</entry>
 	<entry id="102009" string="Video title">Titolo video</entry>
 	<entry id="102010" string="Video description">Descrizione video</entry>
@@ -1409,7 +1498,7 @@
 	  <entry id="102201" string="This URL is not supported or not a video page URL!">Questo URL non è supportato oppure non è un URL video.</entry>
 	  <entry id="102202" string="Error downloading video!">Errore durante il download del video!</entry>
 	  <entry id="102203" string="You are already downloading this video!">Stai già scaricando questo video!</entry>
-	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">Impossibile trovare alcuni codificatori video necessari. I file video&#10;non saranno aggiunti alla joblist per la conversione in file audio.&#10;&#10;Installa FFmpeg o avconv per risolvere il problema!</entry>
+	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">Impossibile trovare alcuni decodificatori video necessari. I file video&#10;non possono essere aggiunti all'elenco lavori per la conversione in file audio.&#10;&#10;Installa FFmpeg o avconv per risolvere il problema!</entry>
 	</section>
       </section>
 
@@ -1439,18 +1528,18 @@
 
 	<section name="Details">
 	  <entry id="103200" string="Details">Dettagli</entry>
-	  <entry id="103201" string="Detailed information">Informazioni sui dettagli</entry>
+	  <entry id="103201" string="Detailed information">Informazioni dettagliate</entry>
 	  <entry id="103202" string="Band / orchestra">Gruppo/orchestra</entry>
 	  <entry id="103205" string="Lyrics writer">Paroliere</entry>
 	  <entry id="103206" string="Modified / remixed by">Modificato/remixato da</entry>
-	  <entry id="103207" string="Original information">Informazioni originarie</entry>
+	  <entry id="103207" string="Original information">Informazioni sull'originale</entry>
 	  <entry id="103208" string="Original artist">Artista originale</entry>
 	  <entry id="103209" string="Original album">Album originale</entry>
 	  <entry id="103210" string="Original lyrics writer">Paroliere originale</entry>
 	  <entry id="103211" string="Original release year">Anno di pubblicazione originale</entry>
-	  <entry id="103212" string="Musical key/tempo">Nota/tempo musicale</entry>
+	  <entry id="103212" string="Musical key/tempo">Tonalità/tempo</entry>
 	  <entry id="103213" string="BPM">BPM</entry>
-	  <entry id="103214" string="Initial key">Nota iniziale</entry>
+	  <entry id="103214" string="Initial key">Tonalità iniziale</entry>
 	</section>
 
 	<section name="Publisher">
@@ -1475,17 +1564,27 @@
 
 	<section name="Rating">
 	  <entry id="103360" string="Rating">Valutazione</entry>
-	  <entry id="103361" string="none">nessuno</entry>
+	  <entry id="103361" string="none">nessuna</entry>
 	</section>
 
 	<section name="Configuration">
-	  <entry id="103400" string="Behavior">Azione</entry>
+	  <entry id="103400" string="Behavior">Comportamento</entry>
 	  <entry id="103401" string="Clear album artist field if it matches track artist">Cancella il campo 'artista album' se coincide con il campo 'artista traccia'</entry>
 	</section>
 
 	<section name="Errors">
 	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">Impossibile aprire il seguente file: %1&#10;&#10;Errore: %2</entry>
 	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">Impossibile aggiornare il tag: %1&#10;&#10;Errore: %2</entry>
+	</section>
+
+	<section name="Value list">
+	  <entry id="103600" string="Edit values">Modifica valori</entry>
+	  <entry id="103601" string="Double-click to edit values">Fai doppio clic per modificare i valori</entry>
+	  <entry id="103602" string="Add">Aggiungi</entry>
+	  <entry id="103603" string="Remove">Rimuovi</entry>
+	  <entry id="103604" string="Move up">Sposta su</entry>
+	  <entry id="103605" string="Move down">Sposta giù</entry>
+	  <entry id="103606" string="Close">Chiudi</entry>
 	</section>
       </section>
 

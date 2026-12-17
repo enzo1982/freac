@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LangFile>
+  <info>
+    <property name="program">easyUpdate</property>
+    <property name="version">0.3</property>
+    <property name="language">Romanian / Română</property>
+    <property name="righttoleft">false</property>
+    <property name="encoding">UTF-8</property>
+    <property name="template">eupdate.xml</property>
+    <property name="author">Robert Kausch &lt;robert.kausch@freac.org&gt;</property>
+    <property name="url">https://www.freac.org/</property>
+  </info>
+  <data>
+    <entry id="1" string="Cancel">Anulează</entry>
+    <entry id="2" string="Install">Instalează</entry>
+    <entry id="3" string="Show unstable releases">Afișează versiunile instabile</entry>
+    <entry id="4" string="Select the updated program version to be installed:">Selectați versiunea actualizată a programului pe care doriți să o instalați:</entry>
+    <entry id="5" string="You can select optional components to be installed:">Puteți selecta componente opționale de instalat:</entry>
+    <entry id="6" string="Version ID">ID versiune</entry>
+    <entry id="7" string="Package">Pachet</entry>
+    <entry id="8" string="Description">Descriere</entry>
+    <entry id="9" string="Latest">Cea mai nouă</entry>
+    <entry id="10" string="Size">Dimensiune</entry>
+    <entry id="11" string="Yes">Da</entry>
+    <entry id="12" string="No">Nu</entry>
+    <entry id="13" string="unknown">necunoscut</entry>
+    <entry id="14" string="Installing files...">Se instalează fișierele...</entry>
+    <entry id="15" string="Installing file:">Se instalează fișierul:</entry>
+    <entry id="16" string="Downloading file:">Se descarcă fișierul:</entry>
+    <entry id="17" string="Extracting file:">Se extrage fișierul:</entry>
+    <entry id="18" string="Update complete">Actualizare finalizată</entry>
+    <entry id="19" string="Your application has been successfully updated!">Aplicația a fost actualizată cu succes!</entry>
+    <entry id="20" string="Error">Eroare</entry>
+    <entry id="21" string="Error downloading package!">Eroare la descărcarea pachetului!</entry>
+    <entry id="22" string="Error installing &quot;%1&quot;!&#10;&#10;Access to the application directory was denied.">Eroare la instalarea &quot;%1&quot;!&#10;&#10;Accesul la dosarul aplicației a fost refuzat.</entry>
+  </data>
+</LangFile>
