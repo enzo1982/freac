@@ -33,10 +33,10 @@
     <entry id="305" string="Move the mouse over a&#10;component entry to&#10;show a description">Sitúe el ratón sobre la entrada&#10;del componente para ver su&#10;descripción</entry>
     <entry id="306" string="Create Start Menu group">Crear un grupo en el menú Inicio</entry>
     <entry id="307" string="Create Desktop icon">Crear icono en el Escritorio</entry>
-    <entry id="308" string="Create Quick Launch icon">Crear icono en la Barra de tareas</entry>
+    <entry id="308" string="Create Quick Launch icon">Crear icono en Inicio rápido</entry>
 
-    <entry id="1" string="%LONGNAME% Setup">%LONGNAME% Instalación</entry>
-    <entry id="2" string="Welcome to the %NAME% Setup Wizard&#10;&#10;&#10;This will install %NAME% %VERSION% on your computer.&#10;&#10;It is recommended that you close all other applications you have running&#10;before continuing. This will help avoiding possible conflicts during the&#10;installation process.&#10;&#10;Click Next to continue, or Cancel to exit Setup.">Bienvenido al Asistente de instalación de %NAME%&#10;&#10;&#10;Él instalará %NAME% %VERSION% en su ordenador.&#10;&#10;Es recomendable que cierre los demás programas que estén ejecutándose&#10;antes de continuar. Esto ayudará a evitar posibles conflictos durante la&#10;instalación.&#10;&#10;Pulse Siguiente para continuar, o Cancelar para abortar la instalación.</entry>
+    <entry id="1" string="%LONGNAME% Setup">Instalación de %LONGNAME%</entry>
+    <entry id="2" string="Welcome to the %NAME% Setup Wizard&#10;&#10;&#10;This will install %NAME% %VERSION% on your computer.&#10;&#10;It is recommended that you close all other applications you have running&#10;before continuing. This will help avoiding possible conflicts during the&#10;installation process.&#10;&#10;Click Next to continue, or Cancel to exit Setup.">Bienvenido al Asistente de instalación de %NAME%&#10;&#10;&#10;Este asistente instalará %NAME% %VERSION% en su ordenador.&#10;&#10;Es recomendable que cierre los demás programas que estén ejecutándose&#10;antes de continuar. Esto ayudará a evitar posibles conflictos durante la&#10;instalación.&#10;&#10;Pulse Siguiente para continuar, o Cancelar para abortar la instalación.</entry>
     <entry id="3" string="Setup - License Agreement">Instalación - Contrato de licencia</entry>
     <entry id="4" string="Please read the following license agreement. Click Yes to accept&#10;the agreement, or No to cancel the Setup.">Por favor, lea el contrato de licencia. Pulse Sí para aceptar&#10;el acuerdo, o No para cancelar la instalación.</entry>
     <entry id="5" string="Setup - Destination Directory">Instalación - Carpeta de destino</entry>
@@ -51,16 +51,16 @@
     <entry id="14" string="Setup is copying the program files to your computer.&#10;&#10;Please wait until the installation process has finished. You can then&#10;start working with the installed program.">El instalador está copiando los archivos del programa en el ordenador.&#10;&#10;Por favor, espere hasta que termine el proceso. Después&#10;podrá usar el programa.</entry>
     <entry id="15" string="Setup - Installation finished">Instalación - Instalación terminada</entry>
     <entry id="16" string="Congratulations! %NAME% %VERSION% has been successfully installed&#10;on your computer.&#10;&#10;You can now start %NAME% from the Windows Start menu.&#10;&#10;Click Finish to close the setup wizard.">¡Felicidades! %NAME% %VERSION% se ha instalado&#10;correctamente en su ordenador.&#10;&#10;Puede ejecutar %NAME% desde el menú Inicio de Windows.&#10;&#10;Pulse Finalizar para cerrar el Asistente de instalación.</entry>
-    <entry id="17" string="%NAME% %VERSION% program files (required)">%NAME% %VERSION% Archivos del programa (necesario)</entry>
-    <entry id="18" string="easyUpdate online updater">easyUpdate actualización en línea</entry>
+    <entry id="17" string="%NAME% %VERSION% program files (required)">Archivos del programa %NAME% %VERSION% (necesarios)</entry>
+    <entry id="18" string="easyUpdate online updater">Actualizador en línea easyUpdate</entry>
     <entry id="19" string="Install an online update&#10;component that will notify&#10;you about new software&#10;versions">Instalar un componente de&#10;actualización en línea para&#10;notificar nuevas versiones</entry>
-    <entry id="20" string="%NAME% command line interface">Interfaz %NAME% de consola de comandos</entry>
-    <entry id="21" string="Install a command line&#10;interface useful for use&#10;in batch scripts">Instalar una interfaz de Consola&#10;de comandos útil para usar&#10;en procesos por lotes (batch)</entry>
-    <entry id="22" string="smooth Translator utility">Herramienta de traducción</entry>
+    <entry id="20" string="%NAME% command line interface">Interfaz de línea de comandos de %NAME%</entry>
+    <entry id="21" string="Install a command line&#10;interface useful for use&#10;in batch scripts">Instala una interfaz de línea&#10;de comandos útil para&#10;scripts por lotes</entry>
+    <entry id="22" string="smooth Translator utility">Herramienta smooth Translator</entry>
     <entry id="23" string="Install an easy to use&#10;application for editing&#10;%NAME% XML language&#10;files">Instalar una aplicación sencilla&#10;para editar los archivos de&#10;idioma %NAME% XML</entry>
     <entry id="24" string="%NAME% source code">Código fuente de %NAME%</entry>
     <entry id="25" string="Install the complete C++&#10;source code to %NAME%">Instalar el código fuente&#10;completo en C++ de %NAME%</entry>
-    <entry id="26" string="%NAME% User Guide">%NAME% Guía del usuario</entry>
+    <entry id="26" string="%NAME% User Guide">Guía del usuario de %NAME%</entry>
     <entry id="27" string="Uninstall %NAME%">Desinstalar %NAME%</entry>
   </data>
 </LangFile>

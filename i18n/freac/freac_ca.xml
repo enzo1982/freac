@@ -38,18 +38,18 @@
     <entry id="313" string="Composer">Compositor</entry>
     <entry id="314" string="Tempo">Tempo</entry>
     <entry id="315" string="ISRC">ISRC</entry>
-    <entry id="316" string="Musical key">Clau musical</entry>
+    <entry id="316" string="Musical key">Tonalitat</entry>
 
     <entry id="350" string="unknown artist">artista desconegut</entry>
     <entry id="351" string="unknown title">títol desconegut</entry>
-    <entry id="352" string="unknown album">álbum desconegut</entry>
+    <entry id="352" string="unknown album">àlbum desconegut</entry>
     <entry id="353" string="unknown genre">gènere desconegut</entry>
     <entry id="354" string="unknown year">any desconegut</entry>
     <entry id="355" string="unknown conductor">director desconegut</entry>
     <entry id="356" string="unknown composer">compositor desconegut</entry>
     <entry id="357" string="unknown album artist">artista de l'àlbum desconegut</entry>
     <entry id="358" string="unknown tempo">tempo desconegut</entry>
-    <entry id="359" string="unknown key">clau desconeguda</entry>
+    <entry id="359" string="unknown key">tonalitat desconeguda</entry>
 
     <entry id="380" string="hidden track">pista oculta</entry>
 
@@ -69,6 +69,7 @@
       <entry id="516" string="%1 bytes">%1 bytes</entry>
       <entry id="517" string="%1 kB">%1 kB</entry>
       <entry id="518" string="%1%">%1%</entry>
+      <entry id="519" string="%1x">%1x</entry>
     </section>
 
     <section name="Media types">
@@ -97,14 +98,22 @@
       <section name="File">
 	<entry id="1100" string="Add">Afegeix</entry>
 	<entry id="1101" string="Remove">Elimina</entry>
-	<entry id="1102" string="Load joblist">Obre una llista</entry>
-	<entry id="1103" string="Save joblist">Desa la llista</entry>
-	<entry id="1104" string="Clear joblist">Neteja la llista</entry>
+	<entry id="1102" string="Load joblist">Carrega la llista de tasques</entry>
+	<entry id="1103" string="Save joblist">Desa la llista de tasques</entry>
+	<entry id="1104" string="Clear joblist">Buida la llista de tasques</entry>
 	<entry id="1105" string="Exit">Surt</entry>
 	<entry id="1106" string="Audio file(s)">Fitxer(s) d'àudio</entry>
 	<entry id="1107" string="Audio CD contents">Contingut CD Àudio</entry>
 	<entry id="1108" string="By pattern">Per patró</entry>
 	<entry id="1109" string="From folder">Des de carpeta</entry>
+      </section>
+
+      <section name="Database">
+	<entry id="1200" string="Query online databases">Consulta les bases de dades en línia</entry>
+	<entry id="1201" string="Submit disc data">Envia les dades del disc</entry>
+	<entry id="1202" string="Query online databases later">Consulta les bases de dades en línia més tard</entry>
+	<entry id="1204" string="Show queued database queries">Mostra les consultes a bases de dades en cua</entry>
+	<entry id="1207" string="Automatic online database queries">Consultes automàtiques a bases de dades en línia</entry>
       </section>
 
       <section name="Options">
@@ -118,7 +127,7 @@
 
       <section name="Processing">
 	<entry id="1400" string="Enable signal processing">Habilita el processament de senyal</entry>
-	<entry id="1401" string="Enable processing during playback">Habilita el processamentt durant la reproducció</entry>
+	<entry id="1401" string="Enable processing during playback">Habilita el processament durant la reproducció</entry>
 	<entry id="1402" string="Selected signal processors">Processadors de senyal seleccionats</entry>
       </section>
 
@@ -130,15 +139,15 @@
 	<entry id="1504" string="Stop encoding">Atura la codificació</entry>
 	<entry id="1505" string="Encoder options">Opcions del codificador</entry>
 	<entry id="1506" string="Encode to a single file">Codifica en un sol fitxer</entry>
-	<entry id="1507" string="Encode to input file folder if possible">Codifica a la carpeta d'entrada quan sigui possible</entry>
+	<entry id="1507" string="Encode to input file folder if possible">Codifica a la carpeta del fitxer d'entrada si és possible</entry>
 	<entry id="1508" string="Allow overwriting input file">Permet sobreescriure el fitxer d'entrada</entry>
 	<entry id="1509" string="Delete original files after encoding">Elimina els fitxers originals quan acabi la codificació</entry>
-	<entry id="1510" string="Shutdown after encoding">Tanca l'ordinador quan acabi la codificació</entry>
+	<entry id="1510" string="Shutdown after encoding">Apaga l'ordinador quan acabi la codificació</entry>
       </section>
 
       <section name="Help">
 	<entry id="1600" string="Help topics">Temes d'ajuda</entry>
-	<entry id="1601" string="Show Tip of the Day">Mostra el Consell del dia</entry>
+	<entry id="1601" string="Show Tip of the Day">Mostra el consell del dia</entry>
 	<entry id="1602" string="Check for updates now">Comprova si hi ha actualitzacions ara</entry>
 	<entry id="1603" string="Check for updates at startup">Comprova si hi ha actualitzacions en iniciar</entry>
 	<entry id="1604" string="About %1">Quant a %1</entry>
@@ -149,17 +158,19 @@
     </section>
 
     <section name="Toolbar">
-      <entry id="2000" string="Add audio file(s) to the joblist">Afegeix fitxer(s) d'àudio a la llista</entry>
-      <entry id="2001" string="Add audio CD contents to the joblist">Afegeix contingut de CD Àudio a la llista</entry>
-      <entry id="2002" string="Remove the selected entry from the joblist">Elimina l'entrada seleccionada de la llista</entry>
-      <entry id="2003" string="Clear the entire joblist">Neteja la llista</entry>
-      <entry id="2006" string="Configure general settings">Configuració general</entry>
+      <entry id="2000" string="Add audio file(s) to the joblist">Afegeix fitxer(s) d'àudio a la llista de tasques</entry>
+      <entry id="2001" string="Add audio CD contents to the joblist">Afegeix el contingut d'un CD d'àudio a la llista de tasques</entry>
+      <entry id="2002" string="Remove the selected entry from the joblist">Elimina l'entrada seleccionada de la llista de tasques</entry>
+      <entry id="2003" string="Clear the entire joblist">Buida tota la llista de tasques</entry>
+      <entry id="2004" string="Query online databases">Consulta les bases de dades en línia</entry>
+      <entry id="2005" string="Submit disc data">Envia les dades del disc</entry>
+      <entry id="2006" string="Configure general settings">Configura els paràmetres generals</entry>
       <entry id="2007" string="Configure signal processing">Configura el processament de senyal</entry>
       <entry id="2008" string="Configure the selected audio encoder">Configura el codificador d'àudio seleccionat</entry>
       <entry id="2009" string="Start the encoding process">Inicia el procés de codificació</entry>
       <entry id="2010" string="Start the encoding process (deleting original files)">Inicia el procés de codificació (eliminant els fitxers originals)</entry>
       <entry id="2011" string="Pause/resume encoding">Pausa/continua la codificació</entry>
-      <entry id="2012" string="Stop encoding">Atura la  codificació</entry>
+      <entry id="2012" string="Stop encoding">Atura la codificació</entry>
       <entry id="2013" string="Open the output splitting tool">Obre l'eina de divisió de sortida</entry>
     </section>
 
@@ -167,7 +178,7 @@
       <entry id="3000" string="Time left">Temps restant</entry>
       <entry id="3001" string="File progress">Progrés del fitxer</entry>
       <entry id="3002" string="Output folder">Carpeta de sortida</entry>
-      <entry id="3003" string="%1 file(s) in joblist">%1 fitxer(s) a la llista</entry>
+      <entry id="3003" string="%1 file(s) in joblist">%1 fitxer(s) a la llista de tasques</entry>
       <entry id="3004" string="Show title info">Mostra la informació del títol</entry>
       <entry id="3005" string="Play">Reprodueix</entry>
       <entry id="3006" string="Stop">Atura</entry>
@@ -178,12 +189,12 @@
       <entry id="3011" string="encoding">codificant</entry>
       <entry id="3012" string="Create playlist">Crea llista de reproducció</entry>
       <entry id="3013" string="Create cue sheet">Crea un cue sheet</entry>
-      <entry id="3014" string="Select">Selecció</entry>
+      <entry id="3014" string="Select">Selecciona</entry>
       <entry id="3015" string="Encode to a single file">Codifica en un sol fitxer</entry>
       <entry id="3016" string="Remove">Elimina</entry>
-      <entry id="3017" string="Clear joblist">Neteja la llista</entry>
+      <entry id="3017" string="Clear joblist">Buida la llista de tasques</entry>
       <entry id="3018" string="Use for all selected tracks">Utilitza per a totes les pistes seleccionades</entry>
-      <entry id="3019" string="Interpret string as">Interpreta el text com:</entry>
+      <entry id="3019" string="Interpret string as">Interpreta el text com a</entry>
       <entry id="3020" string="selected tracks">pistes seleccionades</entry>
       <entry id="3021" string="Adjust upper/lower case">Canvia majúscules i minúscules</entry>
       <entry id="3022" string="all words upper case">totes les paraules en majúscules</entry>
@@ -198,13 +209,13 @@
       <entry id="3031" string="Channels">Canals</entry>
       <entry id="3032" string="Mono">Mono</entry>
       <entry id="3033" string="Stereo">Estèreo</entry>
-      <entry id="3034" string="Length">Duració</entry>
+      <entry id="3034" string="Length">Durada</entry>
       <entry id="3035" string="File">Fitxer</entry>
       <entry id="3036" string="Size">Mida</entry>
       <entry id="3037" string="Bitrate">Taxa de bits</entry>
       <entry id="3038" string="Audio Files">Fitxers d'àudio</entry>
       <entry id="3039" string="All Files">Tots els fitxers</entry>
-      <entry id="3040" string="Playlist Files">Fitxers a la llista de reproducció</entry>
+      <entry id="3040" string="Playlist Files">Fitxers de llista de reproducció</entry>
       <entry id="3041" string="Joblist">Llista de tasques</entry>
       <entry id="3042" string="Other">Altres</entry>
       <entry id="3043" string="Output file name">Nom del fitxer de sortida</entry>
@@ -227,12 +238,12 @@
       <section name="Filters">
 	<entry id="3070" string="Selected filters">Filtres seleccionats</entry>
 	<entry id="3071" string="none">cap</entry>
-	<entry id="3072" string="disabled">desactivat</entry>
+	<entry id="3072" string="disabled">desactivats</entry>
 	<entry id="3073" string="Configure signal processing">Configura el processament de senyal</entry>
       </section>
 
       <section name="Encoder">
-	<entry id="3080" string="Selected encoder">Codificadorr seleccionat</entry>
+	<entry id="3080" string="Selected encoder">Codificador seleccionat</entry>
 	<entry id="3081" string="Configure selected encoder">Configura el codificador seleccionat</entry>
       </section>
 
@@ -258,7 +269,7 @@
       </section>
 
       <section name="Errors">
-	<entry id="3400" string="You did not select a track!">No heu seleccionat cap fitxer!</entry>
+	<entry id="3400" string="You did not select a track!">No heu seleccionat cap pista!</entry>
 	<entry id="3401" string="No files found matching pattern: %1">No s'ha trobat cap fitxer el nom del qual coincideixi amb el patró: %1</entry>
       </section>
     </section>
@@ -282,7 +293,7 @@
 	<entry id="3606" string="Removing all tracks">Suprimint totes les pistes</entry>
 	<entry id="3607" string="Removing tracks of disc in drive %1">Suprimint les pistes del disc a la unitat %1</entry>
 	<entry id="3608" string="Removed all tracks from joblist">S'han suprimit totes les pistes de la llista de tasques</entry>
-	<entry id="3609" string="Removed tracks of disc in drive %1 from joblist">S'han suprimit totes les pistes del disc a la unitat %1 de la llista de tasques</entry>
+	<entry id="3609" string="Removed tracks of disc in drive %1 from joblist">S'han suprimit de la llista de tasques les pistes del disc a la unitat %1</entry>
       </section>
 
       <section name="Convert">
@@ -308,25 +319,55 @@
     <section name="Metadata">
 
       <section name="Query">
+	<entry id="4000" string="Online database query">Consulta a base de dades en línia</entry>
+	<entry id="4001" string="Querying %1">Consultant %1</entry>
+	<entry id="4002" string="No record for this disc was found in the online databases.">No s'ha trobat cap registre d'aquest disc a les bases de dades en línia.</entry>
 	<entry id="4003" string="Would you like to perform this query again later?">Desitjeu tornar a realitzar aquesta consulta més tard?</entry>
 	<entry id="4004" string="Would you like to perform the remaining queries again later?">Desitjeu tornar a realitzar les consultes restants més tard?</entry>
+	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">No hi ha cap proveïdor de metadades habilitat. Habiliteu-ne un a la pàgina Cerca de metadades de la finestra de configuració.</entry>
 	<entry id="4007" string="Multiple matches found">S'han trobat múltiples coincidències</entry>
 	<entry id="4008" string="No exact matches found">No s'ha trobat cap coincidència exacta</entry>
 	<entry id="4009" string="Matches">Coincidències</entry>
 	<entry id="4010" string="Select the entry that best fits your CD">Seleccioneu l'entrada que coincideixi amb el vostre CD</entry>
+	<entry id="4011" string="Provider">Proveïdor</entry>
+	<entry id="4012" string="Match">Coincidència</entry>
 	<entry id="4013" string="none">cap</entry>
+	<entry id="4017" string="No matches found">No s'ha trobat cap coincidència</entry>
+	<entry id="4018" string="No record was found for %1.">No s'ha trobat cap registre per a %1.</entry>
 	<entry id="4019" string="Preview">Vista prèvia</entry>
 	<entry id="4020" string="loading preview">carregant vista prèvia</entry>
+	<entry id="4021" string="Unable to load preview.">No s'ha pogut carregar la vista prèvia.</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">O cerqueu una entrada pel seu ID o URL d'edició</entry>
+	<entry id="4023" string="ID or URL">ID o URL</entry>
+	<entry id="4024" string="Look up">Cerca</entry>
+	<entry id="4025" string="Looking up">Cercant</entry>
+	<entry id="4026" string="No provider accepts this ID or URL.">Cap proveïdor no accepta aquest ID o URL.</entry>
+	<entry id="4027" string="No release with a disc like this one was found for this ID.">No s'ha trobat cap edició amb un disc com aquest per a aquest ID.</entry>
+	<entry id="4028" string="Unable to look up this ID: %1">No s'ha pogut cercar aquest ID: %1</entry>
+	<entry id="4029" string="Look up a release">Cerca una edició</entry>
+	<entry id="4030" string="The online databases could not be queried for %1.">No s'han pogut consultar les bases de dades en línia per a %1.</entry>
+	<entry id="4031" string="No provider can look up %1 automatically.">Cap proveïdor no pot cercar %1 automàticament.</entry>
       </section>
 
       <section name="Queue">
+	<entry id="4100" string="%1 tracks, disc ID %2">%1 pistes, ID del disc %2</entry>
+	<entry id="4101" string="Queued queries">Consultes en cua</entry>
+	<entry id="4102" string="Discs to look up">Discs per cercar</entry>
 	<entry id="4104" string="Remove entry">Suprimeix l'entrada</entry>
 	<entry id="4105" string="Query">Consulta</entry>
-	<entry id="4106" string="Query all">Consulta totes</entry>
+	<entry id="4106" string="Query all">Consulta-ho tot</entry>
 	<entry id="4107" string="Querying CD information">Consultant la informació del CD</entry>
+	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">Cap pista d'aquest disc no és a la llista de tasques. Afegiu el disc o els seus fitxers i torneu a consultar.</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">Cap pista dels %1 discs en cua no és a la llista de tasques. Afegiu els discs o els seus fitxers i torneu a consultar.</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">No s'ha trobat cap registre a les bases de dades en línia per a %1 discs en cua.</entry>
+	<entry id="4112" string="Unable to save the queue of metadata queries.">No s'ha pogut desar la cua de consultes de metadades.</entry>
       </section>
 
       <section name="Submit">
+	<entry id="4200" string="Disc data">Dades del disc</entry>
+	<entry id="4201" string="Online database">Base de dades en línia</entry>
+	<entry id="4202" string="No enabled online database takes submits.">Cap base de dades en línia habilitada no accepta enviaments.</entry>
+	<entry id="4203" string="You finish the submit on the web site.">L'enviament es completa al lloc web.</entry>
 	<entry id="4205" string="Submit">Envia</entry>
 	<entry id="4206" string="Submitting CD information">Enviant informació del CD</entry>
 	<entry id="4207" string="Update joblist with this information">Actualitza la llista de tasques amb aquesta informació</entry>
@@ -338,6 +379,8 @@
 
 	<section name="Errors">
 	  <entry id="4220" string="Please fill all fields and track titles before submitting.">Si us plau, ompliu tots els camps i títols de les pistes abans d'enviar-les.</entry>
+	  <entry id="4221" string="The web browser could not be opened.">No s'ha pogut obrir el navegador web.</entry>
+	  <entry id="4222" string="Unable to submit CD information.">No s'ha pogut enviar la informació del CD.</entry>
 	</section>
       </section>
 
@@ -351,13 +394,18 @@
 
 	  <section name="Errors">
 	    <entry id="4530" string="Some error occurred trying to connect to the freedb server.">S'ha produït un error al provar de connectar amb el servidor freedb.</entry>
+	    <entry id="4531" string="The disc has no table of contents.">El disc no té taula de continguts.</entry>
+	    <entry id="4532" string="Unable to write to the local CDDB database.">No s'ha pogut escriure a la base de dades CDDB local.</entry>
+	    <entry id="4533" string="Unable to add the record to the submit queue.">No s'ha pogut afegir el registre a la cua d'enviament.</entry>
 	  </section>
 	</section>
 
 	<section name="Query">
-
 	  <section name="Errors">
 	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">S'ha produït un error al provar de connectar amb el servidor freedb.</entry>
+	    <entry id="4541" string="Unable to read the local CDDB database.">No s'ha pogut llegir la base de dades CDDB local.</entry>
+	    <entry id="4542" string="The record ID %1 is not valid.">L'ID de registre %1 no és vàlid.</entry>
+	    <entry id="4543" string="The record %1 is not in the result of the last query.">El registre %1 no és al resultat de l'última consulta.</entry>
 	  </section>
 	</section>
 
@@ -365,16 +413,18 @@
 	  <entry id="4550" string="Enable local CDDB database">Habilita la base de dades CDDB local</entry>
 	  <entry id="4551" string="Enable remote CDDB database">Habilita la base de dades CDDB remota</entry>
 	  <entry id="4552" string="CDDB path">Camí al CDDB</entry>
-	  <entry id="4553" string="Select">Selecció</entry>
+	  <entry id="4553" string="Select">Selecciona</entry>
 	  <entry id="4554" string="Select the folder of the CDDB database">Seleccioneu la carpeta de la base de dades CDDB</entry>
 	  <entry id="4555" string="CDDB access mode">Mode d'accés CDDB</entry>
 	  <entry id="4556" string="CDDB server">Servidor CDDB</entry>
 	  <entry id="4557" string="Port">Port</entry>
 	  <entry id="4558" string="eMail address">Adreça electrònica</entry>
 	  <entry id="4559" string="HTTP settings">Configuració HTTP</entry>
-	  <entry id="4560" string="Proxy settings">Configuració del Proxy</entry>
+	  <entry id="4560" string="Proxy settings">Configuració del proxy</entry>
 	  <entry id="4561" string="Cache">Memòria cau</entry>
 	  <entry id="4562" string="Enable CDDB cache">Habilita la memòria cau del CDDB</entry>
+	  <entry id="4564" string="Submits">Enviaments</entry>
+	  <entry id="4565" string="Queue submits and send them later">Posa els enviaments en cua i envia'ls més tard</entry>
 
 	  <section name="Extended">
 	    <entry id="4570" string="Extended CDDB settings">Configuració avançada del CDDB</entry>
@@ -389,8 +439,8 @@
 	  </section>
 
 	  <section name="Errors">
-	    <entry id="4580" string="Please enter a valid eMail address.">Si us plau, Introduïu una adreça electrònica vàlida.</entry>
-	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">El protocol CDDBP de freedb no es compatible amb&#10;el protocol HTTP Forward Proxy.&#10;&#10;Desitjeu canviar al protocol HTTP?</entry>
+	    <entry id="4580" string="Please enter a valid eMail address.">Introduïu una adreça electrònica vàlida.</entry>
+	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">El protocol CDDBP de freedb no es pot utilitzar a través&#10;de servidors intermediaris HTTP!&#10;&#10;Voleu canviar el protocol a HTTP?</entry>
 	  </section>
 	</section>
 
@@ -417,6 +467,28 @@
 	  <entry id="4657" string="Save entry">Desa l'entrada</entry>
 	</section>
       </section>
+
+      <section name="MusicBrainz">
+
+	<section name="Errors">
+	  <entry id="4700" string="Unable to connect to %1.">No s'ha pogut connectar amb %1.</entry>
+	  <entry id="4701" string="The server %1 returned the HTTP status %2.">El servidor %1 ha retornat l'estat HTTP %2.</entry>
+	  <entry id="4702" string="The answer of %1 could not be read.">No s'ha pogut llegir la resposta de %1.</entry>
+	  <entry id="4703" string="The record %1 is not in the answer of the server.">El registre %1 no és a la resposta del servidor.</entry>
+	  <entry id="4704" string="The disc has no table of contents.">El disc no té taula de continguts.</entry>
+	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 no és un ID d'edició de MusicBrainz vàlid.</entry>
+	</section>
+
+	<section name="Configuration">
+	  <entry id="4750" string="Server">Servidor</entry>
+	  <entry id="4751" string="Server URL">URL del servidor</entry>
+	  <entry id="4752" string="Enter the address of a mirror to use it instead of musicbrainz.org.">Introduïu l'adreça d'un servidor rèplica per utilitzar-lo en lloc de musicbrainz.org.</entry>
+
+	  <section name="Errors">
+	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">Introduïu un URL de servidor que comenci per http:// o https://.</entry>
+	  </section>
+	</section>
+      </section>
     </section>
 
     <section name="Configuration">
@@ -428,7 +500,7 @@
       <entry id="5006" string="Metadata">Metadades</entry>
       <entry id="5007" string="Components">Components</entry>
       <entry id="5013" string="Active configuration">Configuració activa</entry>
-      <entry id="5014" string="New">Nou</entry>
+      <entry id="5014" string="New">Nova</entry>
       <entry id="5015" string="Delete">Elimina</entry>
       <entry id="5016" string="Command line arguments">Arguments de línia d'ordres</entry>
       <entry id="5017" string="Resulting arguments string">Cadena d'arguments resultant</entry>
@@ -440,6 +512,7 @@
       <entry id="5025" string="Processing">Processament</entry>
       <entry id="5026" string="Additional arguments">Arguments addicionals</entry>
       <entry id="5027" string="Output files">Fitxers de sortida</entry>
+      <entry id="5028" string="Metadata lookup">Cerca de metadades</entry>
 
       <section name="Components">
 	<entry id="5050" string="Extensions">Extensions</entry>
@@ -458,18 +531,18 @@
 	<entry id="5100" string="Configure encoder">Configura el codificador</entry>
 	<entry id="5101" string="Encoder">Codificador</entry>
 	<entry id="5102" string="Options">Opcions</entry>
-	<entry id="5103" string="Encode 'On-The-Fly'">Codifica 'sobre la marxa'</entry>
+	<entry id="5103" string="Encode 'On-The-Fly'">Codifica «sobre la marxa»</entry>
 	<entry id="5104" string="Keep ripped Wave files">Conserva els fitxers Wave extrets</entry>
 	<entry id="5105" string="Encode to a single file">Codifica en un sol fitxer</entry>
-	<entry id="5106" string="Remove processed tracks from joblist">Suprimeix les pistes processades de la llista</entry>
-	<entry id="5107" string="Add output files to joblist">Afegeix els fitxers de sortida a la llista</entry>
+	<entry id="5106" string="Remove processed tracks from joblist">Suprimeix les pistes processades de la llista de tasques</entry>
+	<entry id="5107" string="Add output files to joblist">Afegeix els fitxers de sortida a la llista de tasques</entry>
       </section>
 
       <section name="Files">
 	<entry id="5150" string="Output folder">Carpeta de sortida</entry>
 	<entry id="5151" string="Use input file folder if possible">Utilitza la carpeta del fitxer d'entrada si és possible</entry>
 	<entry id="5152" string="Allow overwriting input file">Permet sobreescriure el fitxer d'entrada</entry>
-	<entry id="5153" string="Select">Selecció</entry>
+	<entry id="5153" string="Select">Selecciona</entry>
 	<entry id="5154" string="Select the folder in which the encoded files will be placed">Seleccioneu la carpeta on es desaran els fitxers codificats</entry>
 	<entry id="5155" string="Output filenames">Noms dels fitxers de sortida</entry>
 	<entry id="5156" string="Filename pattern">Patró del nom de fitxer</entry>
@@ -487,7 +560,7 @@
       <section name="Playlists">
 	<entry id="5200" string="Create playlists">Crea llistes de reproducció</entry>
 	<entry id="5202" string="Output folder">Carpeta de sortida</entry>
-	<entry id="5203" string="Select">Selecció</entry>
+	<entry id="5203" string="Select">Selecciona</entry>
 	<entry id="5204" string="Use encoder output folder">Utilitza la carpeta de sortida del codificador</entry>
 	<entry id="5205" string="Filename pattern">Patró del nom de fitxer</entry>
 	<entry id="5206" string="Select the folder in which the playlist files will be placed">Seleccioneu la carpeta on es desaran els fitxers de la llista de reproducció</entry>
@@ -500,18 +573,23 @@
 	<entry id="5250" string="Cue sheets">Cue sheets</entry>
 	<entry id="5251" string="Create cue sheets">Crea cue sheets</entry>
 	<entry id="5252" string="Embedded cue sheets">Cue sheets incrustades</entry>
-	<entry id="5253" string="Read cue sheets embedded in metadata">Llegeix les cue sheets incrustades a les metadadess</entry>
+	<entry id="5253" string="Read cue sheets embedded in metadata">Llegeix les cue sheets incrustades a les metadades</entry>
 	<entry id="5254" string="Prefer cue sheets over chapter information">Prioritza les cue sheets per damunt de la informació de capítols</entry>
 	<entry id="5255" string="Output folder and filenames">Carpeta de sortida i noms dels fitxers</entry>
 	<entry id="5256" string="Note">Nota</entry>
-	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Les opcions de carpeta de sortida i nom de fitxer de les cue sheets es configuren a la secció 'Llistes de reproducció'.</entry>
+	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Les opcions de carpeta de sortida i nom de fitxer de les cue sheets&#10;es configuren a la secció 'Llistes de reproducció'.</entry>
       </section>
 
       <section name="Metadata">
+	<entry id="5300" string="Metadata providers">Proveïdors de metadades</entry>
 	<entry id="5301" string="Up">Amunt</entry>
 	<entry id="5302" string="Down">Avall</entry>
 	<entry id="5303" string="Options">Opcions</entry>
+	<entry id="5304" string="Query online databases automatically">Consulta les bases de dades en línia automàticament</entry>
 	<entry id="5305" string="Always select first entry">Selecciona sempre la primera entrada</entry>
+	<entry id="5306" string="Prefer online data over CD-Text">Prioritza les dades en línia per damunt del CD-Text</entry>
+	<entry id="5307" string="Show a note when no record is found">Mostra una nota quan no es trobi cap registre</entry>
+	<entry id="5309" string="Configure provider">Configura el proveïdor</entry>
       </section>
 
       <section name="Language">
@@ -527,7 +605,7 @@
 	<entry id="5500" string="Tag formats">Format d'etiquetes</entry>
 	<entry id="5501" string="Tag fields">Camps d'etiquetes</entry>
 	<entry id="5502" string="Default comment string">Comentari per defecte</entry>
-	<entry id="5503" string="Replace existing comments with default comment">Substitueix els comentaris existents per el comentari per defecte</entry>
+	<entry id="5503" string="Replace existing comments with default comment">Substitueix els comentaris existents pel comentari per defecte</entry>
 	<entry id="5504" string="Filename pattern">Patró del nom de fitxer</entry>
 	<entry id="5505" string="Encoding">Codificació</entry>
 	<entry id="5506" string="Comments">Comentaris</entry>
@@ -536,7 +614,7 @@
 	<entry id="5510" string="Read album art from files">Llegeix les il·lustracions de portada dels fitxers</entry>
 	<entry id="5512" string="Write album art to tags">Desa les il·lustracions de portada a les etiquetes</entry>
 	<entry id="5513" string="Write album art to files">Desa les il·lustracions de portada als fitxers</entry>
-	<entry id="5514" string="Add reference to audio file tag">Afegeix una referencia a l'etiqueta del fitxer d'àudio</entry>
+	<entry id="5514" string="Add reference to audio file tag">Afegeix una referència a l'etiqueta del fitxer d'àudio</entry>
 	<entry id="5515" string="Other">Altres</entry>
 	<entry id="5516" string="Chapters">Capítols</entry>
 	<entry id="5517" string="Read chapters from files">Llegeix els capítols dels fitxers</entry>
@@ -565,15 +643,15 @@
 	<entry id="5607" string="Show Jobs tab">Mostra pestanya de tasques</entry>
 
 	<section name="Columns">
-	  <entry id="5650" string="Track artist">Artista</entry>
-	  <entry id="5651" string="Track title">Títol</entry>
-	  <entry id="5652" string="Track genre">Gènere</entry>
+	  <entry id="5650" string="Track artist">Artista de la pista</entry>
+	  <entry id="5651" string="Track title">Títol de la pista</entry>
+	  <entry id="5652" string="Track genre">Gènere de la pista</entry>
 	  <entry id="5653" string="Album title">Títol de l'àlbum</entry>
 	  <entry id="5654" string="Disc number">Número del disc</entry>
-	  <entry id="5655" string="Track number">Pista</entry>
-	  <entry id="5656" string="Track rating">Valoració</entry>
-	  <entry id="5657" string="Track length">Duració</entry>
-	  <entry id="5658" string="Track size">Mida</entry>
+	  <entry id="5655" string="Track number">Número de pista</entry>
+	  <entry id="5656" string="Track rating">Valoració de la pista</entry>
+	  <entry id="5657" string="Track length">Durada de la pista</entry>
+	  <entry id="5658" string="Track size">Mida de la pista</entry>
 	  <entry id="5659" string="File name">Nom del fitxer</entry>
 	  <entry id="5660" string="File type">Tipus de fitxer</entry>
 	  <entry id="5661" string="Output file name">Nom del fitxer de sortida</entry>
@@ -591,12 +669,12 @@
 	<entry id="5701" string="Enable parallel processing">Habilita el processament paral·lel</entry>
 	<entry id="5702" string="Enable SuperFast mode">Habilita el mode SuperFast</entry>
 	<entry id="5703" string="Number of conversion threads">Nombre de processos de conversió</entry>
-	<entry id="5704" string="auto">auto</entry>
+	<entry id="5704" string="auto">automàtic</entry>
 	<entry id="5705" string="Process priority">Prioritat dels processos</entry>
 	<entry id="5706" string="lowest">la més baixa</entry>
-	<entry id="5707" string="lower">baixa</entry>
+	<entry id="5707" string="lower">més baixa</entry>
 	<entry id="5708" string="normal">normal</entry>
-	<entry id="5709" string="higher">alta</entry>
+	<entry id="5709" string="higher">més alta</entry>
 	<entry id="5710" string="highest">la més alta</entry>
       </section>
 
@@ -613,8 +691,8 @@
 	<entry id="5901" string="Enable signal processing">Habilita el processament de senyal</entry>
 	<entry id="5902" string="Enable processing during playback">Habilita el processament durant la reproducció</entry>
 	<entry id="5903" string="Components">Components</entry>
-	<entry id="5904" string="Available">Dissponible</entry>
-	<entry id="5905" string="Selected">Seleccionat</entry>
+	<entry id="5904" string="Available">Disponibles</entry>
+	<entry id="5905" string="Selected">Seleccionats</entry>
 	<entry id="5906" string="Configure component">Configura un component</entry>
 	<entry id="5907" string="Conversion to a single output file">Converteix a un únic fitxer de sortida</entry>
 	<entry id="5908" string="Process each track individually">Processa cada pista individualment</entry>
@@ -629,7 +707,7 @@
     </section>
 
     <section name="Updates">
-      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">Hi ha noves actualitzacions disponibles per a %1&#10;Desitjeu veure una llista de les actualitzacions disponibles?</entry>
+      <entry id="6100" string="There are new updates for %1 available online!&#10;Would you like to see a list of available updates now?">Hi ha noves actualitzacions disponibles per a %1!&#10;Voleu veure ara una llista de les actualitzacions disponibles?</entry>
       <entry id="6101" string="There are no updates available at the moment!">No hi ha actualitzacions disponibles de moment.</entry>
       <entry id="6102" string="Check for updates at startup">Comprova si hi ha actualitzacions a l'inici</entry>
       <entry id="6103" string="%1 can perform an automatic check for online&#10;program updates at startup.&#10;&#10;Would you like %1 to look for updates at startup?">%1 pot buscar actualitzacions automàticament cada&#10;vegada que s'inicia.&#10;&#10;Desitjeu que %1 busqui actualitzacions a l'inici?</entry>
@@ -638,20 +716,20 @@
     <section name="Messages">
       <entry id="7000" string="Currently converting">Convertint actualment</entry>
       <entry id="7001" string="A conversion process is still active! Do you really want to quit?">Hi ha un procés de conversió encara actiu. Segur que voleu sortir?</entry>
-      <entry id="7002" string="Delete original files after encoding">Eliminar els fitxers originals al finalitzar la codificació</entry>
+      <entry id="7002" string="Delete original files after encoding">Elimina els fitxers originals quan acabi la codificació</entry>
       <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">Aquesta opció eliminarà els fitxers originals del vostre&#10;ordinador quan finalitzi el procés de codificació.&#10;&#10;Segur que voleu activar aquesta funció?</entry>
-      <entry id="7004" string="Keep this option enabled even after restarting %1">Manté aquesta opció habilitada després de reiniciar %1</entry>
+      <entry id="7004" string="Keep this option enabled even after restarting %1">Mantén aquesta opció habilitada fins i tot després de reiniciar %1</entry>
       <entry id="7005" string="File already exists">El fitxer ja existeix</entry>
       <entry id="7006" string="The output file %1&#10;already exists! Do you want to overwrite it?">El fitxer de sortida %1&#10;ja existeix! Desitjeu sobreescriure'l?</entry>
-      <entry id="7007" string="Overwrite all further files">Sobreescriu tots els fitxers</entry>
+      <entry id="7007" string="Overwrite all further files">Sobreescriu tots els fitxers següents</entry>
       <entry id="7008" string="You seem to be converting from a lossy to a lossless format.&#10;&#10;Please be aware that quality loss cannot be undone, so this process&#10;will not improve quality in any way, and most likely increase file size.&#10;&#10;Would you like to continue anyway?">Sembla que esteu convertint d'un format amb pèrdua&#10;a un altre sense pèrdua.&#10;&#10;Teniu en compte que la pèrdua de qualitat no es pot revertir i, per tant,&#10;aquest procés no millorarà la qualitat, i és probable que augmenti&#10;la mida del fitxer.&#10;&#10;Segur que voleu continuar?</entry>
     </section>
 
     <section name="Errors">
       <entry id="7100" string="Could not create decoder component: %1&#10;&#10;File: %1&#10;Path: %2">No s'ha pogut crear el component de descodificació: %1&#10;&#10;Fitxer: %1&#10;Camí: %2</entry>
-      <entry id="7101" string="Could not create encoder component: %1">No s'ha pogut crear el component de codificació: %1&#10;</entry>
-      <entry id="7102" string="Could not set up decoder for input file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">No s'ha pogut configurar el descodificador pel fitxer d'entrada: %1&#10;&#10;Fitxer: %1&#10;Camí: %2&#10;&#10;Error: %3</entry>
-      <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">No s'ha pogut configurar el codificador pel fitxer de sortida: %1&#10;&#10;Fitxer: %1&#10;Camí: %2&#10;&#10;Error: %3</entry>
+      <entry id="7101" string="Could not create encoder component: %1">No s'ha pogut crear el component de codificació: %1</entry>
+      <entry id="7102" string="Could not set up decoder for input file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">No s'ha pogut configurar el descodificador per al fitxer d'entrada: %1&#10;&#10;Fitxer: %1&#10;Camí: %2&#10;&#10;Error: %3</entry>
+      <entry id="7103" string="Could not set up encoder for output file: %1&#10;&#10;File: %1&#10;Path: %2&#10;&#10;Error: %3">No s'ha pogut configurar el codificador per al fitxer de sortida: %1&#10;&#10;Fitxer: %1&#10;Camí: %2&#10;&#10;Error: %3</entry>
       <entry id="7104" string="Could not set up DSP processor: %1&#10;&#10;Error: %2">No s'ha pogut configurar el processador DSP: %1&#10;&#10;Error: %2</entry>
       <entry id="7105" string="Unable to access input file: %1&#10;&#10;File: %1&#10;Path: %2">No s'ha pogut accedir al fitxer d'entrada: %1&#10;&#10;Fitxer: %1&#10;Camí: %2</entry>
       <entry id="7106" string="Unable to create output file: %1&#10;&#10;File: %1&#10;Path: %2">No s'ha pogut crear el fitxer de sortida: %1&#10;&#10;Fitxer: %1&#10;Camí: %2</entry>
@@ -669,7 +747,7 @@
       <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">No es pot començar l'extracció mentre es reprodueix una pista&#10;de la mateixa unitat.</entry>
       <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">El suport CDDB no està activat. Si us plau, activeu el&#10;suport CDDB local o remot al diàleg de configuració.</entry>
       <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">El suport CDDB remot no està activat. Si us plau, activeu&#10;el suport CDDB remot al diàleg de configuració.</entry>
-      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">L'accés a la unitat de CD-ROM ha estat denegat per Windows.&#10;&#10;Si us plau, contacteu amb el vostre administrador de&#10;sistemes per obtenir drets d'accés a la unitat de CD-ROM.</entry>
+      <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">Windows ha denegat l'accés a les unitats de CD-ROM.&#10;&#10;Contacteu amb l'administrador del sistema per&#10;obtenir permís d'accés a la unitat de CD-ROM.</entry>
       <entry id="7122" string="No configuration dialog available for:&#10;&#10;%1">No hi ha diàleg de configuració disponible per a:&#10;&#10;%1</entry>
       <entry id="7123" string="The selected folder does not exist anymore!">La carpeta seleccionada ja no existeix.</entry>
       <entry id="7124" string="Access denied">Accés denegat</entry>
@@ -679,8 +757,8 @@
 
       <section name="Overwrite">
 	<entry id="8000" string="Confirm overwrite">Confirma sobreescriptura</entry>
-	<entry id="8001" string="Confirm">Confirmar</entry>
-	<entry id="8002" string="Skip all">Saltar tots</entry>
+	<entry id="8001" string="Confirm">Confirma</entry>
+	<entry id="8002" string="Skip all">Omet-los tots</entry>
 	<entry id="8003" string="The following %1 files already exist or have duplicate file names">Els següents %1 fitxers ja existeixen o tenen el nom duplicat</entry>
 	<entry id="8004" string="Action">Acció</entry>
 	<entry id="8005" string="Overwrite">Sobreescriu</entry>
@@ -689,7 +767,7 @@
 
       <section name="Format">
 	<entry id="8100" string="Select sample format">Seleccioneu el format de la mostra</entry>
-	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">Les pistes seleccionades tenen diferents formats de mostra. Si us plau,&#10;seleccioneu el format de mostra desitjat pel fitxer de sortida.</entry>
+	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">Les pistes seleccionades tenen diferents formats de mostra. Si us plau,&#10;seleccioneu el format de mostra desitjat per al fitxer de sortida:</entry>
 	<entry id="8102" string="Select">Selecciona</entry>
       </section>
 
@@ -701,10 +779,10 @@
 
       <section name="Splitter">
 	<entry id="8300" string="Output splitting tool">Eina de divisió de la sortida</entry>
-	<entry id="8301" string="%1 track(s) in joblist">%1 pista(es) a la llista</entry>
+	<entry id="8301" string="%1 track(s) in joblist">%1 pista(es) a la llista de tasques</entry>
 	<entry id="8302" string="Split mode">Mode de divisió</entry>
-	<entry id="8303" string="Split by duration">Divideix per duració</entry>
-	<entry id="8304" string="Duration per part">Duració per part</entry>
+	<entry id="8303" string="Split by duration">Divideix per durada</entry>
+	<entry id="8304" string="Duration per part">Durada per part</entry>
 	<entry id="8305" string="at least">com a mínim</entry>
 	<entry id="8306" string="approximately">aproximadament</entry>
 	<entry id="8307" string="at most">com a màxim</entry>
@@ -716,9 +794,9 @@
 	<entry id="8313" string="Number of parts">Nombre de parts</entry>
 	<entry id="8314" string="Split upon metadata change">Divideix quan canviïn les metadades</entry>
 	<entry id="8315" string="Metadata pattern to compare">Patró de metadades a comparar</entry>
-	<entry id="8316" string="Split at track boundaries">Divideix als límits de les pistes </entry>
+	<entry id="8316" string="Split at track boundaries">Divideix als límits de les pistes</entry>
 	<entry id="8317" string="Repeat end of previous part at beginning of each part">Repeteix el final de la part prèvia a l'inici de cada part</entry>
-	<entry id="8318" string="Repeat duration">Repeteix la duració</entry>
+	<entry id="8318" string="Repeat duration">Repeteix la durada</entry>
 	<entry id="8319" string="Output filenames">Noms dels fitxers de sortida</entry>
 	<entry id="8320" string="Filename pattern">Patró del nom de fitxer</entry>
 	<entry id="8321" string="Convert">Converteix</entry>
@@ -734,21 +812,21 @@
       <entry id="9004" string="Read cdplayer.ini">Llegeix cdplayer.ini</entry>
       <entry id="9005" string="Ripper settings">Configuració de l'extractor</entry>
       <entry id="9006" string="Activate cdparanoia mode">Activa el mode cdparanoia</entry>
-      <entry id="9007" string="Overlap only">Només superposa</entry>
+      <entry id="9007" string="Overlap only">Només superposició</entry>
       <entry id="9008" string="No verify">Sense verificació</entry>
       <entry id="9009" string="No scratch repair">No reparis rascades</entry>
       <entry id="9010" string="Full cdparanoia mode">Mode cdparanoia complet</entry>
       <entry id="9011" string="Activate jitter correction">Activa la correcció de fluctuacions</entry>
-      <entry id="9012" string="Switch stereo channels">Intercanvia els canals estéreo</entry>
-      <entry id="9013" string="Automatization">Automatizació</entry>
+      <entry id="9012" string="Switch stereo channels">Intercanvia els canals estèreo</entry>
+      <entry id="9013" string="Automatization">Automatització</entry>
       <entry id="9014" string="Read CD contents on insert">Llegeix el contingut del CD a l'inserir-lo</entry>
       <entry id="9015" string="Start ripping automatically">Comença l'extracció automàticament</entry>
       <entry id="9016" string="Eject disc after ripping">Expulsa el disc després de l'extracció</entry>
       <entry id="9017" string="CD options">Opcions de CD</entry>
       <entry id="9018" string="Use read offset">Utilitza el decalatge de lectura</entry>
       <entry id="9019" string="samples">mostres</entry>
-      <entry id="9020" string="Read ISRC when adding tracks to joblist">Llegeix l'ISRC en afegir pistes a la llista</entry>
-      <entry id="9021" string="Spin up before ripping">Accelera abans d'extreure</entry>
+      <entry id="9020" string="Read ISRC when adding tracks to joblist">Llegeix l'ISRC en afegir pistes a la llista de tasques</entry>
+      <entry id="9021" string="Spin up before ripping">Fes girar el disc abans d'extreure</entry>
       <entry id="9022" string="%1 seconds">%1 segons</entry>
     </section>
 
@@ -766,9 +844,9 @@
       <section name="DSP">
 	<entry id="12000" string="Channel Converter">Conversor de canals</entry>
 	<entry id="12001" string="Sample Format Converter">Conversor de format de mostra</entry>
-	<entry id="12002" string="Sample Rate Converter">Conversor de taxa de mostra</entry>
+	<entry id="12002" string="Sample Rate Converter">Conversor de freqüència de mostreig</entry>
 	<entry id="12003" string="RNNoise Noise Reduction">Reducció de soroll RNNoise</entry>
-	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">Tempo elàstic/Canvi de to</entry>
+	<entry id="12004" string="Rubber Band Tempo/Pitch Changer">Canvi de tempo/to Rubber Band</entry>
 	<entry id="12005" string="HDCD Decoder">Descodificador HDCD</entry>
 	<entry id="12006" string="Matrix Surround Decoder">Descodificador Matrix Surround</entry>
 	<entry id="12007" string="Volume Adjustment">Ajust de volum</entry>
@@ -789,8 +867,8 @@
     <section name="Decoders">
 
       <section name="MAD">
-	<entry id="20000" string="Decoding">Descodifica</entry>
-	<entry id="20001" string="Enable %1 bit decoding">Habilita el descodificador de %1 bits</entry>
+	<entry id="20000" string="Decoding">Descodificació</entry>
+	<entry id="20001" string="Enable %1 bit decoding">Habilita la descodificació de %1 bits</entry>
       </section>
 
       <section name="mpg123">
@@ -802,16 +880,21 @@
       <section name="CueSheet">
 	<entry id="22000" string="Title information">Informació del títol</entry>
 	<entry id="22001" string="Read tags from referenced files">Llegeix les etiquetes dels fitxers referenciats</entry>
-	<entry id="22002" string="Prefer cue sheet metadata over referenced files' tags">Prioritza les metadades de cue sheet per damunt de les etiquetes dels fitxers</entry>
+	<entry id="22002" string="Prefer cue sheet metadata over referenced files' tags">Prioritza les metadades de la cue sheet per damunt de les etiquetes dels fitxers referenciats</entry>
 	<entry id="22003" string="Alternative files">Fitxers alternatius</entry>
 	<entry id="22004" string="Look for compressed alternatives if referenced Wave files cannot be located">Busca alternatives comprimides si no es troben els fitxers Wave referenciats</entry>
 	<entry id="22005" string="Error handling">Gestió d'errors</entry>
-	<entry id="22006" string="Ignore errors during cue sheet processing">Ignora els errors durant el processameent de cue sheets</entry>
+	<entry id="22006" string="Ignore errors during cue sheet processing">Ignora els errors durant el processament de cue sheets</entry>
       </section>
 
       <section name="Opus">
 	<entry id="23000" string="Quality">Qualitat</entry>
 	<entry id="23001" string="Complexity">Complexitat</entry>
+	<entry id="23002" string="Enable Speech Bandwidth Extension">Habilita Speech Bandwidth Extension</entry>
+	<entry id="23003" string="Format">Format</entry>
+	<entry id="23004" string="Sample format">Format de la mostra</entry>
+	<entry id="23005" string="%1 bit integer">Enter de %1 bits</entry>
+	<entry id="23006" string="%1 bit float">Coma flotant de %1 bits</entry>
       </section>
     </section>
 
@@ -826,16 +909,16 @@
 	<entry id="30005" string="Private bit">Bit privat</entry>
 	<entry id="30006" string="Set Copyright bit">Estableix el bit de copyright</entry>
 	<entry id="30007" string="Enable CRC">Habilita el CRC</entry>
-	<entry id="30008" string="Set Original bit">Estableixx el bit original</entry>
+	<entry id="30008" string="Set Original bit">Estableix el bit original</entry>
 	<entry id="30009" string="Dual channel encoding">Codificació de canal dual</entry>
 	<entry id="30010" string="Set Private bit">Estableix el bit privat</entry>
       </section>
 
       <section name="Bonk">
-	<entry id="31000" string="Encoder mode">Mode de codificació</entry>
-	<entry id="31001" string="Stereo mode">Mode estéreo</entry>
+	<entry id="31000" string="Encoder mode">Mode del codificador</entry>
+	<entry id="31001" string="Stereo mode">Mode estèreo</entry>
 	<entry id="31002" string="Quantization">Quantificació</entry>
-	<entry id="31003" string="Downsampling ratio">Taxa de reducció de mostra</entry>
+	<entry id="31003" string="Downsampling ratio">Ràtio de submostreig</entry>
 	<entry id="31004" string="Predictor size">Mida del predictor</entry>
 	<entry id="31005" string="Enable lossless encoding">Habilita la codificació sense pèrdua</entry>
 	<entry id="31006" string="Enable Joint Stereo">Habilita el Joint Stereo</entry>
@@ -849,14 +932,14 @@
 
 	<section name="Basic">
 	  <entry id="32100" string="Presets">Preconfiguració</entry>
-	  <entry id="32101" string="Use preset">Fes serrvir la preconfiguració</entry>
+	  <entry id="32101" string="Use preset">Fes servir la preconfiguració</entry>
 	  <entry id="32102" string="Custom settings">Paràmetres personalitzats</entry>
 	  <entry id="32103" string="Medium">Mig</entry>
 	  <entry id="32104" string="Standard">Estàndard</entry>
 	  <entry id="32105" string="Extreme">Extrem</entry>
 	  <entry id="32106" string="Bitrate">Taxa de bits</entry>
 	  <entry id="32107" string="Quality">Qualitat</entry>
-	  <entry id="32108" string="Set bitrate">Estableix la  taxa de bits</entry>
+	  <entry id="32108" string="Set bitrate">Estableix la taxa de bits</entry>
 	  <entry id="32109" string="Set ratio">Estableix la ràtio</entry>
 	  <entry id="32110" string="Set quality">Estableix la qualitat</entry>
 	  <entry id="32111" string="worse">pitjor</entry>
@@ -874,10 +957,10 @@
 	  <entry id="32203" string="Set Private bit">Estableix el bit privat</entry>
 	  <entry id="32204" string="CRC">CRC</entry>
 	  <entry id="32205" string="Enable CRC">Habilita el CRC</entry>
-	  <entry id="32206" string="Stereo mode">Mode estéreo</entry>
+	  <entry id="32206" string="Stereo mode">Mode estèreo</entry>
 	  <entry id="32207" string="auto">automàtic</entry>
 	  <entry id="32208" string="Mono">Mono</entry>
-	  <entry id="32209" string="Stereo">Estéreo</entry>
+	  <entry id="32209" string="Stereo">Estèreo</entry>
 	  <entry id="32210" string="Joint Stereo">Joint Stereo</entry>
 	  <entry id="32211" string="Force Joint Stereo">Força el Joint Stereo</entry>
 	  <entry id="32212" string="VBR/ABR bitrate range">Rang de la taxa de bits VBR/ABR</entry>
@@ -923,15 +1006,16 @@
 	  <entry id="33201" string="Bitrate / Quality">Taxa de bits / Qualitat</entry>
 	  <entry id="33202" string="Bitrate per channel">Taxa de bits per canal</entry>
 	  <entry id="33203" string="Set quality">Estableix la qualitat</entry>
-	  <entry id="33204" string="Stereo mode">Mode estéreo</entry>
-	  <entry id="33205" string="Allow Joint Stereo">Habilita el Joint Stereo</entry>
+	  <entry id="33204" string="Stereo mode">Mode estèreo</entry>
+	  <entry id="33205" string="Allow Joint Stereo">Permet el Joint Stereo</entry>
 	  <entry id="33206" string="Temporal Noise Shaping">Modelatge temporal del soroll</entry>
-	  <entry id="33207" string="Use Temporal Noise Shaping">Habilita el modelatge temporal del soroll</entry>
+	  <entry id="33207" string="Use Temporal Noise Shaping">Utilitza el modelatge temporal del soroll</entry>
 	  <entry id="33208" string="Maximum bandwidth">Amplada de banda màxima</entry>
 	  <entry id="33209" string="Maximum AAC frequency bandwidth to use (Hz)">Freqüència màxima d'amplada de banda per a AAC (Hz)</entry>
 	  <entry id="33210" string="worse">pitjor</entry>
 	  <entry id="33211" string="better">millor</entry>
 	  <entry id="33212" string="auto">automàtica</entry>
+	  <entry id="33213" string="Enable Afterburner processing">Habilita el processament Afterburner</entry>
 	</section>
 
 	<section name="Format">
@@ -942,7 +1026,7 @@
 	  <entry id="33304" string="Tags">Etiquetes</entry>
 	  <entry id="33305" string="Allow ID3v2 tags in AAC files">Permet etiquetes ID3v2 en fitxers AAC</entry>
 	  <entry id="33306" string="Note">Nota</entry>
-	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">Alguns reproductors poden tenir problemes al reproduir fitxers&#10;AAC amb etiquetes ID3. Feu servir aquesta opció només si esteu&#10;segurs que el vostre reproductor suporta aquest tipus de fitxers.</entry>
+	  <entry id="33307" string="Some players may have problems playing AAC&#10;files with ID3 tags attached. Please use this option only&#10;if you are sure that your player can handle these tags.">Alguns reproductors poden tenir problemes en reproduir fitxers&#10;AAC amb etiquetes ID3. Feu servir aquesta opció només si esteu&#10;segurs que el vostre reproductor admet aquestes etiquetes.</entry>
 	</section>
       </section>
 
@@ -953,11 +1037,11 @@
 
 	<section name="Basic">
 	  <entry id="34100" string="Presets">Preconfiguració</entry>
-	  <entry id="34101" string="Use preset">Fes serrvir la preconfiguració</entry>
+	  <entry id="34101" string="Use preset">Fes servir la preconfiguració</entry>
 	  <entry id="34102" string="Custom settings">Paràmetres personalitzats</entry>
 	  <entry id="34103" string="Fastest encoding">Codificació més ràpida</entry>
 	  <entry id="34104" string="Best compression">Millor compressió</entry>
-	  <entry id="34105" string="Stereo mode">Mode estéreo</entry>
+	  <entry id="34105" string="Stereo mode">Mode estèreo</entry>
 	  <entry id="34106" string="Joint Stereo">Joint Stereo</entry>
 	  <entry id="34107" string="Adaptive Joint Stereo">Joint Stereo adaptatiu</entry>
 	  <entry id="34108" string="File format">Format de fitxer</entry>
@@ -980,7 +1064,7 @@
 	  <entry id="34306" string="disabled">desactivat</entry>
 	  <entry id="34307" string="Exhaustive model search">Cerca de model exhaustiva</entry>
 	  <entry id="34308" string="Quantized LPC precision">Precisió LPC quantificada</entry>
-	  <entry id="34309" string="auto">automàtic</entry>
+	  <entry id="34309" string="auto">automàtica</entry>
 	  <entry id="34310" string="Optimize LPC quantization">Optimitza la quantificació LPC</entry>
 	  <entry id="34311" string="Residual coding">Codificació residual</entry>
 	  <entry id="34312" string="Minimum partition order">Ordre mínim de partició</entry>
@@ -1028,7 +1112,7 @@
 	<entry id="38003" string="Normal">Normal</entry>
 	<entry id="38004" string="High">Alta</entry>
 	<entry id="38005" string="Extra high">Molt alta</entry>
-	<entry id="38006" string="Insane">La més alta</entry>
+	<entry id="38006" string="Insane">Extrema</entry>
       </section>
 
       <section name="Speex">
@@ -1065,7 +1149,7 @@
 	<entry id="40006" string="Narrowband">Banda estreta</entry>
 	<entry id="40007" string="Mediumband">Banda mitjana</entry>
 	<entry id="40008" string="Wideband">Banda ampla</entry>
-	<entry id="40009" string="Superwideband">Banda ultraampla</entry>
+	<entry id="40009" string="Superwideband">Banda superampla</entry>
 	<entry id="40010" string="Fullband">Banda completa</entry>
 	<entry id="40011" string="File extension">Extensió de fitxer</entry>
 	<entry id="40012" string="Variable bitrate">Taxa de bits variable</entry>
@@ -1075,11 +1159,11 @@
 	<entry id="40016" string="Bitrate">Taxa de bits</entry>
 	<entry id="40017" string="Complexity">Complexitat</entry>
 	<entry id="40018" string="Stream">Flux</entry>
-	<entry id="40019" string="Frame length">Mida del quadre</entry>
+	<entry id="40019" string="Frame length">Durada del quadre</entry>
 	<entry id="40020" string="Options">Opcions</entry>
 	<entry id="40021" string="Enable discontinuous transmission">Habilita la transmissió discontínua</entry>
 	<entry id="40022" string="Expected packet loss">Pèrdua de paquets esperada</entry>
-	<entry id="40023" string="Disable intensity stereo phase inversion">Desactiva la inversió de fase estéreo d'intensitat</entry>
+	<entry id="40023" string="Disable intensity stereo phase inversion">Desactiva la inversió de fase estèreo d'intensitat</entry>
       </section>
 
       <section name="SndFile">
@@ -1097,8 +1181,8 @@
 
       <section name="meh!">
 	<entry id="42000" string="Encoders">Codificadors</entry>
-	<entry id="42001" string="Available">Disponible</entry>
-	<entry id="42002" string="Selected">Seleccionat</entry>
+	<entry id="42001" string="Available">Disponibles</entry>
+	<entry id="42002" string="Selected">Seleccionats</entry>
 	<entry id="42003" string="Configure encoder">Configura el codificador</entry>
 	<entry id="42004" string="Options">Opcions</entry>
 	<entry id="42005" string="Create a separate folder for each output format">Crea una carpeta separada per a cada format de sortida</entry>
@@ -1124,8 +1208,8 @@
 	<entry id="50100" string="Output channels">Canals de sortida</entry>
 	<entry id="50101" string="Channel configuration">Configuració dels canals</entry>
 	<entry id="50102" string="Mono">Mono</entry>
-	<entry id="50103" string="Stereo">Estéreo</entry>
-	<entry id="50104" string="Switch stereo channels">Intercanvia canals estéreo</entry>
+	<entry id="50103" string="Stereo">Estèreo</entry>
+	<entry id="50104" string="Switch stereo channels">Intercanvia canals estèreo</entry>
       </section>
 
       <section name="Resample">
@@ -1140,14 +1224,14 @@
 	<entry id="50302" string="Pitch">To</entry>
 	<entry id="50303" string="Semitones">Semitons</entry>
 	<entry id="50304" string="Advanced options">Opcions avançades</entry>
-	<entry id="50305" string="Transient detection">Detecció transitòria</entry>
+	<entry id="50305" string="Transient detection">Detecció de transitoris</entry>
 	<entry id="50306" string="Compound">Compost</entry>
 	<entry id="50307" string="Percussive">Percussiu</entry>
 	<entry id="50308" string="Soft">Suau</entry>
-	<entry id="50309" string="Transient handling">Gestió transitòria</entry>
+	<entry id="50309" string="Transient handling">Gestió de transitoris</entry>
 	<entry id="50310" string="Crisp">Nítid</entry>
 	<entry id="50311" string="Mixed">Mixt</entry>
-	<entry id="50312" string="Smooth">Suau</entry>
+	<entry id="50312" string="Smooth">Llisa</entry>
 	<entry id="50313" string="Transformation window">Finestra de transformació</entry>
 	<entry id="50314" string="Standard">Estàndard</entry>
 	<entry id="50315" string="Short">Curta</entry>
@@ -1156,16 +1240,21 @@
 	<entry id="50318" string="Phase handling">Gestió de la fase</entry>
 	<entry id="50319" string="Laminar">Laminar</entry>
 	<entry id="50320" string="Independent">Independent</entry>
-	<entry id="50321" string="Formant handling">Gestió del format</entry>
-	<entry id="50322" string="Shift">Canvia</entry>
+	<entry id="50321" string="Formant handling">Gestió dels formants</entry>
+	<entry id="50322" string="Shift">Desplaça</entry>
 	<entry id="50323" string="Preserve">Preserva</entry>
 	<entry id="50324" string="Pitch processing">Processa el to</entry>
 	<entry id="50325" string="High quality">Alta qualitat</entry>
 	<entry id="50326" string="High speed">Alta velocitat</entry>
 	<entry id="50327" string="High consistency">Alta consistència</entry>
-	<entry id="50328" string="Stereo processing">Processament estéreo</entry>
+	<entry id="50328" string="Stereo processing">Processament estèreo</entry>
 	<entry id="50329" string="Separate">Separat</entry>
 	<entry id="50330" string="Combined">Combinat</entry>
+	<entry id="50331" string="Frequency ratio">Relació de freqüències</entry>
+	<entry id="50332" string="Hz">Hz</entry>
+	<entry id="50333" string=":">:</entry>
+	<entry id="50334" string="=">=</entry>
+	<entry id="50335" string="invalid">no vàlida</entry>
       </section>
 
       <section name="RNNoise">
@@ -1175,13 +1264,13 @@
 	<entry id="50403" string="General">General</entry>
 	<entry id="50404" string="Recording">Gravació</entry>
 	<entry id="50405" string="Voice (incl. laughter etc.)">Veu (incl. riure, etc.)</entry>
-	<entry id="50406" string="Speech">Discurs</entry>
+	<entry id="50406" string="Speech">Parla</entry>
       </section>
 
       <section name="Surround">
 	<entry id="50500" string="Output channels">Canals de sortida</entry>
 	<entry id="50501" string="Channel configuration">Configuració de canals</entry>
-	<entry id="50502" string="Redirect bass content to LFE channel">Redirigeix ​​els greus al canal LFE</entry>
+	<entry id="50502" string="Redirect bass content to LFE channel">Redirigeix els greus al canal LFE</entry>
       </section>
 
       <section name="Volume">
@@ -1216,8 +1305,8 @@
 	<entry id="70011" string="never">mai</entry>
 	<entry id="70012" string="Drives">Unitats</entry>
 	<entry id="70013" string="Drive">Unitat</entry>
-	<entry id="70014" string="Offset configuration">Configura el decalatge</entry>
-	<entry id="70015" string="Offset in drive database">Decalatge a la base de dades de la unitat</entry>
+	<entry id="70014" string="Offset configuration">Configuració del decalatge</entry>
+	<entry id="70015" string="Offset in drive database">Decalatge a la base de dades d'unitats</entry>
 	<entry id="70016" string="Detected offset">Decalatge detectat</entry>
 	<entry id="70017" string="Configured offset">Decalatge configurat</entry>
 	<entry id="70018" string="Detect offset now">Detecta el decalatge ara</entry>
@@ -1247,13 +1336,13 @@
     </section>
 
     <section name="External">
-      <entry id="80000" string="Downmix multi-channel audio to stereo">Converteix l'àudio multicanal a estéreo</entry>
+      <entry id="80000" string="Downmix multi-channel audio to stereo">Converteix l'àudio multicanal a estèreo</entry>
 
       <section name="Musepack Audio Encoder">
 	<entry id="80100" string="Quality">Qualitat</entry>
 	<entry id="80101" string="poor">pobre</entry>
 	<entry id="80102" string="excellent">excel·lent</entry>
-	<entry id="80103" string="Mid/Side stereo mode">Mode estéreo mig/lateral</entry>
+	<entry id="80103" string="Mid/Side stereo mode">Mode estèreo Mid/Side</entry>
 	<entry id="80104" string="off">desactivat</entry>
 	<entry id="80105" string="reduced">reduït</entry>
 	<entry id="80106" string="on">activat</entry>
@@ -1262,7 +1351,7 @@
 	<entry id="80109" string="enhanced %2/inf dB">millorat %2/inf dB</entry>
 	<entry id="80110" string="Adaptive noise shaping order">Ordre de modelatge de soroll adaptatiu</entry>
 	<entry id="80111" string="high">alt</entry>
-	<entry id="80112" string="Clear Voice Detection">Detecció de veu clara</entry>
+	<entry id="80112" string="Clear Voice Detection">Detecció Clear Voice</entry>
 	<entry id="80113" string="dual">dual</entry>
       </section>
 
@@ -1277,19 +1366,19 @@
 	<entry id="80207" string="extra, new">extra, nou</entry>
 	<entry id="80208" string="best, new">millor, nou</entry>
 	<entry id="80209" string="Add MD5 checksum">Afegeix suma de comprovació MD5</entry>
-	<entry id="80210" string="Seeking">Cercant</entry>
-	<entry id="80211" string="slow">lent</entry>
-	<entry id="80212" string="minimum">mínim</entry>
+	<entry id="80210" string="Seeking">Cerca</entry>
+	<entry id="80211" string="slow">lenta</entry>
+	<entry id="80212" string="minimum">mínima</entry>
 	<entry id="80213" string="Optimization">Optimització</entry>
-	<entry id="80214" string="disabled">desactivat</entry>
-	<entry id="80215" string="low">baix</entry>
+	<entry id="80214" string="disabled">desactivada</entry>
+	<entry id="80215" string="low">baixa</entry>
       </section>
 
       <section name="Tom's Audiokompressor">
 	<entry id="80300" string="Encoder preset">Preconfiguració del codificador</entry>
 	<entry id="80301" string="fastest">més ràpida</entry>
 	<entry id="80302" string="strongest">més forta</entry>
-	<entry id="80303" string="Frame size limit">Mida de quadre límit</entry>
+	<entry id="80303" string="Frame size limit">Límit de mida del quadre</entry>
 	<entry id="80304" string="Add MD5 checksum">Afegeix suma de comprovació MD5</entry>
       </section>
 
@@ -1326,10 +1415,10 @@
     <section name="Extensions">
 
       <section name="Donate">
-	<entry id="100000" string="Support this project">Recolza aquest projecte</entry>
-	<entry id="100001" string="Please support this project!">Si us plau, recolzeu aquest projecte!</entry>
-	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">Si us plau, ajudeu a mantenir aquest programa gratuit donant suport al&#10;projecte %1 amb un donatiu.</entry>
-	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Si us plau, adreceu-vos a %1 si voleu enviar diners o&#10;un taló per correu.</entry>
+	<entry id="100000" string="Support this project">Doneu suport a aquest projecte</entry>
+	<entry id="100001" string="Please support this project!">Si us plau, doneu suport a aquest projecte!</entry>
+	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">Si us plau, ajudeu a mantenir aquest programa gratuit donant suport al projecte %1&#10;amb un donatiu.</entry>
+	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Si us plau, adreceu-vos a %1 si voleu enviar diners o un taló per correu.</entry>
 	<entry id="100004" string="Thank you very much!">Moltes gràcies!</entry>
 	<entry id="100005" string="Remind me later">Recorda-m'ho més tard</entry>
 	<entry id="100006" string="paypal,donorbox,bitcoin,ethereum">paypal,donorbox,sepa,bitcoin,ethereum</entry>
@@ -1341,22 +1430,22 @@
 	  <entry id="100102" string="usd">eur</entry>
 	  <entry id="100103" string="$%1">%1€</entry>
 	  <entry id="100104" string="10,15,20,other amount">10,15,20,altra quantitat</entry>
-	  <entry id="100105" string="monthly recurring">repetir mensualment</entry>
+	  <entry id="100105" string="monthly recurring">mensualment</entry>
 	  <entry id="100106" string="Donate">Dona</entry>
 	</section>
 
 	<section name="Donorbox">
-	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox permet fer donatius ràpids i senzills amb targeta de crèdit.&#10;Feu clic a aquest botó per fer un donatiu amb Donorbox:</entry>
+	  <entry id="100200" string="Donorbox enables quick and simple donations by credit card. Click this&#10;button to make a donation with Donorbox:">Donorbox permet fer donatius ràpids i senzills amb targeta de crèdit. Feu clic a&#10;aquest botó per fer un donatiu amb Donorbox:</entry>
 	  <entry id="100201" string="Donate">Dona</entry>
 	  <entry id="100202" string="usd">eur</entry>
 	</section>
 
 	<section name="Bitcoin">
-	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">Si us plau, escanegeu o feu clic al codi QR o copieu&#10;la següent adreça per donar Bitcoin:</entry>
+	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">Si us plau, escanegeu o feu clic al codi QR o copieu la següent&#10;adreça per donar Bitcoin:</entry>
 	</section>
 
 	<section name="Ethereum">
-	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">Si us plau, escanegeu o feu clic al codi QR o copieu&#10;la següent adreça per donar Ethereum:</entry>
+	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">Si us plau, escanegeu o feu clic al codi QR o copieu la següent&#10;adreça per donar Ethereum:</entry>
 	  <entry id="100401" string="This address also accepts Ether Classic and ERC20 tokens.">Aquesta adreça també accepta tokens Ether Classic i ERC20.</entry>
 	</section>
 
@@ -1369,9 +1458,9 @@
       </section>
 
       <section name="Winamp Adapter">
-	<entry id="101000" string="Configure">Configurar</entry>
+	<entry id="101000" string="Configure">Configura</entry>
 	<entry id="101001" string="About">Quant a</entry>
-     </section>
+      </section>
 
       <section name="Video Downloader">
 	<entry id="102000" string="Video">Vídeo</entry>
@@ -1381,23 +1470,23 @@
 	<entry id="102004" string="Save downloaded video files">Desa els fitxers de vídeo baixats</entry>
 	<entry id="102005" string="Video downloads">Baixades de vídeo</entry>
 	<entry id="102006" string="Downloaded tracks">Pistes baixades</entry>
-	<entry id="102007" string="Uploader">Carregador</entry>
+	<entry id="102007" string="Uploader">Usuari que l'ha penjat</entry>
 	<entry id="102008" string="Video URL">URL del vídeo</entry>
 	<entry id="102009" string="Video title">Títol del vídeo</entry>
 	<entry id="102010" string="Video description">Descripció del vídeo</entry>
 	<entry id="102011" string="Site name">Nom del lloc</entry>
-	<entry id="102012" string="Uploaded by">Carregat per</entry>
-	<entry id="102013" string="Uploaded on">Carregat a </entry>
-	<entry id="102014" string="Length">Duració</entry>
+	<entry id="102012" string="Uploaded by">Penjat per</entry>
+	<entry id="102013" string="Uploaded on">Penjat el</entry>
+	<entry id="102014" string="Length">Durada</entry>
 	<entry id="102015" string="Size">Mida</entry>
 	<entry id="102016" string="Cancel download">Cancel·la la baixada</entry>
 	<entry id="102017" string="unknown">desconegut</entry>
 	<entry id="102018" string="Note">Nota</entry>
 
 	<section name="Configuration">
-	  <entry id="102101" string="Automatization">Automatizació</entry>
+	  <entry id="102101" string="Automatization">Automatització</entry>
 	  <entry id="102102" string="Video files">Fitxers de vídeo</entry>
-	  <entry id="102103" string="Select">Selecció</entry>
+	  <entry id="102103" string="Select">Selecciona</entry>
 	  <entry id="102104" string="Select the folder to save downloaded video files to">Seleccioneu la carpeta on desar els fitxers de vídeo descarregats</entry>
 	  <entry id="102105" string="Downloads">Baixades</entry>
 	  <entry id="102106" string="Maximum number of simultaneous downloads">Nombre màxim de baixades simultànies</entry>
@@ -1409,13 +1498,13 @@
 	  <entry id="102201" string="This URL is not supported or not a video page URL!">Aquest URL no és compatible o no és un URL de pàgina de vídeo.</entry>
 	  <entry id="102202" string="Error downloading video!">Error baixant el vídeo.</entry>
 	  <entry id="102203" string="You are already downloading this video!">Ja esteu baixant aquest vídeo.</entry>
-	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">No s'han pogut trobar alguns descodificadors de vídeo necessaris.&#10;Els vídeos no es poden afegir a la llista per convertir-los àudios.&#10;&#10;Si us plau, instal·leu FFmpeg o avconv per resoldre aquest problema&#13;.&#10;</entry>
+	  <entry id="102204" string="Some required video decoders could not be found. Video files&#10;cannot be added to the joblist for conversion to audio files.&#10;&#10;Please install FFmpeg or avconv to fix this problem!">No s'han pogut trobar alguns descodificadors de vídeo necessaris.&#10;Els fitxers de vídeo no es poden afegir a la llista de tasques per convertir-los en àudio.&#10;&#10;Instal·leu FFmpeg o avconv per resoldre aquest problema!</entry>
 	</section>
       </section>
 
       <section name="Tag Editor">
 	<entry id="103000" string="Tags">Etiquetes</entry>
-	<entry id="103001" string="Length">Duració</entry>
+	<entry id="103001" string="Length">Durada</entry>
 	<entry id="103002" string="Size">Mida</entry>
 	<entry id="103003" string="Albums">Àlbums</entry>
 	<entry id="103004" string="Files">Fitxers</entry>
@@ -1440,7 +1529,7 @@
 	<section name="Details">
 	  <entry id="103200" string="Details">Detalls</entry>
 	  <entry id="103201" string="Detailed information">Informació detallada</entry>
-	  <entry id="103202" string="Band / orchestra">Banda / orquesta</entry>
+	  <entry id="103202" string="Band / orchestra">Banda / orquestra</entry>
 	  <entry id="103205" string="Lyrics writer">Lletrista</entry>
 	  <entry id="103206" string="Modified / remixed by">Modificat / remesclat per</entry>
 	  <entry id="103207" string="Original information">Informació original</entry>
@@ -1448,15 +1537,15 @@
 	  <entry id="103209" string="Original album">Àlbum original</entry>
 	  <entry id="103210" string="Original lyrics writer">Lletrista original</entry>
 	  <entry id="103211" string="Original release year">Any de llançament original</entry>
-	  <entry id="103212" string="Musical key/tempo">Clau musical/tempo</entry>
+	  <entry id="103212" string="Musical key/tempo">Tonalitat/tempo</entry>
 	  <entry id="103213" string="BPM">BPM</entry>
-	  <entry id="103214" string="Initial key">Clau inicial</entry>
+	  <entry id="103214" string="Initial key">Tonalitat inicial</entry>
 	</section>
 
 	<section name="Publisher">
 	  <entry id="103300" string="Publisher">Editor</entry>
 	  <entry id="103301" string="Publisher information">Informació de l'editor</entry>
-	  <entry id="103302" string="Publisher / label">Editor / etiqueta</entry>
+	  <entry id="103302" string="Publisher / label">Editor / segell discogràfic</entry>
 	  <entry id="103303" string="Media type">Tipus de suport</entry>
 	  <entry id="103304" string="Catalog number">Número de catàleg</entry>
 	  <entry id="103305" string="Barcode">Codi de barres</entry>
@@ -1487,6 +1576,16 @@
 	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">No s'ha pogut obrir el fitxer: %1&#10;&#10;Error: %2</entry>
 	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">No s'ha pogut actualitzar l'etiqueta: %1&#10;&#10;Error: %2</entry>
 	</section>
+
+	<section name="Value list">
+	  <entry id="103600" string="Edit values">Edita els valors</entry>
+	  <entry id="103601" string="Double-click to edit values">Feu doble clic per editar els valors</entry>
+	  <entry id="103602" string="Add">Afegeix</entry>
+	  <entry id="103603" string="Remove">Elimina</entry>
+	  <entry id="103604" string="Move up">Mou amunt</entry>
+	  <entry id="103605" string="Move down">Mou avall</entry>
+	  <entry id="103606" string="Close">Tanca</entry>
+	</section>
       </section>
 
       <section name="Logging">
@@ -1503,7 +1602,7 @@
 	  <entry id="104102" string="Log files">Fitxers de registre</entry>
 	  <entry id="104103" string="Archive log files">Arxiva els fitxers de registre</entry>
 	  <entry id="104104" string="Log file folder">Carpeta dels fitxers de registre</entry>
-	  <entry id="104105" string="Select">Selecció</entry>
+	  <entry id="104105" string="Select">Selecciona</entry>
 	  <entry id="104106" string="Select the folder for saving log files">Seleccioneu la carpeta per a desar els fitxers de registre</entry>
 	  <entry id="104107" string="Delete old log files after">Suprimeix els fitxers de registre antics després de</entry>
 	  <entry id="104108" string="days">dies</entry>
@@ -1511,19 +1610,19 @@
 	  <entry id="104110" string="Save conversion logs with audio files">Desa els registres de conversió amb els fitxers d'àudio</entry>
 	  <entry id="104111" string="Audio CD ripping logs only">Només registres d'extracció de CD d'àudio</entry>
 	  <entry id="104112" string="Filename pattern">Patró del nom de fitxer</entry>
-	  <entry id="104113" string="Log complete file paths">Registra els camins de fitxer complets</entry>
+	  <entry id="104113" string="Log complete file paths">Registra els camins complets dels fitxers</entry>
 	</section>
       </section>
 
       <section name="Notifier">
-	<entry id="105000" string="Conversion process finished!">Procés de conversió finalitzat.</entry>
+	<entry id="105000" string="Conversion process finished!">Procés de conversió finalitzat!</entry>
 
 	<section name="Configuration">
 	  <entry id="105100" string="Notifications">Notificacions</entry>
 	  <entry id="105101" string="Notify on finished conversion">Notifica quan finalitzi la conversió</entry>
 	  <entry id="105102" string="Play sound">Reprodueix un so</entry>
 	  <entry id="105103" string="Display message">Mostra un missatge</entry>
-	  <entry id="105104" string="Select">Selecció</entry>
+	  <entry id="105104" string="Select">Selecciona</entry>
 	  <entry id="105105" string="Only for conversions running longer than">Només per a conversions que triguin més de</entry>
 	  <entry id="105106" string="second(s)">segon(s)</entry>
 	  <entry id="105107" string="minute(s)">minut(s)</entry>

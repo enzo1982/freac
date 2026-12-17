@@ -31,7 +31,7 @@
     <entry id="18" string="Update complete">Actualització completada</entry>
     <entry id="19" string="Your application has been successfully updated!">L'aplicació ha estat actualitzada correctament!</entry>
     <entry id="20" string="Error">Error</entry>
-    <entry id="21" string="Error downloading package!">Error al baixar el paquet!</entry>
-    <entry id="22" string="Error installing &quot;%1&quot;!&#10;&#10;Access to the application directory was denied.">Error instal·lant &quot;%1&quot;!&#10;&#10;Accés denegat al directori de l'aplicació.</entry>
+    <entry id="21" string="Error downloading package!">Error en baixar el paquet!</entry>
+    <entry id="22" string="Error installing &quot;%1&quot;!&#10;&#10;Access to the application directory was denied.">Error en instal·lar &quot;%1&quot;!&#10;&#10;S'ha denegat l'accés a la carpeta de l'aplicació.</entry>
   </data>
 </LangFile>
