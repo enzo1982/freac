@@ -279,10 +279,8 @@ parts:
   smooth:
     after: [ patches ]
     source: https://github.com/enzo1982/smooth.git
-    plugin: make
-    make-parameters: [ prefix= ]
-    build-environment:
-      - CXXFLAGS: "${CXXFLAGS-} -g0 -Os -fno-rtti -fno-exceptions"
+    plugin: cmake
+    cmake-parameters: [ -DCMAKE_INSTALL_PREFIX=/, -DCMAKE_BUILD_TYPE=Release, -DSMOOTH_BUILD_SAMPLES=OFF ]
     build-packages:
       - libbz2-dev
       - libcurl4-gnutls-dev
@@ -300,10 +298,8 @@ parts:
   boca:
     after: [ libcdio-paranoia, smooth ]
     source: https://github.com/enzo1982/BoCA.git
-    plugin: make
-    make-parameters: [ prefix= ]
-    build-environment:
-      - CXXFLAGS: "${CXXFLAGS-} -g0 -Os -fno-rtti -fno-exceptions"
+    plugin: cmake
+    cmake-parameters: [ -DCMAKE_INSTALL_PREFIX=/, -DCMAKE_BUILD_TYPE=Release, "-DCMAKE_PREFIX_PATH=$CRAFT_STAGE;$CRAFT_STAGE/usr" ]
     override-build: |
       patch -p1 < $CRAFT_STAGE/boca-1.1.8-pre-snap.patch
       craftctl default
@@ -320,10 +316,8 @@ parts:
   freac:
     after: [ boca ]
     source: https://github.com/enzo1982/freac.git
-    plugin: make
-    make-parameters: [ prefix= ]
-    build-environment:
-      - CXXFLAGS: "${CXXFLAGS-} -g0 -Os -fno-rtti -fno-exceptions -DFREAC_DATE=\\\\\\\"`date +\"%Y%m%d\"`\\\\\\\""
+    plugin: cmake
+    cmake-parameters: [ -DCMAKE_INSTALL_PREFIX=/, -DCMAKE_BUILD_TYPE=Release, "-DCMAKE_PREFIX_PATH=$CRAFT_STAGE;$CRAFT_STAGE/usr" ]
     override-pull: |
       craftctl default
       craftctl set version=$(echo 1.1.7~`date +"%Y%m%d"`)

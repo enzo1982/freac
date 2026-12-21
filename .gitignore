@@ -1,14 +1,8 @@
 # Ignore artifacts created during build.
+/build/
+/build-*/
 BuildNumber
+CMakeUserPresets.json
 bin/*
-bin64/*
-components/**/*.o
 lib/*
-lib64/*
-msvc/**/.vs/*
-msvc/**/Debug/*
-msvc/**/Release/*
-msvc/**/*.VC.*
-msvc/**/*.vcxproj.user
-objects/*
 packaging/windows/lang/*.xml

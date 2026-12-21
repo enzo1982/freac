@@ -315,9 +315,9 @@
         },
         {
             "name": "smooth",
-            "no-autogen": true,
-            "make-install-args": [
-                "prefix=/app"
+            "buildsystem": "cmake-ninja",
+            "config-opts": [
+                "-DSMOOTH_BUILD_SAMPLES=OFF"
             ],
             "sources": [
                 {
@@ -328,10 +328,7 @@
         },
         {
             "name": "BoCA",
-            "no-autogen": true,
-            "make-install-args": [
-                "prefix=/app"
-            ],
+            "buildsystem": "cmake-ninja",
             "sources": [
                 {
                     "type": "git",
@@ -341,21 +338,14 @@
         },
         {
             "name": "freac",
-            "no-autogen": true,
-            "make-install-args": [
-                "prefix=/app"
+            "buildsystem": "cmake-ninja",
+            "config-opts": [
+                "-DFREAC_UDEV=OFF"
             ],
-            "build-options": {
-                "cxxflags": "-DFREAC_DATE=\\\"$(shell date +\"%Y%m%d\")\\\""
-            },
             "sources": [
                 {
                     "type": "git",
                     "url": "https://github.com/enzo1982/freac.git"
-                },
-                {
-                    "type": "patch",
-                    "path": "patches/freac-1.1-beta-noudev.patch"
                 }
             ]
         }

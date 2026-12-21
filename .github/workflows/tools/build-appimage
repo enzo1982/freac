@@ -59,58 +59,59 @@ fi
 
 cd ..
 
+# CMake flags. Linux builds use the gcc and g++ links to the cross compilers.
+CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Release"
+
+if [ "$OS" = Linux ]; then
+  export CC=gcc
+  export CXX=g++
+fi
+
+if [ "$AppImageArch" = i686 ]; then
+  CMAKE_FLAGS="$CMAKE_FLAGS -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32"
+fi
+
 # Build smooth
-cd smooth
-
-CONFIG="release,bundledlibbz2,bundledlibfribidi,bundledlibjpeg,bundledlibpng,bundledlibxml2,bundledzlib"
-
 export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/$HOST/pkgconfig
 
-$MAKE config=$CONFIG -j$jobs
-sudo $MAKE config=$CONFIG install
+cmake -S smooth -B smooth/build $CMAKE_FLAGS -DSMOOTH_BUILD_SAMPLES=OFF \
+  -DSMOOTH_BUNDLED_LIBBZ2=ON -DSMOOTH_BUNDLED_LIBFRIBIDI=ON -DSMOOTH_BUNDLED_LIBJPEG=ON \
+  -DSMOOTH_BUNDLED_LIBPNG=ON -DSMOOTH_BUNDLED_LIBXML2=ON -DSMOOTH_BUNDLED_ZLIB=ON
+cmake --build smooth/build -- -j$jobs
+sudo cmake --build smooth/build --target install
 
 unset PKG_CONFIG_PATH
 
-cd ..
-
 # Build BoCA
-cd boca
-
-CONFIG="release,bundledlibexpat,bundledliburiparser,bundledzlib"
-
-$MAKE config=$CONFIG -j$jobs
-
-if [ "$AppImageArch" = i686 ]; then
-  sudo $MAKE BUILD_X86=True config=$CONFIG install
-else
-  sudo $MAKE config=$CONFIG install
-fi
+cmake -S boca -B boca/build $CMAKE_FLAGS \
+  -DBOCA_BUNDLED_LIBEXPAT=ON -DBOCA_BUNDLED_LIBURIPARSER=ON -DBOCA_BUNDLED_ZLIB=ON
+cmake --build boca/build -- -j$jobs
+sudo cmake --build boca/build --target install
 
 if [ "$AppImageArch" = x86_64 ]; then
+  CONNECTOR_FLAGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32"
+
   # Install 32 bit Wine build tools
   if [ "$OS" = Linux ]; then
     sudo apt install -y wine32-tools
   else
     /usr/local/share/wine/pkg32.sh install -y wine
+
+    if [ -x ~/.i386-wine-pkg/usr/local/bin/winegcc ]; then
+      CONNECTOR_FLAGS="$CONNECTOR_FLAGS -DBOCA_WINEGCC=$HOME/.i386-wine-pkg/usr/local/bin/winegcc"
+    fi
   fi
 
-  # Build 32 bit Core Audio connector
-  cd components/encoder/coreaudioconnect/connector
-
-  $MAKE BUILD_X86=True config=$CONFIG clean
-  $MAKE BUILD_X86=True config=$CONFIG -j$jobs
-  sudo $MAKE BUILD_X86=True config=$CONFIG install
-
-  cd ../../../..
+  # Build 32 bit Core Audio connector. BoCA builds the 64 bit one.
+  cmake -S boca/components/encoder/coreaudioconnect/connector -B boca/build-connector32 $CONNECTOR_FLAGS
+  cmake --build boca/build-connector32
+  sudo cmake --build boca/build-connector32 --target install
 fi
 
-cd ..
-
 # Build fre:ac
-CONFIG="release"
-
-$MAKE config=$CONFIG -j$jobs
-sudo $MAKE config=$CONFIG install
+cmake -S . -B build $CMAKE_FLAGS
+cmake --build build -- -j$jobs
+sudo cmake --build build --target install
 
 # Install codecs
 mkdir -p appdir/codecs

@@ -1,0 +1,48 @@
+# Removes what was listed in the install manifest, then any folders of fre:ac
+# left empty by that. Files not installed by fre:ac are never touched.
+
+set(manifest "@PROJECT_BINARY_DIR@/install_manifest.txt")
+
+if(NOT EXISTS "${manifest}")
+	message(FATAL_ERROR "${manifest} was not found. Run the install step from this build folder first.")
+endif()
+
+file(STRINGS "${manifest}" files)
+
+set(dirs)
+
+foreach(file IN LISTS files)
+	set(path "$ENV{DESTDIR}${file}")
+
+	if(EXISTS "${path}" OR IS_SYMLINK "${path}")
+		message(STATUS "Removing ${path}")
+		file(REMOVE "${path}")
+	endif()
+
+	get_filename_component(dir "${file}" DIRECTORY)
+
+	# The component, data and documentation folders and their subfolders
+	while(dir MATCHES "/freac(/|$)")
+		list(APPEND dirs "${dir}")
+		get_filename_component(dir "${dir}" DIRECTORY)
+	endwhile()
+endforeach()
+
+if(dirs)
+	list(REMOVE_DUPLICATES dirs)
+	list(SORT dirs)
+	list(REVERSE dirs)
+
+	foreach(dir IN LISTS dirs)
+		set(path "$ENV{DESTDIR}${dir}")
+
+		# Deliberately not recursive, rmdir refuses to remove folders with content.
+		if(IS_DIRECTORY "${path}" AND NOT IS_SYMLINK "${path}")
+			execute_process(COMMAND rmdir "${path}" RESULT_VARIABLE ignored ERROR_QUIET)
+		endif()
+	endforeach()
+endif()
+
+if("@run_ldconfig@" AND "$ENV{DESTDIR}" STREQUAL "" AND EXISTS /sbin/ldconfig)
+	execute_process(COMMAND /sbin/ldconfig RESULT_VARIABLE ignored ERROR_QUIET)
+endif()

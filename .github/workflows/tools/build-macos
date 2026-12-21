@@ -30,31 +30,27 @@ fi
 
 cd ..
 
+# Build universal binaries for macOS 11 and later
+if [[ ${MACOSX_DEPLOYMENT_TARGET:0:2} = 11 ]]; then
+  ARCHITECTURES="x86_64;arm64"
+else
+  ARCHITECTURES=x86_64
+fi
+
 # Build smooth
-cd smooth
-
-CONFIG="release"
-
-make config=$CONFIG -j$jobs
-sudo make config=$CONFIG -j$jobs install
-
-cd ..
+cmake -S smooth -B smooth/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="$ARCHITECTURES" -DSMOOTH_BUILD_SAMPLES=OFF
+cmake --build smooth/build -- -j$jobs
+sudo cmake --build smooth/build --target install
 
 # Build BoCA
-cd boca
-
-CONFIG="release"
-
-make config=$CONFIG -j$jobs
-sudo make config=$CONFIG -j$jobs install
-
-cd ..
+cmake -S boca -B boca/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="$ARCHITECTURES"
+cmake --build boca/build -- -j$jobs
+sudo cmake --build boca/build --target install
 
 # Build fre:ac
-CONFIG="release"
-
-make config=$CONFIG -j$jobs
-sudo make config=$CONFIG -j$jobs install
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="$ARCHITECTURES"
+cmake --build build -- -j$jobs
+sudo cmake --build build --target install
 
 # Build codecs and DSP libraries
 cd tools

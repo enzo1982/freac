@@ -75,6 +75,7 @@ BUILD_REQUIRES="
 	devel:libboca_1.0$secondaryArchSuffix >= 3
 	"
 BUILD_PREREQUIRES="
+	cmd:cmake
 	cmd:g++$secondaryArchSuffix
 	cmd:gcc$secondaryArchSuffix
 	cmd:ld$secondaryArchSuffix
@@ -84,13 +85,19 @@ BUILD_PREREQUIRES="
 
 BUILD()
 {
-	make $jobArgs
+	mkdir -p build
+	(cd build && cmake .. \
+		-DCMAKE_INSTALL_PREFIX="$prefix" \
+		-DCMAKE_INSTALL_BINDIR="$commandBinDir" \
+		-DCMAKE_INSTALL_LIBDIR="$libDir" \
+		-DCMAKE_INSTALL_DATADIR="$dataDir")
+
+	cmake --build build -- $jobArgs
 }
 
 INSTALL()
 {
-	make prefix="$prefix" bindir="$commandBinDir" libdir="$libDir" \
-		includedir="$includeDir" datadir="$dataDir" install
+	cmake --build build --target install
 
 	mkdir -p "$appsDir"
 	mv "$commandBinDir"/freac "$appsDir"

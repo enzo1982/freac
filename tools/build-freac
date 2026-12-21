@@ -3,9 +3,8 @@
 # Exit on error
 set -e
 
-# Query OS and machine
+# Query OS
 uname=`uname`
-machine=`gcc -dumpmachine`
 
 # Number of parallel jobs
 if [[ $uname == *MINGW* ]]; then
@@ -18,22 +17,15 @@ else
   jobs=$(nproc)
 fi
 
-# Set x86-64 environment
-if [[ $uname == Darwin ]]; then
-  x86_64=true
-elif [[ $uname == *MINGW* ]] && [[ $BUILD_X86_64 == True ]]; then
-  x86_64=true
-elif [[ $uname != *MINGW* ]]; then
-  if [[ $machine == *amd64* ]] || [[ $machine == *x86_64* ]]; then
-    x86_64=true
-  fi
-fi
+# Set build type and CMake generator
+case $1 in
+  release*) cmake_flags=-DCMAKE_BUILD_TYPE=Release ;;
+  debug*)   cmake_flags=-DCMAKE_BUILD_TYPE=Debug ;;
+  *)        cmake_flags= ;;
+esac
 
-# Set make tool
-if [[ $uname != *FreeBSD* ]]; then
-  export MAKE=make
-else
-  export MAKE=gmake
+if [[ $uname == *MINGW* ]]; then
+  export CMAKE_GENERATOR="MSYS Makefiles"
 fi
 
 # Set sudo tool
@@ -63,18 +55,22 @@ $DL smooth-master.zip $smooth_location
 rm -fr smooth-master
 unzip smooth-master.zip
 
-cd smooth-master
-config=$1
+flags=
 if [[ $uname != *MINGW* ]] && [[ $uname != Darwin ]]; then
-  config=$config,bundledlibbz2,bundledlibfribidi,bundledlibjpeg,bundledlibpng,bundledlibxml2,bundledzlib
+  flags="-DSMOOTH_BUNDLED_LIBBZ2=ON -DSMOOTH_BUNDLED_LIBFRIBIDI=ON -DSMOOTH_BUNDLED_LIBJPEG=ON -DSMOOTH_BUNDLED_LIBPNG=ON -DSMOOTH_BUNDLED_LIBXML2=ON -DSMOOTH_BUNDLED_ZLIB=ON"
 
   if [[ $uname == Haiku ]]; then
-    config=$config,bundledlibiconv
+    flags="$flags -DSMOOTH_BUNDLED_LIBICONV=ON"
   fi
 fi
-$MAKE config=$config -j$jobs
-$SUDO $MAKE config=$config install -j$jobs
-cd ..
+cmake -S smooth-master -B smooth-master/build $cmake_flags $flags
+cmake --build smooth-master/build -- -j$jobs
+$SUDO cmake --build smooth-master/build --target install
+
+# Windows builds use smooth and BoCA from their build folders.
+if [[ $uname == *MINGW* ]]; then
+  cmake_flags="$cmake_flags -Dsmooth_DIR=$(cd smooth-master/build && pwd -W)"
+fi
 
 # Build BoCA
 $DL boca-master.zip $boca_location
@@ -82,35 +78,21 @@ $DL boca-master.zip $boca_location
 rm -fr BoCA-master
 unzip boca-master.zip
 
-cp smooth-master/include/smooth.h BoCA-master/include
-
-cp -R smooth-master/include/smooth BoCA-master/include
-cp -R smooth-master/include/smooth-js BoCA-master/include
+flags=
+if [[ $uname != *MINGW* ]] && [[ $uname != Darwin ]]; then
+  flags="-DBOCA_BUNDLED_LIBEXPAT=ON -DBOCA_BUNDLED_LIBURIPARSER=ON -DBOCA_BUNDLED_ZLIB=ON"
+fi
+if [[ $uname == Linux ]]; then
+  # For the ALSA output component
+  flags="$flags -DBOCA_LEGACY_COMPONENTS=ON"
+fi
+cmake -S BoCA-master -B BoCA-master/build $cmake_flags $flags
+cmake --build BoCA-master/build -- -j$jobs
+$SUDO cmake --build BoCA-master/build --target install
 
 if [[ $uname == *MINGW* ]]; then
-  if [[ $x86_64 != true ]]; then
-    mkdir BoCA-master/lib
-    cp smooth-master/lib/libsmooth* BoCA-master/lib
-  else
-    mkdir BoCA-master/lib64
-    cp smooth-master/lib64/libsmooth* BoCA-master/lib64
-  fi
+  cmake_flags="$cmake_flags -DBoCA_DIR=$(cd BoCA-master/build && pwd -W)"
 fi
-
-cd BoCA-master
-config=$1
-if [[ $uname != *MINGW* ]] && [[ $uname != Darwin ]]; then
-  config=$config,bundledlibexpat,bundledliburiparser,bundledzlib
-fi
-$MAKE config=$config -j$jobs
-$SUDO $MAKE config=$config install -j$jobs
-if [[ $uname == Linux ]]; then
-  cd components/output/alsa
-  $MAKE config=$config -j$jobs
-  $SUDO $MAKE config=$config install -j$jobs
-  cd ../../..
-fi
-cd ..
 
 # Build fre:ac
 $DL freac-master.zip $freac_location
@@ -118,20 +100,6 @@ $DL freac-master.zip $freac_location
 rm -fr freac-master
 unzip freac-master.zip
 
-mkdir freac-master/cdk
-
-cp -R BoCA-master/include freac-master/cdk
-
-if [[ $uname == *MINGW* ]]; then
-  if [[ $x86_64 != true ]]; then
-    cp -R BoCA-master/lib freac-master/cdk
-  else
-    cp -R BoCA-master/lib64 freac-master/cdk
-  fi
-fi
-
-cd freac-master
-config=$1
-$MAKE config=$config -j$jobs
-$SUDO $MAKE config=$config install -j$jobs
-cd ..
+cmake -S freac-master -B freac-master/build $cmake_flags
+cmake --build freac-master/build -- -j$jobs
+$SUDO cmake --build freac-master/build --target install

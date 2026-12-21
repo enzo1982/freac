@@ -6,76 +6,49 @@ set -e
 # Number of parallel jobs
 jobs=$NUMBER_OF_PROCESSORS
 
-# bin and lib directories
+# Architecture suffix of the package
 if [ "$BUILD_X86_64" = True ]; then
-  BIN=bin64
-  LIB=lib64
   ARCH=-x64
-else
-  BIN=bin
-  LIB=lib
+elif [ "$BUILD_ARM64" = True ]; then
+  ARCH=-arm64
 
-  if [ "$BUILD_ARM64" = True ]; then
-    ARCH=-arm64
-  fi
+  export CC=aarch64-w64-mingw32-clang
+  export CXX=aarch64-w64-mingw32-clang++
 fi
+
+# Output folder of fre:ac
+BIN=build/bin
+
+export CMAKE_GENERATOR="MSYS Makefiles"
 
 # Build smooth
-cd smooth
-
-CONFIG="release"
-
-make config=$CONFIG -j$jobs
-
-mkdir -p ../boca/$LIB
-cp $LIB/libsmooth.a ../boca/$LIB
-cp -R include/smooth* ../boca/include
-
-cd ..
+cmake -S smooth -B smooth/build -DCMAKE_BUILD_TYPE=Release -DSMOOTH_BUILD_SAMPLES=OFF
+cmake --build smooth/build -- -j$jobs
 
 # Build BoCA
-cd boca
-
-CONFIG="release"
-
-make config=$CONFIG -j$jobs
+cmake -S boca -B boca/build -DCMAKE_BUILD_TYPE=Release -Dsmooth_DIR=$(cd smooth/build && pwd -W)
+cmake --build boca/build -- -j$jobs
 
 if [ "$BUILD_ARM64" = True ]; then
+  # Build x86 and x86-64 Core Audio connectors with the respective CDKs, as Core
+  # Audio is not available for Arm64.
   PREVIOUS_PATH=$PATH
 
-  # Build x86 Core Audio connector
-  export PATH=`pwd`/system-i686/usr/bin
-  mkdir -p `pwd`/system-i686/tmp
-  mkdir -p bin
-  export BUILD_X86=True
-  unset BUILD_ARM64
-  cd components/encoder/coreaudioconnect/connector
-  make config=$CONFIG clean
-  make config=$CONFIG -j$jobs
-  cd ../../../..
+  for CDK in i686 x64; do
+    export PATH=`pwd`/boca/system-$CDK/usr/bin
+    mkdir -p `pwd`/boca/system-$CDK/tmp
 
-  # Build x86-64 Core Audio connector
-  export PATH=`pwd`/system-x64/usr/bin
-  mkdir -p `pwd`/system-x64/tmp
-  mkdir -p bin64
-  export BUILD_X86_64=True
-  unset BUILD_X86
-  cd components/encoder/coreaudioconnect/connector
-  make config=$CONFIG clean
-  make config=$CONFIG -j$jobs
-  cd ../../../..
+    CC=gcc CXX=g++ cmake -S boca/components/encoder/coreaudioconnect/connector -B boca/build-connector-$CDK -DCMAKE_BUILD_TYPE=Release
+    cmake --build boca/build-connector-$CDK -- -j$jobs
+    cp boca/build-connector-$CDK/bin/*.exe boca/build/bin
+  done
 
   export PATH=$PREVIOUS_PATH
-  export BUILD_ARM64=True
-  unset BUILD_X86_64
 fi
 
-cd ..
-
 # Build fre:ac
-CONFIG="release"
-
-make config=$CONFIG -j$jobs
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -Dsmooth_DIR=$(cd smooth/build && pwd -W) -DBoCA_DIR=$(cd boca/build && pwd -W)
+cmake --build build -- -j$jobs
 
 # Build codecs and DSP libraries
 cd tools
@@ -120,10 +93,10 @@ cp tools/*.exe $BIN/codecs/cmdline
 mv $BIN/codecs/CDRip.dll $BIN
 
 # Copy smooth
-cp smooth/$BIN/smooth.dll smooth/$BIN/iconv.dll smooth/$BIN/translator.exe $BIN
+cp smooth/build/bin/smooth.dll smooth/build/bin/iconv.dll smooth/build/bin/translator.exe $BIN
 
 # Copy BoCA
-cp boca/$BIN/*.dll $BIN/boca
+cp boca/build/bin/*.dll $BIN/boca
 rm $BIN/boca/boca_output_waveout.1.0.dll
 
 if [ "$BUILD_X86" = True ]; then
@@ -131,8 +104,7 @@ if [ "$BUILD_X86" = True ]; then
 fi
 
 if [ "$BUILD_ARM64" = True ]; then
-  cp boca/bin/*.exe $BIN/boca
-  cp boca/bin64/*.exe $BIN/boca
+  cp boca/build/bin/*.exe $BIN/boca
 fi
 
 cp boca/scripts/*.xml $BIN/boca
@@ -142,11 +114,8 @@ rm $BIN/boca/boca_encoder_aacplusenc.1.0.xml $BIN/boca/boca_encoder_atrac3enc.1.
 
 cp -R boca/components/dsp/rnnoise/boca.dsp.rnnoise $BIN/boca
 
-# Copy fre:ac files
+# Copy fre:ac files. The build already copied the data of the extensions.
 cp COPYING Readme Readme.de $BIN
-cp -R components/extension/donate/freac.extension.donate $BIN/boca
-cp -R components/extension/langnotify/freac.extension.langnotify $BIN/boca
-cp -R components/extension/notifier/freac.extension.notifier $BIN/boca
 
 # Copy other dependencies
 if [ "$BUILD_X86" = True ]; then
