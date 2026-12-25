@@ -102,21 +102,21 @@ rm freac.app/Contents/Resources/boca/boca_decoder_ffmpeg_wavpack.1.0.xml
 rm freac.app/Contents/Resources/boca/boca_encoder_ffmpeg_alac.1.0.xml
 
 # Fix library names
-install_name_tool -change libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib freac.app/Contents/MacOS/freac
-install_name_tool -change libboca-$BOCAVER.dylib @executable_path/../Frameworks/libboca-$BOCAVER.dylib freac.app/Contents/MacOS/freac
-install_name_tool -change libfreac-$FREACVER.dylib @executable_path/../Frameworks/libfreac-$FREACVER.dylib freac.app/Contents/MacOS/freac
+install_name_tool -change $PREFIX/lib/libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib freac.app/Contents/MacOS/freac
+install_name_tool -change $PREFIX/lib/libboca-$BOCAVER.dylib @executable_path/../Frameworks/libboca-$BOCAVER.dylib freac.app/Contents/MacOS/freac
+install_name_tool -change $PREFIX/lib/libfreac-$FREACVER.dylib @executable_path/../Frameworks/libfreac-$FREACVER.dylib freac.app/Contents/MacOS/freac
 
-install_name_tool -change libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib freac.app/Contents/MacOS/freaccmd
-install_name_tool -change libboca-$BOCAVER.dylib @executable_path/../Frameworks/libboca-$BOCAVER.dylib freac.app/Contents/MacOS/freaccmd
-install_name_tool -change libfreac-$FREACVER.dylib @executable_path/../Frameworks/libfreac-$FREACVER.dylib freac.app/Contents/MacOS/freaccmd
+install_name_tool -change $PREFIX/lib/libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib freac.app/Contents/MacOS/freaccmd
+install_name_tool -change $PREFIX/lib/libboca-$BOCAVER.dylib @executable_path/../Frameworks/libboca-$BOCAVER.dylib freac.app/Contents/MacOS/freaccmd
+install_name_tool -change $PREFIX/lib/libfreac-$FREACVER.dylib @executable_path/../Frameworks/libfreac-$FREACVER.dylib freac.app/Contents/MacOS/freaccmd
 
-install_name_tool -change libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib freac.app/Contents/Frameworks/libboca-$BOCAVER.dylib
+install_name_tool -change $PREFIX/lib/libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib freac.app/Contents/Frameworks/libboca-$BOCAVER.dylib
 
-install_name_tool -change libboca-$BOCAVER.dylib @executable_path/../Frameworks/libboca-$BOCAVER.dylib freac.app/Contents/Frameworks/libfreac-$FREACVER.dylib
-install_name_tool -change libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib freac.app/Contents/Frameworks/libfreac-$FREACVER.dylib
+install_name_tool -change $PREFIX/lib/libboca-$BOCAVER.dylib @executable_path/../Frameworks/libboca-$BOCAVER.dylib freac.app/Contents/Frameworks/libfreac-$FREACVER.dylib
+install_name_tool -change $PREFIX/lib/libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib freac.app/Contents/Frameworks/libfreac-$FREACVER.dylib
 
-find freac.app/Contents/Resources/boca -name boca_*.dylib | xargs -I $ install_name_tool -change libboca-$BOCAVER.dylib @executable_path/../Frameworks/libboca-$BOCAVER.dylib $
-find freac.app/Contents/Resources/boca -name boca_*.dylib | xargs -I $ install_name_tool -change libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib $
+find freac.app/Contents/Resources/boca -name boca_*.dylib | xargs -I $ install_name_tool -change $PREFIX/lib/libboca-$BOCAVER.dylib @executable_path/../Frameworks/libboca-$BOCAVER.dylib $
+find freac.app/Contents/Resources/boca -name boca_*.dylib | xargs -I $ install_name_tool -change $PREFIX/lib/libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib $
 
 install_name_tool -change $PREFIX/lib/libcdio.21.dylib @executable_path/../Resources/cdio.dylib freac.app/Contents/Resources/boca/boca_decoder_cdio.1.0.dylib
 install_name_tool -change $PREFIX/lib/libcdio_cdda.2.dylib @executable_path/../Resources/cdio_cdda.dylib freac.app/Contents/Resources/boca/boca_decoder_cdio.1.0.dylib
@@ -124,8 +124,8 @@ install_name_tool -change $PREFIX/lib/libcdio_paranoia.2.dylib @executable_path/
 
 install_name_tool -change $PREFIX/lib/libcdio.21.dylib @executable_path/../Resources/cdio.dylib freac.app/Contents/Resources/boca/boca_deviceinfo_cdio.1.0.dylib
 
-find freac.app/Contents/Resources/boca -name freac_*.dylib | xargs -I $ install_name_tool -change libboca-$BOCAVER.dylib @executable_path/../Frameworks/libboca-$BOCAVER.dylib $
-find freac.app/Contents/Resources/boca -name freac_*.dylib | xargs -I $ install_name_tool -change libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib $
+find freac.app/Contents/Resources/boca -name freac_*.dylib | xargs -I $ install_name_tool -change $PREFIX/lib/libboca-$BOCAVER.dylib @executable_path/../Frameworks/libboca-$BOCAVER.dylib $
+find freac.app/Contents/Resources/boca -name freac_*.dylib | xargs -I $ install_name_tool -change $PREFIX/lib/libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib $
 
 install_name_tool -change $PREFIX/lib/libcdio.21.dylib @executable_path/../Resources/cdio.dylib freac.app/Contents/Resources/cdio_cdda.dylib
 
@@ -139,7 +139,7 @@ install_name_tool -change $PREFIX/lib/libogg.0.dylib @executable_path/../Resourc
 install_name_tool -change $PREFIX/lib/libogg.0.dylib @executable_path/../Resources/codecs/ogg.dylib freac.app/Contents/Resources/codecs/vorbisenc.dylib
 install_name_tool -change $PREFIX/lib/libvorbis.0.dylib @executable_path/../Resources/codecs/vorbis.dylib freac.app/Contents/Resources/codecs/vorbisenc.dylib
 
-install_name_tool -change libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib freac.app/Contents/Resources/translator.app/Contents/MacOS/translator
+install_name_tool -change $PREFIX/lib/libsmooth-$SMOOTHVER.dylib @executable_path/../Frameworks/libsmooth-$SMOOTHVER.dylib freac.app/Contents/Resources/translator.app/Contents/MacOS/translator
 
 # Create .tar.gz archive
 rm -f freac.tar.gz
