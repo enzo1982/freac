@@ -32,6 +32,8 @@ namespace BoCA
 			static Bool		 ToRecordData(const CDDBInfo &, const Info &, RecordData &);
 			static Bool		 FromRecordData(const RecordData &, CDDBInfo &);
 
+			static Array<String>	 GetCoverArt(const RecordData &);
+
 			static String		 GetCDDBGenre(const String &);
 			static String		 GetVariousArtists();
 	};

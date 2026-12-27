@@ -18,6 +18,8 @@
 #include "musicbrainz/network.h"
 #include "musicbrainz/parser.h"
 
+#include "../shared/coverartarchive.h"
+
 const String &BoCA::MusicBrainz::GetComponentSpecs()
 {
 	static String	 componentSpecs = "			\
@@ -261,4 +263,66 @@ Bool BoCA::MusicBrainz::Submit(const RecordData &record)
 	}
 
 	return S::System::System::OpenURL(recordTOC.GetAttachURL(GetServer()));
+}
+
+Bool BoCA::MusicBrainz::CanReadPictures() const
+{
+	return GetConfiguration()->GetIntValue(ConfigureMusicBrainz::ConfigID, ConfigureCoverArt::EnableLookupID, ConfigureCoverArt::EnableLookupDefault);
+}
+
+/* List the pictures that the Cover Art Archive has for the release of a
+ * record. The record says if there are any, so this needs no query
+ * before and sends no request for a release without pictures.
+ */
+Bool BoCA::MusicBrainz::QueryPictures(const RecordData &record, Array<MetadataPicture> &pictures)
+{
+	errorState  = False;
+	errorString = NIL;
+
+	pictures.RemoveAll();
+
+	String	 releaseID = MusicBrainzParser::GetCoverArt(record);
+
+	if (!CanReadPictures() || releaseID == NIL) return True;
+
+	Callback0<Bool>	 cancel;
+
+	cancel.Connect(&MusicBrainz::IsCanceled, this);
+
+	CoverArtArchive	 archive(GetConfiguration()->GetStringValue(ConfigureMusicBrainz::ConfigID, ConfigureCoverArt::URLID, ConfigureCoverArt::URLDefault), "MusicBrainz communication", &cancel);
+
+	archive.SelectTypes(GetConfiguration()->GetStringValue(ConfigureMusicBrainz::ConfigID, ConfigureCoverArt::TypesID, ConfigureCoverArt::TypesDefault));
+
+	/* Status 404 means that the release has no pictures.
+	 */
+	Int	 status = archive.QueryRelease(releaseID, pictures);
+
+	if (status == 200 || status == 404)
+	{
+		CoverArtArchive::SetPreferredSize(pictures, GetConfiguration()->GetIntValue(ConfigureMusicBrainz::ConfigID, ConfigureCoverArt::SizeID, ConfigureCoverArt::SizeDefault));
+
+		return True;
+	}
+
+	errorState  = True;
+	errorString = I18n::Get()->TranslateString("Unable to download album art.", "Metadata::MusicBrainz::Errors");
+
+	return False;
+}
+
+Bool BoCA::MusicBrainz::ReadPicture(const String &pictureID, Int size, Picture &picture)
+{
+	errorState  = False;
+	errorString = NIL;
+
+	Callback0<Bool>	 cancel;
+
+	cancel.Connect(&MusicBrainz::IsCanceled, this);
+
+	if (CoverArtArchive(GetConfiguration()->GetStringValue(ConfigureMusicBrainz::ConfigID, ConfigureCoverArt::URLID, ConfigureCoverArt::URLDefault), "MusicBrainz communication", &cancel).ReadPicture(pictureID, size, picture)) return True;
+
+	errorState  = True;
+	errorString = I18n::Get()->TranslateString("Unable to download album art.", "Metadata::MusicBrainz::Errors");
+
+	return False;
 }

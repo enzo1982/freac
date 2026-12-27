@@ -14,6 +14,8 @@
 
 #include "../cddbconfig.h"
 
+#include "coverart.h"
+
 #include <boca.h>
 
 using namespace BoCA;
@@ -209,9 +211,12 @@ Bool BoCA::CDDB::UpdateEntry(CDDBInfo &cddbInfo)
 }
 
 /* Format a complete CDDB record according
- * to the rules from the freedb how-to.
+ * to the rules from the freedb how-to. The
+ * cover art lines are added by the server, so
+ * they are only written to local files and not
+ * included in submits.
  */
-String BoCA::CDDB::FormatCDDBRecord(const CDDBInfo &cddbInfo)
+String BoCA::CDDB::FormatCDDBRecord(const CDDBInfo &cddbInfo, Bool includeCoverArt)
 {
 	String	 content;
 
@@ -229,6 +234,12 @@ String BoCA::CDDB::FormatCDDBRecord(const CDDBInfo &cddbInfo)
 	content.Append("# ").Append("\n");
 	content.Append("# Revision: ").Append(String::FromInt(cddbInfo.revision)).Append("\n");
 	content.Append("# Submitted via: ").Append(GetClientName()).Append(" ").Append(GetClientVersion()).Append("\n");
+
+	if (includeCoverArt)
+	{
+		foreach (const String &cover, cddbInfo.coverArt) content.Append(CDDBCoverArt::FormatRecordLines(cover));
+	}
+
 	content.Append("# ").Append("\n");
 
 	content.Append(FormatCDDBEntry("DISCID", CDDB::DiscIDToString(cddbInfo.discID)));
@@ -384,6 +395,13 @@ Bool BoCA::CDDB::ParseCDDBRecord(const String &record, CDDBInfo &cddbInfo)
 			for (Int l = 12; l < line.Length(); l++) revision[l - 12] = line[l];
 
 			cddbInfo.revision = revision.ToInt();
+		}
+		else if (line.StartsWith("# Cover: ") || line.StartsWith("# Artid: "))
+		{
+			/* GnuDB lists each cover as the address of an image at the
+			 * Cover Art Archive, followed by the ID of its release.
+			 */
+			CDDBCoverArt::ParseRecordLine(line, cddbInfo.coverArt);
 		}
 		else if (line.StartsWith("# Track frame offsets:"))
 		{

@@ -347,6 +347,8 @@
 	<entry id="4029" string="Look up a release">البحث عن إصدار</entry>
 	<entry id="4030" string="The online databases could not be queried for %1.">تعذر الاستعلام في قواعد البيانات عبر الإنترنت عن %1.</entry>
 	<entry id="4031" string="No provider can look up %1 automatically.">لا يستطيع أي مزوِّد البحث عن %1 تلقائيًا.</entry>
+	<entry id="4032" string="Downloading album art">جارٍ تنزيل صورة الألبوم</entry>
+	<entry id="4033" string="loading album art">جارٍ تحميل صورة الألبوم</entry>
       </section>
 
       <section name="Queue">
@@ -406,6 +408,7 @@
 	    <entry id="4541" string="Unable to read the local CDDB database.">تعذرت قراءة قاعدة بيانات CDDB المحلية.</entry>
 	    <entry id="4542" string="The record ID %1 is not valid.">معرّف السجل %1 غير صالح.</entry>
 	    <entry id="4543" string="The record %1 is not in the result of the last query.">السجل %1 غير موجود في نتيجة الاستعلام الأخير.</entry>
+	    <entry id="4544" string="Unable to download album art.">تعذر تنزيل صورة الألبوم.</entry>
 	  </section>
 	</section>
 
@@ -477,6 +480,7 @@
 	  <entry id="4703" string="The record %1 is not in the answer of the server.">السجل %1 غير موجود في رد الخادم.</entry>
 	  <entry id="4704" string="The disc has no table of contents.">لا يحتوي القرص على جدول محتويات.</entry>
 	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 ليس معرّف إصدار MusicBrainz صالحًا.</entry>
+	  <entry id="4706" string="Unable to download album art.">تعذر تنزيل صورة الألبوم.</entry>
 	</section>
 
 	<section name="Configuration">
@@ -486,6 +490,40 @@
 
 	  <section name="Errors">
 	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">يرجى إدخال عنوان URL للخادم يبدأ بـ http:// أو https://.</entry>
+	  </section>
+	</section>
+      </section>
+
+      <section name="Album art">
+
+	<section name="Configuration">
+	  <entry id="4800" string="Album art">صورة الألبوم</entry>
+	  <entry id="4801" string="Enable Cover Art Archive lookup">تمكين البحث في Cover Art Archive</entry>
+	  <entry id="4802" string="Cover Art Archive URL">عنوان URL لـ Cover Art Archive</entry>
+	  <entry id="4803" string="Album art size">حجم صورة الألبوم</entry>
+	  <entry id="4804" string="%1 pixels">%1 بكسل</entry>
+	  <entry id="4805" string="Original size">الحجم الأصلي</entry>
+	  <entry id="4806" string="Album art types">أنواع صور الألبوم</entry>
+
+	  <section name="Types">
+	    <entry id="4810" string="Front">الواجهة الأمامية</entry>
+	    <entry id="4811" string="Back">الواجهة الخلفية</entry>
+	    <entry id="4812" string="Booklet">الكتيب</entry>
+	    <entry id="4813" string="Medium">الوسيط</entry>
+	    <entry id="4814" string="Tray">الحامل</entry>
+	    <entry id="4815" string="Obi">شريط أوبي</entry>
+	    <entry id="4816" string="Spine">الكعب</entry>
+	    <entry id="4817" string="Track">المقطع</entry>
+	    <entry id="4818" string="Liner">الغلاف الداخلي</entry>
+	    <entry id="4819" string="Sticker">ملصق لاصق</entry>
+	    <entry id="4820" string="Poster">ملصق جداري</entry>
+	    <entry id="4821" string="Matrix/Runout">رقم المصفوفة</entry>
+	    <entry id="4822" string="Top">الأعلى</entry>
+	    <entry id="4823" string="Bottom">الأسفل</entry>
+	    <entry id="4824" string="Panel">لوحة</entry>
+	    <entry id="4825" string="Watermark">علامة مائية</entry>
+	    <entry id="4826" string="Raw/Unedited">خام/غير معدل</entry>
+	    <entry id="4827" string="Other">أخرى</entry>
 	  </section>
 	</section>
       </section>

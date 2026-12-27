@@ -46,7 +46,13 @@ Void freac::MetadataLookup::CacheRecord(const RecordData &record)
 
 	RemoveCachedRecord(record);
 
-	recordCache.Add(record);
+	/* The log does not need the album art.
+	 */
+	RecordData	 cached = record;
+
+	cached.pictures.RemoveAll();
+
+	recordCache.Add(cached);
 }
 
 Void freac::MetadataLookup::RemoveCachedRecord(const RecordData &disc)
@@ -500,6 +506,61 @@ static Void ApplyField(Info &info, const String &name, const String &value, Bool
 	if (!merge) NoteFilled(info, name, current);
 }
 
+/* The pictures that the last lookup added to the track, as checksums of
+ * their data, so that the next lookup can replace them.
+ */
+static const char	*FilledPicturesKey = "Metadata filled pictures";
+
+static String GetPictureChecksum(const Picture &picture)
+{
+	const Buffer<UnsignedByte>	&data = picture.data;
+
+	return Number((Int64) Hash::CRC32::Compute(data)).ToHexString(8);
+}
+
+/* Replace the pictures of the last lookup with those of a record. Other
+ * pictures of the track, such as those from tags or files, stay, and a
+ * record picture is added only if the track has none of the same type.
+ * If the track has the same record already, an empty picture list means
+ * that the album art could not be read again, so the pictures stay.
+ */
+static Void ApplyPictures(Track &track, Info &info, const RecordData &record)
+{
+	if (record.pictures.Length() == 0 && info.GetOtherInfo(INFO_METADATA_PROVIDER) == record.provider &&
+					     info.GetOtherInfo(INFO_METADATA_RECORDID) == record.recordID) return;
+
+	Array<String>	 filled = Info::GetOtherInfoList(&info, FilledPicturesKey);
+
+	for (Int i = track.pictures.Length() - 1; i >= 0; i--)
+	{
+		String	 checksum = GetPictureChecksum(track.pictures.GetNth(i));
+
+		foreach (const String &value, filled) if (value == checksum) { track.pictures.RemoveNth(i); break; }
+	}
+
+	info.SetOtherInfo(FilledPicturesKey, NIL);
+
+	/* A record can have several pictures of the same type, such as the
+	 * pages of a booklet, so check only what the track had before.
+	 */
+	Array<Int>	 existingTypes;
+
+	foreach (const Picture &existing, track.pictures) existingTypes.Add(existing.type);
+
+	foreach (const Picture &picture, record.pictures)
+	{
+		Bool	 found = False;
+
+		foreach (Int type, existingTypes) if (type == picture.type) found = True;
+
+		if (found) continue;
+
+		track.pictures.Add(picture);
+
+		Info::AddOtherInfo(&info, FilledPicturesKey, GetPictureChecksum(picture));
+	}
+}
+
 /* Apply the fields of a record to a track. A field that the record has
  * replaces the field of the track; a field that the record does not
  * have keeps its value, so that data from tags is not lost. The ISRC,
@@ -615,6 +676,8 @@ Bool freac::MetadataLookup::ApplyRecord(Track &track, const RecordData &record, 
 
 	if (!merge)
 	{
+		ApplyPictures(track, info, record);
+
 		info.SetOtherInfo(INFO_METADATA_PROVIDER, record.provider);
 		info.SetOtherInfo(INFO_METADATA_RECORDID, record.recordID);
 	}
@@ -862,6 +925,8 @@ Int freac::MetadataLookup::Lookup(const RecordData &known, const Array<String> &
 		else if (choice == MATCH_ERROR)	 { RecordError(error, record.provider, protocol); failed++; }
 	}
 
+	if (result == LOOKUP_FOUND && !IsCanceled()) ReadAlbumArt(record, protocol);
+
 	if (IsCanceled() || result == LOOKUP_CANCELED) return LOOKUP_CANCELED;
 
 	if (result == LOOKUP_FOUND)	return LOOKUP_FOUND;
@@ -933,4 +998,73 @@ Int freac::MetadataLookup::AcceptRecord(const String &providerID, RecordData &re
 	protocol->Write(String(GetProviderName(record.provider)).Append(": Record ").Append(record.recordID).Append(" (selected)"));
 
 	return LOOKUP_FOUND;
+}
+
+/* Read the selected pictures for a record in their preferred sizes. A
+ * record without album art is still good, so errors only go to the
+ * protocol. This uses a new provider object, as the one that read the
+ * record can be canceled when the match dialog closes.
+ */
+Void freac::MetadataLookup::ReadAlbumArt(RecordData &record, BoCA::Protocol *protocol)
+{
+	/* Give up after this number of failed downloads in a row, as each
+	 * can take long if the server does not answer.
+	 */
+	static const Int	 maxFailures = 3;
+
+	BoCA::Config		*config	  = BoCA::Config::Get();
+	MetadataComponent	*provider = CreateProvider(record.provider);
+
+	record.pictures.RemoveAll();
+
+	if (provider == NIL) return;
+
+	provider->SetConfiguration(config);
+
+	if (provider->CanReadPictures())
+	{
+		Array<MetadataPicture>	 pictures;
+
+		SetActiveProvider(provider);
+
+		onReadAlbumArt.Emit();
+
+		if (!provider->QueryPictures(record, pictures) && !IsCanceled()) protocol->Write(String(provider->GetName()).Append(": ").Append(provider->GetErrorString()), MessageTypeWarning);
+
+		/* Read front covers first, then back covers, then the others.
+		 */
+		Int	 failures = 0;
+
+		for (Int i = 0; i < 3; i++)
+		{
+			foreach (const MetadataPicture &info, pictures)
+			{
+				Int	 pass = info.type == 3 ? 0 : (info.type == 4 ? 1 : 2);
+
+				if (pass != i || !info.selected || failures >= maxFailures || IsCanceled()) continue;
+
+				Picture	 picture;
+
+				if (provider->ReadPicture(info.pictureID, info.preferredSize, picture))
+				{
+					picture.type	    = info.type;
+					picture.description = info.description;
+
+					record.pictures.Add(picture);
+
+					failures = 0;
+				}
+				else if (!IsCanceled())
+				{
+					failures++;
+
+					protocol->Write(String(provider->GetName()).Append(": ").Append(provider->GetErrorString()), MessageTypeWarning);
+				}
+			}
+		}
+
+		SetActiveProvider(NIL);
+	}
+
+	Registry::Get().DeleteComponent(provider);
 }

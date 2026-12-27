@@ -42,6 +42,7 @@ freac::MetadataQueryDlg::MetadataQueryDlg(const RecordData &iKnown, const Array<
 
 	lookup.selectMatch.Connect(&MetadataQueryDlg::SelectMatch, this);
 	lookup.onQueryProvider.Connect(&MetadataQueryDlg::ShowProvider, this);
+	lookup.onReadAlbumArt.Connect(&MetadataQueryDlg::ShowAlbumArt, this);
 
 	lookup.SetOfferNotFound(offerNotFound);
 
@@ -294,14 +295,33 @@ Bool freac::MetadataQueryDlg::CloseWindow()
 	return True;
 }
 
-/* Called on the lookup thread before a provider is queried. Translate
- * and change the widgets under the application lock, which the window
- * needs to close, and not after a cancel.
+/* Called on the lookup thread before a provider is queried.
  */
 Void freac::MetadataQueryDlg::ShowProvider(const String &providerName)
 {
 	if (mainWnd == NIL) return;
 
+	GUI::Application::Lock	 appLock;
+
+	ShowStatus(BoCA::I18n::Get()->TranslateString("Querying %1", "Metadata::Query").Replace("%1", providerName));
+}
+
+/* Called on the lookup thread before the album art of a record is read.
+ */
+Void freac::MetadataQueryDlg::ShowAlbumArt()
+{
+	if (mainWnd == NIL) return;
+
+	GUI::Application::Lock	 appLock;
+
+	ShowStatus(BoCA::I18n::Get()->TranslateString("Downloading album art", "Metadata::Query"));
+}
+
+/* Translate and change the widgets under the application lock, which the
+ * window needs to close, and not after a cancel.
+ */
+Void freac::MetadataQueryDlg::ShowStatus(const String &status)
+{
 	GUI::Application::Lock	 appLock;
 
 	{
@@ -310,9 +330,7 @@ Void freac::MetadataQueryDlg::ShowProvider(const String &providerName)
 		if (canceled) return;
 	}
 
-	BoCA::I18n	*i18n = BoCA::I18n::Get();
-
-	text_status->SetText(i18n->AddEllipsis(i18n->TranslateString("Querying %1", "Metadata::Query").Replace("%1", providerName)));
+	text_status->SetText(BoCA::I18n::Get()->AddEllipsis(status));
 	prog_status->SetValue(50);
 }
 

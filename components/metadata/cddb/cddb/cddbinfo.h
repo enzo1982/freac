@@ -54,6 +54,12 @@ namespace BoCA
 
 			String		 charset;
 
+			/* IDs of cover art at the Cover Art Archive. An entry is
+			 * a MusicBrainz release ID, followed by a slash and the
+			 * ID of an image if the record names one.
+			 */
+			Array<String>	 coverArt;
+
 					 CDDBInfo();
 					 CDDBInfo(int);
 					 CDDBInfo(const CDDBInfo &);

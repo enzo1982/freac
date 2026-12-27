@@ -99,12 +99,14 @@ namespace freac
 		slots:
 			Int			 SelectMatch(BoCA::AS::MetadataComponent *, const String &, const Array<BoCA::MetadataMatch> &, Bool, BoCA::RecordData &, String &);
 			Void			 ShowProvider(const String &);
+			Void			 ShowAlbumArt();
 
 			Bool			 CloseWindow();
 
 			Void			 Cancel();
 		private:
 			Bool			 StopLookup();
+			Void			 ShowStatus(const String &);
 	};
 };
 

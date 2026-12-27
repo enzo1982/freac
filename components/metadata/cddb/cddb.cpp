@@ -20,6 +20,7 @@
 
 #include "cddb/cddbcache.h"
 #include "cddb/cddbbatch.h"
+#include "cddb/coverart.h"
 
 #include "dialogs/manage.h"
 #include "dialogs/managesubmits.h"
@@ -388,6 +389,49 @@ Bool BoCA::MetadataCDDB::Submit(const RecordData &record)
 	CDDBCache::Get()->AddCacheEntry(cddbInfo, config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::EnableCacheID, CDDBConfig::EnableCacheDefault));
 
 	return True;
+}
+
+Bool BoCA::MetadataCDDB::CanReadPictures() const
+{
+	return GetConfiguration()->GetIntValue(CDDBConfig::ConfigID, ConfigureCoverArt::EnableLookupID, ConfigureCoverArt::EnableLookupDefault);
+}
+
+/* List the pictures that the Cover Art Archive has for a record. The
+ * record names the releases, so this needs no query before.
+ */
+Bool BoCA::MetadataCDDB::QueryPictures(const RecordData &record, Array<MetadataPicture> &pictures)
+{
+	errorState  = False;
+	errorString = NIL;
+
+	pictures.RemoveAll();
+
+	if (!CanReadPictures()) return True;
+
+	if (CDDBCoverArt(GetConfiguration(), &cancel).QueryPictures(CDDBConvert::GetCoverArt(record), pictures))
+	{
+		CoverArtArchive::SetPreferredSize(pictures, GetConfiguration()->GetIntValue(CDDBConfig::ConfigID, ConfigureCoverArt::SizeID, ConfigureCoverArt::SizeDefault));
+
+		return True;
+	}
+
+	errorState  = True;
+	errorString = I18n::Get()->TranslateString("Unable to download album art.", "Metadata::CDDB::Query::Errors");
+
+	return False;
+}
+
+Bool BoCA::MetadataCDDB::ReadPicture(const String &pictureID, Int size, Picture &picture)
+{
+	errorState  = False;
+	errorString = NIL;
+
+	if (CDDBCoverArt(GetConfiguration(), &cancel).ReadPicture(pictureID, size, picture)) return True;
+
+	errorState  = True;
+	errorString = I18n::Get()->TranslateString("Unable to download album art.", "Metadata::CDDB::Query::Errors");
+
+	return False;
 }
 
 Bool BoCA::MetadataCDDB::OnManageCache()

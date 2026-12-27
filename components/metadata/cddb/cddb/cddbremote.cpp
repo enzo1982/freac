@@ -46,6 +46,25 @@ BoCA::CDDBRemote::~CDDBRemote()
 {
 }
 
+/* Make an HTTP request use the configured proxy, if any.
+ */
+Void BoCA::CDDBRemote::SetupProxy(const Config *config, Net::Protocols::HTTP &http)
+{
+	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyModeID, CDDBConfig::ProxyModeDefault) != 0)
+	{
+		http.SetProxy(config->GetStringValue(CDDBConfig::ConfigID, CDDBConfig::ProxyID, CDDBConfig::ProxyDefault), config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyPortID, CDDBConfig::ProxyPortDefault));
+		http.SetProxyAuth(config->GetStringValue(CDDBConfig::ConfigID, CDDBConfig::ProxyUserID, CDDBConfig::ProxyUserDefault), config->GetStringValue(CDDBConfig::ConfigID, CDDBConfig::ProxyPasswordID, CDDBConfig::ProxyPasswordDefault));
+
+		switch (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyModeID, CDDBConfig::ProxyModeDefault))
+		{
+			case 1: http.SetProxyMode(Net::Protocols::HTTP_PROXY_HTTP);   break;
+			case 2: http.SetProxyMode(Net::Protocols::HTTP_PROXY_HTTPS);  break;
+			case 3: http.SetProxyMode(Net::Protocols::HTTP_PROXY_SOCKS4); break;
+			case 4: http.SetProxyMode(Net::Protocols::HTTP_PROXY_SOCKS5); break;
+		}
+	}
+}
+
 String BoCA::CDDBRemote::SendCommand(const String &iCommand)
 {
 	BoCA::Protocol	*protocol = BoCA::Protocol::Get("CDDB communication");
@@ -121,19 +140,7 @@ String BoCA::CDDBRemote::SendCommand(const String &iCommand)
 			if (freedbMode == FREEDB_MODE_HTTP_GET) http.SetMode(Net::Protocols::HTTP_METHOD_GET);
 			else					http.SetMode(Net::Protocols::HTTP_METHOD_POST);
 
-			if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyModeID, CDDBConfig::ProxyModeDefault) != 0)
-			{
-				http.SetProxy(config->GetStringValue(CDDBConfig::ConfigID, CDDBConfig::ProxyID, CDDBConfig::ProxyDefault), config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyPortID, CDDBConfig::ProxyPortDefault));
-				http.SetProxyAuth(config->GetStringValue(CDDBConfig::ConfigID, CDDBConfig::ProxyUserID, CDDBConfig::ProxyUserDefault), config->GetStringValue(CDDBConfig::ConfigID, CDDBConfig::ProxyPasswordID, CDDBConfig::ProxyPasswordDefault));
-
-				switch (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyModeID, CDDBConfig::ProxyModeDefault))
-				{
-					case 1: http.SetProxyMode(Net::Protocols::HTTP_PROXY_HTTP);   break;
-					case 2: http.SetProxyMode(Net::Protocols::HTTP_PROXY_HTTPS);  break;
-					case 3: http.SetProxyMode(Net::Protocols::HTTP_PROXY_SOCKS4); break;
-					case 4: http.SetProxyMode(Net::Protocols::HTTP_PROXY_SOCKS5); break;
-				}
-			}
+			SetupProxy(config, http);
 
 			if (IsCanceled())
 			{
@@ -404,19 +411,7 @@ Bool BoCA::CDDBRemote::Submit(CDDBInfo &cddbInfo)
 	http.doCancelDownload.DisconnectAll();
 	http.doCancelDownload.Connect(&CDDBRemote::IsCanceled, this);
 
-	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyModeID, CDDBConfig::ProxyModeDefault) != 0)
-	{
-		http.SetProxy(config->GetStringValue(CDDBConfig::ConfigID, CDDBConfig::ProxyID, CDDBConfig::ProxyDefault), config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyPortID, CDDBConfig::ProxyPortDefault));
-		http.SetProxyAuth(config->GetStringValue(CDDBConfig::ConfigID, CDDBConfig::ProxyUserID, CDDBConfig::ProxyUserDefault), config->GetStringValue(CDDBConfig::ConfigID, CDDBConfig::ProxyPasswordID, CDDBConfig::ProxyPasswordDefault));
-
-		switch (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ProxyModeID, CDDBConfig::ProxyModeDefault))
-		{
-			case 1: http.SetProxyMode(Net::Protocols::HTTP_PROXY_HTTP);   break;
-			case 2: http.SetProxyMode(Net::Protocols::HTTP_PROXY_HTTPS);  break;
-			case 3: http.SetProxyMode(Net::Protocols::HTTP_PROXY_SOCKS4); break;
-			case 4: http.SetProxyMode(Net::Protocols::HTTP_PROXY_SOCKS5); break;
-		}
-	}
+	SetupProxy(config, http);
 
 	/* Format CDDB record and send it.
 	 */

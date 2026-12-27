@@ -52,6 +52,10 @@ namespace BoCA
 			Int			 GetSubmitData() const;
 			Int			 GetSubmitMethod() const;
 			Bool			 Submit(const RecordData &);
+
+			Bool			 CanReadPictures() const;
+			Bool			 QueryPictures(const RecordData &, Array<MetadataPicture> &);
+			Bool			 ReadPicture(const String &, Int, Picture &);
 	};
 };
 

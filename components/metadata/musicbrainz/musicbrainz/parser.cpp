@@ -16,6 +16,10 @@ using namespace BoCA;
 
 const String	 BoCA::MusicBrainzParser::ProviderID	= "musicbrainz-metadata";
 
+/* Key of the record extension that names the release with cover art.
+ */
+static const String	 CoverArtKey	= "COVERART";
+
 /* Small helpers for the XML tree. Each of them accepts NIL.
  */
 static XML::Node *Child(XML::Node *node, const String &name)
@@ -560,6 +564,13 @@ Bool BoCA::MusicBrainzParser::GetRecord(XML::Node *metadata, const String &recor
 
 	GetDiscInfo(release, medium, toc, record.disc);
 
+	/* Note the release if the Cover Art Archive has pictures for it,
+	 * also if the server does not say so.
+	 */
+	XML::Node	*artwork = Child(Child(release, "cover-art-archive"), "artwork");
+
+	if (artwork == NIL || artwork->GetContent() != "false") record.extensions.Add(String(CoverArtKey).Append("=").Append(releaseID));
+
 	/* The tracks of the medium.
 	 */
 	XML::Node		*trackList = Child(medium, "track-list");
@@ -612,4 +623,19 @@ Bool BoCA::MusicBrainzParser::GetRecord(XML::Node *metadata, const String &recor
 	}
 
 	return True;
+}
+
+/* The ID of the release if the Cover Art Archive has pictures for a
+ * record from GetRecord, else NIL.
+ */
+String BoCA::MusicBrainzParser::GetCoverArt(const RecordData &record)
+{
+	String	 prefix = String(CoverArtKey).Append("=");
+
+	foreach (const String &extension, record.extensions)
+	{
+		if (extension.StartsWith(prefix)) return extension.Tail(extension.Length() - prefix.Length());
+	}
+
+	return NIL;
 }

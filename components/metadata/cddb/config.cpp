@@ -100,6 +100,10 @@ BoCA::ConfigureCDDB::ConfigureCDDB()
 	button_proxy	= new Button(i18n->TranslateString("Proxy settings"), Point(188, 159), Size(163, 0));
 	button_proxy->onAction.Connect(&ConfigureCDDB::ProxySettings, this);
 
+	layer_albumart	= new ConfigureCoverArt(CDDBConfig::ConfigID);
+	layer_albumart->SetPosition(Point(7, 203));
+	layer_albumart->SetWidth(group_cddb->GetWidth());
+
 	group_cache	= new GroupBox(i18n->TranslateString("Cache"), Point(369, 11), Size(190, 43));
 
 	check_cache	= new CheckBox(i18n->TranslateString("Enable CDDB cache"), Point(10, 14), Size(170, 0), &cddb_cache);
@@ -149,12 +153,13 @@ BoCA::ConfigureCDDB::ConfigureCDDB()
 	Add(edit_email);
 	Add(button_http);
 	Add(button_proxy);
+	Add(layer_albumart);
 	Add(group_cache);
 	Add(group_submits);
 	Add(layer_local_background);
 	Add(layer_remote_background);
 
-	SetSize(Size(376 + group_cache->GetWidth(), 198));
+	SetSize(Size(376 + group_cache->GetWidth(), layer_albumart->GetY() + layer_albumart->GetHeight() + 7));
 }
 
 BoCA::ConfigureCDDB::~ConfigureCDDB()
@@ -176,6 +181,8 @@ BoCA::ConfigureCDDB::~ConfigureCDDB()
 	DeleteObject(list_email);
 	DeleteObject(button_http);
 	DeleteObject(button_proxy);
+
+	DeleteObject(layer_albumart);
 
 	DeleteObject(group_cache);
 	DeleteObject(check_cache);
@@ -334,5 +341,5 @@ Int BoCA::ConfigureCDDB::SaveSettings()
 	if (config->GetIntValue(CDDBConfig::ConfigID, CDDBConfig::ModeID, CDDBConfig::ModeDefault) == FREEDB_MODE_CDDBP) config->SetIntValue(CDDBConfig::ConfigID, CDDBConfig::CDDBPPortID, BoCA::I18n::ParseLocalizedInt(edit_port->GetText()));
 	else														     config->SetIntValue(CDDBConfig::ConfigID, CDDBConfig::HTTPPortID, BoCA::I18n::ParseLocalizedInt(edit_port->GetText()));
 
-	return Success();
+	return layer_albumart->SaveSettings();
 }

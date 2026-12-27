@@ -16,6 +16,8 @@
 #include <smooth.h>
 #include <boca.h>
 
+#include "../shared/coverartconfig.h"
+
 using namespace smooth;
 using namespace smooth::GUI;
 
@@ -29,6 +31,8 @@ namespace BoCA
 			EditBox			*edit_server;
 			List			*list_server;
 			Text			*text_note;
+
+			ConfigureCoverArt	*layer_albumart;
 		public:
 			static const String	 ConfigID;
 

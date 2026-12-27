@@ -42,12 +42,18 @@ BoCA::ConfigureMusicBrainz::ConfigureMusicBrainz()
 	group_server->SetSize(Size(Math::Max(400, text_note->GetX() + text_note->GetUnscaledTextWidth() + 3), text_note->GetUnscaledTextHeight() + 53));
 	edit_server->SetWidth(group_server->GetWidth() - edit_server->GetX() - 3);
 
+	layer_albumart	= new ConfigureCoverArt(ConfigID);
+	layer_albumart->SetPosition(Point(7, group_server->GetY() + group_server->GetHeight() + 12));
+	layer_albumart->SetWidth(group_server->GetWidth());
+
 	Add(group_server);
 	Add(text_server);
 	Add(edit_server);
 	Add(text_note);
 
-	SetSize(group_server->GetSize() + Size(14, 18));
+	Add(layer_albumart);
+
+	SetSize(Size(group_server->GetWidth() + 14, layer_albumart->GetY() + layer_albumart->GetHeight() + 7));
 }
 
 BoCA::ConfigureMusicBrainz::~ConfigureMusicBrainz()
@@ -57,6 +63,8 @@ BoCA::ConfigureMusicBrainz::~ConfigureMusicBrainz()
 	DeleteObject(edit_server);
 	DeleteObject(list_server);
 	DeleteObject(text_note);
+
+	DeleteObject(layer_albumart);
 }
 
 Int BoCA::ConfigureMusicBrainz::SaveSettings()
@@ -77,5 +85,5 @@ Int BoCA::ConfigureMusicBrainz::SaveSettings()
 
 	config->SetStringValue(ConfigID, ServerID, server);
 
-	return Success();
+	return layer_albumart->SaveSettings();
 }

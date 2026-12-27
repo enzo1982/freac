@@ -74,6 +74,7 @@ namespace freac
 			Int				 QueryProvider(BoCA::AS::MetadataComponent *, const String &, const BoCA::RecordData &, Array<BoCA::MetadataMatch> &, Bool &, BoCA::Protocol *);
 			Int				 ReadRecord(BoCA::AS::MetadataComponent *, const String &, const String &, BoCA::RecordData &, BoCA::Protocol *);
 			Int				 AcceptRecord(const String &, BoCA::RecordData &, BoCA::Protocol *);
+			Void				 ReadAlbumArt(BoCA::RecordData &, BoCA::Protocol *);
 		public:
 			/* Creates a metadata provider; NIL if the component is missing
 			 * or no metadata provider. Free it with DeleteComponent.
@@ -160,6 +161,7 @@ namespace freac
 			Callback6<Int, BoCA::AS::MetadataComponent *, const String &, const Array<BoCA::MetadataMatch> &, Bool, BoCA::RecordData &, String &>	 selectMatch;
 		signals:
 			Signal1<Void, const String &>							 onQueryProvider;
+			Signal0<Void>									 onReadAlbumArt;
 	};
 };
 

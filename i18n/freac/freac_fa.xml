@@ -347,6 +347,8 @@
 	<entry id="4029" string="Look up a release">جستجوی یک انتشار</entry>
 	<entry id="4030" string="The online databases could not be queried for %1.">جستجو در پایگاه‌های داده آنلاین برای %1 امکان‌پذیر نبود.</entry>
 	<entry id="4031" string="No provider can look up %1 automatically.">هیچ ارائه‌دهنده‌ای نمی‌تواند %1 را بصورت خودکار جستجو کند.</entry>
+	<entry id="4032" string="Downloading album art">درحال دانلود تصویر آلبوم</entry>
+	<entry id="4033" string="loading album art">درحال بارگذاری تصویر آلبوم</entry>
       </section>
 
       <section name="Queue">
@@ -406,6 +408,7 @@
 	    <entry id="4541" string="Unable to read the local CDDB database.">خواندن پایگاه داده CDDB محلی امکان‌پذیر نیست.</entry>
 	    <entry id="4542" string="The record ID %1 is not valid.">شناسه رکورد %1 معتبر نیست.</entry>
 	    <entry id="4543" string="The record %1 is not in the result of the last query.">رکورد %1 در نتیجه آخرین جستجو وجود ندارد.</entry>
+	    <entry id="4544" string="Unable to download album art.">دانلود تصویر آلبوم امکان‌پذیر نیست.</entry>
 	  </section>
 	</section>
 
@@ -477,6 +480,7 @@
 	  <entry id="4703" string="The record %1 is not in the answer of the server.">رکورد %1 در پاسخ سرور وجود ندارد.</entry>
 	  <entry id="4704" string="The disc has no table of contents.">دیسک فهرست مطالب ندارد.</entry>
 	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 یک شناسه انتشار معتبر MusicBrainz نیست.</entry>
+	  <entry id="4706" string="Unable to download album art.">دانلود تصویر آلبوم امکان‌پذیر نیست.</entry>
 	</section>
 
 	<section name="Configuration">
@@ -486,6 +490,40 @@
 
 	  <section name="Errors">
 	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">لطفاً نشانی URL سروری را وارد کنید که با http:// یا https:// شروع شود.</entry>
+	  </section>
+	</section>
+      </section>
+
+      <section name="Album art">
+
+	<section name="Configuration">
+	  <entry id="4800" string="Album art">تصویر روی آلبوم</entry>
+	  <entry id="4801" string="Enable Cover Art Archive lookup">جستجوی Cover Art Archive فعال باشد</entry>
+	  <entry id="4802" string="Cover Art Archive URL">نشانی Cover Art Archive</entry>
+	  <entry id="4803" string="Album art size">اندازه تصویر آلبوم</entry>
+	  <entry id="4804" string="%1 pixels">%1 پیکسل</entry>
+	  <entry id="4805" string="Original size">اندازه اصلی</entry>
+	  <entry id="4806" string="Album art types">انواع تصویر آلبوم</entry>
+
+	  <section name="Types">
+	    <entry id="4810" string="Front">روی جلد</entry>
+	    <entry id="4811" string="Back">پشت جلد</entry>
+	    <entry id="4812" string="Booklet">دفترچه</entry>
+	    <entry id="4813" string="Medium">رسانه</entry>
+	    <entry id="4814" string="Tray">سینی</entry>
+	    <entry id="4815" string="Obi">نوار اوبی</entry>
+	    <entry id="4816" string="Spine">عطف</entry>
+	    <entry id="4817" string="Track">قطعه</entry>
+	    <entry id="4818" string="Liner">پوشش داخلی</entry>
+	    <entry id="4819" string="Sticker">برچسب</entry>
+	    <entry id="4820" string="Poster">پوستر</entry>
+	    <entry id="4821" string="Matrix/Runout">شماره ماتریس</entry>
+	    <entry id="4822" string="Top">بالا</entry>
+	    <entry id="4823" string="Bottom">پایین</entry>
+	    <entry id="4824" string="Panel">پنل</entry>
+	    <entry id="4825" string="Watermark">واترمارک</entry>
+	    <entry id="4826" string="Raw/Unedited">خام/ویرایش‌نشده</entry>
+	    <entry id="4827" string="Other">سایر</entry>
 	  </section>
 	</section>
       </section>

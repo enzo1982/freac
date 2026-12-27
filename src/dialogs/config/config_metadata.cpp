@@ -75,7 +75,7 @@ freac::ConfigureMetadata::ConfigureMetadata()
 
 	/* Options.
 	 */
-	group_options	= new GroupBox(i18n->TranslateString("Options"), Point(7, 127), Size(552, 117));
+	group_options	= new GroupBox(i18n->TranslateString("Options"), Point(7, 127), Size(552, 116));
 
 	check_autoquery	    = new CheckBox(i18n->TranslateString("Query online databases automatically"), Point(10, 14), Size(group_options->GetWidth() - 20, 0), &autoQuery);
 	check_autoselect    = new CheckBox(i18n->TranslateString("Always select first entry"), Point(10, 39), Size(group_options->GetWidth() - 20, 0), &autoSelect);
@@ -92,7 +92,7 @@ freac::ConfigureMetadata::ConfigureMetadata()
 	Add(group_providers);
 	Add(group_options);
 
-	SetSize(Size(566, 251));
+	SetSize(Size(566, 250));
 }
 
 freac::ConfigureMetadata::~ConfigureMetadata()

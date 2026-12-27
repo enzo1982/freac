@@ -370,7 +370,7 @@ Bool BoCA::CDDBLocal::Write(const CDDBInfo &cddbInfo)
 
 	protocol->Write(String("Writing info to local CDDB database at: ").Append(cddbFolder));
 
-	String	  content = FormatCDDBRecord(cddbInfo);
+	String	  content = FormatCDDBRecord(cddbInfo, True);
 
 	/* See if we have a Windows or Unix style DB.
 	 */

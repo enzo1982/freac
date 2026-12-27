@@ -44,6 +44,8 @@ namespace BoCA
 						 CDDBRemote(const Config *, Callback0<Bool> * = NIL);
 			virtual			~CDDBRemote();
 
+			static Void		 SetupProxy(const Config *, Net::Protocols::HTTP &);
+
 			Bool			 ConnectToServer();
 			Int			 Query(const String &);
 			Bool			 Read(const String &, UnsignedInt32, CDDBInfo &);

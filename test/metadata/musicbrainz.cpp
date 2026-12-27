@@ -707,6 +707,56 @@ static Int RunCanceledQuery(AS::MetadataComponent *component, const String &serv
 	return S::System::System::Clock() - start;
 }
 
+/* The record names the release if the Cover Art Archive has pictures for
+ * it. Without that, or if the lookup is turned off, the component must
+ * not send a request.
+ */
+static Void CheckCoverArt()
+{
+	const char	*releaseID = "d3dc4be9-9749-4959-99e5-133d0cb467fe";
+
+	RecordData	 withArt;
+	RecordData	 withoutArt;
+	XML::Document	 document49HH;
+	XML::Document	 documentArIS;
+
+	Check(LoadResponse("disc-49HHV7Eb8UKF3aQiNmu1GR8vKTY-.xml", document49HH) && ReadRecord(document49HH, String(releaseID).Append("/1"), offsets49HH, withArt), "cover art: record with art");
+	Check(MusicBrainzParser::GetCoverArt(withArt) == releaseID, "cover art: release ID");
+
+	Check(LoadResponse("disc-arIS30RPWowvwNEqsqdDnZzDGhk-.xml", documentArIS) && ReadRecord(documentArIS, String(releaseArIS).Append("/1"), offsetsArIS, withoutArt), "cover art: record without art");
+	Check(MusicBrainzParser::GetCoverArt(withoutArt) == NIL, "cover art: no release ID");
+
+	Config			*config	   = Config::Get();
+	AS::Registry		&boca	   = AS::Registry::Get();
+	AS::MetadataComponent	*component = (AS::MetadataComponent *) boca.CreateComponentByID("musicbrainz-metadata");
+
+	if (component == NIL) return;
+
+	/* Nothing listens at this address.
+	 */
+	config->SetStringValue(ConfigureMusicBrainz::ConfigID, ConfigureCoverArt::URLID, "http://127.0.0.1:9/");
+	component->SetConfiguration(config);
+
+	Array<MetadataPicture>	 pictures;
+	Picture			 picture;
+
+	Check(component->CanReadPictures(), "cover art: on by default");
+	Check(component->QueryPictures(withoutArt, pictures) && pictures.Length() == 0, "cover art: no request for a release without art");
+	Check(!component->QueryPictures(withArt, pictures) && component->GetErrorString() != NIL, "cover art: server not reachable");
+	Check(!component->ReadPicture(String(releaseID).Append("/42371008619"), 250, picture) && component->GetErrorString() != NIL, "cover art: picture not reachable");
+	Check(!component->ReadPicture("other", 250, picture), "cover art: bad picture ID");
+
+	config->SetIntValue(ConfigureMusicBrainz::ConfigID, ConfigureCoverArt::EnableLookupID, False);
+
+	Check(!component->CanReadPictures(), "cover art: turned off");
+	Check(component->QueryPictures(withArt, pictures) && pictures.Length() == 0, "cover art: no request if turned off");
+
+	config->SetIntValue(ConfigureMusicBrainz::ConfigID, ConfigureCoverArt::EnableLookupID, True);
+	config->SetStringValue(ConfigureMusicBrainz::ConfigID, ConfigureCoverArt::URLID, ConfigureCoverArt::URLDefault);
+
+	boca.DeleteComponent(component);
+}
+
 /* The Mach clock conversion. PowerPC Macs have a timebase of about
  * 1000000000/33333333, Intel Macs 1/1 and Apple silicon 125/3.
  */
@@ -774,7 +824,6 @@ static Void CheckComponent()
 	Check(component->GetQueryKeys() == (METADATA_QUERY_KEY_TOC | METADATA_QUERY_KEY_ID), "MusicBrainz query keys");
 	Check(component->GetSubmitData() == METADATA_SUBMIT_DATA_TOC, "MusicBrainz submit data");
 	Check(component->GetSubmitMethod() == METADATA_SUBMIT_BY_USER, "MusicBrainz submit method");
-	Check(!component->CanReadPictures(), "MusicBrainz reads no pictures yet");
 	Check(component->NormalizeRecordID("https://musicbrainz.org/release/3f760a44-09a2-4203-a9d7-2fda83578999") == releaseArIS, "MusicBrainz NormalizeRecordID");
 	Check(component->NormalizeRecordID("hello") == NIL, "MusicBrainz NormalizeRecordID rejects");
 
@@ -876,6 +925,7 @@ Int smooth::Main()
 	CheckNetworkHelpers();
 	CheckTicksToMilliseconds();
 	CheckComponent();
+	CheckCoverArt();
 	CheckCancel();
 
 	return CheckSummary();

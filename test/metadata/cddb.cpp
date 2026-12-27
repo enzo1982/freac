@@ -20,7 +20,9 @@
 #include "../components/metadata/cddb/cddb/cddbbatch.h"
 #include "../components/metadata/cddb/cddb/cddbcache.h"
 #include "../components/metadata/cddb/cddb/cddblocal.h"
+#include "../components/metadata/cddb/cddb/coverart.h"
 #include "../components/metadata/cddb/convert.h"
+#include "../components/metadata/shared/coverartcache.h"
 
 #include "testcheck.h"
 #include "testmcdi.h"
@@ -887,6 +889,410 @@ static Void CheckComponent()
 	boca.DeleteComponent(component);
 }
 
+/* Records name cover art in comment lines. They must survive the local
+ * cache and the conversion, but not be part of a submit.
+ */
+static const char	*release1 = "8763f781-57b1-4c84-90da-5cb7180873da";
+static const char	*release2 = "95ade33a-58ff-4466-9d12-239dcdba0ccc";
+
+static Void CheckCoverArtRecord()
+{
+	String	 record = "# xmcd\n# \n# Track frame offsets:\n#     150\n#     18645\n# \n# Disc length: 505\n# \n# Revision: 3\n# Submitted via: CDex 1.51\n"
+			  "# Cover: https://coverartarchive.org/release/8763f781-57b1-4c84-90da-5cb7180873da/38592060423-500.jpg\n"
+			  "# Artid: 8763f781-57b1-4c84-90da-5cb7180873da\n"
+			  "# Cover: https://coverartarchive.org/release/8763f781-57b1-4c84-90da-5cb7180873da/38592060423-500.jpg\n"
+			  "# Artid: 95ADE33A-58FF-4466-9D12-239DCDBA0CCC\n"
+			  "# Cover: http://example.com/image.jpg?a=b\n"
+			  "# Artid: ../../other\n"
+			  "# \nDISCID=0c01f702\nDTITLE=Artist / Album\nDYEAR=2005\nDGENRE=Rock\nTTITLE0=One\nTTITLE1=Two\nEXTD=\nEXTT0=\nEXTT1=\nPLAYORDER=\n";
+	String	 expected = String(release1).Append("/38592060423|").Append(release2);
+
+	CDDBInfo	 cddbInfo;
+
+	Check(CDDBRecords::ParseCDDBRecord(record, cddbInfo), "cover art: parse record");
+	Check(Join(cddbInfo.coverArt) == expected, "cover art: IDs in record");
+	Check(cddbInfo.trackOffsets.Length() == 2 && cddbInfo.dTitle == "Album" && cddbInfo.revision == 3, "cover art: other fields of record");
+
+	/* Copy and reset.
+	 */
+	CDDBInfo	 copy;
+
+	copy = cddbInfo;
+	copy = cddbInfo;
+
+	Check(Join(copy.coverArt) == expected, "cover art: copy");
+
+	copy.Reset();
+
+	Check(copy.coverArt.Length() == 0, "cover art: reset");
+
+	/* Local files have the lines, submits do not.
+	 */
+	CDDBInfo	 local;
+
+	CDDBRecords::ParseCDDBRecord(CDDBRecords::FormatCDDBRecord(cddbInfo, True), local);
+
+	Check(Join(local.coverArt) == expected, "cover art: local record");
+
+	String	 submit = CDDBRecords::FormatCDDBRecord(cddbInfo);
+
+	Check(!submit.Contains("Cover") && !submit.Contains("Artid"), "cover art: not in submits");
+
+	/* Conversion.
+	 */
+	RecordData	 data;
+	Info		 disc;
+
+	disc.offsets = "2+96+48D5+9402";
+
+	CDDBConvert::ToRecordData(cddbInfo, disc, data);
+
+	Check(Join(CDDBConvert::GetCoverArt(data)) == expected, "cover art: IDs from conversion");
+
+	CDDBConvert::FromRecordData(data, copy);
+
+	Check(Join(copy.coverArt) == expected, "cover art: conversion back");
+}
+
+/* The listing of a release at the Cover Art Archive.
+ */
+static Void CheckCoverArtListing()
+{
+	String::InputFormat	 inputFormat("UTF-8");
+
+	InStream		 in(STREAM_FILE, GetDataPath("coverart/release.json"), IS_READ);
+	Buffer<UnsignedByte>	 buffer(in.Size());
+
+	in.InputData(buffer, buffer.Size());
+
+	JSON			 listing;
+	Array<MetadataPicture>	 pictures;
+
+	Check(JSON::Parse(buffer, listing), "cover art: parse JSON");
+	Array<String>		 types;
+
+	types.Add("Front");
+	types.Add("Booklet");
+
+	Check(CDDBCoverArt::ParseListing(listing, release1, types, pictures), "cover art: parse listing");
+	Check(pictures.Length() == 5, "cover art: number of pictures");
+
+	if (pictures.Length() == 5)
+	{
+		/* The preferred front cover is second in the file.
+		 */
+		Check(pictures.GetNth(0).type == 3 && pictures.GetNth(0).pictureID == String(release1).Append("/38592060423"), "cover art: front cover with numeric ID");
+		Check(pictures.GetNth(0).sizes.Length() == 3 && pictures.GetNth(0).GetBestSize(1000) == 1200, "cover art: sizes");
+		Check(pictures.GetNth(1).type == 5 && pictures.GetNth(1).description == "Seite 1 \"\u00FC\"", "cover art: booklet with comment");
+		Check(pictures.GetNth(2).type == 4 && pictures.GetNth(2).pictureID.EndsWith("/829521843"), "cover art: back cover with string ID");
+		Check(pictures.GetNth(2).sizes.Length() == 2 && pictures.GetNth(2).GetBestSize(1200) == METADATA_PICTURE_SIZE_ORIGINAL, "cover art: old size names");
+		Check(pictures.GetNth(3).type == 6 && pictures.GetNth(4).type == 0, "cover art: medium and other type");
+		Check(pictures.GetNth(4).description == "Obi", "cover art: type name as description");
+
+		/* The back cover has the type Front too, but is not the front cover.
+		 */
+		Check(pictures.GetNth(0).selected && pictures.GetNth(1).selected, "cover art: selected types");
+		Check(!pictures.GetNth(2).selected && !pictures.GetNth(3).selected && !pictures.GetNth(4).selected, "cover art: types not selected");
+	}
+
+	types.Add("Poster");
+
+	Check(CDDBCoverArt::CountSelectedTypes(listing, types) == 2, "cover art: count selected types");
+
+	types.Add("Back");
+	types.Add("Obi");
+
+	Check(CDDBCoverArt::CountSelectedTypes(listing, types) == 4, "cover art: count more selected types");
+
+	/* Images with special types.
+	 */
+	struct
+	{
+		const char	*image;
+		const char	*types;
+		Bool		 selected;
+	} images[] =
+	{
+		{ "\"front\": true,  \"types\": [\"Front\"]",			"Front,Back",		True  },
+		{ "\"front\": true,  \"types\": [\"Front\"]",			"",			False },
+		{ "\"front\": true,  \"types\": [\"Front\", \"Watermark\"]",	"Front",		True  },
+		{ "\"front\": false, \"types\": [\"Front\", \"Watermark\"]",	"Front",		True  },
+		{ "\"front\": false, \"types\": [\"Medium\", \"Watermark\"]",	"Medium",		False },
+		{ "\"front\": false, \"types\": [\"Front\", \"Watermark\"]",	"Medium,Watermark",	True  },
+		{ "\"front\": false, \"types\": [\"Raw/Unedited\", \"Obi\"]",	"Obi",			False },
+		{ "\"front\": false, \"types\": [\"Raw/Unedited\"]",		"Raw/Unedited",		True  },
+		{ "\"front\": false, \"types\": [\"Back\", \"Spine\"]",		" Spine ",		True  },
+		{ "\"front\": false, \"types\": []",				"Other",		True  },
+		{ "\"front\": false, \"types\": [\"New type\"]",		"Other",		True  },
+		{ "\"front\": false, \"types\": [\"New type\"]",		"Front",		False }
+	};
+
+	for (Int i = 0; i < (Int) (sizeof(images) / sizeof(images[0])); i++)
+	{
+		const Array<String>	&names = String(images[i].types).Explode(",");
+
+		types.RemoveAll();
+		pictures.RemoveAll();
+
+		foreach (const String &name, names) types.Add(name.Trim());
+
+		JSON	 single;
+
+		Check(JSON::Parse(String("{\"images\": [{\"id\": 1, ").Append(images[i].image).Append("}]}"), single) &&
+		      CDDBCoverArt::ParseListing(single, release1, types, pictures) && pictures.Length() == 1 && pictures.GetFirst().selected == images[i].selected, String("cover art: selection ").Append(String::FromInt(i)));
+	}
+
+	/* A release with several scans of its covers.
+	 */
+	const char	*covers = "{\"images\": ["
+				  "{\"id\": 1, \"types\": [\"Front\", \"Booklet\"]}, "
+				  "{\"id\": 2, \"types\": [\"Front\", \"Booklet\"], \"front\": true}, "
+				  "{\"id\": 3, \"types\": [\"Front\", \"Booklet\", \"Obi\", \"Matrix/Runout\"]}, "
+				  "{\"id\": 4, \"types\": [\"Front\", \"Back\", \"Obi\", \"Spine\"], \"back\": true}, "
+				  "{\"id\": 5, \"types\": [\"Back\", \"Other\", \"Raw/Unedited\"]}, "
+				  "{\"id\": 6, \"types\": [\"Booklet\"]}, {\"id\": 7, \"types\": [\"Booklet\"]}, {\"id\": 8, \"types\": [\"Medium\"]}]}";
+
+	/* The expected pictures as image ID and picture type.
+	 */
+	struct
+	{
+		const char	*types;
+		const char	*expected;
+		Int		 numTypes;
+	} selections[] =
+	{
+		{ "Front,Back",		"2:3 4:4",		2 },
+		{ "Back",		"4:4",			1 },
+		{ "Front,Back,Booklet",	"2:3 4:4 6:5 7:5",	3 },
+		{ "Booklet",		"2:3 6:5 7:5",		1 },
+		{ "Front,Obi",		"2:3 3:0 4:4",		2 },
+		{ "Other",		"",			0 },
+		{ "Other,Raw/Unedited",	"5:0",			2 },
+		{ "Medium,Poster",	"8:6",			1 }
+	};
+
+	JSON		 release;
+
+	Check(JSON::Parse(covers, release), "cover art: parse covers");
+
+	for (Int i = 0; i < (Int) (sizeof(selections) / sizeof(selections[0])); i++)
+	{
+		const Array<String>	&names = String(selections[i].types).Explode(",");
+
+		types.RemoveAll();
+		pictures.RemoveAll();
+
+		foreach (const String &name, names) types.Add(name);
+
+		CDDBCoverArt::ParseListing(release, release1, types, pictures);
+
+		Array<String>	 result;
+
+		foreach (const MetadataPicture &picture, pictures)
+		{
+			if (picture.selected) result.Add(picture.pictureID.Tail(1).Append(":").Append(String::FromInt(picture.type)));
+
+			if (picture.selected && picture.pictureID.EndsWith("/3")) Check(picture.description == "Obi", "cover art: selected type as description");
+		}
+
+		Check(pictures.Length() == 8 && pictures.GetFirst().pictureID.EndsWith("/2") && String::Implode(result, " ") == selections[i].expected, String("cover art: ").Append(selections[i].types).Append(" gives ").Append(String::Implode(result, " ")));
+		Check(CDDBCoverArt::CountSelectedTypes(release, types) == selections[i].numTypes, String("cover art: number of types for ").Append(selections[i].types));
+	}
+
+	/* Without flags, the first good image is the cover.
+	 */
+	types.RemoveAll();
+	pictures.RemoveAll();
+
+	types.Add("Front");
+
+	Check(JSON::Parse("{\"images\": [{\"id\": 1, \"types\": [\"Front\", \"Watermark\"]}, {\"id\": 2, \"types\": [\"Front\"]}, {\"id\": 3, \"types\": [\"Front\"]}]}", release) &&
+	      CDDBCoverArt::ParseListing(release, release1, types, pictures) && pictures.Length() == 3, "cover art: listing without flags");
+
+	if (pictures.Length() == 3) Check(pictures.GetNth(0).pictureID.EndsWith("/2") && pictures.GetNth(0).selected && !pictures.GetNth(1).selected && !pictures.GetNth(2).selected, "cover art: cover without flags");
+
+	Check(CoverArtArchive::GetTypes().Length() == 18, "cover art: list of types");
+
+	/* Text that is no listing.
+	 */
+	JSON	 other;
+
+	Check(!JSON::Parse(Buffer<UnsignedByte>(), other), "cover art: empty JSON");
+	Check(!JSON::Parse("{\"images\": [", other), "cover art: truncated JSON");
+	Check(!JSON::Parse("<html>", other), "cover art: HTML instead of JSON");
+	Check(JSON::Parse("{\"images\": 5}", other) && !CDDBCoverArt::ParseListing(other, release1, types, pictures), "cover art: JSON without images");
+
+	/* IDs that would change the request path.
+	 */
+	String	 releaseID;
+	String	 imageID;
+
+	Check(!CDDBCoverArt::ParseID(String(release1).Append("/../1"), releaseID, imageID), "cover art: bad image ID");
+	Check(!CDDBCoverArt::ParseID(String(release1).Append("/"), releaseID, imageID), "cover art: empty image ID");
+	Check(!CDDBCoverArt::ParseID("8763f781/1", releaseID, imageID), "cover art: bad release ID");
+}
+
+/* The component must not send requests for a record without cover art,
+ * or if the lookup is turned off.
+ */
+static Void CheckCoverArtComponent()
+{
+	Config			*config	   = Config::Get();
+	AS::Registry		&boca	   = AS::Registry::Get();
+	AS::MetadataComponent	*component = (AS::MetadataComponent *) boca.CreateComponentByID("cddb-metadata");
+
+	if (component == NIL) return;
+
+	/* Nothing listens at this address.
+	 */
+	config->SetStringValue("freedb", "CoverArtArchiveURL", "http://127.0.0.1:9/");
+	component->SetConfiguration(config);
+
+	RecordData		 record;
+	Array<MetadataPicture>	 pictures;
+	Picture			 picture;
+
+	Check(component->CanReadPictures(), "cover art: on by default");
+	Check(component->QueryPictures(record, pictures) && pictures.Length() == 0, "cover art: record without IDs");
+
+	record.extensions.Add(String("COVERART=").Append(release2));
+
+	Check(!component->QueryPictures(record, pictures) && component->GetErrorString() != NIL, "cover art: server not reachable");
+
+	/* A cover named in the record is used without the listing.
+	 */
+	record.extensions.Add(String("COVERART=").Append(release1).Append("/38592060423"));
+
+	Check(component->QueryPictures(record, pictures) && pictures.Length() == 1, "cover art: named cover without listing");
+	Check(pictures.Length() == 1 && pictures.GetFirst().preferredSize == 500, "cover art: default size");
+
+	/* The size is a setting of this component.
+	 */
+	config->SetIntValue("MusicBrainz", "AlbumArtSize", 250);
+	config->SetIntValue("freedb", "AlbumArtSize", 1200);
+	component->SetConfiguration(config);
+
+	Check(component->QueryPictures(record, pictures) && pictures.Length() == 1 && pictures.GetFirst().preferredSize == 1200, "cover art: configured size");
+
+	Check(pictures.Length() == 1 && pictures.GetFirst().selected, "cover art: front cover selected by default");
+
+	config->SetStringValue("freedb", "AlbumArtTypes", "Back,Booklet");
+	component->SetConfiguration(config);
+
+	Check(component->QueryPictures(record, pictures) && pictures.Length() == 1 && !pictures.GetFirst().selected, "cover art: front cover not selected");
+
+	config->SetStringValue("freedb", "AlbumArtTypes", "Front,Back");
+	config->SetIntValue("freedb", "AlbumArtSize", METADATA_PICTURE_SIZE_ORIGINAL);
+	component->SetConfiguration(config);
+
+	Check(component->QueryPictures(record, pictures) && pictures.Length() == 1 && pictures.GetFirst().preferredSize == METADATA_PICTURE_SIZE_ORIGINAL, "cover art: original size");
+
+	Check(!component->ReadPicture(String(release1).Append("/38592060423"), 250, picture), "cover art: picture not reachable");
+	Check(!component->ReadPicture("other", 250, picture), "cover art: bad picture ID");
+
+	config->SetIntValue("freedb", "EnableCoverArtLookup", False);
+	component->SetConfiguration(config);
+
+	Check(!component->CanReadPictures(), "cover art: turned off");
+	Check(component->QueryPictures(record, pictures) && pictures.Length() == 0, "cover art: no pictures if turned off");
+
+	boca.DeleteComponent(component);
+}
+
+/* Pictures in the cache need no request. The oldest ones are deleted if
+ * the cache gets too large.
+ */
+static Void CheckCoverArtCache()
+{
+	Config			*config	   = Config::Get();
+	AS::Registry		&boca	   = AS::Registry::Get();
+	AS::MetadataComponent	*component = (AS::MetadataComponent *) boca.CreateComponentByID("cddb-metadata");
+
+	if (component == NIL) return;
+
+	String			 delimiter = Directory::GetDirectoryDelimiter();
+	String			 scratch   = GUI::Application::GetApplicationDirectory().Append("cddb-coverart-test");
+	String			 cacheDir  = config->cacheDir;
+
+	config->cacheDir = String(scratch).Append(delimiter);
+
+	Directory(CoverArtCache::GetDirectory()).Empty();
+
+	/* The server of the last test, which does not answer.
+	 */
+	component->SetConfiguration(config);
+
+	Buffer<UnsignedByte>	 jpeg(1000);
+	Buffer<UnsignedByte>	 data;
+	Picture			 picture;
+	String			 pictureID = String(release1).Append("/38592060423");
+
+	for (Int i = 0; i < jpeg.Size(); i++) jpeg[i] = i & 0xFF;
+
+	jpeg[0] = 0xFF;
+	jpeg[1] = 0xD8;
+
+	Check(!CoverArtCache::Read(release1, "38592060423", 250, data), "cover art cache: empty");
+	Check(!component->ReadPicture(pictureID, 250, picture), "cover art cache: picture not reachable");
+	Check(Directory(CoverArtCache::GetDirectory()).GetFiles().Length() == 0, "cover art cache: failed download is not kept");
+
+	Check(CoverArtCache::Write(release1, "38592060423", 250, jpeg), "cover art cache: write");
+	Check(CoverArtCache::Write(release1, "38592060423", 250, jpeg), "cover art cache: write again");
+	Check(Directory(CoverArtCache::GetDirectory()).GetFiles().Length() == 1, "cover art cache: one file");
+
+	Check(component->ReadPicture(pictureID, 250, picture), "cover art cache: read without server");
+	Check(picture.mime == "image/jpeg" && picture.data.Size() == jpeg.Size() && memcmp(picture.data, jpeg, jpeg.Size()) == 0, "cover art cache: same picture");
+	Check(!component->ReadPicture(pictureID, 500, picture), "cover art cache: other size");
+	Check(!component->ReadPicture(pictureID, METADATA_PICTURE_SIZE_ORIGINAL, picture), "cover art cache: original size");
+
+	/* A damaged file is not used and gets replaced.
+	 */
+	Buffer<UnsignedByte>	 damaged(100);
+
+	damaged.Zero();
+
+	Check(CoverArtCache::Write(release1, "38592060423", 250, damaged) && !component->ReadPicture(pictureID, 250, picture), "cover art cache: damaged file");
+	Check(CoverArtCache::Write(release1, "38592060423", 250, jpeg) && component->ReadPicture(pictureID, 250, picture), "cover art cache: replace damaged file");
+
+	/* Four pictures of 1000 bytes with a limit of 3000 leave the two
+	 * newest ones. The oldest one is not the first by name.
+	 */
+	static const char	*images[] = { "1", "2", "3" };
+	static const Int	 years[]  = { 2012, 2010, 2011 };
+
+	for (Int i = 0; i < 3; i++)
+	{
+		CoverArtCache::Write(release2, images[i], 500, jpeg);
+
+		DateTime	 time;
+
+		time.SetYMD(years[i], 6, 15);
+		time.SetHMS(12, 0, 0);
+
+		File(CoverArtCache::GetDirectory().Append(release2).Append("-").Append(images[i]).Append("-500")).SetWriteTime(time);
+	}
+
+	CoverArtCache::Limit(4000);
+
+	Check(Directory(CoverArtCache::GetDirectory()).GetFiles().Length() == 4, "cover art cache: nothing deleted within the limit");
+
+	CoverArtCache::Limit(3000);
+
+	Check(!CoverArtCache::Read(release2, "2", 500, data) && !CoverArtCache::Read(release2, "3", 500, data), "cover art cache: oldest pictures deleted");
+	Check(CoverArtCache::Read(release2, "1", 500, data) && CoverArtCache::Read(release1, "38592060423", 250, data), "cover art cache: newest pictures kept");
+
+	CoverArtCache::Limit(0);
+
+	Check(Directory(CoverArtCache::GetDirectory()).GetFiles().Length() == 0, "cover art cache: all deleted");
+
+	Directory(CoverArtCache::GetDirectory()).Delete();
+	Directory(scratch).Delete();
+
+	config->cacheDir = cacheDir;
+
+	boca.DeleteComponent(component);
+}
+
 Int smooth::Main()
 {
 	/* Load the fre:ac components, as fre:ac does.
@@ -904,6 +1310,10 @@ Int smooth::Main()
 	CheckLocalSubmit();
 	CheckCacheRewrite();
 	CheckComponent();
+	CheckCoverArtRecord();
+	CheckCoverArtListing();
+	CheckCoverArtComponent();
+	CheckCoverArtCache();
 
 	return CheckSummary();
 }

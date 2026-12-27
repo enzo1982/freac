@@ -26,6 +26,10 @@ static const Int	 windowMargin  = 14;	// Space between the window and the group.
 static const Int	 rowSpacing    = 8;	// Space between the label, the field and the button.
 static const Int	 minIDWidth    = 150;	// Smallest width of the ID field.
 
+/* Size of the album art to download for the preview.
+ */
+static const Int	 artSize       = 250;
+
 freac::MetadataMatchDlg::MetadataMatchDlg(const RecordData &iKnown, const Array<String> &providerIDs, MetadataComponent *provider, const String &providerID, const Array<MetadataMatch> &matches, Bool fuzzy, Int fallbackReason, Bool *doNotDisplayAgain)
 {
 	BoCA::Config	*config = BoCA::Config::Get();
@@ -39,6 +43,12 @@ freac::MetadataMatchDlg::MetadataMatchDlg(const RecordData &iKnown, const Array<
 	readProvider   = NIL;
 	wanted	       = NIL;
 	previewRunning = False;
+	artProvider    = NIL;
+	readingArt     = NIL;
+	wantedArt      = NIL;
+	artRunning     = False;
+	artCanceled    = False;
+	artVisible     = False;
 	closing	       = False;
 	shown	       = False;
 	notFound       = (matches.Length() == 0);
@@ -122,6 +132,13 @@ freac::MetadataMatchDlg::MetadataMatchDlg(const RecordData &iKnown, const Array<
 	text_loading_preview->SetFont(GUI::Font(GUI::Font::Default, 10, GUI::Font::Bold, 0, Setup::InactiveTextColor));
 	text_loading_preview->Hide();
 
+	image_art		= new Image(Bitmap(), Point(10, 230), Size(100, 100));
+	image_art->Hide();
+
+	text_loading_art	= new Text(i18n->AddEllipsis(i18n->TranslateString("loading album art")), Point());
+	text_loading_art->SetFont(text_loading_preview->GetFont());
+	text_loading_art->Hide();
+
 	/* Automatic queries can turn off the dialog for discs without a record.
 	 */
 	if (doNotDisplayAgain != NIL)
@@ -161,6 +178,8 @@ freac::MetadataMatchDlg::MetadataMatchDlg(const RecordData &iKnown, const Array<
 	group_match->Add(text_preview);
 	group_match->Add(edit_preview);
 	group_match->Add(text_loading_preview);
+	group_match->Add(image_art);
+	group_match->Add(text_loading_art);
 
 	Add(mainWnd);
 
@@ -206,6 +225,8 @@ freac::MetadataMatchDlg::~MetadataMatchDlg()
 	DeleteObject(text_preview);
 	DeleteObject(edit_preview);
 	DeleteObject(text_loading_preview);
+	DeleteObject(image_art);
+	DeleteObject(text_loading_art);
 
 	if (check_display != NIL) DeleteObject(check_display);
 
@@ -256,6 +277,7 @@ freac::MetadataMatchDlg::MatchEntry *freac::MetadataMatchDlg::CreateEntry(Metada
 	entry->providerID = providerID;
 	entry->recordID	  = match.recordID;
 	entry->state	  = ReadNone;
+	entry->artState	  = ReadNone;
 	entry->listEntry  = list_match->AddEntry(String(Registry::TranslateComponentName(provider->GetName(), provider->GetType())).Append(ListEntry::tabDelimiter).Append(match.title));
 
 	return entry;
@@ -325,8 +347,21 @@ Void freac::MetadataMatchDlg::Layout()
 
 	text_preview->SetY(text_id_status->GetY() + 16);
 
-	edit_preview->SetPosition(Point(10, text_preview->GetY() + 19));
-	edit_preview->SetSize(Size(width, group_match->GetHeight() - edit_preview->GetY() - 10));
+	/* Album art takes a square on the right of the preview.
+	 */
+	Int	 previewY      = text_preview->GetY() + 19;
+	Int	 previewHeight = group_match->GetHeight() - previewY - 10;
+	Int	 artWidth      = artVisible ? Math::Min(previewHeight, width / 2) : 0;
+
+	edit_preview->SetPosition(Point(10, previewY));
+	edit_preview->SetSize(Size(artVisible ? width - artWidth - rowSpacing : width, previewHeight));
+
+	if (artVisible)
+	{
+		image_art->SetMetrics(Point(groupMargin + width - artWidth, previewY), Size(artWidth, artWidth));
+
+		text_loading_art->SetPosition(image_art->GetPosition() + Point((artWidth - text_loading_art->GetUnscaledTextWidth()) / 2, (artWidth - text_loading_art->GetUnscaledTextHeight()) / 2));
+	}
 
 	text_loading_preview->SetPosition(edit_preview->GetPosition() + Point((edit_preview->GetWidth() - text_loading_preview->GetUnscaledTextWidth()) / 2, (edit_preview->GetHeight() - text_loading_preview->GetUnscaledTextHeight()) / 2));
 }
@@ -361,6 +396,73 @@ Void freac::MetadataMatchDlg::ShowEntry(MatchEntry *entry)
 
 	if (list_match->GetSelectedEntry() != NIL && state == ReadLoaded) btn_ok->Activate();
 	else								  btn_ok->Deactivate();
+
+	/* The record names the album art, so it is loaded after the record.
+	 */
+	RequestArt(state == ReadLoaded ? entry : NIL);
+	ShowArt(state == ReadLoaded ? entry : NIL);
+}
+
+/* Show the album art of an entry, a note while it is loading or, if
+ * there is none, use the whole width for the preview text. The caller
+ * holds the application lock.
+ */
+Void freac::MetadataMatchDlg::ShowArt(MatchEntry *entry)
+{
+	ReadState	 state = ReadFailed;
+	Bitmap		 art;
+
+	if (entry != NIL)
+	{
+		Threads::Lock	 lock(stateMutex);
+
+		state = entry->artState;
+		art   = entry->art;
+	}
+
+	image_art->Hide();
+	text_loading_art->Hide();
+
+	if (artVisible != (state != ReadFailed))
+	{
+		artVisible = !artVisible;
+
+		Layout();
+	}
+
+	if (state == ReadLoaded)
+	{
+		image_art->SetBitmap(art);
+		image_art->Show();
+	}
+	else if (state == ReadNone)
+	{
+		text_loading_art->Show();
+	}
+}
+
+/* Ask the album art thread to load the art of an entry. A download for
+ * another entry is canceled. NIL only cancels. The caller holds the
+ * application lock.
+ */
+Void freac::MetadataMatchDlg::RequestArt(MatchEntry *entry)
+{
+	Threads::Lock	 lock(stateMutex);
+
+	if (closing) return;
+
+	wantedArt = entry;
+
+	if (artProvider != NIL && readingArt != entry) { artProvider->Cancel(); artCanceled = True; }
+
+	if (entry == NIL || entry->artState != ReadNone || artRunning) return;
+
+	/* Keep the lock until the thread is in the list. This can run on
+	 * another worker thread, and WaitForThreads must not miss it.
+	 */
+	artRunning = True;
+
+	threads.Add(NonBlocking0<>(&MetadataMatchDlg::ArtThread, this).Call());
 }
 
 /* Show the record of the selected entry, or ask the preview thread to
@@ -475,6 +577,105 @@ Void freac::MetadataMatchDlg::PreviewThread()
 	}
 }
 
+/* Load the album art that the user wants to see, until the wanted entry
+ * has it or the dialog closes. This works like PreviewThread, but does
+ * not hold up reading the records.
+ */
+Void freac::MetadataMatchDlg::ArtThread()
+{
+	while (True)
+	{
+		MatchEntry	*entry;
+		String		 providerID;
+		RecordData	 data;
+
+		{
+			Threads::Lock	 lock(stateMutex);
+
+			if (closing || wantedArt == NIL || wantedArt->artState != ReadNone) { artRunning = False; return; }
+
+			entry	   = wantedArt;
+			providerID = entry->providerID;
+			data	   = entry->record;
+		}
+
+		MetadataComponent	*provider = MetadataLookup::CreateProvider(providerID);
+		Bitmap			 art;
+		Bool			 success  = False;
+		Bool			 canceled = False;
+
+		if (provider != NIL)
+		{
+			provider->SetConfiguration(BoCA::Config::Get());
+
+			/* Register the provider, so that it can be canceled.
+			 */
+			{
+				Threads::Lock	 lock(stateMutex);
+
+				artCanceled = (closing || wantedArt != entry);
+				canceled    = artCanceled;
+
+				if (!canceled) { artProvider = provider; readingArt = entry; }
+			}
+
+			if (!canceled) success = ReadArt(provider, data, art);
+
+			{
+				Threads::Lock	 lock(stateMutex);
+
+				canceled    = artCanceled;
+
+				artProvider = NIL;
+				readingArt  = NIL;
+			}
+
+			Registry::Get().DeleteComponent(provider);
+		}
+
+		GUI::Application::Lock	 appLock;
+
+		Bool	 show;
+
+		{
+			Threads::Lock	 lock(stateMutex);
+
+			/* A canceled download is tried again when the user
+			 * selects the entry again.
+			 */
+			if	(success)   { entry->art = art; entry->artState = ReadLoaded; }
+			else if (!canceled)		      entry->artState = ReadFailed;
+
+			show = !closing && wantedArt == entry;
+		}
+
+		if (show) ShowArt(entry);
+	}
+}
+
+/* Read a small version of the front cover, or of the first picture if
+ * there is no front cover.
+ */
+Bool freac::MetadataMatchDlg::ReadArt(MetadataComponent *provider, const RecordData &data, Bitmap &art)
+{
+	Array<MetadataPicture>	 pictures;
+
+	if (!provider->CanReadPictures() || !provider->QueryPictures(data, pictures) || pictures.Length() == 0) return False;
+
+	Int	 index = 0;
+
+	for (Int i = pictures.Length() - 1; i >= 0; i--) if (pictures.GetNth(i).type == 3) index = i;
+
+	const MetadataPicture	&info = pictures.GetNth(index);
+	Picture			 picture;
+
+	if (!provider->ReadPicture(info.pictureID, info.GetBestSize(artSize), picture)) return False;
+
+	art = picture.GetBitmap();
+
+	return art != NIL;
+}
+
 /* One line for each track, with the track artist if it differs from
  * the disc artist. The number is the track number of the record, or the
  * position if the record has none.
@@ -542,8 +743,11 @@ Void freac::MetadataMatchDlg::BeginClose()
 
 	if (closing) return;
 
-	closing = True;
-	wanted	= NIL;
+	closing	  = True;
+	wanted	  = NIL;
+	wantedArt = NIL;
+
+	if (artProvider != NIL) { artProvider->Cancel(); artCanceled = True; }
 
 	Array<MetadataComponent *>	 providers;
 

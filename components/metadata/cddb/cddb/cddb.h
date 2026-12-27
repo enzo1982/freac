@@ -35,7 +35,7 @@ namespace BoCA
 			static String		 FormatCDDBEntry(const String &, const String &);
 			static String		 ParseCDDBEntry(const String &, Int &);
 
-			static String		 FormatCDDBRecord(const CDDBInfo &);
+			static String		 FormatCDDBRecord(const CDDBInfo &, Bool = False);
 			static Bool		 ParseCDDBRecord(const String &, CDDBInfo &);
 		public:
 						 CDDB();

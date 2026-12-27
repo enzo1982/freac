@@ -16,6 +16,8 @@
 #include <smooth.h>
 #include <boca.h>
 
+#include "../shared/coverartconfig.h"
+
 using namespace smooth;
 using namespace smooth::GUI;
 
@@ -48,6 +50,8 @@ namespace BoCA
 			List		*list_email;
 			Button		*button_http;
 			Button		*button_proxy;
+
+			ConfigureCoverArt	*layer_albumart;
 
 			GroupBox	*group_cache;
 			CheckBox	*check_cache;

@@ -23,6 +23,7 @@ static const String	 CharsetKey	 = "CHARSET";
 static const String	 PlayOrderKey	 = "PLAYORDER";
 static const String	 DiscCommentKey	 = "EXTD";
 static const String	 TrackCommentKey = "EXTT";
+static const String	 CoverArtKey	 = "COVERART";
 
 /* CD frames, for the TOC.
  */
@@ -92,6 +93,8 @@ Bool BoCA::CDDBConvert::ToRecordData(const CDDBInfo &cddbInfo, const Info &known
 	record.extensions.Add(String(PlayOrderKey).Append("=").Append(cddbInfo.playOrder));
 	record.extensions.Add(String(DiscCommentKey).Append("=").Append(cddbInfo.comment));
 
+	foreach (const String &cover, cddbInfo.coverArt) record.extensions.Add(String(CoverArtKey).Append("=").Append(cover));
+
 	/* Tracks, one for each TOC entry.
 	 */
 	Int	 numEntries = cddbInfo.trackOffsets.Length() > 0 ? cddbInfo.trackOffsets.Length() : cddbInfo.trackTitles.Length();
@@ -123,6 +126,21 @@ Bool BoCA::CDDBConvert::ToRecordData(const CDDBInfo &cddbInfo, const Info &known
 	}
 
 	return True;
+}
+
+/* The cover art IDs of a record from ToRecordData.
+ */
+Array<String> BoCA::CDDBConvert::GetCoverArt(const RecordData &record)
+{
+	Array<String>	 coverArt;
+	String		 prefix = String(CoverArtKey).Append("=");
+
+	foreach (const String &extension, record.extensions)
+	{
+		if (extension.StartsWith(prefix)) coverArt.Add(extension.Tail(extension.Length() - prefix.Length()));
+	}
+
+	return coverArt;
 }
 
 /* Convert a record back to a CDDB record for a submit. Returns
@@ -190,6 +208,7 @@ Bool BoCA::CDDBConvert::FromRecordData(const RecordData &record, CDDBInfo &cddbI
 		if	(key == CharsetKey && value != NIL) cddbInfo.charset   = value;
 		else if (key == PlayOrderKey)		    cddbInfo.playOrder = value;
 		else if (key == DiscCommentKey)		    cddbInfo.comment   = value;
+		else if (key == CoverArtKey)		    cddbInfo.coverArt.Add(value);
 		else if (key.StartsWith(TrackCommentKey))   extendedComments.Add(value, key.Tail(key.Length() - TrackCommentKey.Length()).ToInt());
 	}
 

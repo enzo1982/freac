@@ -52,6 +52,8 @@ namespace freac
 				BoCA::RecordData		 record;
 				String				 preview;
 				String				 error;
+				ReadState			 artState;
+				Bitmap				 art;
 			};
 
 			/* Results of an ID lookup.
@@ -71,6 +73,9 @@ namespace freac
 			Text				*text_preview;
 			MultiEdit			*edit_preview;
 			Text				*text_loading_preview;
+
+			Image				*image_art;
+			Text				*text_loading_art;
 
 			CheckBox			*check_display;
 
@@ -95,6 +100,18 @@ namespace freac
 
 			MatchEntry			*wanted;
 			Bool				 previewRunning;
+
+			/* The album art thread uses its own provider object for
+			 * each entry, so that a download can be canceled when the
+			 * user selects another entry.
+			 */
+			BoCA::AS::MetadataComponent	*artProvider;
+			MatchEntry			*readingArt;
+			MatchEntry			*wantedArt;
+			Bool				 artRunning;
+			Bool				 artCanceled;
+			Bool				 artVisible;
+
 			Bool				 closing;
 			Bool				 notFound;
 			Bool				 shown;
@@ -116,7 +133,12 @@ namespace freac
 			static String			 GetPreviewText(const BoCA::RecordData &);
 			Void				 ScrollTo(ListEntry *);
 
+			Void				 RequestArt(MatchEntry *);
+			Void				 ShowArt(MatchEntry *);
+			static Bool			 ReadArt(BoCA::AS::MetadataComponent *, const BoCA::RecordData &, Bitmap &);
+
 			Void				 PreviewThread();
+			Void				 ArtThread();
 			Void				 LookUpID(String);
 
 			Void				 BeginClose();

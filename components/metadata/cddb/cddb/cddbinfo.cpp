@@ -78,6 +78,8 @@ BoCA::CDDBInfo &BoCA::CDDBInfo::operator =(int nil)
 	oTrackTitles.RemoveAll();
 	oTrackComments.RemoveAll();
 
+	coverArt.RemoveAll();
+
 	return *this;
 }
 
@@ -112,6 +114,13 @@ BoCA::CDDBInfo &BoCA::CDDBInfo::operator =(const CDDBInfo &oInfo)
 	for (Int i = 0; i < oInfo.oTrackComments.Length(); i++) oTrackComments.Add(oInfo.oTrackComments.GetNth(i), oInfo.oTrackComments.GetNthIndex(i));
 
 	charset	  = oInfo.charset;
+
+	if (&oInfo != this)
+	{
+		coverArt.RemoveAll();
+
+		foreach (const String &cover, oInfo.coverArt) coverArt.Add(cover);
+	}
 
 	return *this;
 }

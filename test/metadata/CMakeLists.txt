@@ -4,11 +4,15 @@
 # components from the boca folder next to them, read the reference data from a
 # data folder there and create their scratch folders there as well.
 
+set(shared "${PROJECT_SOURCE_DIR}/components/metadata/shared")
 set(cddb "${PROJECT_SOURCE_DIR}/components/metadata/cddb")
 set(musicbrainz "${PROJECT_SOURCE_DIR}/components/metadata/musicbrainz")
 
 add_executable(cddb EXCLUDE_FROM_ALL
 	cddb.cpp
+	${shared}/coverartarchive.cpp
+	${shared}/coverartcache.cpp
+	${shared}/coverartconfig.cpp
 	${cddb}/cddbconfig.cpp
 	${cddb}/convert.cpp
 	${cddb}/cddb/cddb.cpp
@@ -16,10 +20,14 @@ add_executable(cddb EXCLUDE_FROM_ALL
 	${cddb}/cddb/cddbcache.cpp
 	${cddb}/cddb/cddbinfo.cpp
 	${cddb}/cddb/cddblocal.cpp
-	${cddb}/cddb/cddbremote.cpp)
+	${cddb}/cddb/cddbremote.cpp
+	${cddb}/cddb/coverart.cpp)
 
 add_executable(musicbrainz EXCLUDE_FROM_ALL
 	musicbrainz.cpp
+	${shared}/coverartarchive.cpp
+	${shared}/coverartcache.cpp
+	${shared}/coverartconfig.cpp
 	${musicbrainz}/config.cpp
 	${musicbrainz}/musicbrainz/discid.cpp
 	${musicbrainz}/musicbrainz/network.cpp
