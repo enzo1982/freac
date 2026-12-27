@@ -209,6 +209,7 @@ Geschichte
 			- Problem mit falscher Kanalanzahl im MP4-Sound-Atom für nicht-Stereo-Signale behoben
 			- Dekodierung von Mono HE-AAC-Daten in MP4-Containern als Stereo behoben
 			- Erzeugung ungültiger Ausgabedateien beim Versuch, nicht-Stereo-Daten mit Core Audio in ELDv2-AAC zu kodieren, behoben
+			- Problem, durch das in bestimmten Situationen Einträge mit genullten Track-Offsets an CDDB gesendet wurden, behoben
 			- Problem mit der Audiowiedergabe auf einigen Systemen/Konfigurationen behoben
 			- Problem beim Lesen/Schreiben von unkodierten String-Feldern aus/in ID3v2-Tags behoben
 			- Problem mit Optionen zum Löschen von Dateien und zum Herunterfahren nach der Kodierung beim Wechsel der Konfiguration behoben

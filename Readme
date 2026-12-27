@@ -210,6 +210,7 @@ History
 			- fixed wrong number of channels indicated in MP4 sound atom for non-stereo signals
 			- fixed decoding of mono HE-AAC data in MP4 containers as stereo
 			- fixed creation of invalid output files trying to encode non-stereo data in ELDv2 AAC using Core Audio
+			- fixed entries with zeroed track offsets being sent to CDDB in certain situations
 			- fixed playback not working on some systems/configurations
 			- fixed reading/writing of unencoded string fields from/to ID3v2 tags
 			- fixed delete/shutdown after encoding options not changing when switching configuration

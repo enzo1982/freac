@@ -1995,7 +1995,7 @@ Void freac::JobConvert::LogCDInfo() const
 	foreach (Int drive, drives)
 	{
 		const Device	&device = info->GetNthDeviceInfo(drive);
-		const MCDI	&mcdi	= info->GetNthDeviceMCDI(drive);
+		const MCDI	 mcdi	= info->GetNthDeviceMCDI(drive);
 
 		log->Write(String("    Using drive:          ").Append("device://cdda:").Append(String::FromInt(drive)).Append("/"));
 		log->Write(String("        Drive model:      ").Append(device.GetName()));
