@@ -757,6 +757,73 @@ static Void CheckCoverArt()
 	boca.DeleteComponent(component);
 }
 
+/* The genre of a record. The lists have the votes for each genre.
+ */
+static Void CheckGenres()
+{
+	struct
+	{
+		const char	*artist;	// Genres of the artist.
+		const char	*release;	// Genres of the release.
+		const char	*group;		// Genres of the release group.
+		const char	*expected;
+	} genres[] =
+	{
+		{ "",						  "",				       "",							"" },
+		{ "",						  "",				       "americana=2,blues=2,rock=1",				"Americana" },
+		{ "folk rock=10,blues=1,americana=-1",		  "",				       "americana=2,blues=2,rock=1",				"Blues" },
+		{ "rock=40",					  "rock=2",			       "pop=3,rock=2,jazz=3",					"Rock" },
+		{ "rock=40",					  "jazz=1",			       "pop=0,rock=-1",						"Jazz" },
+		{ "rock=6,folk rock=10",			  "pop=0",			       "",							"Folk Rock" },
+		{ "pop=0,rock=-1",				  "",				       "",							"" },
+		{ "",						  "contemporary r&amp;b=1",	       "",							"Contemporary R&B" },
+		{ "singer-songwriter=1",			  "",				       "",							"Singer-Songwriter" },
+		{ "uk garage=1",				  "",				       "",							"UK Garage" },
+		{ "chanson fran\xC3\xA7" "aise=1",		  "",				       "",							"Chanson Fran\xC3\xA7" "aise" }
+	};
+
+	String::InputFormat	 inputFormat("UTF-8");
+
+	for (Int i = 0; i < (Int) (sizeof(genres) / sizeof(genres[0])); i++)
+	{
+		const char	*lists[] = { genres[i].artist, genres[i].release, genres[i].group };
+		String		 nodes[3];
+
+		for (Int j = 0; j < 3; j++)
+		{
+			const Array<String>	&entries = String(lists[j]).Explode(",");
+
+			foreach (const String &entry, entries)
+			{
+				if (entry != NIL) nodes[j].Append("<genre count=\"").Append(entry.Tail(entry.Length() - entry.Find("=") - 1)).Append("\"><name>").Append(entry.Head(entry.Find("="))).Append("</name></genre>");
+			}
+
+			if (nodes[j] != NIL) nodes[j] = String("<genre-list>").Append(nodes[j]).Append("</genre-list>");
+		}
+
+		/* The genres of an artist do not count for compilations.
+		 */
+		for (Int various = 0; various < 2; various++)
+		{
+			String	 xml = String("<?xml version=\"1.0\" encoding=\"UTF-8\"?><metadata><release id=\"").Append(releaseArIS).Append("\"><title>T</title><artist-credit><name-credit><artist id=\"")
+					      .Append(various ? "89ad4ac3-39f7-470e-963a-56509c546377" : "a")
+					      .Append("\"><name>A</name>").Append(nodes[0]).Append("</artist></name-credit></artist-credit>").Append(nodes[1])
+					      .Append("<release-group id=\"g\">").Append(nodes[2]).Append("</release-group>")
+					      .Append("<medium-list count=\"1\"><medium><position>1</position></medium></medium-list></release></metadata>");
+
+			char		*data = xml.ConvertTo("UTF-8");
+			XML::Document	 document;
+			RecordData	 record;
+
+			Check(document.ParseMemory((UnsignedByte *) data, strlen(data)) == Success() &&
+			      MusicBrainzParser::GetRecord(MusicBrainzParser::GetMetadataNode(document), String(releaseArIS).Append("/1"), NIL, Info(), record), "genre: record");
+
+			if	(!various)						       Check(record.disc.genre == genres[i].expected, String("genre: ").Append(genres[i].expected).Append(", not ").Append(record.disc.genre));
+			else if (String(genres[i].release) == NIL && String(genres[i].group) == NIL) Check(record.disc.genre == NIL, "genre: various artists");
+		}
+	}
+}
+
 /* The Mach clock conversion. PowerPC Macs have a timebase of about
  * 1000000000/33333333, Intel Macs 1/1 and Apple silicon 125/3.
  */
@@ -923,6 +990,7 @@ Int smooth::Main()
 	CheckReleaseDataFirst();
 	CheckBadResponses();
 	CheckNetworkHelpers();
+	CheckGenres();
 	CheckTicksToMilliseconds();
 	CheckComponent();
 	CheckCoverArt();

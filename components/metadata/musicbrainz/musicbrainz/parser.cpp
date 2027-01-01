@@ -20,6 +20,10 @@ const String	 BoCA::MusicBrainzParser::ProviderID	= "musicbrainz-metadata";
  */
 static const String	 CoverArtKey	= "COVERART";
 
+/* The artist of compilations. Its genres do not say anything.
+ */
+static const String	 VariousArtistsID = "89ad4ac3-39f7-470e-963a-56509c546377";
+
 /* Small helpers for the XML tree. Each of them accepts NIL.
  */
 static XML::Node *Child(XML::Node *node, const String &name)
@@ -197,6 +201,123 @@ static Bool FindMedium(XML::Node *metadata, const String &releaseID, Int positio
 	return release != NIL && medium != NIL;
 }
 
+/* A genre with the number of votes for it.
+ */
+class GenreVotes
+{
+	public:
+		String	 name;
+		Int	 votes;
+
+			 GenreVotes() { votes = 0; }
+};
+
+/* Add the votes in the genre list of a node to those of other nodes.
+ */
+static Void AddGenres(XML::Node *node, Array<GenreVotes> &genres)
+{
+	XML::Node	*list = Child(node, "genre-list");
+
+	for (Int i = 0; list != NIL && i < list->GetNOfNodes(); i++)
+	{
+		XML::Node	*genre = list->GetNthNode(i);
+
+		if (genre->GetName() != "genre" || TextOf(genre, "name") == NIL) continue;
+
+		GenreVotes	 entry;
+
+		entry.name  = TextOf(genre, "name");
+		entry.votes = Attribute(genre, "count").ToInt();
+
+		Bool	 known = False;
+
+		for (Int j = 0; j < genres.Length(); j++)
+		{
+			if (genres.GetNth(j).name != entry.name) continue;
+
+			genres.GetNthReference(j).votes += entry.votes;
+
+			known = True;
+		}
+
+		if (!known) genres.Add(entry);
+	}
+}
+
+/* MusicBrainz has genres in lower case. Start each word with a capital
+ * letter, as the genres of tags and other databases do.
+ */
+static String GetGenreTitle(const String &name)
+{
+	static const char	*abbreviations[] = { "aor", "ebm", "edm", "idm", "mpb", "uk", NIL };
+
+	String	 title;
+	String	 word;
+
+	for (Int i = 0; i <= name.Length(); i++)
+	{
+		Bool	 isSeparator = (i < name.Length() && (name[i] == ' ' || name[i] == '-' || name[i] == '/' || name[i] == '&'));
+
+		if (i < name.Length() && !isSeparator) { word.Append(name.SubString(i, 1)); continue; }
+
+		Bool	 isAbbreviation = False;
+
+		for (Int j = 0; abbreviations[j] != NIL; j++) if (word == abbreviations[j]) isAbbreviation = True;
+
+		if	(isAbbreviation)    title.Append(word.ToUpper());
+		else if (word.Length() > 0) title.Append(word.Head(1).ToUpper()).Append(word.Tail(word.Length() - 1));
+
+		if (isSeparator) title.Append(name.SubString(i, 1));
+
+		word = NIL;
+	}
+
+	return title;
+}
+
+/* The genre with the most votes for a release and its release group. If
+ * several have the same number, the votes for the artists decide. If the
+ * release has no genre, use the one with the most votes for the artists.
+ */
+static String GetGenre(XML::Node *release)
+{
+	Array<GenreVotes>	 genres;
+	Array<GenreVotes>	 artistGenres;
+
+	AddGenres(release, genres);
+	AddGenres(Child(release, "release-group"), genres);
+
+	XML::Node	*credit = Child(release, "artist-credit");
+
+	for (Int i = 0; credit != NIL && i < credit->GetNOfNodes(); i++)
+	{
+		XML::Node	*artist = Child(credit->GetNthNode(i), "artist");
+
+		if (Attribute(artist, "id") != VariousArtistsID) AddGenres(artist, artistGenres);
+	}
+
+	/* A genre can have zero or less votes if users voted against it.
+	 */
+	GenreVotes	 best;
+	Int		 bestArtistVotes = 0;
+
+	foreach (const GenreVotes &genre, genres)
+	{
+		Int	 artistVotes = 0;
+
+		foreach (const GenreVotes &artistGenre, artistGenres) if (artistGenre.name == genre.name) artistVotes = artistGenre.votes;
+
+		if (genre.votes <= 0 || genre.votes < best.votes || (genre.votes == best.votes && artistVotes <= bestArtistVotes)) continue;
+
+		best		= genre;
+		bestArtistVotes = artistVotes;
+	}
+
+	if (best.votes == 0) foreach (const GenreVotes &genre, artistGenres) if (genre.votes > best.votes) best = genre;
+
+	return GetGenreTitle(best.name);
+}
+
 /* Fill the disc fields of a record from a release and one of its media.
  */
 static Void GetDiscInfo(XML::Node *release, XML::Node *medium, const MusicBrainzTOC *toc, Info &disc)
@@ -209,6 +330,7 @@ static Void GetDiscInfo(XML::Node *release, XML::Node *medium, const MusicBrainz
 
 	disc.album  = TextOf(release, "title");
 	disc.artist = artist;
+	disc.genre  = GetGenre(release);
 
 	Info::AddOtherInfo(&disc, INFO_ALBUMARTIST, artist);
 	Info::AddOtherInfo(&disc, INFO_SORT_ALBUMARTIST, sortArtist);

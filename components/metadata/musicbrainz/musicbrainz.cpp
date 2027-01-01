@@ -79,7 +79,7 @@ Int BoCA::MusicBrainz::GetQueryKeys() const
  */
 static String GetDiscIDPath(const BoCA::MusicBrainzTOC &toc)
 {
-	return String("/ws/2/discid/").Append(toc.GetDiscID()).Append("?inc=artist-credits+recordings+labels+release-groups+isrcs");
+	return String("/ws/2/discid/").Append(toc.GetDiscID()).Append("?inc=artist-credits+recordings+labels+release-groups+isrcs+genres");
 }
 
 /* Query by release ID if the known data has one, else by disc ID.
@@ -127,7 +127,7 @@ Int BoCA::MusicBrainz::Query(const RecordData &nKnown, Array<MetadataMatch> &mat
 			return METADATA_QUERY_RESULT_ERROR;
 		}
 
-		path = String("/ws/2/release/").Append(releaseID).Append("?inc=artist-credits+recordings+labels+release-groups+isrcs+discids");
+		path = String("/ws/2/release/").Append(releaseID).Append("?inc=artist-credits+recordings+labels+release-groups+isrcs+discids+genres");
 	}
 	else if (haveTOC)
 	{
