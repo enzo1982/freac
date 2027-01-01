@@ -134,7 +134,7 @@
       <section name="Encode">
 	<entry id="1500" string="Start encoding">Rozpocznij konwersję</entry>
 	<entry id="1501" string="Start encoding (deleting original files)">Rozpocznij konwersję (z usuwaniem plików źródłowych)</entry>
-	<entry id="1502" string="Start encoding with">Rozpocznij konwersję z</entry>
+	<entry id="1502" string="Start encoding with">Rozpocznij konwersję za pomocą</entry>
 	<entry id="1503" string="Pause/resume encoding">Wstrzymaj/wznów konwersję</entry>
 	<entry id="1504" string="Stop encoding">Zatrzymaj konwersję</entry>
 	<entry id="1505" string="Encoder options">Ustawienia konwertera</entry>
@@ -197,9 +197,9 @@
       <entry id="3019" string="Interpret string as">Interpretuj łańcuch jako</entry>
       <entry id="3020" string="selected tracks">wybrane utwory</entry>
       <entry id="3021" string="Adjust upper/lower case">Koryguj wielkie/małe litery</entry>
-      <entry id="3022" string="all words upper case">wszystko wielkimi literami</entry>
-      <entry id="3023" string="long words upper case">długie wyrazy wielkimi literami</entry>
-      <entry id="3024" string="first letter upper case">zaczynaj wielką literą</entry>
+      <entry id="3022" string="all words upper case">wszystkie wyrazy wielką literą</entry>
+      <entry id="3023" string="long words upper case">długie wyrazy wielką literą</entry>
+      <entry id="3024" string="first letter upper case">pierwsza litera wielka</entry>
       <entry id="3025" string="all lower case">wszystko małymi literami</entry>
       <entry id="3026" string="all upper case">wszystko wielkimi literami</entry>
       <entry id="3027" string="Select the folder in which the encoded files will be placed">Wybierz katalog docelowy dla konwertowanych plików</entry>
@@ -232,7 +232,7 @@
 
       <section name="Decoder">
 	<entry id="3060" string="Active decoder">Bieżący dekoder</entry>
-	<entry id="3061" string="none">nieznany</entry>
+	<entry id="3061" string="none">brak</entry>
       </section>
 
       <section name="Filters">
@@ -320,13 +320,13 @@
 
       <section name="Query">
 	<entry id="4000" string="Online database query">Zapytanie do bazy danych online</entry>
-	<entry id="4001" string="Querying %1">Wysyłanie zapytania %1</entry>
+	<entry id="4001" string="Querying %1">Wysyłanie zapytania do %1</entry>
 	<entry id="4002" string="No record for this disc was found in the online databases.">Nie znaleziono rekordu dla tej płyty w bazach danych online.</entry>
 	<entry id="4003" string="Would you like to perform this query again later?">Chcesz ponowić wysłanie tego zapytania później?</entry>
 	<entry id="4004" string="Would you like to perform the remaining queries again later?">Chcesz ponowić wysłanie pozostałych zapytań później?</entry>
-	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">Dostawca metadanych nie jest włączony. Włącz go na stronie wyszukiwania metadanych w oknie konfiguracji.</entry>
-	<entry id="4007" string="Multiple matches found">Znaleziono kilka wpisów pasujących do wzorca</entry>
-	<entry id="4008" string="No exact matches found">Brak danych pasujących do wzorca</entry>
+	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">Żaden dostawca metadanych nie jest włączony. Włącz dostawcę na stronie Wyszukiwanie metadanych w oknie konfiguracji.</entry>
+	<entry id="4007" string="Multiple matches found">Znaleziono kilka pasujących wpisów</entry>
+	<entry id="4008" string="No exact matches found">Nie znaleziono dokładnie pasujących wpisów</entry>
 	<entry id="4009" string="Matches">Znalezione wpisy</entry>
 	<entry id="4010" string="Select the entry that best fits your CD">Wybierz wpis najlepiej odpowiadający płycie CD</entry>
 	<entry id="4011" string="Provider">Dostawca</entry>
@@ -337,7 +337,7 @@
 	<entry id="4019" string="Preview">Podgląd</entry>
 	<entry id="4020" string="loading preview">ładowanie podglądu</entry>
 	<entry id="4021" string="Unable to load preview.">Nie można załadować podglądu.</entry>
-	<entry id="4022" string="Or look up an entry by its release ID or URL">Lub wyszukaj wpis używając jego ID wydania lub URL</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">Lub wyszukaj wpis, używając jego ID wydania lub URL</entry>
 	<entry id="4023" string="ID or URL">ID lub URL</entry>
 	<entry id="4024" string="Look up">Wyszukaj</entry>
 	<entry id="4025" string="Looking up">Wyszukiwanie</entry>
@@ -347,19 +347,21 @@
 	<entry id="4029" string="Look up a release">Wyszukaj wydanie</entry>
 	<entry id="4030" string="The online databases could not be queried for %1.">Nie można przeprowadzić zapytania do baz danych online dla %1.</entry>
 	<entry id="4031" string="No provider can look up %1 automatically.">Brak dostawcy, który mógłby automatycznie wyszukać %1.</entry>
+	<entry id="4032" string="Downloading album art">Pobieranie okładki</entry>
+	<entry id="4033" string="loading album art">ładowanie okładki</entry>
       </section>
 
       <section name="Queue">
-	<entry id="4100" string="%1 tracks, disc ID %2">%1 ścieżek, ID płyty %2</entry>
+	<entry id="4100" string="%1 tracks, disc ID %2">Liczba ścieżek: %1, ID płyty: %2</entry>
 	<entry id="4101" string="Queued queries">Zapytania w kolejce</entry>
 	<entry id="4102" string="Discs to look up">Płyty do wyszukania</entry>
 	<entry id="4104" string="Remove entry">Usuń wpis</entry>
 	<entry id="4105" string="Query">Wyślij</entry>
 	<entry id="4106" string="Query all">Wyślij wszystkie</entry>
 	<entry id="4107" string="Querying CD information">Wysyłanie zapytania o płytę CD</entry>
-	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">Brak ścieżki tej płyty na liście zadań. Dodaj płytę lub jej pliki i wyślij zapytanie ponownie.</entry>
-	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">Brak ścieżki %1 oczekujących płyt na liście zadań. Dodaj płyty lub ich pliki i wyślij zapytanie ponownie.</entry>
-	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">Nie znaleziono rekordu dla %1 oczekujących płyt w bazach danych online.</entry>
+	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">Na liście zadań nie ma żadnej ścieżki z tej płyty. Dodaj płytę lub jej pliki i wyślij zapytanie ponownie.</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">Na liście zadań nie ma żadnych ścieżek z oczekujących płyt (liczba płyt: %1). Dodaj płyty lub ich pliki i wyślij zapytanie ponownie.</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">Nie znaleziono w bazach danych online rekordów dla oczekujących płyt (liczba płyt: %1).</entry>
 	<entry id="4112" string="Unable to save the queue of metadata queries.">Nie można zapisać kolejki zapytań dotyczących metadanych.</entry>
       </section>
 
@@ -402,10 +404,11 @@
 
 	<section name="Query">
 	  <section name="Errors">
-	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Przy połączeniu z serwerem freedb wystąpił błąd.</entry>
+	    <entry id="4540" string="Some error occurred trying to connect to the freedb server.">Podczas łączenia z serwerem freedb wystąpił błąd.</entry>
 	    <entry id="4541" string="Unable to read the local CDDB database.">Nie można odczytać z lokalnej bazy danych CDDB.</entry>
 	    <entry id="4542" string="The record ID %1 is not valid.">ID rekordu %1 jest nieprawidłowy.</entry>
 	    <entry id="4543" string="The record %1 is not in the result of the last query.">Rekord %1 nie znajduje się w wyniku ostatniego zapytania.</entry>
+	    <entry id="4544" string="Unable to download album art.">Nie można pobrać okładki.</entry>
 	  </section>
 	</section>
 
@@ -439,7 +442,7 @@
 	  </section>
 
 	  <section name="Errors">
-	    <entry id="4580" string="Please enter a valid eMail address.">Wprowadź poprawny adres email.</entry>
+	    <entry id="4580" string="Please enter a valid eMail address.">Wprowadź poprawny adres e-mail.</entry>
 	    <entry id="4581" string="The freedb CDDBP protocol cannot be used over HTTP&#10;Forward proxies!&#10;&#10;Would you like to change the protocol to HTTP?">Protokół CDDBP freedb nie może być zastosowany na&#10;serwerach proxy HTTP!&#10;&#10;Zmienić protokół na HTTP?</entry>
 	  </section>
 	</section>
@@ -477,6 +480,7 @@
 	  <entry id="4703" string="The record %1 is not in the answer of the server.">Rekord %1 nie znajduje się w odpowiedzi serwera.</entry>
 	  <entry id="4704" string="The disc has no table of contents.">Płyta nie ma spisu zawartości.</entry>
 	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 nie jest poprawnym ID wydania w MusicBrainz.</entry>
+	  <entry id="4706" string="Unable to download album art.">Nie można pobrać okładki.</entry>
 	</section>
 
 	<section name="Configuration">
@@ -486,6 +490,40 @@
 
 	  <section name="Errors">
 	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">Wprowadź adres serwera zaczynający się od http:// lub https://.</entry>
+	  </section>
+	</section>
+      </section>
+
+      <section name="Album art">
+
+	<section name="Configuration">
+	  <entry id="4800" string="Album art">Okładka</entry>
+	  <entry id="4801" string="Enable Cover Art Archive lookup">Włącz wyszukiwanie w Cover Art Archive</entry>
+	  <entry id="4802" string="Cover Art Archive URL">Adres URL Cover Art Archive</entry>
+	  <entry id="4803" string="Album art size">Rozmiar okładki</entry>
+	  <entry id="4804" string="%1 pixels">%1 pikseli</entry>
+	  <entry id="4805" string="Original size">Oryginalny rozmiar</entry>
+	  <entry id="4806" string="Album art types">Rodzaje okładek</entry>
+
+	  <section name="Types">
+	    <entry id="4810" string="Front">Przód</entry>
+	    <entry id="4811" string="Back">Tył</entry>
+	    <entry id="4812" string="Booklet">Książeczka</entry>
+	    <entry id="4813" string="Medium">Nośnik</entry>
+	    <entry id="4814" string="Tray">Tacka</entry>
+	    <entry id="4815" string="Obi">Obi</entry>
+	    <entry id="4816" string="Spine">Grzbiet</entry>
+	    <entry id="4817" string="Track">Utwór</entry>
+	    <entry id="4818" string="Liner">Koperta wewnętrzna</entry>
+	    <entry id="4819" string="Sticker">Naklejka</entry>
+	    <entry id="4820" string="Poster">Plakat</entry>
+	    <entry id="4821" string="Matrix/Runout">Numer matrycy</entry>
+	    <entry id="4822" string="Top">Góra</entry>
+	    <entry id="4823" string="Bottom">Dół</entry>
+	    <entry id="4824" string="Panel">Panel</entry>
+	    <entry id="4825" string="Watermark">Znak wodny</entry>
+	    <entry id="4826" string="Raw/Unedited">Nieedytowane</entry>
+	    <entry id="4827" string="Other">Inne</entry>
 	  </section>
 	</section>
       </section>
@@ -571,13 +609,13 @@
 
       <section name="Cue Sheets">
 	<entry id="5250" string="Cue sheets">Arkusze cue</entry>
-	<entry id="5251" string="Create cue sheets">Utwórz pliki cue</entry>
+	<entry id="5251" string="Create cue sheets">Utwórz arkusze cue</entry>
 	<entry id="5252" string="Embedded cue sheets">Osadzone arkusze cue</entry>
 	<entry id="5253" string="Read cue sheets embedded in metadata">Czytaj arkusze cue osadzone w metadanych</entry>
 	<entry id="5254" string="Prefer cue sheets over chapter information">Priorytet arkuszy cue nad informacjami o rozdziałach</entry>
 	<entry id="5255" string="Output folder and filenames">Folder wyjściowy i nazwy plików</entry>
 	<entry id="5256" string="Note">Informacja</entry>
-	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Ustawienia folderu wyjściowego i nazw plików cue są dostępne w sekcji List odtwarzania.</entry>
+	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">Ustawienia folderu wyjściowego i nazw plików cue są dostępne w sekcji Listy odtwarzania.</entry>
       </section>
 
       <section name="Metadata">
@@ -659,7 +697,7 @@
 	  <entry id="5663" string="Sampling rate">Próbkowanie</entry>
 	  <entry id="5664" string="Channels">Kanały</entry>
 	  <entry id="5665" string="Sample resolution">Rozdzielczość próbki</entry>
-	  <entry id="5666" string="CD drive">Dysk</entry>
+	  <entry id="5666" string="CD drive">Stacja CD</entry>
 	  <entry id="5667" string="Disc ID">ID płyty</entry>
 	</section>
       </section>
@@ -742,10 +780,10 @@
       <entry id="7113" string="Unsupported audio format">Nieobsługiwany format audio</entry>
       <entry id="7114" string="Unknown error">Nieznany błąd</entry>
       <entry id="7115" string="Unable to load NT SCSI drivers! CD ripping disabled!">Nie można załadować sterowników SCSI NT! Zgrywanie płyt CD zostało wyłączone!</entry>
-      <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">Nie można otworzyć pliku %1&#10;&#10;Błąd %2</entry>
-      <entry id="7117" string="Cannot play a CD track while ripping from the same drive!">Nie można odtwarzać utworu z CD podczas zgrywania z tej samej płyty!</entry>
-      <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">Nie można rozpocząć zgrywania, gdy odtwarzany jest utwór z tej samej płyty!</entry>
-      <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">Obsługa CDDB jest wyłączona! Uaktywnij zdalną&#10;bądź lokalna bazę CDDB w opcjach konfiguracji.</entry>
+      <entry id="7116" string="Unable to open file: %1&#10;&#10;Error: %2">Nie można otworzyć pliku: %1&#10;&#10;Błąd: %2</entry>
+      <entry id="7117" string="Cannot play a CD track while ripping from the same drive!">Nie można odtwarzać utworu z CD podczas zgrywania z tej samej stacji!</entry>
+      <entry id="7118" string="Cannot start ripping while playing a track from the same drive!">Nie można rozpocząć zgrywania, gdy odtwarzany jest utwór z tej samej stacji!</entry>
+      <entry id="7119" string="CDDB support is disabled! Please enable local or&#10;remote CDDB support in the configuration dialog.">Obsługa CDDB jest wyłączona! Uaktywnij zdalną&#10;bądź lokalną bazę CDDB w opcjach konfiguracji.</entry>
       <entry id="7120" string="Remote CDDB support is disabled! Please enable&#10;remote CDDB support in the configuration dialog.">Obsługa zdalnej bazy CDDB jest wyłączona! Uaktywnij&#10;obsługę zdalnej bazy CDDB w opcjach konfiguracji.</entry>
       <entry id="7121" string="Access to CD-ROM drives was denied by Windows.&#10;&#10;Please contact your system administrator in order&#10;to be granted the right to access the CD-ROM drive.">System Windows odmawia dostępu do stacji CD-ROM.&#10;&#10;Skontaktuj się z administratorem systemu&#10;celem uzyskania dostępu do stacji CD-ROM.</entry>
       <entry id="7122" string="No configuration dialog available for:&#10;&#10;%1">Okno dialogowe konfiguracji niedostępne dla:&#10;&#10;%1</entry>
@@ -768,7 +806,7 @@
       <section name="Format">
 	<entry id="8100" string="Select sample format">Wybierz format próbkowania</entry>
 	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">Wybrane utwory mają różne formaty próbkowania.&#10;Wybierz pożądany format próbkowania pliku wyjściowego:</entry>
-	<entry id="8102" string="Select">Przeglądaj</entry>
+	<entry id="8102" string="Select">Wybierz</entry>
       </section>
 
       <section name="Errors">
@@ -798,7 +836,7 @@
 	<entry id="8317" string="Repeat end of previous part at beginning of each part">Powtórz koniec poprzedniej części na początku nowej</entry>
 	<entry id="8318" string="Repeat duration">Długość powtórzenia</entry>
 	<entry id="8319" string="Output filenames">Nazwy plików wyjściowych</entry>
-	<entry id="8320" string="Filename pattern">Wzorzec nazwy plików</entry>
+	<entry id="8320" string="Filename pattern">Wzór nazw plików</entry>
 	<entry id="8321" string="Convert">Konwertuj</entry>
 	<entry id="8322" string="Save">Zapisz</entry>
       </section>
@@ -827,7 +865,7 @@
       <entry id="9019" string="samples">próbek</entry>
       <entry id="9020" string="Read ISRC when adding tracks to joblist">Odczytaj ISRC podczas dodawania utworów do listy</entry>
       <entry id="9021" string="Spin up before ripping">Rozpędź płytę przed zgrywaniem</entry>
-      <entry id="9022" string="%1 seconds">Sekundy: %1</entry>
+      <entry id="9022" string="%1 seconds">%1 s</entry>
     </section>
 
     <section name="Components">
@@ -1058,15 +1096,15 @@
 	  <entry id="34300" string="Signal processing">Przetwarzanie sygnału</entry>
 	  <entry id="34301" string="Window function(s)">Okno czasowe</entry>
 	  <entry id="34302" string="Note">Uwaga</entry>
-	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">możesz podać kilka funkcji, oddzielając je średnikami.</entry>
+	  <entry id="34303" string="You can specify multiple functions separated by semicolons.">Możesz podać kilka funkcji, oddzielając je średnikami.</entry>
 	  <entry id="34304" string="Linear predictor">Przewidywanie liniowe</entry>
 	  <entry id="34305" string="Maximum LPC order">Maksymalny rząd LPC</entry>
 	  <entry id="34306" string="disabled">wyłączone</entry>
 	  <entry id="34307" string="Exhaustive model search">Dokładne wyszukiwanie modelowe</entry>
-	  <entry id="34308" string="Quantized LPC precision">Kwantyzowana dokładność LPC</entry>
+	  <entry id="34308" string="Quantized LPC precision">Dokładność kwantyzacji LPC</entry>
 	  <entry id="34309" string="auto">automat.</entry>
 	  <entry id="34310" string="Optimize LPC quantization">Optymalizuj kwantyzację LPC</entry>
-	  <entry id="34311" string="Residual coding">Konwersja pozostałości</entry>
+	  <entry id="34311" string="Residual coding">Kodowanie sygnału resztkowego</entry>
 	  <entry id="34312" string="Minimum partition order">Minimalny rząd podziału</entry>
 	  <entry id="34313" string="Maximum partition order">Maksymalny rząd podziału</entry>
 	</section>
@@ -1196,7 +1234,7 @@
 	<entry id="50001" string="Number format">Format liczby</entry>
 	<entry id="50002" string="Sample resolution">Rozdzielczość próbki</entry>
 	<entry id="50003" string="bit">b</entry>
-	<entry id="50004" string="unsigned">niepodpisana</entry>
+	<entry id="50004" string="unsigned">bez znaku</entry>
 	<entry id="50005" string="Integer">całkowita</entry>
 	<entry id="50006" string="Float">zmiennoprzecinkowa</entry>
 	<entry id="50007" string="Dithering">Dithering</entry>
@@ -1224,11 +1262,11 @@
 	<entry id="50302" string="Pitch">Tonacja</entry>
 	<entry id="50303" string="Semitones">Półtony</entry>
 	<entry id="50304" string="Advanced options">Opcje zaawansowane</entry>
-	<entry id="50305" string="Transient detection">Wykrywanie transjentu</entry>
+	<entry id="50305" string="Transient detection">Wykrywanie transjentów</entry>
 	<entry id="50306" string="Compound">złożone</entry>
 	<entry id="50307" string="Percussive">perkusyjne</entry>
 	<entry id="50308" string="Soft">miękkie</entry>
-	<entry id="50309" string="Transient handling">Działanie na transjencie</entry>
+	<entry id="50309" string="Transient handling">Obsługa transjentów</entry>
 	<entry id="50310" string="Crisp">ostre</entry>
 	<entry id="50311" string="Mixed">mieszane</entry>
 	<entry id="50312" string="Smooth">łagodne</entry>
@@ -1237,10 +1275,10 @@
 	<entry id="50315" string="Short">krótkie</entry>
 	<entry id="50316" string="Long">długie</entry>
 	<entry id="50317" string="Use time-domain smoothing">Użyj wygładzania w dziedzinie czasu</entry>
-	<entry id="50318" string="Phase handling">Działanie na fazie</entry>
+	<entry id="50318" string="Phase handling">Obsługa fazy</entry>
 	<entry id="50319" string="Laminar">laminarne</entry>
 	<entry id="50320" string="Independent">niezależne</entry>
-	<entry id="50321" string="Formant handling">Działanie na formancie</entry>
+	<entry id="50321" string="Formant handling">Obsługa formantów</entry>
 	<entry id="50322" string="Shift">przesuń</entry>
 	<entry id="50323" string="Preserve">zachowaj</entry>
 	<entry id="50324" string="Pitch processing">Przetwarzanie tonacji</entry>
@@ -1315,7 +1353,7 @@
 	<entry id="70021" string="configured by offset detection">ustawiony przez wykrycie offsetu</entry>
 	<entry id="70022" string="manually configured">ustawiony ręcznie</entry>
 	<entry id="70023" string="not present">nie występuje</entry>
-	<entry id="70024" string="not detected">nie wykryty</entry>
+	<entry id="70024" string="not detected">niewykryty</entry>
 	<entry id="70025" string="disabled">wyłączone</entry>
 	<entry id="70026" string="Options">Ustawienia</entry>
 	<entry id="70027" string="Notify when a disc is not found in the database">Powiadamiaj, gdy płyta nie zostanie odnaleziona w bazie</entry>
@@ -1327,7 +1365,7 @@
 	  <entry id="70052" string="Do not ask again">Nie pytaj ponownie</entry>
 	  <entry id="70053" string="AccurateRip offset detection">Wykrywanie offsetu przez AccurateRip</entry>
 	  <entry id="70054" string="The inserted disc could not be found in the AccurateRip database.">Włożona płyta nie została znaleziona w bazie danych AccurateRip.</entry>
-	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">Włóż inną płytę do stacji CD i kliknij OK.&#10;&#10;Płyta musi znajdować się w bazie danych AccurateRip. Szansa na to jest największa&#10;w przypadku popularnych płyt CD, które mogły być wcześniej zgrane przez innych użytkowników.</entry>
+	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">Włóż inną płytę do stacji CD i kliknij Akceptuj.&#10;&#10;Płyta musi znajdować się w bazie danych AccurateRip. Szansa na to jest największa&#10;w przypadku popularnych płyt CD, które mogły być wcześniej zgrane przez innych użytkowników.</entry>
 	  <entry id="70056" string="Offset detection needs to check another disc.">Wykrywanie offsetu wymaga sprawdzenia innej płyty.</entry>
 	  <entry id="70057" string="The drive offset has been successfully detected and configured to %1 samples.">Offset napędu został pomyślnie wykryty i ustawiony na liczbę próbek równą %1.</entry>
 	  <entry id="70058" string="All tracks successfully verified with AccurateRip.">Wszystkie utwory zostały pozytywnie zweryfikowane przez AccurateRip.</entry>
@@ -1441,11 +1479,11 @@
 	</section>
 
 	<section name="Bitcoin">
-	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">Zeskanuj albo kliknij kod QR, lub skopiuj poniższy adres,&#10;aby wpłacić darowiznę w bitcoinach:</entry>
+	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">Zeskanuj albo kliknij kod QR lub skopiuj poniższy adres,&#10;aby wpłacić darowiznę w bitcoinach:</entry>
 	</section>
 
 	<section name="Ethereum">
-	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">Zeskanuj albo kliknij kod QR, lub skopiuj poniższy adres,&#10;aby wpłacić darowiznę w ethereum:</entry>
+	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">Zeskanuj albo kliknij kod QR lub skopiuj poniższy adres,&#10;aby wpłacić darowiznę w ethereum:</entry>
 	  <entry id="100401" string="This address also accepts Ether Classic and ERC20 tokens.">Ten adres przyjmuje także tokeny Ether Classic i ERC20.</entry>
 	</section>
 
@@ -1470,7 +1508,7 @@
 	<entry id="102004" string="Save downloaded video files">Zapisz pobrane pliki wideo</entry>
 	<entry id="102005" string="Video downloads">Pobrane filmy</entry>
 	<entry id="102006" string="Downloaded tracks">Pobrane utwory</entry>
-	<entry id="102007" string="Uploader">Wysłane za pomocą</entry>
+	<entry id="102007" string="Uploader">Przesyłający</entry>
 	<entry id="102008" string="Video URL">URL filmu</entry>
 	<entry id="102009" string="Video title">Tytuł filmu</entry>
 	<entry id="102010" string="Video description">Opis filmu</entry>
@@ -1523,7 +1561,7 @@
 	  <entry id="103105" string="Type">Typ</entry>
 	  <entry id="103106" string="Description">Opis</entry>
 	  <entry id="103107" string="Add">Dodaj</entry>
-	  <entry id="103108" string="Remove">Usuń z listy</entry>
+	  <entry id="103108" string="Remove">Usuń</entry>
 	</section>
 
 	<section name="Details">
@@ -1549,7 +1587,7 @@
 	  <entry id="103303" string="Media type">Rodzaj nośnika</entry>
 	  <entry id="103304" string="Catalog number">Numer katalogowy</entry>
 	  <entry id="103305" string="Barcode">Kod paskowy</entry>
-	  <entry id="103307" string="Webpage URLs">Adres URL strony</entry>
+	  <entry id="103307" string="Webpage URLs">Adresy URL stron</entry>
 	  <entry id="103308" string="Artist webpage">Strona WWW wykonawcy</entry>
 	  <entry id="103309" string="Publisher webpage">Strona WWW wydawcy</entry>
 	  <entry id="103310" string="Internet radio station">Internetowa stacja radiowa</entry>
@@ -1573,8 +1611,8 @@
 	</section>
 
 	<section name="Errors">
-	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">Nie można otworzyć pliku %1&#10;&#10;Błąd %2</entry>
-	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">Nie można zaktualizować znacznika %1&#10;&#10;Błąd %2</entry>
+	  <entry id="103500" string="Unable to open file: %1&#10;&#10;Error: %2">Nie można otworzyć pliku: %1&#10;&#10;Błąd: %2</entry>
+	  <entry id="103501" string="Unable to update tag: %1&#10;&#10;Error: %2">Nie można zaktualizować znacznika: %1&#10;&#10;Błąd: %2</entry>
 	</section>
 
 	<section name="Value list">
