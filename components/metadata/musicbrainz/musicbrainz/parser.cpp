@@ -20,9 +20,14 @@ const String	 BoCA::MusicBrainzParser::ProviderID	= "musicbrainz-metadata";
  */
 static const String	 CoverArtKey	= "COVERART";
 
-/* The artist of compilations. Its genres do not say anything.
+/* The artist of compilations. Its genres do not say anything, and it
+ * has no website.
  */
 static const String	 VariousArtistsID = "89ad4ac3-39f7-470e-963a-56509c546377";
+
+/* The label of releases without one.
+ */
+static const String	 NoLabelID	  = "157afde4-4bf5-4039-8ad2-5a15acc85176";
 
 /* Small helpers for the XML tree. Each of them accepts NIL.
  */
@@ -436,6 +441,199 @@ static Void GetTrackInfo(XML::Node *mediumTrack, Int numTracks, Info &track)
 	foreach (const String &id, artistIDs) Info::AddOtherInfo(&track, INFO_MUSICBRAINZ_ARTISTID, id);
 }
 
+/* Whether a relation has an attribute, such as "assistant".
+ */
+static Bool HasAttribute(XML::Node *relation, const String &name)
+{
+	XML::Node	*list = Child(relation, "attribute-list");
+
+	for (Int i = 0; list != NIL && i < list->GetNOfNodes(); i++)
+	{
+		if (list->GetNthNode(i)->GetName() == "attribute" && list->GetNthNode(i)->GetContent() == name) return True;
+	}
+
+	return False;
+}
+
+/* The relations of a node to targets of a type, such as "artist".
+ */
+static Void GetRelations(XML::Node *node, const String &targetType, Array<XML::Node *, Void *> &relations)
+{
+	for (Int i = 0; node != NIL && i < node->GetNOfNodes(); i++)
+	{
+		XML::Node	*list = node->GetNthNode(i);
+
+		if (list->GetName() != "relation-list" || Attribute(list, "target-type") != targetType) continue;
+
+		for (Int j = 0; j < list->GetNOfNodes(); j++)
+		{
+			if (list->GetNthNode(j)->GetName() == "relation") relations.Add(list->GetNthNode(j));
+		}
+	}
+}
+
+/* A performer with the instruments or the kind of vocals, as in
+ * "Jay Berliner (acoustic guitar)".
+ */
+static String GetPerformer(XML::Node *relation, const String &type, const String &name)
+{
+	XML::Node	*list = Child(relation, "attribute-list");
+	Array<String>	 roles;
+
+	for (Int i = 0; list != NIL && i < list->GetNOfNodes(); i++)
+	{
+		String	 role = list->GetNthNode(i)->GetContent();
+
+		if (list->GetNthNode(i)->GetName() == "attribute" && role != "guest" && role != "solo" && role != "additional") roles.Add(role);
+	}
+
+	if (roles.Length() == 0 && type == "vocal") roles.Add("vocals");
+	if (roles.Length() == 0)		    return name;
+
+	return String(name).Append(" (").Append(String::Implode(roles, ", ")).Append(")");
+}
+
+/* The fields for the types of relations to artists. A writer wrote the
+ * music, the lyrics or both, so it has a separate rule.
+ */
+static const struct { const char *type; const char *key; } CreditFields[] =
+{
+	{ "composer",		  INFO_COMPOSER	 },
+
+	{ "lyricist",		  INFO_LYRICIST	 },
+	{ "librettist",		  INFO_LYRICIST	 },
+
+	{ "arranger",		  INFO_ARRANGER	 },
+	{ "instrument arranger",  INFO_ARRANGER	 },
+	{ "vocal arranger",	  INFO_ARRANGER	 },
+	{ "orchestrator",	  INFO_ARRANGER	 },
+
+	{ "remixer",		  INFO_REMIXER	 },
+	{ "mix-DJ",		  INFO_REMIXER	 },
+
+	{ "producer",		  INFO_PRODUCER	 },
+
+	{ "engineer",		  INFO_ENGINEER	 },
+	{ "audio",		  INFO_ENGINEER	 },
+	{ "sound",		  INFO_ENGINEER	 },
+	{ "balance",		  INFO_ENGINEER	 },
+	{ "recording",		  INFO_ENGINEER	 },
+	{ "mix",		  INFO_ENGINEER	 },
+	{ "mastering",		  INFO_ENGINEER	 },
+
+	{ "conductor",		  INFO_CONDUCTOR },
+	{ "chorus master",	  INFO_CONDUCTOR },
+
+	{ "performing orchestra", INFO_BAND	 },
+
+	{ "performer",		  INFO_PERFORMER },
+	{ "instrument",		  INFO_PERFORMER },
+	{ "vocal",		  INFO_PERFORMER }
+};
+
+static const Int	 NumCreditFields = sizeof(CreditFields) / sizeof(CreditFields[0]);
+
+/* Add the people of a release, recording or work to the fields of a disc
+ * or track. Assistants and executive producers are left out, as the
+ * fields cannot tell them from the others. People get their main name,
+ * not the one credited, so that it is the same for all tracks and fits
+ * the sort name.
+ */
+static Void AddCredits(XML::Node *node, Bool hasLyrics, Info &info)
+{
+	Array<XML::Node *, Void *> relations;
+
+	GetRelations(node, "artist", relations);
+
+	for (Int i = 0; i < relations.Length(); i++)
+	{
+		XML::Node	*relation = relations.GetNth(i);
+		String		 type	  = Attribute(relation, "type");
+		String		 name	  = TextOf(Child(relation, "artist"), "name");
+
+		if (HasAttribute(relation, "assistant") || HasAttribute(relation, "executive")) continue;
+
+		if (type == "composer" || type == "writer") Info::AddOtherInfo(&info, INFO_SORT_COMPOSER, TextOf(Child(relation, "artist"), "sort-name"));
+
+		if (type == "writer")
+		{
+			Info::AddOtherInfo(&info, INFO_COMPOSER, name);
+
+			if (hasLyrics) Info::AddOtherInfo(&info, INFO_LYRICIST, name);
+		}
+
+		for (Int j = 0; j < NumCreditFields; j++)
+		{
+			String	 key = CreditFields[j].key;
+
+			if (type != CreditFields[j].type || (key == INFO_LYRICIST && !hasLyrics)) continue;
+
+			Info::AddOtherInfo(&info, key, key == INFO_PERFORMER ? GetPerformer(relation, type, name) : name);
+		}
+	}
+}
+
+/* Add the copyright of a release or recording, as in "2019 Exile
+ * Productions Ltd.". The field is for the copyright of the sound, so
+ * that of the release is used only if there is no other.
+ */
+static Void AddCopyright(XML::Node *node, Info &info)
+{
+	static const char	*types[]   = { "phonographic copyright", "copyright", NIL };
+	static const char	*targets[] = { "label", "artist", NIL };
+
+	for (Int i = 0; types[i] != NIL && !info.HasOtherInfo(INFO_COPYRIGHT); i++)
+	{
+		for (Int j = 0; targets[j] != NIL; j++)
+		{
+			Array<XML::Node *, Void *> relations;
+
+			GetRelations(node, targets[j], relations);
+
+			for (Int k = 0; k < relations.Length(); k++)
+			{
+				XML::Node	*relation = relations.GetNth(k);
+				String		 name	  = TextOf(relation, "target-credit");
+				String		 year	  = TextOf(relation, "begin").Head(4);
+
+				if (name == NIL) name = TextOf(Child(relation, targets[j]), "name");
+
+				if (Attribute(relation, "type") != types[i] || name == NIL) continue;
+
+				Info::AddOtherInfo(&info, INFO_COPYRIGHT, year != NIL ? String(year).Append(" ").Append(name) : name);
+			}
+		}
+	}
+}
+
+/* Add the details of a recording and of the works that it is a
+ * performance of.
+ */
+static Void AddRecordingDetails(XML::Node *recording, Info &track)
+{
+	Array<XML::Node *, Void *> relations;
+
+	GetRelations(recording, "work", relations);
+
+	for (Int i = 0; i < relations.Length(); i++)
+	{
+		XML::Node	*relation = relations.GetNth(i);
+		XML::Node	*work	  = Child(relation, "work");
+
+		if (Attribute(relation, "type") != "performance") continue;
+
+		/* The language code zxx is for works without lyrics.
+		 */
+		Bool	 hasLyrics = !HasAttribute(relation, "instrumental") && !HasAttribute(relation, "karaoke") && TextOf(work, "language") != "zxx";
+
+		AddCredits(work, hasLyrics, track);
+
+		Info::AddOtherInfo(&track, INFO_MUSICBRAINZ_WORKID, Attribute(work, "id"));
+	}
+
+	AddCredits(recording, True, track);
+}
+
 /* A match with its sort key, and whether its medium has the disc ID.
  */
 class MatchCandidate
@@ -745,6 +943,110 @@ Bool BoCA::MusicBrainzParser::GetRecord(XML::Node *metadata, const String &recor
 	}
 
 	return True;
+}
+
+/* Add the people involved and the copyright from the response of a
+ * release query with relations to a record from GetRecord. The people
+ * of the release go to the disc. The fields of a track replace those of
+ * the disc, so a track that has people for a field gets those of the
+ * release too.
+ */
+Void BoCA::MusicBrainzParser::AddDetails(XML::Node *metadata, RecordData &record)
+{
+	XML::Node	*release    = Child(metadata, "release");
+	XML::Node	*mediumList = Child(release, "medium-list");
+
+	AddCredits(release, True, record.disc);
+	AddCopyright(release, record.disc);
+
+	for (Int m = 0; mediumList != NIL && m < mediumList->GetNOfNodes(); m++)
+	{
+		XML::Node	*trackList = Child(mediumList->GetNthNode(m), "track-list");
+
+		for (Int t = 0; trackList != NIL && t < trackList->GetNOfNodes(); t++)
+		{
+			XML::Node	*mediumTrack = trackList->GetNthNode(t);
+			String		 trackID     = Attribute(mediumTrack, "id");
+
+			for (Int i = 0; trackID != NIL && i < record.tracks.Length(); i++)
+			{
+				Info	&track = record.tracks.GetNthReference(i);
+
+				if (track.GetOtherInfo(INFO_MUSICBRAINZ_RELEASETRACKID) != trackID) continue;
+
+				AddRecordingDetails(Child(mediumTrack, "recording"), track);
+
+				/* A recording can have the copyrights of several
+				 * releases, so use them only if this one has none.
+				 */
+				if (!record.disc.HasOtherInfo(INFO_COPYRIGHT)) AddCopyright(Child(mediumTrack, "recording"), track);
+
+				for (Int j = 0; j < NumCreditFields; j++)
+				{
+					if (track.HasOtherInfo(CreditFields[j].key)) Info::AddOtherInfo(&track, CreditFields[j].key, Info::GetOtherInfoList(&record.disc, CreditFields[j].key));
+				}
+			}
+		}
+	}
+}
+
+/* The ID of the artist whose website a record gets: the first artist of
+ * the release. Each website needs a request, so there is only one.
+ */
+String BoCA::MusicBrainzParser::GetMainArtist(const RecordData &record)
+{
+	String	 id = Info::GetOtherInfoList(&record.disc, INFO_MUSICBRAINZ_ALBUMARTISTID).GetFirst();
+
+	return id != VariousArtistsID ? id : String();
+}
+
+/* The ID of the first label of a release.
+ */
+String BoCA::MusicBrainzParser::GetMainLabel(XML::Node *metadata)
+{
+	String	 id = Attribute(Child(Child(Child(Child(metadata, "release"), "label-info-list"), "label-info"), "label"), "id");
+
+	return id != NoLabelID ? id : String();
+}
+
+/* The official website in the response of an artist or label query. Each
+ * of them has its own name for the relation.
+ */
+String BoCA::MusicBrainzParser::GetWebsite(XML::Node *metadata)
+{
+	static const char	*nodes[] = { "artist", "label", NIL };
+
+	for (Int i = 0; nodes[i] != NIL; i++)
+	{
+		Array<XML::Node *, Void *> relations;
+
+		GetRelations(Child(metadata, nodes[i]), "url", relations);
+
+		for (Int j = 0; j < relations.Length(); j++)
+		{
+			String	 type = Attribute(relations.GetNth(j), "type");
+
+			if ((type == "official homepage" || type == "official site") && TextOf(relations.GetNth(j), "ended") != "true") return TextOf(relations.GetNth(j), "target");
+		}
+	}
+
+	return NIL;
+}
+
+/* Add the websites to a record. Only tracks of the artist get the
+ * website of the artist.
+ */
+Void BoCA::MusicBrainzParser::AddWebsites(const String &artistID, const String &artistWebsite, const String &labelWebsite, RecordData &record)
+{
+	Info::AddOtherInfo(&record.disc, INFO_WEB_PUBLISHER, labelWebsite);
+
+	for (Int i = 0; i < record.tracks.Length(); i++)
+	{
+		Info		&track = record.tracks.GetNthReference(i);
+		Array<String>	 ids   = Info::GetOtherInfoList(&track, INFO_MUSICBRAINZ_ARTISTID);
+
+		foreach (const String &id, ids) if (id == artistID) Info::AddOtherInfo(&track, INFO_WEB_ARTIST, artistWebsite);
+	}
 }
 
 /* The ID of the release if the Cover Art Archive has pictures for a

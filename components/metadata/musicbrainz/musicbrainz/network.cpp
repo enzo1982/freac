@@ -22,10 +22,11 @@ Threads::Mutex	 BoCA::MusicBrainzNetwork::mutex;
 UnsignedInt64	 BoCA::MusicBrainzNetwork::lastRequestTime = 0;
 
 /* Requests to musicbrainz.org are at least this far apart. On status
- * 503, a request is sent once more after the same time.
+ * 503, which musicbrainz.org often sends when it is busy, a request is
+ * sent again after the same time.
  */
 static const Int	 RequestInterval	= 1000;	// Milliseconds.
-static const Int	 MaxAttempts		= 2;
+static const Int	 MaxAttempts		= 5;
 
 static const Int	 StatusServiceUnavailable = 503;
 
@@ -217,7 +218,7 @@ Bool BoCA::MusicBrainzNetwork::WaitForTurn(const String &url, Callback0<Bool> *c
 	return False;
 }
 
-/* Send a GET request. On status 503, wait and send it once more.
+/* Send a GET request. On status 503, wait and send it again.
  * Returns the HTTP status, or 0 if the server did not answer or the
  * request was canceled. If the cancel callback returns True while a
  * request runs, the request stops too.

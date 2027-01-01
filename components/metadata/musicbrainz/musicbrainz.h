@@ -34,6 +34,9 @@ namespace BoCA
 			XML::Document		*response;
 
 			String			 GetServer() const;
+
+			Void			 SetStatusError(Int);
+			Bool			 ReadWebsite(const String &, const String &, String &);
 		public:
 			static const String	&GetComponentSpecs();
 
@@ -46,6 +49,7 @@ namespace BoCA
 
 			Int			 Query(const RecordData &, Array<MetadataMatch> &);
 			Bool			 Read(const String &, RecordData &);
+			Bool			 ReadDetails(RecordData &);
 
 			String			 NormalizeRecordID(const String &);
 

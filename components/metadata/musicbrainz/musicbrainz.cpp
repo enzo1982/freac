@@ -70,6 +70,21 @@ String BoCA::MusicBrainz::GetServer() const
 	return server;
 }
 
+/* Set the error for the HTTP status of a request. 0 means that there was
+ * no answer, and -1 that the answer could not be read.
+ */
+Void BoCA::MusicBrainz::SetStatusError(Int status)
+{
+	I18n	*i18n	= I18n::Get();
+	String	 server = GetServer();
+
+	errorState = True;
+
+	if	(status == -1) errorString = i18n->TranslateString("The answer of %1 could not be read.", "Metadata::MusicBrainz::Errors").Replace("%1", server);
+	else if (status ==  0) errorString = i18n->TranslateString("Unable to connect to %1.", "Metadata::MusicBrainz::Errors").Replace("%1", server);
+	else		       errorString = i18n->TranslateString("The server %1 returned the HTTP status %2.", "Metadata::MusicBrainz::Errors").Replace("%1", server).Replace("%2", String::FromInt(status));
+}
+
 Int BoCA::MusicBrainz::GetQueryKeys() const
 {
 	return METADATA_QUERY_KEY_TOC | METADATA_QUERY_KEY_ID;
@@ -171,11 +186,7 @@ Int BoCA::MusicBrainz::Query(const RecordData &nKnown, Array<MetadataMatch> &mat
 
 	if (status != 200)
 	{
-		errorState = True;
-
-		if	(status == -1) errorString = i18n->TranslateString("The answer of %1 could not be read.", "Metadata::MusicBrainz::Errors").Replace("%1", server);
-		else if (status ==  0) errorString = i18n->TranslateString("Unable to connect to %1.", "Metadata::MusicBrainz::Errors").Replace("%1", server);
-		else		 errorString = i18n->TranslateString("The server %1 returned the HTTP status %2.", "Metadata::MusicBrainz::Errors").Replace("%1", server).Replace("%2", String::FromInt(status));
+		SetStatusError(status);
 
 		return METADATA_QUERY_RESULT_ERROR;
 	}
@@ -189,8 +200,7 @@ Int BoCA::MusicBrainz::Query(const RecordData &nKnown, Array<MetadataMatch> &mat
 
 	if (metadata == NIL)
 	{
-		errorState  = True;
-		errorString = i18n->TranslateString("The answer of %1 could not be read.", "Metadata::MusicBrainz::Errors").Replace("%1", server);
+		SetStatusError(-1);
 
 		return METADATA_QUERY_RESULT_ERROR;
 	}
@@ -231,6 +241,91 @@ Bool BoCA::MusicBrainz::Read(const String &recordID, RecordData &record)
 	}
 
 	return True;
+}
+
+/* Read the official website of an artist or label. The result is empty
+ * if there is none.
+ */
+Bool BoCA::MusicBrainz::ReadWebsite(const String &type, const String &id, String &website)
+{
+	website = NIL;
+
+	if (id == NIL) return True;
+
+	Callback0<Bool>		 cancel;
+
+	cancel.Connect(&MusicBrainz::IsCanceled, this);
+
+	Buffer<UnsignedByte>	 buffer;
+	Int			 status = MusicBrainzNetwork::Get(String(GetServer()).Append("/ws/2/").Append(type).Append("/").Append(id).Append("?inc=url-rels"), buffer, &cancel);
+
+	if (IsCanceled()) return False;
+
+	if (status == 404) return True;
+	if (status != 200) { SetStatusError(status); return False; }
+
+	XML::Document	 document;
+
+	document.ParseMemory((UnsignedByte *) buffer, buffer.Size());
+
+	XML::Node	*metadata = MusicBrainzParser::GetMetadataNode(document);
+
+	if (metadata == NIL) { SetStatusError(-1); return False; }
+
+	website = MusicBrainzParser::GetWebsite(metadata);
+
+	return True;
+}
+
+/* Add the people involved, the copyright and the websites of the artist
+ * and label. MusicBrainz does not give the people for a disc ID query,
+ * and the websites only for queries of the artist and label.
+ */
+Bool BoCA::MusicBrainz::ReadDetails(RecordData &record)
+{
+	errorState  = False;
+	errorString = NIL;
+
+	String	 releaseID = record.disc.GetOtherInfo(INFO_MUSICBRAINZ_ALBUMID);
+
+	if (releaseID == NIL) return True;
+
+	Callback0<Bool>		 cancel;
+
+	cancel.Connect(&MusicBrainz::IsCanceled, this);
+
+	Buffer<UnsignedByte>	 buffer;
+	Int			 status = MusicBrainzNetwork::Get(String(GetServer()).Append("/ws/2/release/").Append(releaseID).Append("?inc=recordings+labels+artist-rels+label-rels+work-rels+recording-level-rels+work-level-rels"), buffer, &cancel);
+
+	if (IsCanceled()) return False;
+
+	if (status != 200) { SetStatusError(status); return False; }
+
+	XML::Document	 document;
+
+	document.ParseMemory((UnsignedByte *) buffer, buffer.Size());
+
+	XML::Node	*metadata = MusicBrainzParser::GetMetadataNode(document);
+
+	if (metadata == NIL) { SetStatusError(-1); return False; }
+
+	MusicBrainzParser::AddDetails(metadata, record);
+
+	/* Try the label even if the request for the artist failed.
+	 */
+	String	 artistID = MusicBrainzParser::GetMainArtist(record);
+	String	 artistWebsite;
+	String	 labelWebsite;
+
+	Bool	 success  = ReadWebsite("artist", artistID, artistWebsite);
+
+	if (IsCanceled()) return False;
+
+	if (!ReadWebsite("label", MusicBrainzParser::GetMainLabel(metadata), labelWebsite)) success = False;
+
+	MusicBrainzParser::AddWebsites(artistID, artistWebsite, labelWebsite, record);
+
+	return success;
 }
 
 String BoCA::MusicBrainz::NormalizeRecordID(const String &input)

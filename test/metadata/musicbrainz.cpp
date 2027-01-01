@@ -824,6 +824,153 @@ static Void CheckGenres()
 	}
 }
 
+/* The values of a field, separated by "|".
+ */
+static String Values(const Info &info, const String &key)
+{
+	return String::Implode(Info::GetOtherInfoList(&info, key), "|");
+}
+
+/* A relation to an artist.
+ */
+static String ArtistRelation(const String &type, const String &name, const String &attributes = NIL, const String &credit = NIL)
+{
+	String	 xml = String("<relation type=\"").Append(type).Append("\">");
+
+	if (credit     != NIL) xml.Append("<target-credit>").Append(credit).Append("</target-credit>");
+	if (attributes != NIL) xml.Append("<attribute-list><attribute>").Append(String(attributes).Replace(",", "</attribute><attribute>")).Append("</attribute></attribute-list>");
+
+	return xml.Append("<artist id=\"x\"><name>").Append(name).Append("</name><sort-name>").Append(name).Append(", S</sort-name></artist></relation>");
+}
+
+static Bool ParseText(const String &body, XML::Document &document)
+{
+	char	*data = String("<?xml version=\"1.0\" encoding=\"UTF-8\"?><metadata>").Append(body).Append("</metadata>").ConvertTo("UTF-8");
+
+	return document.ParseMemory((UnsignedByte *) data, strlen(data)) == Success();
+}
+
+/* The people involved, the copyright and the websites.
+ */
+static Void CheckDetails()
+{
+	String	 artists = "<relation-list target-type=\"artist\">";
+	String	 works	 = "<relation-list target-type=\"work\">";
+	String	 labels	 = "<relation-list target-type=\"label\">";
+	String	 end	 = "</relation-list>";
+
+	String	 release = String("<release id=\"r\"><label-info-list><label-info><label id=\"l\"><name>L</name></label></label-info></label-info-list>")
+		.Append(artists).Append(ArtistRelation("mastering", "Mastering"))
+				.Append(ArtistRelation("mix", "Assistant", "assistant"))
+				.Append(ArtistRelation("producer", "Executive", "executive"))
+				.Append(ArtistRelation("design", "Designer")).Append(end)
+		.Append(labels)	.Append("<relation type=\"copyright\"><begin>2020</begin><label><name>Release</name></label></relation>")
+				.Append("<relation type=\"phonographic copyright\"><target-credit>Sound</target-credit><begin>2019-05</begin><label><name>Other</name></label></relation>").Append(end)
+		.Append("<medium-list><medium><track-list>")
+		.Append("<track id=\"t1\"><recording>")
+			.Append(artists).Append(ArtistRelation("mix", "Mixer"))
+					.Append(ArtistRelation("remixer", "Remixer"))
+					.Append(ArtistRelation("producer", "Producer", "additional"))
+					.Append(ArtistRelation("instrument", "Player", "guest,acoustic guitar,piano"))
+					.Append(ArtistRelation("vocal", "Singer", NIL, "Credited"))
+					.Append(ArtistRelation("performing orchestra", "Orchestra"))
+					.Append(ArtistRelation("conductor", "Conductor")).Append(end)
+			.Append(labels)	.Append("<relation type=\"phonographic copyright\"><label><name>Reissue</name></label></relation>").Append(end)
+			.Append(works)	.Append("<relation type=\"performance\"><work id=\"w1\">").Append(artists).Append(ArtistRelation("writer", "Writer")).Append(ArtistRelation("composer", "Composer")).Append(ArtistRelation("lyricist", "Lyricist")).Append(ArtistRelation("arranger", "Arranger")).Append(end).Append("</work></relation>")
+					.Append("<relation type=\"performance\"><work id=\"w2\">").Append(artists).Append(ArtistRelation("writer", "Writer")).Append(end).Append("</work></relation>").Append(end)
+		.Append("</recording></track>")
+		.Append("<track id=\"t2\"><recording>")
+			.Append(works)	.Append("<relation type=\"performance\"><attribute-list><attribute>instrumental</attribute></attribute-list><work id=\"w1\">").Append(artists).Append(ArtistRelation("writer", "Writer")).Append(ArtistRelation("lyricist", "Lyricist")).Append(end).Append("</work></relation>").Append(end)
+		.Append("</recording></track>")
+		.Append("</track-list></medium></medium-list></release>");
+
+	RecordData	 record;
+	Info		 track;
+
+	Info::AddOtherInfo(&record.disc, INFO_MUSICBRAINZ_ALBUMARTISTID, "a");
+
+	track.SetOtherInfo(INFO_MUSICBRAINZ_RELEASETRACKID, "t1");
+	track.SetOtherInfo(INFO_MUSICBRAINZ_ARTISTID, "a");
+	record.tracks.Add(track);
+
+	track.SetOtherInfo(INFO_MUSICBRAINZ_RELEASETRACKID, "t2");
+	track.SetOtherInfo(INFO_MUSICBRAINZ_ARTISTID, "b");
+	record.tracks.Add(track);
+	record.tracks.Add(Info());
+
+	XML::Document	 document;
+
+	Check(ParseText(release, document), "details: response");
+
+	XML::Node	*metadata = MusicBrainzParser::GetMetadataNode(document);
+
+	MusicBrainzParser::AddDetails(metadata, record);
+
+	const Info	&first	= record.tracks.GetNth(0);
+	const Info	&second = record.tracks.GetNth(1);
+
+	Check(Values(record.disc, INFO_ENGINEER) == "Mastering", "details: engineer of the release without assistants");
+	Check(!record.disc.HasOtherInfo(INFO_PRODUCER), "details: no executive producer");
+	Check(Values(record.disc, INFO_COPYRIGHT) == "2019 Sound" && !first.HasOtherInfo(INFO_COPYRIGHT), "details: copyright of the sound");
+
+	Check(Values(first, INFO_COMPOSER) == "Writer|Composer", "details: composers");
+	Check(Values(first, INFO_SORT_COMPOSER) == "Writer, S|Composer, S", "details: sort names of the composers");
+	Check(Values(first, INFO_LYRICIST) == "Writer|Lyricist", "details: lyricists");
+	Check(Values(first, INFO_ARRANGER) == "Arranger", "details: arranger");
+	Check(Values(first, INFO_REMIXER) == "Remixer", "details: remixer");
+	Check(Values(first, INFO_PRODUCER) == "Producer", "details: producer");
+	Check(Values(first, INFO_ENGINEER) == "Mixer|Mastering", "details: engineers of the track and release");
+	Check(Values(first, INFO_PERFORMER) == "Player (acoustic guitar, piano)|Singer (vocals)", "details: performers");
+	Check(Values(first, INFO_BAND) == "Orchestra" && Values(first, INFO_CONDUCTOR) == "Conductor", "details: orchestra and conductor");
+	Check(Values(first, INFO_MUSICBRAINZ_WORKID) == "w1|w2", "details: works");
+
+	Check(Values(second, INFO_COMPOSER) == "Writer" && !second.HasOtherInfo(INFO_LYRICIST), "details: no lyricist for an instrumental");
+	Check(!second.HasOtherInfo(INFO_ENGINEER), "details: a track without engineer uses that of the disc");
+	Check(record.tracks.GetNth(2).other.Length() == 0, "details: track without an ID");
+
+	/* Websites.
+	 */
+	XML::Document	 artist;
+	XML::Document	 label;
+
+	Check(ParseText("<artist><relation-list target-type=\"url\"><relation type=\"discogs\"><target>d</target></relation><relation type=\"official homepage\"><target>old</target><ended>true</ended></relation><relation type=\"official homepage\"><target>http://a</target></relation></relation-list></artist>", artist) &&
+	      MusicBrainzParser::GetWebsite(MusicBrainzParser::GetMetadataNode(artist)) == "http://a", "details: website of an artist");
+	Check(ParseText("<label><relation-list target-type=\"url\"><relation type=\"official site\"><target>http://l</target></relation></relation-list></label>", label) &&
+	      MusicBrainzParser::GetWebsite(MusicBrainzParser::GetMetadataNode(label)) == "http://l", "details: website of a label");
+
+	Check(MusicBrainzParser::GetMainArtist(record) == "a" && MusicBrainzParser::GetMainLabel(metadata) == "l", "details: main artist and label");
+
+	MusicBrainzParser::AddWebsites("a", "http://a", "http://l", record);
+
+	Check(record.disc.GetOtherInfo(INFO_WEB_PUBLISHER) == "http://l", "details: website of the publisher");
+	Check(first.GetOtherInfo(INFO_WEB_ARTIST) == "http://a" && !second.HasOtherInfo(INFO_WEB_ARTIST), "details: website only for tracks of the artist");
+
+	record.disc.SetOtherInfo(INFO_MUSICBRAINZ_ALBUMARTISTID, "89ad4ac3-39f7-470e-963a-56509c546377");
+
+	Check(MusicBrainzParser::GetMainArtist(record) == NIL, "details: no main artist for a compilation");
+
+	/* The component. Nothing listens at the address.
+	 */
+	Config			*config	   = Config::Get();
+	AS::Registry		&boca	   = AS::Registry::Get();
+	AS::MetadataComponent	*component = (AS::MetadataComponent *) boca.CreateComponentByID("musicbrainz-metadata");
+
+	if (component == NIL) return;
+
+	config->SetStringValue(ConfigureMusicBrainz::ConfigID, ConfigureMusicBrainz::ServerID, "http://127.0.0.1:9");
+	component->SetConfiguration(config);
+
+	Check(component->ReadDetails(record), "details: no request without a release ID");
+
+	record.disc.SetOtherInfo(INFO_MUSICBRAINZ_ALBUMID, "r");
+
+	Check(!component->ReadDetails(record) && component->GetErrorString() != NIL && Values(first, INFO_REMIXER) == "Remixer", "details: server not reachable");
+
+	config->SetStringValue(ConfigureMusicBrainz::ConfigID, ConfigureMusicBrainz::ServerID, ConfigureMusicBrainz::ServerDefault);
+
+	boca.DeleteComponent(component);
+}
+
 /* The Mach clock conversion. PowerPC Macs have a timebase of about
  * 1000000000/33333333, Intel Macs 1/1 and Apple silicon 125/3.
  */
@@ -991,6 +1138,7 @@ Int smooth::Main()
 	CheckBadResponses();
 	CheckNetworkHelpers();
 	CheckGenres();
+	CheckDetails();
 	CheckTicksToMilliseconds();
 	CheckComponent();
 	CheckCoverArt();

@@ -925,6 +925,7 @@ Int freac::MetadataLookup::Lookup(const RecordData &known, const Array<String> &
 		else if (choice == MATCH_ERROR)	 { RecordError(error, record.provider, protocol); failed++; }
 	}
 
+	if (result == LOOKUP_FOUND && !IsCanceled()) ReadDetails(record, protocol);
 	if (result == LOOKUP_FOUND && !IsCanceled()) ReadAlbumArt(record, protocol);
 
 	if (IsCanceled() || result == LOOKUP_CANCELED) return LOOKUP_CANCELED;
@@ -998,6 +999,28 @@ Int freac::MetadataLookup::AcceptRecord(const String &providerID, RecordData &re
 	protocol->Write(String(GetProviderName(record.provider)).Append(": Record ").Append(record.recordID).Append(" (selected)"));
 
 	return LOOKUP_FOUND;
+}
+
+/* Let the provider add the fields of the record that need further
+ * requests. If that fails, the record is used without them.
+ */
+Void freac::MetadataLookup::ReadDetails(RecordData &record, BoCA::Protocol *protocol)
+{
+	MetadataComponent	*provider = CreateProvider(record.provider);
+
+	if (provider == NIL) return;
+
+	provider->SetConfiguration(BoCA::Config::Get());
+
+	SetActiveProvider(provider);
+
+	onQueryProvider.Emit(Registry::TranslateComponentName(provider->GetName(), provider->GetType()));
+
+	if (!provider->ReadDetails(record) && !IsCanceled()) protocol->Write(String(provider->GetName()).Append(": ").Append(provider->GetErrorString()), MessageTypeWarning);
+
+	SetActiveProvider(NIL);
+
+	Registry::Get().DeleteComponent(provider);
 }
 
 /* Read the selected pictures for a record in their preferred sizes. A
