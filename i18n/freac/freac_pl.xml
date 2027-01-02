@@ -361,7 +361,7 @@
 	<entry id="4107" string="Querying CD information">Wysyłanie zapytania o płytę CD</entry>
 	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">Na liście zadań nie ma żadnej ścieżki z tej płyty. Dodaj płytę lub jej pliki i wyślij zapytanie ponownie.</entry>
 	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">Na liście zadań nie ma żadnych ścieżek z oczekujących płyt (liczba płyt: %1). Dodaj płyty lub ich pliki i wyślij zapytanie ponownie.</entry>
-	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">Nie znaleziono w bazach danych online rekordów dla oczekujących płyt (liczba płyt: %1).</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">W bazach danych online nie znaleziono rekordów dla oczekujących płyt (liczba płyt: %1).</entry>
 	<entry id="4112" string="Unable to save the queue of metadata queries.">Nie można zapisać kolejki zapytań dotyczących metadanych.</entry>
       </section>
 
@@ -1365,7 +1365,7 @@
 	  <entry id="70052" string="Do not ask again">Nie pytaj ponownie</entry>
 	  <entry id="70053" string="AccurateRip offset detection">Wykrywanie offsetu przez AccurateRip</entry>
 	  <entry id="70054" string="The inserted disc could not be found in the AccurateRip database.">Włożona płyta nie została znaleziona w bazie danych AccurateRip.</entry>
-	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">Włóż inną płytę do stacji CD i kliknij Akceptuj.&#10;&#10;Płyta musi znajdować się w bazie danych AccurateRip. Szansa na to jest największa&#10;w przypadku popularnych płyt CD, które mogły być wcześniej zgrane przez innych użytkowników.</entry>
+	  <entry id="70055" string="Please insert another disc into the CD drive and click OK.&#10;&#10;The disc must be present in the AccurateRip database. The chance for this is&#10;highest for popular CDs that have likely been ripped by other users before.">Włóż inną płytę do stacji CD i kliknij OK.&#10;&#10;Płyta musi znajdować się w bazie danych AccurateRip. Szansa na to jest największa&#10;w przypadku popularnych płyt CD, które mogły być wcześniej zgrane przez innych użytkowników.</entry>
 	  <entry id="70056" string="Offset detection needs to check another disc.">Wykrywanie offsetu wymaga sprawdzenia innej płyty.</entry>
 	  <entry id="70057" string="The drive offset has been successfully detected and configured to %1 samples.">Offset napędu został pomyślnie wykryty i ustawiony na liczbę próbek równą %1.</entry>
 	  <entry id="70058" string="All tracks successfully verified with AccurateRip.">Wszystkie utwory zostały pozytywnie zweryfikowane przez AccurateRip.</entry>
@@ -1479,11 +1479,11 @@
 	</section>
 
 	<section name="Bitcoin">
-	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">Zeskanuj albo kliknij kod QR lub skopiuj poniższy adres,&#10;aby wpłacić darowiznę w bitcoinach:</entry>
+	  <entry id="100300" string="Please scan or click the QR code or copy the following&#10;address to donate Bitcoin:">Zeskanuj kod QR, kliknij go lub skopiuj poniższy adres,&#10;aby wpłacić darowiznę w bitcoinach:</entry>
 	</section>
 
 	<section name="Ethereum">
-	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">Zeskanuj albo kliknij kod QR lub skopiuj poniższy adres,&#10;aby wpłacić darowiznę w ethereum:</entry>
+	  <entry id="100400" string="Please scan or click the QR code or copy the following&#10;address to donate Ethereum:">Zeskanuj kod QR, kliknij go lub skopiuj poniższy adres,&#10;aby wpłacić darowiznę w ethereum:</entry>
 	  <entry id="100401" string="This address also accepts Ether Classic and ERC20 tokens.">Ten adres przyjmuje także tokeny Ether Classic i ERC20.</entry>
 	</section>
 
