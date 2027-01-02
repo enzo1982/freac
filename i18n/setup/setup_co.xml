@@ -19,8 +19,8 @@
     <entry id="105" string="No">Nò</entry>
 
     <entry id="200" string="Current file progress:">Prugressione attuale di schedariu :</entry>
-    <entry id="201" string="Total installation progress:">Prugressione tutale di schedariu :</entry>
-    <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Site sicuru di vulè abbandunà l’installazione avà ?&#10;&#10;S’è voi chitate l’assistente avà, u prugramma ùn serà micca installatu nant’à l’urdinatore.&#10;Pudete impiegà l’assistente torna un altra volta per compie l’installazione.</entry>
+    <entry id="201" string="Total installation progress:">Prugressione tutale di l’installazione :</entry>
+    <entry id="202" string="Do you really want to exit Setup now?&#10;&#10;If you quit now, the program will not be installed on your computer.&#10;You may run Setup again later to complete the installation.">Site sicuru di vulè abbandunà l’installazione avà ?&#10;&#10;S’è voi chitate l’assistente avà, u prugramma ùn serà micca installatu nant’à l’urdinatore.&#10;Pudete impiegà l’assistente torna un’altra volta per compie l’installazione.</entry>
     <entry id="203" string="Exit Setup">Compie l’assistente</entry>
     <entry id="204" string="The Setup will be canceled now!">L’assistente hà da abbandunà l’installazione avà !</entry>
     <entry id="205" string="Info">Infurmazione</entry>
@@ -40,7 +40,7 @@
     <entry id="3" string="Setup - License Agreement">Assistente - Cuntrattu d’utilizazione</entry>
     <entry id="4" string="Please read the following license agreement. Click Yes to accept&#10;the agreement, or No to cancel the Setup.">Ci vole à leghje u cuntrattu di licenza chì seguita. Un cliccu nant’à Sì per accettallu,&#10;o nant’à Nò per abbandunà l’installazione.</entry>
     <entry id="5" string="Setup - Destination Directory">Assistente - Cartulare di destinazione</entry>
-    <entry id="6" string="Setup will install %NAME% in the following folder.&#10;&#10;To install into a different folder, click Browse, and select another folder.">L’assistente hà da installà %NAME% in quellu cartulare.&#10;&#10;Per installallu in un cartulare sfarente, sciglite Navigà è selezziunate&#10;un altru cartulare.</entry>
+    <entry id="6" string="Setup will install %NAME% in the following folder.&#10;&#10;To install into a different folder, click Browse, and select another folder.">L’assistente hà da installà %NAME% in quellu cartulare.&#10;&#10;Per installallu in un cartulare sfarente, cliccate nant’à Selezziunà è sciglite&#10;un altru cartulare.</entry>
     <entry id="7" string="Setup - Components to install">Assistente - Cumpunenti à installà</entry>
     <entry id="8" string="Select the components you want to install.">Selezziunà i cumpunenti chì voi vulete installà.</entry>
     <entry id="9" string="Setup - Start Menu and Desktop Shortcuts">Assistente - Accurtatoghji di u listinu « Démarrer » è di scagnu</entry>
@@ -52,8 +52,8 @@
     <entry id="15" string="Setup - Installation finished">Assistente - Installazione compia</entry>
     <entry id="16" string="Congratulations! %NAME% %VERSION% has been successfully installed&#10;on your computer.&#10;&#10;You can now start %NAME% from the Windows Start menu.&#10;&#10;Click Finish to close the setup wizard.">Felicitazioni ! %NAME% %VERSION% hè statu installatu bè&#10;nant’à u vostru urdinatore.&#10;&#10;Avà, pudete lancià %NAME% da u listinu « Démarrer » di Windows.&#10;&#10;Sceglie Piantà per chjode l’assistente d’installazione.</entry>
     <entry id="17" string="%NAME% %VERSION% program files (required)">Schedarii di prugramma %NAME% %VERSION% (richiesti)</entry>
-    <entry id="18" string="easyUpdate online updater">Rinnuvadore inlinea easyUpdate</entry>
-    <entry id="19" string="Install an online update&#10;component that will notify&#10;you about new software&#10;versions">Installà un cumpunentu&#10;di rinnovu in linea chì&#10;voi infurmerà di e nove&#10;versioni di u prugramma</entry>
+    <entry id="18" string="easyUpdate online updater">Rinnuvadore in linea easyUpdate</entry>
+    <entry id="19" string="Install an online update&#10;component that will notify&#10;you about new software&#10;versions">Installà un cumpunentu&#10;di rinnovu in linea chì&#10;vi infurmerà di e nove&#10;versioni di u prugramma</entry>
     <entry id="20" string="%NAME% command line interface">Interfaccia di linea di cumanda di %NAME%</entry>
     <entry id="21" string="Install a command line&#10;interface useful for use&#10;in batch scripts">Installà un’interfaccia di&#10;linea di cumanda, ghjuvevule&#10;per impiegà in scenarii batch</entry>
     <entry id="22" string="smooth Translator utility">Utilitariu smooth Translator</entry>

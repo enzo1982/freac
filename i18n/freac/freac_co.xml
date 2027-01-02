@@ -155,7 +155,7 @@ Information about Corsican localization:
 
       <section name="Encode">
 	<entry id="1500" string="Start encoding">Principià a cudificazione</entry>
-	<entry id="1501" string="Start encoding (deleting original files)">Principià a cudificazione (cù a squassatura di i schedarii uriginale)</entry>
+	<entry id="1501" string="Start encoding (deleting original files)">Principià a cudificazione (cù a squassatura di i schedarii uriginali)</entry>
 	<entry id="1502" string="Start encoding with">Principià a cudificazione cù</entry>
 	<entry id="1503" string="Pause/resume encoding">Interrompe / cuntinuà a cudificazione</entry>
 	<entry id="1504" string="Stop encoding">Piantà a cudificazione</entry>
@@ -163,7 +163,7 @@ Information about Corsican localization:
 	<entry id="1506" string="Encode to a single file">Cudificà in un schedariu unicu</entry>
 	<entry id="1507" string="Encode to input file folder if possible">Cudificà s’ellu hè pussibule in u cartulare di u schedariu d’origine</entry>
 	<entry id="1508" string="Allow overwriting input file">Permette di rimpiazzà u schedariu d’origine</entry>
-	<entry id="1509" string="Delete original files after encoding">Squassà u schedariu d’origine dopu à a cudificazione</entry>
+	<entry id="1509" string="Delete original files after encoding">Squassà i schedarii d’origine dopu à a cudificazione</entry>
 	<entry id="1510" string="Shutdown after encoding">Chjusura di u sistema dopu à a cudificazione</entry>
       </section>
 
@@ -190,7 +190,7 @@ Information about Corsican localization:
       <entry id="2007" string="Configure signal processing">Cunfigurà u trattamentu di u signale</entry>
       <entry id="2008" string="Configure the selected audio encoder">Cunfigurà u cudificatore audio selezziunatu</entry>
       <entry id="2009" string="Start the encoding process">Principià u trattamentu di cudificazione</entry>
-      <entry id="2010" string="Start the encoding process (deleting original files)">Principià u trattamentu di cudificazione (cù a squassatura di i schedarii uriginale)</entry>
+      <entry id="2010" string="Start the encoding process (deleting original files)">Principià u trattamentu di cudificazione (cù a squassatura di i schedarii uriginali)</entry>
       <entry id="2011" string="Pause/resume encoding">Interrompe / cuntinuà a cudificazione</entry>
       <entry id="2012" string="Stop encoding">Piantà a cudificazione</entry>
       <entry id="2013" string="Open the output splitting tool">Apre l’attrezzu di frazziunamentu d’esciuta</entry>
@@ -344,13 +344,13 @@ Information about Corsican localization:
 	<entry id="4000" string="Online database query">Richiesta in linea di basa di dati</entry>
 	<entry id="4001" string="Querying %1">Interrugazione di %1</entry>
 	<entry id="4002" string="No record for this disc was found in the online databases.">Ùn si trova alcunu arregistramentu per stu discu in e base di dati in linea.</entry>
-	<entry id="4003" string="Would you like to perform this query again later?">Vulete eseguisce sta richiesta un altra volta più tardi ?</entry>
-	<entry id="4004" string="Would you like to perform the remaining queries again later?">Vulete eseguisce e richieste rimanente un altra volta più tardi ?</entry>
+	<entry id="4003" string="Would you like to perform this query again later?">Vulete eseguisce sta richiesta un’altra volta più tardi ?</entry>
+	<entry id="4004" string="Would you like to perform the remaining queries again later?">Vulete eseguisce e richieste rimanente un’altra volta più tardi ?</entry>
 	<entry id="4005" string="No metadata provider is enabled. Please enable one on the Metadata lookup page of the configuration dialog.">Nisunu furnidore di metadati hè attivatu. Ci vole à attivane unu nant’à a pagina di ricerca di metadati di u dialogu di cunfigurazione.</entry>
 	<entry id="4007" string="Multiple matches found">Parechje cuncurdanze trove</entry>
 	<entry id="4008" string="No exact matches found">Alcuna cuncurdanza esatta trova</entry>
 	<entry id="4009" string="Matches">Cuncurdanze</entry>
-	<entry id="4010" string="Select the entry that best fits your CD">Selezziunà l’lementu chì currisponde u più à u CD</entry>
+	<entry id="4010" string="Select the entry that best fits your CD">Selezziunà l’elementu chì currisponde u più à u CD</entry>
 	<entry id="4011" string="Provider">Furnidore</entry>
 	<entry id="4012" string="Match">Currispundenza</entry>
 	<entry id="4013" string="none">nisunu</entry>
@@ -359,7 +359,7 @@ Information about Corsican localization:
 	<entry id="4019" string="Preview">Fighjulata</entry>
 	<entry id="4020" string="loading preview">caricamentu di a fighjulata</entry>
 	<entry id="4021" string="Unable to load preview.">Ùn si pò caricà a fighjulata.</entry>
-	<entry id="4022" string="Or look up an entry by its release ID or URL">O circate un elementu da i so identificazione o indirizzu web di versione</entry>
+	<entry id="4022" string="Or look up an entry by its release ID or URL">O circate un elementu da a so identificazione o u so indirizzu web di versione</entry>
 	<entry id="4023" string="ID or URL">Identificazione o indirizzu web</entry>
 	<entry id="4024" string="Look up">Circà</entry>
 	<entry id="4025" string="Looking up">Ricerca in corsu</entry>
@@ -369,6 +369,8 @@ Information about Corsican localization:
 	<entry id="4029" string="Look up a release">Circà una versione</entry>
 	<entry id="4030" string="The online databases could not be queried for %1.">E base di dati in linea ùn ponu micca esse interrugate per %1.</entry>
 	<entry id="4031" string="No provider can look up %1 automatically.">Nisunu furnidore pò circà %1 autumaticamente.</entry>
+	<entry id="4032" string="Downloading album art">Scaricamentu di l’illustrazione di l’albumu</entry>
+	<entry id="4033" string="loading album art">caricamentu di l’illustrazione di l’albumu</entry>
       </section>
 
       <section name="Queue">
@@ -380,8 +382,8 @@ Information about Corsican localization:
 	<entry id="4106" string="Query all">Interrugà tuttu</entry>
 	<entry id="4107" string="Querying CD information">Richiesta d’infurmazione nant’à u CD</entry>
 	<entry id="4109" string="No track of this disc is in the joblist. Add the disc or its files and query again.">Ùn ci hè alcuna traccia di stu discu in a lista di travagliu. Aghjunghjite u discu o i so schedarii è interrugate torna.</entry>
-	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">Ùn ci hè alcuna traccia in a lista di travagliu di i dischi %1 messi in fila d’attesa. Aghjunghjite i dischi o i so schedarii è interrugate torna.</entry>
-	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">Ùn si trova alcunu arregistramentu in e base di dati in linea per i dischi %1 messi in fila d’attesa.</entry>
+	<entry id="4110" string="No track of %1 queued discs is in the joblist. Add the discs or their files and query again.">Ùn ci hè alcuna traccia di %1 dischi messi in fila d’attesa in a lista di travagliu. Aghjunghjite i dischi o i so schedarii è interrugate torna.</entry>
+	<entry id="4111" string="No record for %1 queued discs was found in the online databases.">Ùn si trova alcunu arregistramentu in e base di dati in linea per %1 dischi messi in fila d’attesa.</entry>
 	<entry id="4112" string="Unable to save the queue of metadata queries.">Impussibule d’arregistrà a fila d’attesa di e richieste di metadati.</entry>
       </section>
 
@@ -428,6 +430,7 @@ Information about Corsican localization:
 	    <entry id="4541" string="Unable to read the local CDDB database.">Impussibule di leghje in a basa di dati CDDB lucale.</entry>
 	    <entry id="4542" string="The record ID %1 is not valid.">U n° d’arregistramentu %1 hè inaccettevule.</entry>
 	    <entry id="4543" string="The record %1 is not in the result of the last query.">L’arregistramentu %1 ùn si trova micca in u risultatu di l’ultima richiesta.</entry>
+	    <entry id="4544" string="Unable to download album art.">Ùn si pò scaricà l’illustrazione di l’albumu.</entry>
 	  </section>
 	</section>
 
@@ -475,17 +478,17 @@ Information about Corsican localization:
 	  <entry id="4605" string="Disc name">Nome di u discu</entry>
 	  <entry id="4606" string="Preview">Fighjulata</entry>
 	  <entry id="4607" string="Category">Categuria</entry>
-	  <entry id="4608" string="Submitting CD information">Sottumette l’infurmazione CD</entry>
+	  <entry id="4608" string="Submitting CD information">Sottumissione di l’infurmazione CD</entry>
 	</section>
 
 	<section name="Manage cache">
 	  <entry id="4650" string="CDDB data">Dati CDDB</entry>
 	  <entry id="4651" string="Update joblist with this information">Rinfrescà a lista di travagliu cù st’infurmazione</entry>
-	  <entry id="4652" string="Charset">Gruppu di caratteri</entry>
+	  <entry id="4652" string="Charset">Inseme di caratteri</entry>
 	  <entry id="4653" string="Downloaded CDDB entries">Elementi CDDB scaricati</entry>
 	  <entry id="4654" string="Disc name">Nome di u discu</entry>
 	  <entry id="4655" string="Preview">Fighjulata</entry>
-	  <entry id="4656" string="Remove entry">Caccià l’entrata</entry>
+	  <entry id="4656" string="Remove entry">Caccià l’elementu</entry>
 	  <entry id="4657" string="Save entry">Arregistrà l’elementu</entry>
 	</section>
       </section>
@@ -493,12 +496,13 @@ Information about Corsican localization:
       <section name="MusicBrainz">
 
 	<section name="Errors">
-	  <entry id="4700" string="Unable to connect to %1.">Impussibule di cunnettesi à %1.</entry>
+	  <entry id="4700" string="Unable to connect to %1.">Impussibule di cunnettassi à %1.</entry>
 	  <entry id="4701" string="The server %1 returned the HTTP status %2.">U servitore %1 hà restituitu u statu HTTP %2.</entry>
 	  <entry id="4702" string="The answer of %1 could not be read.">Ùn si pò leghje a risposta di %1.</entry>
 	  <entry id="4703" string="The record %1 is not in the answer of the server.">L’arregistramentu %1 ùn hè micca in a risposta di u servitore.</entry>
 	  <entry id="4704" string="The disc has no table of contents.">U discu ùn hà alcuna tavula di cuntenutu.</entry>
 	  <entry id="4705" string="%1 is not a valid MusicBrainz release ID.">%1 ùn hè micca un’identificazione di versione accettevule di MusicBrainz.</entry>
+	  <entry id="4706" string="Unable to download album art.">Ùn si pò scaricà l’illustrazione di l’albumu.</entry>
 	</section>
 
 	<section name="Configuration">
@@ -508,6 +512,40 @@ Information about Corsican localization:
 
 	  <section name="Errors">
 	    <entry id="4760" string="Please enter a server URL that starts with http:// or https://.">Ci vole à stampittà un indirizzu web di servitore chì principieghja da http:// o https://.</entry>
+	  </section>
+	</section>
+      </section>
+
+      <section name="Album art">
+
+	<section name="Configuration">
+	  <entry id="4800" string="Album art">Illustrazione di l’albumu</entry>
+	  <entry id="4801" string="Enable Cover Art Archive lookup">Attivà a ricerca in Cover Art Archive</entry>
+	  <entry id="4802" string="Cover Art Archive URL">Indirizzu web di Cover Art Archive</entry>
+	  <entry id="4803" string="Album art size">Dimensione di l’illustrazione</entry>
+	  <entry id="4804" string="%1 pixels">%1 pixel</entry>
+	  <entry id="4805" string="Original size">Dimensione d’origine</entry>
+	  <entry id="4806" string="Album art types">Tipi d’illustrazione</entry>
+
+	  <section name="Types">
+	    <entry id="4810" string="Front">Fronte</entry>
+	    <entry id="4811" string="Back">Retru</entry>
+	    <entry id="4812" string="Booklet">Librettu</entry>
+	    <entry id="4813" string="Medium">Supportu</entry>
+	    <entry id="4814" string="Tray">Piattu</entry>
+	    <entry id="4815" string="Obi">Obi</entry>
+	    <entry id="4816" string="Spine">Spinu</entry>
+	    <entry id="4817" string="Track">Traccia</entry>
+	    <entry id="4818" string="Liner">Busta interna</entry>
+	    <entry id="4819" string="Sticker">Appiccicarellu</entry>
+	    <entry id="4820" string="Poster">Affissu</entry>
+	    <entry id="4821" string="Matrix/Runout">Matrice</entry>
+	    <entry id="4822" string="Top">Cima</entry>
+	    <entry id="4823" string="Bottom">Fondu</entry>
+	    <entry id="4824" string="Panel">Pannellu</entry>
+	    <entry id="4825" string="Watermark">Filigrana</entry>
+	    <entry id="4826" string="Raw/Unedited">Micca mudificatu</entry>
+	    <entry id="4827" string="Other">Altru</entry>
 	  </section>
 	</section>
       </section>
@@ -522,7 +560,7 @@ Information about Corsican localization:
       <entry id="5006" string="Metadata">Metadati</entry>
       <entry id="5007" string="Components">Cumpunenti</entry>
       <entry id="5013" string="Active configuration">Cunfigurazione attiva</entry>
-      <entry id="5014" string="New">Nove</entry>
+      <entry id="5014" string="New">Nova</entry>
       <entry id="5015" string="Delete">Squassà</entry>
       <entry id="5016" string="Command line arguments">Parametri di linea di cumanda</entry>
       <entry id="5017" string="Resulting arguments string">Catena risultante di parametri</entry>
@@ -597,13 +635,13 @@ Information about Corsican localization:
 	<entry id="5252" string="Embedded cue sheets">Foglii di mischiera Cue incurpurati</entry>
 	<entry id="5253" string="Read cue sheets embedded in metadata">Leghje i foglii di mischiera Cue incurpurati à i metadati</entry>
 	<entry id="5254" string="Prefer cue sheets over chapter information">Preferisce i foglii di mischiera Cue à l’infurmazione di capitulu</entry>
-	<entry id="5255" string="Output folder and filenames">Cartulare è schedarii d’esciuta</entry>
+	<entry id="5255" string="Output folder and filenames">Cartulare è nomi di schedariu d’esciuta</entry>
 	<entry id="5256" string="Note">Nota</entry>
 	<entry id="5257" string="Cue sheet output folder and filename settings are configured in the Playlists section.">I parametri di u cartulare d’esciuta è i nomi di schedariu di u fogliu di mischiera Cue&#10;sò cunfigurati in a sezzione Liste di lettura.</entry>
       </section>
 
       <section name="Metadata">
-	<entry id="5300" string="Metadata providers">Furnidore di metadati</entry>
+	<entry id="5300" string="Metadata providers">Furnidori di metadati</entry>
 	<entry id="5301" string="Up">Sù</entry>
 	<entry id="5302" string="Down">Ghjò</entry>
 	<entry id="5303" string="Options">Ozzioni</entry>
@@ -611,7 +649,7 @@ Information about Corsican localization:
 	<entry id="5305" string="Always select first entry">Selezziunà sempre u primu elementu</entry>
 	<entry id="5306" string="Prefer online data over CD-Text">Preferisce i dati in linea piuttostu chè u CD-Text</entry>
 	<entry id="5307" string="Show a note when no record is found">Affissà una nota quandu ùn si trova alcunu arregistramentu</entry>
-	<entry id="5309" string="Configure provider">Cunfigurazione u furnidore</entry>
+	<entry id="5309" string="Configure provider">Cunfigurà u furnidore</entry>
       </section>
 
       <section name="Language">
@@ -648,7 +686,7 @@ Information about Corsican localization:
 	<entry id="5526" string="File size limit">Limitu di dimensione di schedariu</entry>
 	<entry id="5527" string="unlimited">senza limitu</entry>
 	<entry id="5528" string="Miscellaneous">Diversi</entry>
-	<entry id="5529" string="Fill missing fields with information obtained from file names">Riempie i campi assente cù l’infurmazione ottinuta da i nomi di schedariu</entry>
+	<entry id="5529" string="Fill missing fields with information obtained from file names">Riempie i campi assenti cù l’infurmazione ottinuta da i nomi di schedariu</entry>
 	<entry id="5530" string="Restrict file names">Restringhje i nomi di schedariu</entry>
 	<entry id="5531" string="Album art tags">Etichette di l’illustrazione di l’albumu</entry>
 	<entry id="5532" string="Album art files">Schedarii di l’illustrazione di l’albumu</entry>
@@ -689,7 +727,7 @@ Information about Corsican localization:
       <section name="Resources">
 	<entry id="5700" string="Parallel processing">Trattamentu parallelu</entry>
 	<entry id="5701" string="Enable parallel processing">Attivà u trattamentu parallelu</entry>
-	<entry id="5702" string="Enable SuperFast mode">Attivà u modu assai in furia</entry>
+	<entry id="5702" string="Enable SuperFast mode">Attivà u modu SuperFast</entry>
 	<entry id="5703" string="Number of conversion threads">Numeru di flussi di cunversione</entry>
 	<entry id="5704" string="auto">autumaticu</entry>
 	<entry id="5705" string="Process priority">Priurità di trattamentu</entry>
@@ -738,7 +776,7 @@ Information about Corsican localization:
     <section name="Messages">
       <entry id="7000" string="Currently converting">Cunversione in corsu</entry>
       <entry id="7001" string="A conversion process is still active! Do you really want to quit?">Un trattamentu di cunversione hè sempre attivu ! Site sicuru di vulè chità quantunque ?</entry>
-      <entry id="7002" string="Delete original files after encoding">Squassà u schedariu d’origine dopu à a cudificazione</entry>
+      <entry id="7002" string="Delete original files after encoding">Squassà i schedarii d’origine dopu à a cudificazione</entry>
       <entry id="7003" string="This option will remove the original files from your computer&#10;after the encoding process!&#10;&#10;Are you sure you want to activate this function?">St’ozzione hà da caccià i schedarii d’origine nant’à l’urdinatore&#10;dopu à a cudificazione !&#10;&#10;Site sicuru di vulè attivà sta funzione ?</entry>
       <entry id="7004" string="Keep this option enabled even after restarting %1">Cunservà st’ozzione attiva ancu dopu u rilanciu di %1</entry>
       <entry id="7005" string="File already exists">U schedariu esiste dighjà</entry>
@@ -780,7 +818,7 @@ Information about Corsican localization:
       <section name="Overwrite">
 	<entry id="8000" string="Confirm overwrite">Cunfirmà u rimpiazzamentu ?</entry>
 	<entry id="8001" string="Confirm">Cunfirmà</entry>
-	<entry id="8002" string="Skip all">Tralascià tuttu</entry>
+	<entry id="8002" string="Skip all">Ignurà tuttu</entry>
 	<entry id="8003" string="The following %1 files already exist or have duplicate file names">I %1 schedarii chì seguitanu esistenu dighjà o anu un nome in doppiu</entry>
 	<entry id="8004" string="Action">Azzione</entry>
 	<entry id="8005" string="Overwrite">Rimpiazzà</entry>
@@ -789,13 +827,13 @@ Information about Corsican localization:
 
       <section name="Format">
 	<entry id="8100" string="Select sample format">Selezziunà u furmatu di campiunariu</entry>
-	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">E traccie selezziunate anu furmati di campiunariu sfarente. Ci vole à&#10;selezziunà u furmatu di campiunariu per u schedariu di destinazione :</entry>
+	<entry id="8101" string="The selected tracks have different sample formats. Please select&#10;the desired sample format of the output file:">E traccie selezziunate anu furmati di campiunariu sfarenti. Ci vole à&#10;selezziunà u furmatu di campiunariu per u schedariu di destinazione :</entry>
 	<entry id="8102" string="Select">Selezziunà</entry>
       </section>
 
       <section name="Errors">
 	<entry id="8200" string="Errors">Sbaglii</entry>
-	<entry id="8201" string="%1 errors while processing job">%1 sbaglii trovi durante u travagliu di trattamentu</entry>
+	<entry id="8201" string="%1 errors while processing job">%1 sbaglii trovi durante u trattamentu di u travagliu</entry>
 	<entry id="8202" string="select an entry for details">selezziunà un elementu per avè più di detaglii</entry>
       </section>
 
@@ -840,7 +878,7 @@ Information about Corsican localization:
       <entry id="9010" string="Full cdparanoia mode">Modu cdparanoia sanu</entry>
       <entry id="9011" string="Activate jitter correction">Attivà a currezzione d’istabilità jitter</entry>
       <entry id="9012" string="Switch stereo channels">Invertisce i canali stereo</entry>
-      <entry id="9013" string="Automatization">Autumatisazione</entry>
+      <entry id="9013" string="Automatization">Autumatizazione</entry>
       <entry id="9014" string="Read CD contents on insert">Leghje u cuntenutu di u CD à l’intruduzzione</entry>
       <entry id="9015" string="Start ripping automatically">Principià à estrae autumaticamente</entry>
       <entry id="9016" string="Eject disc after ripping">Espulsione di u discu dopu à l’estrazzione</entry>
@@ -995,7 +1033,7 @@ Information about Corsican localization:
 	  <entry id="32301" string="Enable ATH">Attivà ATH</entry>
 	  <entry id="32302" string="Use default setting">Impiegà u parametru predefinitu</entry>
 	  <entry id="32303" string="Psycho acoustic model">Mudellu psico acusticu</entry>
-	  <entry id="32304" string="Use Temporal Masking Effect">Impiega l’effettu di maschera tempurale</entry>
+	  <entry id="32304" string="Use Temporal Masking Effect">Impiegà l’effettu di maschera tempurale</entry>
 	  <entry id="32305" string="Stream format">Furmatu di flussu</entry>
 	  <entry id="32306" string="Enforce strict ISO compliance">Mette in cunfurmità ISO stretta</entry>
 	  <entry id="32307" string="automatic">autumaticu</entry>
@@ -1087,7 +1125,7 @@ Information about Corsican localization:
 	  <entry id="34307" string="Exhaustive model search">Ricerca cumpleta di mudellu</entry>
 	  <entry id="34308" string="Quantized LPC precision">Pricisione LPC quantificata</entry>
 	  <entry id="34309" string="auto">autumaticu</entry>
-	  <entry id="34310" string="Optimize LPC quantization">Megliurà quantificazione LPC</entry>
+	  <entry id="34310" string="Optimize LPC quantization">Megliurà a quantificazione LPC</entry>
 	  <entry id="34311" string="Residual coding">Cudificazione residuale</entry>
 	  <entry id="34312" string="Minimum partition order">Ordine minimale di partizione</entry>
 	  <entry id="34313" string="Maximum partition order">Ordine massimale di partizione</entry>
@@ -1158,7 +1196,7 @@ Information about Corsican localization:
 	<entry id="39017" string="ABR target bitrate">Flussu binariu ABR di destinazione</entry>
 	<entry id="39018" string="Bitrate">Flussu binariu</entry>
 	<entry id="39019" string="Quality">Qualità</entry>
-	<entry id="39020" string="Max. bitrate">Massimu Flussu binariu</entry>
+	<entry id="39020" string="Max. bitrate">Flussu binariu massimu</entry>
       </section>
 
       <section name="Opus">
@@ -1246,11 +1284,11 @@ Information about Corsican localization:
 	<entry id="50302" string="Pitch">Tunalità</entry>
 	<entry id="50303" string="Semitones">Semitoni</entry>
 	<entry id="50304" string="Advanced options">Ozzioni esperte</entry>
-	<entry id="50305" string="Transient detection">Avventata transitoria</entry>
+	<entry id="50305" string="Transient detection">Avventata di i transitorii</entry>
 	<entry id="50306" string="Compound">Cumpostu</entry>
 	<entry id="50307" string="Percussive">Percutente</entry>
 	<entry id="50308" string="Soft">Dolce</entry>
-	<entry id="50309" string="Transient handling">Ghjestione transitoria</entry>
+	<entry id="50309" string="Transient handling">Ghjestione di i transitorii</entry>
 	<entry id="50310" string="Crisp">Vivace</entry>
 	<entry id="50311" string="Mixed">Mistu</entry>
 	<entry id="50312" string="Smooth">Lisciu</entry>
@@ -1440,9 +1478,9 @@ Information about Corsican localization:
 	<entry id="100000" string="Support this project">Aiutà stu prughjettu</entry>
 	<entry id="100001" string="Please support this project!">Per piacè aiutate stu prughjettu !</entry>
 	<entry id="100002" string="Please help keep this software free by supporting the %1 project with a&#10;donation.">Aiutateci a cunservà stu prugramma di rigalu sustenendu u prughjettu %1 cù&#10;una dunazione.</entry>
-	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Per piacè scrivite à %1 s’è voi vulete mandà un sceccu o trasmette&#10;soldi da messaghju elettronicu.</entry>
+	<entry id="100003" string="Please write to %1 if you would like to mail a check or send&#10;money by mail.">Per piacè scrivite à %1 s’è voi vulete mandà un sceccu o trasmette&#10;soldi per posta.</entry>
 	<entry id="100004" string="Thank you very much!">Vi ringraziemu assai !</entry>
-	<entry id="100005" string="Remind me later">Rammintatemi un altra volta</entry>
+	<entry id="100005" string="Remind me later">Rammintatemi un’altra volta</entry>
 	<entry id="100006" string="paypal,donorbox,bitcoin,ethereum">paypal,donorbox,bitcoin,ethereum,sepa</entry>
 	<entry id="100007" string="Donate to the %1 project">Fate una dunazione à u prughjettu %1</entry>
 
@@ -1506,7 +1544,7 @@ Information about Corsican localization:
 	<entry id="102018" string="Note">Nota</entry>
 
 	<section name="Configuration">
-	  <entry id="102101" string="Automatization">Autumatisazione</entry>
+	  <entry id="102101" string="Automatization">Autumatizazione</entry>
 	  <entry id="102102" string="Video files">Schedarii video</entry>
 	  <entry id="102103" string="Select">Selezziunà</entry>
 	  <entry id="102104" string="Select the folder to save downloaded video files to">Selezziunà u cartulare induve arregistrà i schedarii video scaricati</entry>
@@ -1574,7 +1612,7 @@ Information about Corsican localization:
 	  <entry id="103307" string="Webpage URLs">Indirizzi di pagina web</entry>
 	  <entry id="103308" string="Artist webpage">Pagina web di l’artista</entry>
 	  <entry id="103309" string="Publisher webpage">Pagina web di l’editore</entry>
-	  <entry id="103310" string="Internet radio station">Radio nant’à Internet</entry>
+	  <entry id="103310" string="Internet radio station">Radiò nant’à Internet</entry>
 	  <entry id="103311" string="Audio source webpage">Pagina web di a fonte audio</entry>
 	  <entry id="103312" string="Copyright information">Infurmazioni nant’à i diritti di copia</entry>
 	  <entry id="103313" string="Commercial information">Infurmazioni cummerciali</entry>
@@ -1620,9 +1658,9 @@ Information about Corsican localization:
 
 	<section name="Configuration">
 	  <entry id="104100" string="User interface">Interfaccia di l’utilizatore</entry>
-	  <entry id="104101" string="Show Logs tab in main window">Affissa l’unghjetta Ghjurnali di messaghji in a finestra principale</entry>
+	  <entry id="104101" string="Show Logs tab in main window">Affissà l’unghjetta Ghjurnali di messaghji in a finestra principale</entry>
 	  <entry id="104102" string="Log files">Schedarii di ghjurnali</entry>
-	  <entry id="104103" string="Archive log files">Archivii di i ghjurnali di messaghji</entry>
+	  <entry id="104103" string="Archive log files">Archivià i ghjurnali di messaghji</entry>
 	  <entry id="104104" string="Log file folder">Cartulare di i ghjurnali di messaghji</entry>
 	  <entry id="104105" string="Select">Selezziunà</entry>
 	  <entry id="104106" string="Select the folder for saving log files">Selezziunà u cartulare induve arregistrà i ghjurnali di messaghji</entry>
